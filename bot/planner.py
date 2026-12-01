@@ -200,7 +200,7 @@ def construire(app) -> dict:
         raise RuntimeError(f"Seulement {len(liste)} phrase(s) valides sur {len(creneaux)}.")
     # mélange essais / normaux : on alterne en commençant par un essai
     ordre = [i for i in range(len(creneaux)) if i % 2 == 0] + [i for i in range(len(creneaux)) if i % 2 == 1]
-    essais = set(ordre[:cfg["essais_par_jour"]])
+    essais = set(range(len(creneaux))) if cfg.get("essais_seulement") else set(ordre[:cfg["essais_par_jour"]])
     plan, pris = {"date": app.jour, "reels": []}, set()
     for i, (creneau, idee) in enumerate(zip(creneaux, liste)):
         reel = {"id": f"{app.jour}-{i + 1}", "version": 1, "creneau": creneau, "statut": "propose",

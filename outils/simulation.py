@@ -276,6 +276,19 @@ clic(f"ok:{jour3[0]}")
 passage("2026-12-03 10:28")
 verifier(statuts()["08:00"] == "expire", "validation plus de 2 h après le créneau : refusée proprement")
 
+print("Jour 4 — uniquement des réels d'essai")
+regler(essais_seulement=True)
+commande("/auto")
+avant = len(PUBLIES)
+passage("2026-12-04 06:58")
+verifier(all(r["essai"] for r in store.lire("plan", {})["reels"]), "plan : les 5 Reels sont des réels d'essai")
+messages = passage("2026-12-04 07:58")
+verifier(len(PUBLIES) == avant, "essai refusé par Meta : rien n'est publié en Reel normal")
+verifier(statuts()["08:00"] == "echec" and any("sauté" in m and "essais seulement" in m for m in messages),
+         "créneau sauté après 2 tentatives, avec la raison")
+regler(essais_seulement=False)
+commande("/validation")
+
 print("Dimanche — bilan")
 messages = passage("2026-12-06 19:00")
 verifier(any("Bilan de la semaine" in m for m in messages) and "2026-S49" in learn.JOURNAL.read_text(),

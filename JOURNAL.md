@@ -81,6 +81,11 @@ Contrôle visuel sur les 19 clips : visage dégagé partout. Leçon : un test su
 | Connexion à l'abonnement Claude refusée. | Cause probable : le jeton affiché sur deux lignes dans le Terminal, collé avec un retour à la ligne (reproduit sur le Mac : Claude Code le refuse). Le bot retire désormais espaces et retours à la ligne du jeton, et le message d'erreur donne la raison exacte. |
 | Droit `instagram_manage_insights` absent du jeton. | Il était resté hors de la liste cochée : nouveau jeton avec ce droit. |
 
+### Décision : uniquement des réels d'essai (1er décembre, soir)
+Test complet tout vert après l'ajout du droit `instagram_manage_insights` dans le cas d'utilisation de l'app (piège évité au passage : le bouton « Demander » menait vers la vérification de l'app par Meta, inutile en mode Développement pour son propre compte).
+
+Choix du créateur : ne publier que des réels d'essai, montrés d'abord à des non-abonnés. Nouveau réglage `essais_seulement` : les 5 Reels du jour sont des essais, et si Meta refuse un essai (limite atteinte par exemple), le créneau est sauté avec une alerte au lieu de partir en Reel normal.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

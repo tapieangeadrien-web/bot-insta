@@ -11,6 +11,7 @@ DEFAUT = {
     "reels_par_jour": 5,
     "creneaux": ["08:00", "11:30", "14:00", "18:00", "21:00"],
     "essais_par_jour": 3,          # combien de Reels du jour partent en « réel d'essai »
+    "essais_seulement": False,     # True : uniquement des réels d'essai, jamais de repli en Reel normal
     "heure_veille": "06:00",
     "heure_plan": "07:00",
     "heure_recap": "09:00",

@@ -1,5 +1,6 @@
 {
   "reels_par_jour": 5,
   "creneaux": ["08:00", "11:30", "14:00", "18:00", "21:00"],
-  "essais_par_jour": 3
+  "essais_par_jour": 5,
+  "essais_seulement": true
 }

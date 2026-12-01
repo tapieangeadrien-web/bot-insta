@@ -117,11 +117,12 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
     if reel.get("son") and not sans_musique:
         audio = {"audio_id": reel["son"]["audio_id"], "audio_volume": cfg["audio_volume"],
                  "video_volume": cfg["video_volume"]}
+    seulement = bool(cfg.get("essais_seulement")) and reel["essai"]
     combinaisons = [(audio, reel["essai"])]
-    if reel["essai"]:
+    if reel["essai"] and not seulement:
         combinaisons.append((audio, False))
     if audio:
-        combinaisons.append((None, False))
+        combinaisons.append((None, reel["essai"] if seulement else False))
     derniere = None
     for son, essai in combinaisons:
         options = bool(son or essai)
@@ -170,6 +171,9 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
                 notes.append("musique non attachée → publié avec le son d'origine"
                              + (f" ({derniere})" if derniere and not sans_musique else ""))
             return media_id, notes, essai, bool(son)
+    if seulement and derniere:
+        raise MetaErreur(f"réel d'essai refusé par Meta ({derniere}) ; réglage « essais seulement » : "
+                         "pas de publication en Reel normal")
     raise derniere or MetaErreur("Publication impossible.")
 
 

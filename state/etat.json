@@ -19,7 +19,9 @@
   },
   "usages": {},
   "signatures": [],
-  "capacites": {},
+  "capacites": {
+    "options_en_direct": true
+  },
   "suivi": [],
   "visages": {}
 }

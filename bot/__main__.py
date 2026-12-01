@@ -21,7 +21,8 @@ def main() -> int:
             return 2
     except SecretManquant as err:
         print(f"Configuration incomplète : {err}")
-        return 1
+        # passage automatique avant la fin de l'installation : on n'échoue pas (sinon GitHub envoie un mail à chaque fois)
+        return 0 if cmd == "tick" else 1
     return 0
 
 

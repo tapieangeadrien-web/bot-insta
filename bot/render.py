@@ -1,0 +1,168 @@
+"""Montage : variation unique du clip + phrase incrustée, export 1080x1920 H.264 / AAC (ffmpeg)."""
+import hashlib
+import random
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from .config import RACINE
+
+L, H = 1080, 1920
+ZONE_HAUT = int(H * 0.15) + 10      # rien dans les 15 % du haut
+ZONE_BAS = int(H * 0.75) - 10       # rien dans les 25 % du bas
+LARGEUR_TEXTE = 920
+POLICES = [
+    RACINE / "assets" / "fonts" / "Poppins-ExtraBold.ttf",
+    Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
+]
+_EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍←-⇿]")
+
+
+class MontageErreur(RuntimeError):
+    pass
+
+
+def ffmpeg() -> str:
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        exe = shutil.which("ffmpeg")
+        if not exe:
+            raise MontageErreur("ffmpeg introuvable.") from None
+        return exe
+
+
+def infos(chemin: Path) -> dict:
+    """Durée et présence d'une piste son (lu dans la sortie de ffmpeg, sans ffprobe)."""
+    res = subprocess.run([ffmpeg(), "-hide_banner", "-i", str(chemin)], capture_output=True, text=True,
+                         errors="replace")
+    m = re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr)
+    if not m:
+        raise MontageErreur(f"Vidéo illisible : {chemin.name}")
+    duree = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+    return {"duree": duree, "audio": bool(re.search(r"Stream #.*Audio:", res.stderr))}
+
+
+def variation(rng: random.Random, duree_clip: float, cfg: dict) -> dict:
+    """Tire une variation de montage : découpe, miroir, vitesse ±5-10 %, recadrage, durée 6-12 s."""
+    vitesse = round(1 + rng.choice([-1, 1]) * rng.uniform(0.05, 0.10), 3)
+    duree = rng.uniform(cfg["duree_min"], cfg["duree_max"])
+    besoin = duree * vitesse                      # secondes de clip consommées
+    dispo = max(duree_clip - 0.15, 1.0)
+    if besoin > dispo:
+        besoin, duree = dispo, dispo / vitesse
+    return {
+        "debut": round(rng.uniform(0, max(dispo - besoin, 0)), 2),
+        "duree": round(duree, 2),
+        "vitesse": vitesse,
+        "miroir": rng.random() < 0.5,
+        "zoom": round(rng.uniform(1.0, 1.08), 3),
+        "cadre_x": round(rng.uniform(0.3, 0.7), 2),
+        "cadre_y": round(rng.uniform(0.3, 0.7), 2),
+        "lum": round(rng.uniform(-0.02, 0.02), 3),
+        "sat": round(rng.uniform(0.97, 1.05), 3),
+        "texte_y": round(rng.uniform(0.27, 0.45), 3),
+    }
+
+
+def signature(clip: str, v: dict) -> str:
+    return hashlib.sha1(f"{clip}|{sorted(v.items())}".encode()).hexdigest()[:10]
+
+
+def etiquette(v: dict) -> str:
+    morceaux = [f"début {v['debut']}s", f"{v['duree']}s", f"x{v['vitesse']}", f"zoom {v['zoom']}"]
+    if v["miroir"]:
+        morceaux.append("miroir")
+    return " · ".join(morceaux)
+
+
+def nettoyer(phrase: str) -> str:
+    phrase = _EMOJI.sub("", phrase).replace("\n", " ")
+    return re.sub(r"\s+", " ", phrase).strip(" \"«»")
+
+
+def _police(taille: int) -> ImageFont.FreeTypeFont:
+    for p in POLICES:
+        if p.exists():
+            return ImageFont.truetype(str(p), taille)
+    raise MontageErreur("Aucune police grasse trouvée (assets/fonts).")
+
+
+def _lignes(mots: list[str], police, largeur: int) -> list[str]:
+    lignes, courante = [], ""
+    for mot in mots:
+        essai = f"{courante} {mot}".strip()
+        if courante and police.getlength(essai) > largeur:
+            lignes.append(courante)
+            courante = mot
+        else:
+            courante = essai
+    return lignes + [courante] if courante else lignes
+
+
+def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36) -> Path:
+    """Phrase en blanc gras avec contour noir, centrée, dans la zone sûre. PNG transparent 1080x1920."""
+    mots = nettoyer(phrase).split()
+    for taille in range(88, 50, -6):
+        police = _police(taille)
+        lignes = _lignes(mots, police, LARGEUR_TEXTE)
+        if len(lignes) <= 4 and all(police.getlength(l) <= LARGEUR_TEXTE for l in lignes):
+            break
+    contour = max(5, round(taille * 0.09))
+    texte = "\n".join(lignes)
+    img = Image.new("RGBA", (L, H), (0, 0, 0, 0))
+    dessin = ImageDraw.Draw(img)
+    espacement = round(taille * 0.18)
+    boite = dessin.multiline_textbbox((0, 0), texte, font=police, stroke_width=contour, spacing=espacement,
+                                      align="center")
+    hauteur = boite[3] - boite[1]
+    haut = int(pos_y * H - hauteur / 2)
+    haut = max(ZONE_HAUT, min(haut, ZONE_BAS - hauteur))
+    dessin.multiline_text((L / 2, haut - boite[1]), texte, font=police, fill="white", anchor="ma",
+                          align="center", spacing=espacement, stroke_width=contour, stroke_fill="black")
+    img.save(sortie)
+    return sortie
+
+
+def monter(source: Path, phrase: str, v: dict, sortie: Path) -> Path:
+    """Fabrique le Reel final. Même recette = même résultat (l'aperçu validé est ce qui sera publié)."""
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    calque = image_texte(phrase, sortie.with_suffix(".png"), v["texte_y"])
+    info = infos(source)
+    lz, hz = 2 * round(L * v["zoom"] / 2), 2 * round(H * v["zoom"] / 2)
+    video = (f"[0:v]setpts=PTS/{v['vitesse']},scale={lz}:{hz}:force_original_aspect_ratio=increase,"
+             f"crop={L}:{H}:(iw-{L})*{v['cadre_x']}:(ih-{H})*{v['cadre_y']},setsar=1,"
+             + ("hflip," if v["miroir"] else "")
+             + f"eq=brightness={v['lum']}:saturation={v['sat']},fps=30,format=yuv420p[fond];"
+             "[fond][1:v]overlay=0:0:format=auto[v]")
+    cmd = [ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
+           "-ss", str(v["debut"]), "-t", str(round(v["duree"] * v["vitesse"], 3)), "-i", str(source),
+           "-i", str(calque)]
+    if info["audio"]:
+        filtres = video + f";[0:a]atempo={v['vitesse']},aresample=48000[a]"
+    else:  # Instagram préfère une piste son : on ajoute un silence
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+        filtres = video + ";[2:a]anull[a]"
+    cmd += ["-filter_complex", filtres, "-map", "[v]", "-map", "[a]", "-t", str(v["duree"]),
+            "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-crf", "20",
+            "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-r", "30",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+            "-movflags", "+faststart", str(sortie)]
+    res = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    calque.unlink(missing_ok=True)
+    if res.returncode != 0 or not sortie.exists() or sortie.stat().st_size < 10_000:
+        raise MontageErreur(f"Montage en échec ({source.name}) : {res.stderr.strip()[-300:]}")
+    return sortie
+
+
+def capture(source: str, sortie: Path, instant: float = 1.0) -> Path | None:
+    """Extrait une image (fichier local ou URL) pour lire la phrase d'un Reel en veille."""
+    res = subprocess.run([ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-ss", str(instant),
+                          "-i", source, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(sortie)],
+                         capture_output=True, timeout=90)
+    return sortie if res.returncode == 0 and sortie.exists() else None

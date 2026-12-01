@@ -1,0 +1,65 @@
+"""Mémoire du bot : fichiers JSON dans state/ et journal logs/reels.csv (versionnés dans le dépôt)."""
+import csv
+import json
+import os
+
+from .config import RACINE
+
+ETAT = RACINE / "state"
+CSV = RACINE / "logs" / "reels.csv"
+
+RELEVES = ["vues", "portee", "likes", "commentaires", "partages", "enregistrements", "tps_moyen_s"]
+COLONNES = (
+    ["date", "heure", "clip", "variation", "phrase", "structure", "inspiration", "son", "son_id",
+     "essai", "media_id", "lien", "publie_le"]
+    + [f"h24_{c}" for c in RELEVES]
+    + [f"h72_{c}" for c in RELEVES]
+    + ["passe_public"]
+)
+
+
+def lire(nom: str, defaut):
+    p = ETAT / f"{nom}.json"
+    if not p.exists():
+        return defaut
+    try:
+        return json.loads(p.read_text("utf-8"))
+    except json.JSONDecodeError:
+        return defaut
+
+
+def ecrire(nom: str, data) -> None:
+    ETAT.mkdir(parents=True, exist_ok=True)
+    p = ETAT / f"{nom}.json"
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    os.replace(tmp, p)
+
+
+def csv_lire() -> list[dict]:
+    if not CSV.exists():
+        return []
+    with CSV.open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def csv_ecrire(lignes: list[dict]) -> None:
+    CSV.parent.mkdir(parents=True, exist_ok=True)
+    with CSV.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLONNES, extrasaction="ignore")
+        w.writeheader()
+        for ligne in lignes:
+            w.writerow({c: ligne.get(c, "") for c in COLONNES})
+
+
+def csv_ajouter(ligne: dict) -> None:
+    lignes = csv_lire()
+    lignes.append(ligne)
+    csv_ecrire(lignes)
+
+
+def nombre(valeur, defaut=0.0) -> float:
+    try:
+        return float(valeur)
+    except (TypeError, ValueError):
+        return defaut

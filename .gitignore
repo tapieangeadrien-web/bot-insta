@@ -1,0 +1,11 @@
+# jamais dans le dépôt
+.venv/
+sorties/
+clips_bruts/*
+!clips_bruts/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store
+._*
+.env
+*.tmp

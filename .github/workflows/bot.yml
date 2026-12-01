@@ -1,0 +1,63 @@
+name: Bot Instagram
+
+on:
+  schedule:
+    # Toutes les 30 minutes, 2 min avant l'heure ronde, de ~6 h à ~23 h (heure de Paris, été comme hiver).
+    - cron: "28,58 4-21 * * *"
+  workflow_dispatch:
+    inputs:
+      commande:
+        description: "Que lancer ?"
+        type: choice
+        default: tick
+        options: [tick, test, plan, recap, veille, audit, hebdo, comptes]
+
+concurrency:
+  group: bot-insta
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -q -r requirements.txt
+
+      - name: Lancer le bot
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_REPO: ${{ github.repository }}
+          COMMANDE: ${{ inputs.commande || 'tick' }}
+        run: python -m bot "$COMMANDE"
+
+      - name: Enregistrer la mémoire du bot (state, logs, réglages, journal)
+        if: always()
+        run: |
+          git config user.name "bot-insta"
+          git config user.email "bot-insta@users.noreply.github.com"
+          git add -A state logs
+          for f in config.json JOURNAL.md; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "bot : mémoire du $(TZ=Europe/Paris date '+%d/%m %H:%M')"
+          for essai in 1 2 3; do
+            git push -q && exit 0
+            git pull -q --rebase
+          done
+          exit 1

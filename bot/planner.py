@@ -1,0 +1,211 @@
+"""Plan du jour : idées (phrase, son, légende), choix du clip, variation, montage, aperçus Telegram."""
+import random
+from datetime import date
+
+from . import llm, render, store, temps
+from .config import RACINE
+from .telegram import e
+
+SORTIES = RACINE / "sorties"
+ICONES = {"propose": "🕓 En attente", "valide": "✅ Validé", "refuse": "❌ Refusé", "publie": "🚀 Publié",
+          "echec": "⚠️ Échec", "saute": "⏭ Sauté", "expire": "⌛ Non validé à temps"}
+
+
+# ------------------------------------------------------------------ contexte créatif
+def contexte(app) -> dict:
+    veille = store.lire("veille", {})
+    prefs = app.prefs
+    lignes = store.csv_lire()
+    mesurees = [l for l in lignes if l.get("h24_vues") not in ("", None)]
+    mesurees.sort(key=lambda l: store.nombre(l["h24_vues"]), reverse=True)
+    resume = lambda l: {"phrase": l["phrase"], "structure": l["structure"], "inspiration": l["inspiration"],
+                        "vues_24h": l["h24_vues"], "partages_24h": l.get("h24_partages", "")}
+    stats = {}
+    if mesurees:
+        stats = {"meilleurs": [resume(l) for l in mesurees[:8]], "pires": [resume(l) for l in mesurees[-5:]]}
+    deja = [l["phrase"] for l in lignes[-80:]] + [r["phrase"] for r in app.plan().get("reels", [])]
+    sons = []
+    try:
+        sons = app.meta.sons_tendance()[:30]
+    except Exception as err:  # l'absence de sons ne doit jamais bloquer le plan
+        app.alerte("sons", f"Sons tendance indisponibles ({err}). Les Reels partiront avec le son d'origine.")
+    analyse = veille.get("analyse", {})
+    return {
+        "veille": {"analyse": analyse, "surperformants": [
+            {k: s.get(k) for k in ("compte", "pays", "phrase_ecran", "legende", "vues", "x_moyenne")}
+            for s in veille.get("surperformants", [])[:12]]} if veille else {},
+        "stats": stats,
+        "consignes": prefs["consignes"],
+        "refus": prefs["refus"][-40:],
+        "deja": deja,
+        "legendes_fr": veille.get("legendes_fr", [])[:25],
+        "sons": sons,
+    }
+
+
+def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict | None:
+    """Vérifie les règles (12 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
+    valide = lambda p: 2 <= len(p.split()) <= 12 and p.lower() not in deja
+    phrase = render.nettoyer(idee.get("phrase", ""))
+    if not valide(phrase):
+        phrase = next((p for p in map(render.nettoyer, idee.get("candidates", [])) if valide(p)), "")
+    if not phrase:
+        return None
+    tags = [t.strip().lstrip("#").replace(" ", "") for t in idee.get("hashtags", []) if t.strip()][:5]
+    par_id = {s["audio_id"]: s for s in sons}
+    son = par_id.get(str(idee.get("audio_id", ""))) or (rng.choice(sons) if sons else None)
+    return {
+        "phrase": phrase, "structure": idee.get("structure", "")[:60], "inspiration": idee.get("inspiration", "STATS"),
+        "source_idee": idee.get("source", "")[:120], "ambiance": idee.get("ambiance", "")[:40],
+        "son": son, "legende": (idee.get("legende", "").strip() + "\n\n" + " ".join("#" + t for t in tags)).strip(),
+    }
+
+
+def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
+    ctx = ctx or contexte(app)
+    rng = random.Random()
+    deja = {p.lower() for p in ctx["deja"]}
+    bonnes = []
+    for idee in llm.plan_reels(nb + 1, ctx):          # +1 : marge si une idée ne respecte pas les règles
+        propre = _normaliser(idee, ctx["sons"], deja, rng)
+        if propre:
+            deja.add(propre["phrase"].lower())
+            bonnes.append(propre)
+    return bonnes[:nb]
+
+
+# ------------------------------------------------------------------ clip + variation
+def choisir_clip(app, rng: random.Random, pris: set) -> str:
+    """Rotation : jamais deux fois le même jour ; si possible pas plus d'une fois tous les 3 jours."""
+    clips = app.source.lister()
+    if not clips:
+        raise RuntimeError("Aucun clip dans le dossier /clips.")
+    usages, prefs = app.etat["usages"], app.prefs
+    jour = date.fromisoformat(app.jour)
+    repos = lambda c: (jour - date.fromisoformat(usages[c][-1])).days if usages.get(c) else 999
+    libres = [c for c in clips if c not in pris] or clips
+    frais = [c for c in libres if repos(c) >= 3]
+    reserve = frais or sorted(libres, key=repos, reverse=True)[:max(1, len(libres) // 2)]
+    poids = [2.0 if c in prefs["clips_plus"] else 0.5 if c in prefs["clips_moins"] else 1.0 for c in reserve]
+    return rng.choices(reserve, poids)[0]
+
+
+def habiller(app, reel: dict, pris: set) -> None:
+    """Ajoute clip + variation unique à un reel."""
+    rng = random.Random()
+    reel["clip"] = choisir_clip(app, rng, pris)
+    duree = render.infos(app.source.chemin(reel["clip"]))["duree"]
+    for _ in range(20):
+        reel["recette"] = render.variation(rng, duree, app.cfg)
+        reel["signature"] = render.signature(reel["clip"], reel["recette"])
+        if reel["signature"] not in app.etat["signatures"]:
+            break
+
+
+def fabriquer(app, reel: dict):
+    return render.monter(app.source.chemin(reel["clip"]), reel["phrase"], reel["recette"],
+                         SORTIES / f"{reel['id']}-v{reel.get('version', 1)}.mp4")
+
+
+# ------------------------------------------------------------------ aperçus Telegram
+def legende_apercu(reel: dict, total: int, mode: str) -> str:
+    n = reel["id"].rsplit("-", 1)[-1]
+    son = f"{reel['son']['titre']} — {reel['son']['artiste']}" if reel.get("son") else "son d'origine du clip"
+    lignes = [
+        f"🎬 <b>Reel {n}/{total} · {reel['creneau']}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
+        f"<b>« {e(reel['phrase'])} »</b>",
+        f"🎵 {e(son)}",
+        f"📝 {e(reel['legende'])}",
+        f"🎞 {e(reel['clip'])} · {e(render.etiquette(reel['recette']))}",
+        f"💡 {e(reel['inspiration'])} · {e(reel['structure'])}" + (f" · {e(reel['source_idee'])}" if reel.get("source_idee") else ""),
+        f"<i>{ICONES.get(reel['statut'], reel['statut'])}</i>" + (" (part automatiquement)" if mode == "auto" and reel["statut"] == "propose" else ""),
+    ]
+    return "\n".join(lignes)
+
+
+def boutons(reel: dict, mode: str):
+    if reel["statut"] not in ("propose", "valide"):
+        return []
+    i = reel["id"]
+    if reel["statut"] == "valide":
+        return [[("❌ Annuler", f"no:{i}")]]
+    if mode == "auto":
+        return [[("❌ Annuler celui-ci", f"no:{i}"), ("🔄 Autre version", f"re:{i}")]]
+    return [[("✅", f"ok:{i}"), ("❌", f"no:{i}"), ("🔄", f"re:{i}")]]
+
+
+def envoyer_apercu(app, reel: dict, total: int) -> None:
+    chemin = fabriquer(app, reel)
+    mode = app.etat["mode"]
+    reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
+        chemin, legende_apercu(reel, total, mode), boutons(reel, mode), silencieux=(mode == "auto"))
+
+
+def rafraichir(app, reel: dict, total: int) -> None:
+    """Met à jour le texte et les boutons de l'aperçu déjà envoyé."""
+    if reel.get("tg_message_id"):
+        try:
+            app.tg.maj_legende(reel["tg_message_id"], legende_apercu(reel, total, app.etat["mode"]),
+                               boutons(reel, app.etat["mode"]))
+        except Exception:
+            pass
+
+
+# ------------------------------------------------------------------ plan du jour
+def construire(app) -> dict:
+    cfg = app.cfg
+    if not app.source.lister():
+        raise RuntimeError("Aucun clip dans le dossier /clips : dépose tes vidéos (GUIDE_INSTALLATION.md, étape 6).")
+    marge = app.maintenant - temps.timedelta(minutes=20)
+    creneaux = [c for c in sorted(cfg["creneaux"])[:cfg["reels_par_jour"]] if temps.a_heure(app.maintenant, c) > marge]
+    if not creneaux:                       # plan demandé trop tard dans la journée : rien à prévoir
+        store.ecrire("plan", {"date": app.jour, "reels": []})
+        return app.plan()
+    liste = idees(app, len(creneaux))
+    if len(liste) < len(creneaux):
+        raise RuntimeError(f"Seulement {len(liste)} phrase(s) valides sur {len(creneaux)}.")
+    # mélange essais / normaux : on alterne en commençant par un essai
+    ordre = [i for i in range(len(creneaux)) if i % 2 == 0] + [i for i in range(len(creneaux)) if i % 2 == 1]
+    essais = set(ordre[:cfg["essais_par_jour"]])
+    plan, pris = {"date": app.jour, "reels": []}, set()
+    for i, (creneau, idee) in enumerate(zip(creneaux, liste)):
+        reel = {"id": f"{app.jour}-{i + 1}", "version": 1, "creneau": creneau, "statut": "propose",
+                "essai": i in essais, "tentatives": 0, "media_id": "", **idee}
+        habiller(app, reel, pris)
+        pris.add(reel["clip"])
+        plan["reels"].append(reel)
+    store.ecrire("plan", plan)
+    mode = app.etat["mode"]
+    intro = ("Mode validation : seuls les Reels validés (✅) partiront, à leur heure."
+             if mode == "validation" else "Mode auto : tout part à l'heure prévue, sauf ceux que tu annules (❌).")
+    titre = "Le Reel du jour" if len(creneaux) == 1 else f"Les {len(creneaux)} Reels du jour"
+    app.tg.message(f"☀️ <b>{titre}</b>\n{intro}", silencieux=(mode == "auto"))
+    for reel in plan["reels"]:
+        try:
+            envoyer_apercu(app, reel, len(creneaux))
+        except Exception as err:           # un aperçu raté ne doit pas bloquer les autres
+            reel["statut"] = "echec"
+            app.tg.message(f"⚠️ Aperçu du Reel de {reel['creneau']} impossible : {e(err)}")
+        store.ecrire("plan", plan)
+    return plan
+
+
+def regenerer(app, plan: dict, reel: dict) -> None:
+    """🔄 : nouvelle phrase, nouveau son, nouvelle variation, même créneau."""
+    ctx = contexte(app)
+    ctx["refus"] = ctx["refus"] + [{"phrase": reel["phrase"], "motif": "le créateur a demandé une autre version"}]
+    nouvelles = idees(app, 1, ctx)
+    if not nouvelles:
+        raise RuntimeError("Pas de nouvelle phrase valide.")
+    ancien_message = reel.get("tg_message_id")
+    reel.update(nouvelles[0])
+    reel["version"] = reel.get("version", 1) + 1
+    reel["statut"] = "propose"
+    habiller(app, reel, {r["clip"] for r in plan["reels"] if r is not reel})
+    if ancien_message:
+        try:
+            app.tg.maj_legende(ancien_message, "🔄 <i>Version remplacée, voir la nouvelle ci-dessous.</i>", [])
+        except Exception:
+            pass
+    envoyer_apercu(app, reel, len(plan["reels"]))
+    store.ecrire("plan", plan)

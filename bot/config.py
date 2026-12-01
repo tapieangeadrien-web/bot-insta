@@ -1,0 +1,50 @@
+"""Réglages du bot (config.json) et lecture des secrets (variables d'environnement)."""
+import json
+import os
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+FICHIER = RACINE / "config.json"
+
+DEFAUT = {
+    "fuseau": "Europe/Paris",
+    "reels_par_jour": 5,
+    "creneaux": ["08:00", "11:30", "14:00", "18:00", "21:00"],
+    "essais_par_jour": 3,          # combien de Reels du jour partent en « réel d'essai »
+    "heure_veille": "06:00",
+    "heure_plan": "07:00",
+    "heure_recap": "09:00",
+    "tolerance_min": 120,          # un créneau raté de plus de 2 h est sauté
+    "duree_min": 6,
+    "duree_max": 12,
+    "video_volume": 1,             # volume du son d'origine quand une musique est attachée (1 = minimum)
+    "audio_volume": 100,
+    "repli_url_telegram": True,    # si l'envoi direct refuse musique/essai : passer par une URL Telegram
+    "modele": "claude-opus-5-5",
+    "version_api": "v27.0",
+    "source_video": "clips",       # « clips » aujourd'hui, « ia » plus tard (voir bot/sources)
+    "veille_medias": 12,           # nb de publications lues par compte surveillé
+    "veille_facteur": 2.0,         # sur-performance = plus de 2x la moyenne du compte
+}
+
+
+def charger() -> dict:
+    cfg = dict(DEFAUT)
+    if FICHIER.exists():
+        cfg.update(json.loads(FICHIER.read_text("utf-8")))
+    return cfg
+
+
+def sauver(cfg: dict) -> None:
+    FICHIER.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", "utf-8")
+
+
+class SecretManquant(RuntimeError):
+    pass
+
+
+def secret(nom: str, requis: bool = True) -> str:
+    valeur = os.environ.get(nom, "").strip()
+    if requis and not valeur:
+        raise SecretManquant(f"Le secret {nom} est absent (GitHub → Settings → Secrets and variables → Actions).")
+    return valeur

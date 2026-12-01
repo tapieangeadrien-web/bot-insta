@@ -1,0 +1,39 @@
+# Journal de construction
+
+Matière première pour la formation « automatiser Instagram avec l'IA » : chaque étape, chaque problème, chaque solution, puis les chiffres semaine par semaine (le bot ajoute une ligne chaque dimanche en bas de ce fichier).
+
+## Jour 1 — 1er décembre 2026 : construction du système
+
+### Le cahier des charges
+5 Reels par jour minimum, publiés seuls, Mac éteint. Format : un de mes clips + une phrase incrustée + une musique tendance. Contraintes : API officielle de Meta uniquement, aucun outil tiers payant, pilotage par Telegram, secrets rangés dans GitHub.
+
+### Les choix d'architecture
+- **GitHub Actions comme moteur.** Un seul passage (« tick ») toutes les 30 minutes : à chaque passage le bot regarde l'heure de Paris et fait ce qui est dû (veille, plan, publication, récap, relevés). Plus robuste que cinq tâches à heure fixe : si GitHub a du retard, rien n'est perdu.
+- **La mémoire dans le dépôt.** Plan du jour, veille, préférences et `logs/reels.csv` sont de simples fichiers, enregistrés par le bot à chaque passage. Pas de base de données.
+- **Source vidéo interchangeable.** `bot/sources/` définit ce qu'est une source ; « clips » aujourd'hui, « ia » demain, sans toucher au montage ni à la publication.
+- **Aperçu = publication.** La recette de montage (découpe, vitesse, miroir, zoom, cadrage) est enregistrée dans le plan ; le Reel est refabriqué à l'identique au moment de publier. Aucun fichier vidéo lourd stocké.
+
+### Problèmes rencontrés et solutions
+| Problème | Solution |
+|---|---|
+| L'« Audio API » (`/ig_audio`) existe-t-elle vraiment ? Beaucoup d'articles disent que non. | Vérifié dans la doc et le journal des modifications de Meta : sortie le 1er juin 2026. Sans mot-clé, elle renvoie les sons tendance. La musique s'attache avec `audio_configuration` (`audio_id`, `audio_volume`, `video_volume` de 1 à 100). |
+| La doc de l'envoi direct de fichier (« resumable ») dit que les autres paramètres ne sont pas pris en charge : musique et réel d'essai ne sont documentés qu'avec une vidéo fournie par adresse web. | Stratégie en cascade : envoi direct avec options → contrôle après publication (`media_audio_type` doit valoir `MUSIC`) → sinon passage par une adresse temporaire Telegram → sinon Reel normal ou son d'origine, avec notification. Le bot retient ce que l'API accepte. |
+| La limite des réels d'essai n'est pas documentée. | Si Meta refuse `trial_params`, le Reel part en normal et je suis prévenu. |
+| GitHub Actions ne connaît que l'heure UTC, et la France change d'heure deux fois par an. | Le bot calcule lui-même l'heure de Paris ; la planification GitHub couvre large (4 h–21 h UTC). |
+| Un dépôt privé n'a que 2 000 minutes gratuites par mois : un passage toutes les 10 minutes en consommerait plus de 4 000. | Passage toutes les 30 minutes, lancé 2 minutes avant l'heure ronde (les tâches dues dans les 5 minutes sont prises). Contrepartie : un bouton Telegram peut mettre 30 minutes à réagir. |
+| Les machines GitHub n'ont pas forcément ffmpeg. | Bibliothèque `imageio-ffmpeg`, qui embarque ffmpeg : même outil sur le Mac et sur GitHub. |
+| Le texte incrusté dépend des polices installées. | Phrase dessinée avec Pillow (police Poppins ExtraBold embarquée, blanc + contour noir) puis superposée par ffmpeg. Zone sûre respectée : rien dans les 15 % du haut ni les 25 % du bas. |
+| GitHub refuse les fichiers de plus de 25 Mo par glisser-déposer dans le navigateur ; une vidéo de téléphone pèse souvent plus. | Script « Préparer mes clips » : allège chaque vidéo (1080 px, 45 s, ~10 Mo), puis envoi avec GitHub Desktop. |
+| L'API ne donne pas la phrase à l'écran des Reels concurrents, seulement la légende. | Pour les Reels qui sur-performent, le bot récupère l'image de couverture fournie par l'API et fait lire la phrase par Claude. |
+| Un jeton Meta dure 60 jours. | Contrôle quotidien ; renouvellement automatique sous 45 jours, écrit dans les secrets GitHub ; alerte Telegram en cas d'échec. |
+| Indisponibles par l'API officielle : highlights, son des comptes concurrents, « passé au public » d'un réel d'essai. | Assumé : l'audit donne une liste à vérifier à la main ; la colonne `passe_public` reste à « inconnu ». |
+
+### Tests réalisés le jour 1
+- Montage vérifié sur vidéos factices (paysage avec son, portrait sans son) : sortie 1080x1920, H.264 High, 30 i/s, AAC 48 kHz.
+- Simulation de plusieurs journées avec de faux services : démarrage, validation des comptes, plan de 7 h, ✅ / ❌ / 🔄, motif de refus, publication, repli par URL, limite d'essais, mode auto, créneaux en retard, récap, relevés à 24 h, bilan du dimanche.
+- Pas encore testé en conditions réelles : les appels à Meta, Telegram et Anthropic (ils demandent les secrets). C'est le rôle du « test complet » de l'étape 8 du guide.
+
+## Chiffres semaine par semaine
+
+| Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |
+|---|---|---|---|---|

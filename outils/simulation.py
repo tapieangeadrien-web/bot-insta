@@ -175,6 +175,8 @@ def faux_claude(consigne, schema=None, images=None):
                 "cadence_proposee": 6}
     if schema is llm.SCHEMA_LECTURE:
         return {"textes": []}
+    if schema is llm.SCHEMA_VISAGES:
+        return {"visages": [{"numero": i + 1, "haut": 20, "bas": 40} for i in range(len(images))]}
     return "Texte d'analyse."
 
 

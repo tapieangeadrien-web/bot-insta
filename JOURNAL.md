@@ -61,6 +61,17 @@ Au moment de créer la clé API payante, question légitime : pourquoi payer une
 
 Essai réel sur le Mac : un plan de 2 Reels en 21 secondes, lecture d'une image réussie. Contrepartie assumée : les demandes du bot comptent dans les limites d'utilisation de l'abonnement.
 
+### Premier montage sur les vrais clips : la phrase tombait sur le visage (1er décembre)
+19 clips déposés bruts (4 à 24 s, certains sans son), allégés à 89 Mo au total. Premier essai réel : sur deux Reels sur trois, la phrase recouvrait le visage, parce que sa hauteur était tirée au hasard dans la zone sûre.
+
+| Problème | Solution |
+|---|---|
+| La phrase cache le visage, alors que tout le format repose sur l'expression du créateur. | Pour chaque nouveau clip, le bot assemble trois instants (début, milieu, fin) sur une planche et demande à Claude où se trouve le visage. La zone est mémorisée ; la phrase se place juste sous le menton, sinon au-dessus du front, sinon le plus bas possible dans la zone sûre. |
+| Refaire cette analyse à chaque Reel coûterait du temps et de l'abonnement. | Une seule fois par clip (19 clips = 3 demandes, 51 secondes), résultat gardé dans la mémoire du bot. |
+| L'aperçu validé doit rester identique à la publication. | La zone du visage est enregistrée dans la recette du Reel, comme la découpe et la vitesse. |
+
+Contrôle visuel sur les 19 clips : visage dégagé partout. Leçon : un test sur des vidéos factices ne remplace pas un essai sur le vrai contenu.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

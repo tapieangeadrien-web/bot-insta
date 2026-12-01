@@ -13,6 +13,7 @@ from .config import RACINE
 L, H = 1080, 1920
 ZONE_HAUT = int(H * 0.15) + 10      # rien dans les 15 % du haut
 ZONE_BAS = int(H * 0.75) - 10       # rien dans les 25 % du bas
+MARGE_VISAGE = 45                   # pixels laissés entre le visage et la phrase
 LARGEUR_TEXTE = 920
 POLICES = [
     RACINE / "assets" / "fonts" / "Poppins-ExtraBold.ttf",
@@ -105,8 +106,11 @@ def _lignes(mots: list[str], police, largeur: int) -> list[str]:
     return lignes + [courante] if courante else lignes
 
 
-def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36) -> Path:
-    """Phrase en blanc gras avec contour noir, centrée, dans la zone sûre. PNG transparent 1080x1920."""
+def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36, eviter: tuple[float, float] | None = None) -> Path:
+    """Phrase en blanc gras avec contour noir, centrée, dans la zone sûre. PNG transparent 1080x1920.
+
+    « eviter » : haut et bas du visage en pixels. La phrase se place alors juste dessous, sinon juste dessus.
+    """
     mots = nettoyer(phrase).split()
     for taille in range(88, 50, -6):
         police = _police(taille)
@@ -122,6 +126,15 @@ def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36) -> Path:
                                       align="center")
     hauteur = boite[3] - boite[1]
     haut = int(pos_y * H - hauteur / 2)
+    if eviter:
+        sous, sur = eviter[1] + MARGE_VISAGE, eviter[0] - MARGE_VISAGE
+        jeu = max(0.0, min((pos_y - 0.27) / 0.18, 1.0))          # petite variation d'un Reel à l'autre
+        if ZONE_BAS - sous >= hauteur:                           # la phrase tient sous le menton
+            haut = int(sous + jeu * min(ZONE_BAS - sous - hauteur, 90))
+        elif sur - ZONE_HAUT >= hauteur:                         # sinon au-dessus du front
+            haut = int(sur - hauteur - jeu * min(sur - ZONE_HAUT - hauteur, 60))
+        else:                                                    # sinon le plus bas possible : jamais sur les yeux
+            haut = ZONE_BAS - hauteur
     haut = max(ZONE_HAUT, min(haut, ZONE_BAS - hauteur))
     dessin.multiline_text((L / 2, haut - boite[1]), texte, font=police, fill="white", anchor="ma",
                           align="center", spacing=espacement, stroke_width=contour, stroke_fill="black")
@@ -132,9 +145,13 @@ def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36) -> Path:
 def monter(source: Path, phrase: str, v: dict, sortie: Path) -> Path:
     """Fabrique le Reel final. Même recette = même résultat (l'aperçu validé est ce qui sera publié)."""
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    calque = image_texte(phrase, sortie.with_suffix(".png"), v["texte_y"])
     info = infos(source)
     lz, hz = 2 * round(L * v["zoom"] / 2), 2 * round(H * v["zoom"] / 2)
+    eviter = None
+    if v.get("visage"):                    # zone du visage ramenée dans l'image finale (zoom + recadrage)
+        decalage = (hz - H) * v["cadre_y"]
+        eviter = (v["visage"][0] * hz - decalage, v["visage"][1] * hz - decalage)
+    calque = image_texte(phrase, sortie.with_suffix(".png"), v["texte_y"], eviter)
     video = (f"[0:v]setpts=PTS/{v['vitesse']},scale={lz}:{hz}:force_original_aspect_ratio=increase,"
              f"crop={L}:{H}:(iw-{L})*{v['cadre_x']}:(ih-{H})*{v['cadre_y']},setsar=1,"
              + ("hflip," if v["miroir"] else "")
@@ -166,3 +183,22 @@ def capture(source: str, sortie: Path, instant: float = 1.0) -> Path | None:
                           "-i", source, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(sortie)],
                          capture_output=True, timeout=90)
     return sortie if res.returncode == 0 and sortie.exists() else None
+
+
+def planche(source: Path, sortie: Path) -> Path | None:
+    """Trois instants du clip côte à côte (début, milieu, fin) : sert à repérer où se trouve le visage."""
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    duree = infos(source)["duree"]
+    vues = []
+    for k, part in enumerate((0.15, 0.5, 0.85)):
+        vue = capture(str(source), sortie.with_name(f"{sortie.stem}-{k}.jpg"), round(duree * part, 2))
+        if vue:
+            vues.append(Image.open(vue).convert("RGB").resize((270, 480)))
+            vue.unlink(missing_ok=True)
+    if not vues:
+        return None
+    image = Image.new("RGB", (270 * len(vues), 480), "black")
+    for k, vue in enumerate(vues):
+        image.paste(vue, (270 * k, 0))
+    image.save(sortie, quality=82)
+    return sortie

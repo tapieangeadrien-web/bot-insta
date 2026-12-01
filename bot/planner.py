@@ -98,13 +98,38 @@ def legende_unique(reel: dict, autres: list) -> None:
         reel["legende"] = f"{reel['phrase']}\n\n{tags}".strip()
 
 
+def visages(app, clips: list[str]) -> None:
+    """Repère une fois pour toutes où est le visage dans chaque clip (mémorisé), pour ne jamais écrire dessus."""
+    connus = app.etat.setdefault("visages", {})
+    manquants = [c for c in clips if c not in connus]
+    for debut in range(0, len(manquants), 8):
+        planches = []
+        for k, clip in enumerate(manquants[debut:debut + 8]):
+            fichier = render.planche(app.source.chemin(clip), SORTIES / f"planche-{k}.jpg")
+            if fichier:
+                planches.append((clip, fichier.read_bytes()))
+                fichier.unlink(missing_ok=True)
+        if not planches:
+            continue
+        try:
+            zones = llm.reperer_visages([image for _, image in planches])
+        except llm.LLMErreur:
+            return                          # pas grave : placement par défaut, nouvel essai au prochain plan
+        for numero, (clip, _) in enumerate(planches, start=1):
+            connus[clip] = [round(x, 3) for x in zones[numero]] if numero in zones else []
+
+
 def habiller(app, reel: dict, pris: set) -> None:
     """Ajoute clip + variation unique à un reel."""
     rng = random.Random()
     reel["clip"] = choisir_clip(app, rng, pris)
     duree = render.infos(app.source.chemin(reel["clip"]))["duree"]
+    visages(app, [reel["clip"]])
+    zone = app.etat.get("visages", {}).get(reel["clip"])
     for _ in range(20):
         reel["recette"] = render.variation(rng, duree, app.cfg)
+        if zone:
+            reel["recette"]["visage"] = zone
         reel["signature"] = render.signature(reel["clip"], reel["recette"])
         if reel["signature"] not in app.etat["signatures"]:
             break
@@ -169,6 +194,7 @@ def construire(app) -> dict:
     if not creneaux:                       # plan demandé trop tard dans la journée : rien à prévoir
         store.ecrire("plan", {"date": app.jour, "reels": []})
         return app.plan()
+    visages(app, app.source.lister())
     liste = idees(app, len(creneaux))
     if len(liste) < len(creneaux):
         raise RuntimeError(f"Seulement {len(liste)} phrase(s) valides sur {len(creneaux)}.")

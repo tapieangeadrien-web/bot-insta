@@ -109,6 +109,21 @@ SCHEMA_LECTURE = {
 }
 
 
+SCHEMA_VISAGES = {
+    "type": "object",
+    "properties": {"visages": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "numero": {"type": "integer"},
+            "haut": {"type": "integer", "description": "haut du front, en % de la hauteur de l'image (0 = bord haut) ; -1 si aucun visage"},
+            "bas": {"type": "integer", "description": "bas du menton, en % de la hauteur de l'image ; -1 si aucun visage"},
+        },
+        "required": ["numero", "haut", "bas"], "additionalProperties": False}}},
+    "required": ["visages"],
+    "additionalProperties": False,
+}
+
+
 def _sur_github() -> bool:
     return os.environ.get("GITHUB_ACTIONS") == "true"
 
@@ -231,6 +246,22 @@ def lire_phrases(images: list[bytes]) -> dict[int, str]:
         "Pour chacune, recopie uniquement le texte incrusté sur la vidéo (chaîne vide s'il n'y en a pas).",
         SCHEMA_LECTURE, images=images)
     return {t["numero"]: t["texte"].strip() for t in rep["textes"]}
+
+
+def reperer_visages(planches: list[bytes]) -> dict[int, tuple[float, float]]:
+    """Zone verticale du visage sur chaque planche (3 instants d'un clip côte à côte), en fraction de la hauteur."""
+    rep = demander(
+        f"Voici {len(planches)} planches, numérotées de 1 à {len(planches)} dans l'ordre. Chaque planche montre trois "
+        "instants d'une même vidéo verticale, côte à côte. Pour chaque planche, donne la zone verticale qui contient "
+        "le visage de la personne principale sur les trois instants réunis : « haut » = le point le plus haut du front, "
+        "« bas » = le point le plus bas du menton, en pourcentage de la hauteur de l'image (0 = tout en haut, "
+        "100 = tout en bas). Si aucun visage n'est visible, ou s'il est minuscule (personne filmée de loin), "
+        "mets -1 aux deux.", SCHEMA_VISAGES, images=planches)
+    zones = {}
+    for v in rep["visages"]:
+        if 0 <= v["haut"] < v["bas"] <= 100:
+            zones[v["numero"]] = (v["haut"] / 100, v["bas"] / 100)
+    return zones
 
 
 def analyser_veille(donnees: dict) -> dict:

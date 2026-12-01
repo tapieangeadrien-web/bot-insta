@@ -1,0 +1,25 @@
+{
+  "mode": "validation",
+  "demarre": true,
+  "tg_offset": 0,
+  "ig_id": "",
+  "username": "",
+  "fait": {
+    "jeton": "2026-12-01",
+    "veille": "2026-12-01",
+    "plan_essais_2026-12-01": 1,
+    "recap": "2026-12-01",
+    "audit": "2026-12"
+  },
+  "alertes": {
+    "sons": "2026-12-01",
+    "plan du jour": "2026-12-01",
+    "recap": "2026-12-01",
+    "audit": "2026-12-01"
+  },
+  "usages": {},
+  "signatures": [],
+  "capacites": {},
+  "suivi": [],
+  "visages": {}
+}

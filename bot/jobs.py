@@ -18,7 +18,11 @@ Tu es en <b>mode validation</b> : rien ne part sans ton ✅.
 
 def tick() -> None:
     app = App()
-    demandes = control.traiter(app)
+    try:
+        demandes = control.traiter(app)
+    except Exception as err:               # Telegram momentanément injoignable : on publie quand même
+        print(f"Messages Telegram non relevés : {err}")
+        demandes = []
     if not app.etat["demarre"]:
         app.tg.message(BIENVENUE)
         app.etat["demarre"] = True
@@ -34,7 +38,10 @@ def tick() -> None:
     if actif and apres("heure_veille"):
         _une_fois(app, "veille", app.jour, veille.lancer, meme_si_echec=True)
     if actif and apres("heure_plan") and app.plan().get("date") != app.jour:
-        _plan(app)
+        if _plan(app) and app.etat["mode"] == "validation" and app.cfg["ecoute_min"]:
+            for demande in dict.fromkeys(control.ecouter(app, app.cfg["ecoute_min"])):
+                _essayer(app, demande, COMMANDES[demande], alerte_unique=False)
+            app.horloge()
     if actif:
         _essayer(app, "publication", publisher.publier_dus)
     if actif and apres("heure_recap"):
@@ -59,7 +66,7 @@ def _essayer(app, nom: str, fonction, alerte_unique: bool = True) -> bool:
         elif alerte_unique:
             app.alerte(nom, f"« {nom} » a échoué : {err}")
         else:
-            app.tg.message(f"⚠️ « {e(nom)} » a échoué : {e(err)}")
+            app.dire(f"⚠️ « {e(nom)} » a échoué : {e(err)}")
         return False
 
 
@@ -70,16 +77,18 @@ def _une_fois(app, nom: str, periode: str, fonction, meme_si_echec: bool = False
         app.marquer(nom, periode)
 
 
-def _plan(app) -> None:
+def _plan(app) -> bool:
     """Construit le plan du jour ; 3 essais au maximum dans la journée."""
     cle = f"plan_essais_{app.jour}"
     essais = app.etat["fait"].get(cle, 0)
     if essais >= 3:
-        return
-    if not _essayer(app, "plan du jour", planner.construire):
-        app.etat["fait"] = {k: v for k, v in app.etat["fait"].items() if not k.startswith("plan_essais_")}
-        app.etat["fait"][cle] = essais + 1
-        app.sauver()
+        return False
+    if _essayer(app, "plan du jour", planner.construire):
+        return True
+    app.etat["fait"] = {k: v for k, v in app.etat["fait"].items() if not k.startswith("plan_essais_")}
+    app.etat["fait"][cle] = essais + 1
+    app.sauver()
+    return False
 
 
 # ------------------------------------------------------------------ jeton Meta
@@ -168,7 +177,10 @@ def test(app) -> None:
     idee = {}
 
     def phrases():
-        idee.update(planner.idees(app, 1)[0])
+        liste = planner.idees(app, 1)
+        if not liste:
+            raise RuntimeError("aucune phrase valide renvoyée")
+        idee.update(liste[0])
         return f"« {idee['phrase']} »"
     ia_ok = etape("API Anthropic (phrase, son, légende)", phrases)
 

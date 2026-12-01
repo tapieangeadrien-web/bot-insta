@@ -1,4 +1,8 @@
-"""Publication des Reels à leur heure, avec musique, réel d'essai, limites et replis."""
+"""Publication des Reels à leur heure, avec musique, réel d'essai, limites et replis.
+
+Règle d'or : ne jamais publier deux fois le même Reel. Avant d'envoyer quoi que ce soit, le Reel passe
+« en_cours » dans le plan (enregistré tout de suite) et le bot vérifie qu'il n'est pas déjà sur Instagram.
+"""
 import time
 
 from . import planner, store, temps
@@ -15,23 +19,50 @@ def publier_dus(app) -> None:
     total, tolerance = len(plan["reels"]), temps.timedelta(minutes=app.cfg["tolerance_min"])
     for reel in plan["reels"]:
         heure = temps.a_heure(app.maintenant, reel["creneau"])
-        if reel["statut"] in FINIS or app.bientot < heure:
+        if reel["statut"] == "en_cours":            # passage précédent interrompu en pleine publication
+            _reprendre(app, plan, reel)
+        elif reel["statut"] in FINIS or app.bientot < heure:
             continue
-        pret = reel["statut"] == "valide" or (app.etat["mode"] == "auto" and reel["statut"] == "propose")
-        if app.maintenant > heure + tolerance:
-            reel["statut"] = "saute" if pret else "expire"
-            if pret:
-                app.tg.message(f"⏭ Créneau {reel['creneau']} sauté : le bot n'a pas pu tourner à temps "
-                               f"(plus de {app.cfg['tolerance_min']} min de retard).")
-        elif pret:
-            publier(app, reel)
         else:
-            continue
-        planner.rafraichir(app, reel, total)
+            pret = reel["statut"] == "valide" or (app.etat["mode"] == "auto" and reel["statut"] == "propose")
+            if app.maintenant > heure + tolerance:
+                reel["statut"] = "saute" if pret else "expire"
+                if pret:
+                    app.dire(f"⏭ Créneau {reel['creneau']} sauté : le bot n'a pas pu tourner à temps "
+                             f"(plus de {app.cfg['tolerance_min']} min de retard).")
+            elif pret:
+                publier(app, plan, reel)
+            else:
+                continue
         store.ecrire("plan", plan)
+        planner.rafraichir(app, reel, total)
 
 
-def publier(app, reel: dict) -> None:
+def _deja_sorti(app, reel: dict) -> str:
+    """Identifiant du Reel s'il est déjà sur Instagram aujourd'hui avec cette légende, sinon chaîne vide."""
+    try:
+        for m in app.meta.mes_medias(12):
+            if ((m.get("caption") or "").strip() == reel["legende"].strip()
+                    and temps.jour_iso(temps.depuis_iso(m["timestamp"])) == app.jour):
+                return m["id"]
+    except (MetaErreur, KeyError, ValueError):
+        pass
+    return ""
+
+
+def _reprendre(app, plan: dict, reel: dict) -> None:
+    app.compte()
+    media_id = _deja_sorti(app, reel)
+    if media_id:
+        _succes(app, plan, reel, media_id, ["retrouvé sur Instagram après une interruption du bot"],
+                reel["essai"], bool(reel.get("son")))
+    else:
+        reel["statut"] = "echec"
+        app.dire(f"⚠️ La publication de {reel['creneau']} a été interrompue. Vérifie sur Instagram si le Reel "
+                 f"« {e(reel['phrase'])} » est sorti : je ne le renvoie pas, pour éviter un doublon.")
+
+
+def publier(app, plan: dict, reel: dict) -> None:
     app.compte()
     try:
         quota = app.meta.limite()
@@ -47,7 +78,14 @@ def publier(app, reel: dict) -> None:
                                 "Refais l'étape « jeton » du guide et mets à jour le secret META_ACCESS_TOKEN.")
             return
         # impossible de lire la limite : on tente quand même, Meta refusera si elle est atteinte
+    media_id = _deja_sorti(app, reel)
+    if media_id:
+        _succes(app, plan, reel, media_id, ["déjà présent sur Instagram : pas de second envoi"],
+                reel["essai"], bool(reel.get("son")))
+        return
     chemin = planner.fabriquer(app, reel)
+    reel["statut"] = "en_cours"
+    store.ecrire("plan", plan)
     sans_musique, erreur = False, None
     for tentative in (1, 2):
         reel["tentatives"] = tentative
@@ -60,11 +98,12 @@ def publier(app, reel: dict) -> None:
             sans_musique = "audio" in str(err).lower()   # 2e tentative sans musique si c'est elle qui bloque
             time.sleep(20)
             continue
-        _succes(app, reel, media_id, notes, essai_reel, son_reel)
+        _succes(app, plan, reel, media_id, notes, essai_reel, son_reel)
         return
     reel["statut"] = "echec"
-    app.tg.message(f"❌ <b>Créneau {reel['creneau']} sauté</b> après {reel['tentatives']} échec(s).\n"
-                   f"« {e(reel['phrase'])} »\nRaison donnée par Meta : {e(erreur)}")
+    store.ecrire("plan", plan)
+    app.dire(f"❌ <b>Créneau {reel['creneau']} sauté</b> après {reel['tentatives']} échec(s).\n"
+             f"« {e(reel['phrase'])} »\nRaison donnée par Meta : {e(erreur)}")
 
 
 def _envoyer(app, reel: dict, chemin, sans_musique: bool):
@@ -134,9 +173,11 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
     raise derniere or MetaErreur("Publication impossible.")
 
 
-def _succes(app, reel: dict, media_id: str, notes: list, essai_reel: bool, son_reel: bool) -> None:
+def _succes(app, plan: dict, reel: dict, media_id: str, notes: list, essai_reel: bool, son_reel: bool) -> None:
+    reel.update(statut="publie", media_id=media_id, essai_effectif=essai_reel)
+    store.ecrire("plan", plan)                       # d'abord : graver que c'est publié
     lien = app.meta.lien(media_id)
-    reel.update(statut="publie", media_id=media_id, lien=lien, essai_effectif=essai_reel)
+    reel["lien"] = lien
     app.etat["usages"].setdefault(reel["clip"], []).append(app.jour)
     app.etat["usages"][reel["clip"]] = app.etat["usages"][reel["clip"]][-30:]
     app.etat["signatures"] = (app.etat["signatures"] + [reel["signature"]])[-3000:]
@@ -151,8 +192,10 @@ def _succes(app, reel: dict, media_id: str, notes: list, essai_reel: bool, son_r
         "publie_le": app.maintenant.isoformat(timespec="minutes"),
         "passe_public": "inconnu" if essai_reel else "n/a",
     })
+    store.ecrire("plan", plan)
+    store.synchroniser(f"bot : Reel publié ({reel['creneau']})")
     texte = (f"🚀 <b>Publié à {app.maintenant.strftime('%H:%M')}</b> ({'essai' if essai_reel else 'normal'})\n"
              f"« {e(reel['phrase'])} »" + (f"\n{e(lien)}" if lien else ""))
     if notes:
         texte += "\nℹ️ " + e(" ; ".join(notes))
-    app.tg.message(texte, silencieux=not notes)
+    app.dire(texte, silencieux=not notes)

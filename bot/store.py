@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import subprocess
 
 from .config import RACINE
 
@@ -56,6 +57,23 @@ def csv_ajouter(ligne: dict) -> None:
     lignes = csv_lire()
     lignes.append(ligne)
     csv_ecrire(lignes)
+
+
+def synchroniser(message: str) -> None:
+    """Sur GitHub Actions : enregistre tout de suite la mémoire dans le dépôt (au mieux, sans jamais planter)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    git = lambda *args: subprocess.run(["git", *args], cwd=RACINE, capture_output=True, timeout=120).returncode
+    try:
+        git("add", "-A", "state", "logs")
+        if git("diff", "--cached", "--quiet") == 0:
+            return
+        git("commit", "-q", "-m", message)
+        if git("push", "-q") != 0:
+            git("pull", "-q", "--rebase")
+            git("push", "-q")
+    except Exception:
+        pass
 
 
 def nombre(valeur, defaut=0.0) -> float:

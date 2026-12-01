@@ -84,11 +84,12 @@ class Telegram:
         except TelegramErreur:
             pass  # clic trop ancien : sans importance, l'action est quand même prise en compte
 
-    def nouveautes(self, offset: int) -> list:
+    def nouveautes(self, offset: int, attente: int = 0) -> list:
+        """Nouveaux messages et clics. Avec « attente » : patiente jusqu'à N secondes qu'il s'en présente un."""
         return self._appel("getUpdates", {
-            "offset": offset, "timeout": 0,
+            "offset": offset, "timeout": attente,
             "allowed_updates": json.dumps(["message", "callback_query"]),
-        })
+        }, delai=attente + 30)
 
     def url_fichier(self, file_id: str) -> str:
         """URL publique temporaire d'un fichier déjà envoyé (contient le jeton du bot : ne jamais l'afficher)."""

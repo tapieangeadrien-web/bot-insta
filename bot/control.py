@@ -1,5 +1,7 @@
 """Commandes et boutons Telegram : validation des Reels, modes, comptes surveillés."""
-from . import learn, planner, recap, store, veille
+import time
+
+from . import learn, planner, recap, store, temps, veille
 from .telegram import e
 
 AIDE = """🤖 <b>Commandes</b>
@@ -14,7 +16,8 @@ AIDE = """🤖 <b>Commandes</b>
 /audit — audit du compte maintenant
 /test — test complet, sans rien publier
 
-Le bot relève ses messages toutes les 30 minutes environ : un bouton ou une commande peut mettre jusqu'à 30 min à réagir."""
+Juste après l'envoi des aperçus de 7 h, je reste à l'écoute quelques minutes : tes ✅ ❌ 🔄 sont pris en compte tout de suite.
+Le reste du temps je relève mes messages toutes les 30 minutes : un bouton ou une commande peut mettre jusqu'à 30 min à réagir."""
 
 MOTIFS = {"pd": "pas drôle", "ps": "pas mon style", "su": "sujet à éviter", "vi": "la vidéo ne colle pas",
           "so": "le son ne colle pas"}
@@ -23,10 +26,21 @@ MODES = {"/auto": ("auto", "🟢 Mode auto : tout part à l'heure prévue, sans 
          "/validation": ("validation", "🟡 Mode validation : seuls les Reels que tu valides (✅) partent.")}
 
 
-def traiter(app) -> list[str]:
+def ecouter(app, minutes: float) -> list[str]:
+    """Juste après l'envoi des aperçus : reste à l'écoute pour réagir tout de suite aux ✅ / ❌ / 🔄."""
+    fin, demandes = time.time() + minutes * 60, []
+    while time.time() < fin:
+        demandes += traiter(app, attente=25)
+        if not any(r["statut"] == "propose" for r in app.plan().get("reels", [])):
+            break                         # tout est décidé : inutile d'attendre davantage
+    return demandes
+
+
+def traiter(app, attente: int = 0) -> list[str]:
     """Lit les nouveaux messages / clics. Renvoie les tâches longues demandées (test, audit…)."""
     demandes = []
-    for maj in app.tg.nouveautes(app.etat["tg_offset"]):
+    for maj in app.tg.nouveautes(app.etat["tg_offset"], attente):
+        app.horloge()
         app.etat["tg_offset"] = maj["update_id"] + 1
         app.sauver()
         clic, message = maj.get("callback_query"), maj.get("message")
@@ -82,6 +96,13 @@ def _clic(app, clic: dict) -> None:
         return
     if reel["statut"] not in ("propose", "valide"):
         app.tg.repondre_clic(clic["id"], f"Trop tard : {planner.ICONES.get(reel['statut'], reel['statut'])}")
+        return
+    limite = temps.a_heure(app.maintenant, reel["creneau"]) + temps.timedelta(minutes=app.cfg["tolerance_min"])
+    if action in ("ok", "re") and app.maintenant > limite:
+        reel["statut"] = "expire"
+        store.ecrire("plan", plan)
+        app.tg.repondre_clic(clic["id"], f"Trop tard : le créneau de {reel['creneau']} est passé.")
+        planner.rafraichir(app, reel, total)
         return
     if action == "ok":
         reel["statut"] = "valide"

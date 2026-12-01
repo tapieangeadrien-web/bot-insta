@@ -15,6 +15,7 @@ DEFAUT = {
     "heure_plan": "07:00",
     "heure_recap": "09:00",
     "tolerance_min": 120,          # un créneau raté de plus de 2 h est sauté
+    "ecoute_min": 8,               # après l'envoi des aperçus : minutes d'écoute en direct des boutons Telegram
     "duree_min": 6,
     "duree_max": 12,
     "video_volume": 1,             # volume du son d'origine quand une musique est attachée (1 = minimum)

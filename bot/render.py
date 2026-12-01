@@ -40,10 +40,10 @@ def ffmpeg() -> str:
 def infos(chemin: Path) -> dict:
     """Durée et présence d'une piste son (lu dans la sortie de ffmpeg, sans ffprobe)."""
     res = subprocess.run([ffmpeg(), "-hide_banner", "-i", str(chemin)], capture_output=True, text=True,
-                         errors="replace")
+                         errors="replace", timeout=120)
     m = re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr)
     if not m:
-        raise MontageErreur(f"Vidéo illisible : {chemin.name}")
+        raise MontageErreur(f"Vidéo illisible : {Path(str(chemin)).name[:60]}")
     duree = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
     return {"duree": duree, "audio": bool(re.search(r"Stream #.*Audio:", res.stderr))}
 

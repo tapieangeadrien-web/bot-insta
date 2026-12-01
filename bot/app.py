@@ -28,9 +28,20 @@ class App:
         if avec_meta:
             self.meta = Meta(config.secret("META_ACCESS_TOKEN"), self.cfg["version_api"], self.etat["ig_id"])
         self.source = sources.creer(self.cfg)
+        self.horloge()
+
+    def horloge(self) -> None:
+        """(Re)lit l'heure de Paris. « bientot » : le bot passe 2 min avant l'heure ronde."""
         self.maintenant = temps.maintenant()
         self.jour = temps.jour_iso(self.maintenant)
-        self.bientot = self.maintenant + temps.timedelta(minutes=5)   # le bot passe 2 min avant l'heure ronde
+        self.bientot = self.maintenant + temps.timedelta(minutes=5)
+
+    def dire(self, texte: str, boutons=None, silencieux: bool = False) -> None:
+        """Notification Telegram qui ne fait jamais planter le bot."""
+        try:
+            self.tg.message(texte, boutons, silencieux)
+        except Exception as err:
+            print(f"Notification Telegram non envoyée : {err}")
 
     # -- mémoire
     def sauver(self) -> None:
@@ -69,4 +80,4 @@ class App:
             return
         self.etat["alertes"][sujet] = self.jour
         self.sauver()
-        self.tg.message(f"⚠️ <b>Alerte</b>\n{e(texte)}")
+        self.dire(f"⚠️ <b>Alerte</b>\n{e(texte)}")

@@ -30,8 +30,23 @@ Matière première pour la formation « automatiser Instagram avec l'IA » : cha
 
 ### Tests réalisés le jour 1
 - Montage vérifié sur vidéos factices (paysage avec son, portrait sans son) : sortie 1080x1920, H.264 High, 30 i/s, AAC 48 kHz.
-- Simulation de plusieurs journées avec de faux services : démarrage, validation des comptes, plan de 7 h, ✅ / ❌ / 🔄, motif de refus, publication, repli par URL, limite d'essais, mode auto, créneaux en retard, récap, relevés à 24 h, bilan du dimanche.
+- Simulation de plusieurs journées avec de faux services (`outils/simulation.py`) : démarrage, validation des comptes, plan de 7 h, ✅ / ❌ / 🔄, motif de refus, publication, repli par URL, limite d'essais, mode auto, créneaux en retard, récap, relevés à 24 h, bilan du dimanche.
 - Pas encore testé en conditions réelles : les appels à Meta, Telegram et Anthropic (ils demandent les secrets). C'est le rôle du « test complet » de l'étape 8 du guide.
+
+### Relecture critique du jour 1 (avant la mise en ligne)
+En relisant le code comme si quelqu'un d'autre l'avait écrit, un vrai risque est apparu, plus quelques défauts.
+
+| Problème trouvé | Correction |
+|---|---|
+| **Risque de doublon.** Si le bot plantait entre la publication et l'enregistrement de sa mémoire (par exemple une notification Telegram en échec), le passage suivant voyait encore le Reel « à publier » et le renvoyait. | Le Reel passe « en cours » et le plan est enregistré *avant* l'envoi ; « publié » est gravé avant toute notification ; la mémoire est poussée dans le dépôt dès la publication ; et avant chaque envoi le bot regarde si un Reel avec cette légende est déjà sorti aujourd'hui. Deux Reels du même jour n'ont jamais la même légende. Après une interruption, le bot ne renvoie rien à l'aveugle : il cherche le Reel sur le compte, sinon il alerte. |
+| Une notification Telegram en échec pouvait faire planter tout un passage. | Les notifications ne sont plus bloquantes. |
+| Jusqu'à 30 minutes d'attente après un clic sur ✅ / ❌ / 🔄. | Après l'envoi des aperçus de 7 h, le bot reste à l'écoute 8 minutes et réagit immédiatement ; il s'arrête dès que tout est décidé. |
+| Valider un Reel plus de 2 h après son créneau affichait un message trompeur. | Refus propre : « trop tard, le créneau est passé ». |
+| Les sons tendance étaient demandés avant que le compte Instagram soit identifié. | Le compte est résolu d'abord. |
+| Le bilan du dimanche appelait l'IA même sans données. | En dessous de 5 Reels mesurés : simple relevé chiffré, réglages inchangés. |
+| Tant que les secrets ne sont pas renseignés, chaque passage échouait (un mail de GitHub toutes les 30 minutes). | Le passage automatique se termine sans erreur ; le test manuel, lui, signale ce qui manque. |
+
+Leçon pour la formation : un automate qui publie doit d'abord être pensé pour ce qui se passe quand il s'arrête au mauvais moment. Un test de non-régression (`outils/simulation.py`) rejoue ces scénarios à chaque modification.
 
 ## Chiffres semaine par semaine
 

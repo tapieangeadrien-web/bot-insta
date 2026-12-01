@@ -26,6 +26,7 @@ def contexte(app) -> dict:
     deja = [l["phrase"] for l in lignes[-80:]] + [r["phrase"] for r in app.plan().get("reels", [])]
     sons = []
     try:
+        app.compte()
         sons = app.meta.sons_tendance()[:30]
     except Exception as err:  # l'absence de sons ne doit jamais bloquer le plan
         app.alerte("sons", f"Sons tendance indisponibles ({err}). Les Reels partiront avec le son d'origine.")
@@ -88,6 +89,13 @@ def choisir_clip(app, rng: random.Random, pris: set) -> str:
     reserve = frais or sorted(libres, key=repos, reverse=True)[:max(1, len(libres) // 2)]
     poids = [2.0 if c in prefs["clips_plus"] else 0.5 if c in prefs["clips_moins"] else 1.0 for c in reserve]
     return rng.choices(reserve, poids)[0]
+
+
+def legende_unique(reel: dict, autres: list) -> None:
+    """Deux Reels du même jour n'ont jamais la même légende (elle sert aussi de garde anti-doublon)."""
+    if any(r["legende"] == reel["legende"] for r in autres):
+        tags = reel["legende"].split("\n\n")[-1] if "\n\n" in reel["legende"] else ""
+        reel["legende"] = f"{reel['phrase']}\n\n{tags}".strip()
 
 
 def habiller(app, reel: dict, pris: set) -> None:
@@ -172,6 +180,7 @@ def construire(app) -> dict:
         reel = {"id": f"{app.jour}-{i + 1}", "version": 1, "creneau": creneau, "statut": "propose",
                 "essai": i in essais, "tentatives": 0, "media_id": "", **idee}
         habiller(app, reel, pris)
+        legende_unique(reel, plan["reels"])
         pris.add(reel["clip"])
         plan["reels"].append(reel)
     store.ecrire("plan", plan)
@@ -201,6 +210,7 @@ def regenerer(app, plan: dict, reel: dict) -> None:
     reel.update(nouvelles[0])
     reel["version"] = reel.get("version", 1) + 1
     reel["statut"] = "propose"
+    legende_unique(reel, [r for r in plan["reels"] if r is not reel])
     habiller(app, reel, {r["clip"] for r in plan["reels"] if r is not reel})
     if ancien_message:
         try:

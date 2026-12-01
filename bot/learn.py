@@ -60,6 +60,13 @@ def hebdo(app) -> None:
                   "reels": len(semaine), "vues_moy_24h": vues_moy})
     app.etat["suivi"] = suivi[-60:]
     app.sauver()
+    if len(lignes) < 5:
+        app.dire(f"📈 <b>Bilan de la semaine</b>\n{suivi[-1]['abonnes']} abonnés · {len(semaine)} Reels mesurés. "
+                 "Pas encore assez de données pour une analyse : je garde les réglages actuels.")
+        with JOURNAL.open("a", encoding="utf-8") as f:
+            f.write(f"| {suivi[-1]['semaine']} | {suivi[-1]['abonnes']} | {len(semaine)} | {vues_moy} | "
+                    "pas assez de données, réglages inchangés |\n")
+        return
     donnees = {
         "creneaux_actuels": app.cfg["creneaux"], "reels_par_jour": app.cfg["reels_par_jour"],
         "suivi_hebdo": suivi[-6:], "abonnes_en_ligne_par_heure": app.meta.abonnes_en_ligne(),

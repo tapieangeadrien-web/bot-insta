@@ -95,6 +95,7 @@ Le bot n'obéit qu'à cet identifiant : personne d'autre ne peut le piloter.
 2. Double-clique sur **`Préparer mes clips.command`**. Il allège chaque vidéo (1080 px, 45 s max, environ 10 Mo) et la range dans **`clips`**. Tes originaux ne bougent pas.
    (Si macOS refuse d'ouvrir le fichier : clic droit → **Ouvrir**.)
 3. Ouvre **GitHub Desktop** : les nouveaux clips apparaissent à gauche. En bas à gauche, écris `clips` dans **Summary** → **Commit to main** → puis **Push origin** en haut.
+   Si le bouton du haut affiche **Pull origin** (ou si l'envoi est refusé), clique d'abord dessus puis sur **Push origin** : c'est normal, le bot enregistre sa mémoire dans le dépôt plusieurs fois par jour.
 
 Pour ajouter des clips plus tard : mêmes 3 gestes. Variante sans le Mac : sur la page GitHub du dépôt, ouvre le dossier `clips` → **Add file** → **Upload files** → glisse les vidéos (25 Mo maximum par fichier) → **Commit changes**.
 
@@ -120,11 +121,12 @@ Rien d'autre à faire : le bot passe tout seul toutes les 30 minutes.
 
 ## Bon à savoir (limites réelles)
 
-- **Réactivité** : le bot relève Telegram toutes les 30 minutes. Un bouton peut donc mettre jusqu'à 30 min à réagir ; valide tes Reels du matin avant 7 h 30 pour le créneau de 8 h. GitHub peut aussi avoir quelques minutes de retard.
+- **Réactivité** : juste après l'envoi des aperçus de 7 h, le bot reste à l'écoute 8 minutes et réagit tout de suite à tes ✅ / ❌ / 🔄. Le reste du temps il relève Telegram toutes les 30 minutes : un bouton peut alors mettre jusqu'à 30 min à réagir. Un Reel validé en retard part au passage suivant, jusqu'à 2 h après son créneau ; au-delà il est abandonné. GitHub peut aussi avoir quelques minutes de retard.
+- **Jamais de doublon** : avant chaque envoi, le bot vérifie que le Reel n'est pas déjà sur ton compte. S'il est interrompu en pleine publication, il ne renvoie rien à l'aveugle et te demande de vérifier.
 - **Musique et réels d'essai** : la doc de Meta ne les garantit que lorsque la vidéo est fournie par une adresse web, pas en envoi direct du fichier. Le bot essaie l'envoi direct, vérifie que la musique est bien attachée, et bascule sinon sur une adresse temporaire fournie par Telegram (l'adresse contient le jeton du bot et n'est transmise qu'à Meta ; pour l'interdire : `"repli_url_telegram": false` dans `config.json`). Si un réel d'essai est refusé, il part en Reel normal et tu es prévenu.
 - **Ce que l'API officielle ne donne pas** : tes highlights, le son utilisé par les autres comptes, et le fait qu'un réel d'essai soit « passé au public » (la colonne reste à « inconnu » dans `logs/reels.csv`). La phrase à l'écran des Reels concurrents est lue sur leur image de couverture.
 - **Mode Développement de l'app Meta** : suffisant pour ton compte. Vérifie simplement que ton premier Reel publié est bien visible depuis un autre compte ; sinon passe l'app en mode **Live** (interrupteur en haut du tableau de bord Meta).
-- **Minutes GitHub** : le bot consomme environ 1 100 à 1 500 minutes par mois sur les 2 000 gratuites d'un dépôt privé.
+- **Minutes GitHub** : le bot consomme environ 1 300 à 1 700 minutes par mois (estimation) sur les 2 000 gratuites d'un dépôt privé.
 - **Jeton GitHub (`GH_PAT`)** : il expire à la date choisie à l'étape 6. Si le renouvellement du jeton Meta échoue, le bot te prévient sur Telegram.
 
 ## Dépannage rapide

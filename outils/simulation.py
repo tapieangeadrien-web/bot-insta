@@ -1,0 +1,283 @@
+"""Test de non-régression : rejoue plusieurs journées du bot avec de faux Telegram / Meta / Claude.
+
+Aucun appel réseau, aucun secret, rien n'est publié. À lancer après toute modification du code :
+    .venv/bin/python outils/simulation.py
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+for cle in ("TELEGRAM_BOT_TOKEN", "META_ACCESS_TOKEN", "ANTHROPIC_API_KEY", "META_APP_ID", "META_APP_SECRET"):
+    os.environ[cle] = "x"
+os.environ["TELEGRAM_CHAT_ID"] = "42"
+os.environ.pop("GITHUB_ACTIONS", None)
+
+import bot.app as mod_app  # noqa: E402
+import bot.learn as learn  # noqa: E402
+from bot import config, jobs, llm, meta, planner, render, store, telegram, temps  # noqa: E402
+from bot.sources import clips as mod_clips  # noqa: E402
+
+# ------------------------------------------------------------------ bac à sable
+tmp = Path(tempfile.mkdtemp(prefix="simulation_"))
+store.ETAT, store.CSV, config.FICHIER = tmp / "state", tmp / "logs" / "reels.csv", tmp / "config.json"
+planner.SORTIES, mod_clips.RACINE, learn.JOURNAL = tmp / "sorties", tmp, tmp / "JOURNAL.md"
+learn.JOURNAL.write_text("| semaine |\n")
+(tmp / "clips").mkdir()
+for i in range(7):
+    subprocess.run([render.ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                    f"testsrc2=size=640x360:rate=30:duration=14", "-f", "lavfi", "-i", "sine=frequency=440:duration=14",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                    str(tmp / "clips" / f"clip{i}.mp4")], check=True)
+
+
+def regler(**valeurs):
+    cfg = config.charger()
+    cfg.update(valeurs)
+    config.sauver(cfg)
+
+
+regler(ecoute_min=0)
+
+# ------------------------------------------------------------------ faux Telegram
+ENVOIS, FILE, compteur = [], [], [100]
+TG_EN_PANNE = [False]
+APRES_APERCUS = []          # clics qui n'arrivent qu'une fois les aperçus du jour envoyés (comme dans la vraie vie)
+
+
+def commande(texte):
+    compteur[0] += 1
+    FILE.append({"update_id": compteur[0], "message": {"from": {"id": 42}, "text": texte}})
+
+
+def clic(data):
+    compteur[0] += 1
+    FILE.append({"update_id": compteur[0], "callback_query": {"id": "c", "from": {"id": 42}, "data": data,
+                                                              "message": {"message_id": 1}}})
+
+
+class FauxTelegram(telegram.Telegram):
+    numero = 0
+
+    def _appel(self, methode, data=None, fichiers=None, delai=60):
+        FauxTelegram.numero += 1
+        if methode == "getUpdates":
+            if APRES_APERCUS and store.lire("plan", {}).get("date") == os.environ["BOT_MAINTENANT"][:10]:
+                while APRES_APERCUS:
+                    clic(APRES_APERCUS.pop(0))
+            return [u for u in FILE if u["update_id"] >= int(data["offset"])]
+        if methode == "getFile":
+            return {"file_path": "videos/f.mp4"}
+        if methode == "getMe":
+            return {"username": "monbot"}
+        if TG_EN_PANNE[0] and methode == "sendMessage":
+            raise telegram.TelegramErreur("panne simulée")
+        ENVOIS.append((methode, (data or {}).get("text") or (data or {}).get("caption") or ""))
+        return {"message_id": FauxTelegram.numero, "video": {"file_id": f"F{FauxTelegram.numero}"}}
+
+
+mod_app.Telegram = FauxTelegram
+
+# ------------------------------------------------------------------ faux Meta
+PUBLIES, SUR_INSTAGRAM = [], []
+
+
+class FauxMeta(meta.Meta):
+    def _appel(self, methode, chemin, params=None, delai=60, auth=True):
+        p = params or {}
+        champs = str(p.get("fields", ""))
+        if chemin == "/me/accounts":
+            return {"data": [{"name": "Page", "instagram_business_account": {"id": "IG1", "username": "moncompte"}}]}
+        if chemin == "/ig_audio":
+            return {"audio": [{"audio_id": "A1", "title": "Son 1", "display_artist": "Artiste", "duration_in_ms": 30000},
+                              {"audio_id": "A2", "title": "Son 2", "display_artist": "B", "duration_in_ms": 20000}]}
+        if chemin.endswith("/content_publishing_limit"):
+            return {"data": [{"quota_usage": len(PUBLIES), "config": {"quota_total": 50}}]}
+        if chemin.endswith("/media") and methode == "POST":
+            options = "audio_configuration" in p or "trial_params" in p
+            if "upload_type" in p and options:      # comme la doc : options refusées en envoi direct
+                raise meta.MetaErreur("Unsupported parameter for resumable upload", code=100)
+            if "trial_params" in p and sum(x["essai"] for x in PUBLIES) >= 2:
+                raise meta.MetaErreur("Trial reels limit reached", code=9)
+            return {"id": f"C{len(PUBLIES)}|{'essai' if 'trial_params' in p else 'normal'}|{p['caption']}",
+                    "uri": "https://rupload.facebook.com/x"}
+        if chemin.endswith("/media_publish"):
+            _, genre, legende = p["creation_id"].split("|", 2)
+            PUBLIES.append({"essai": genre == "essai", "legende": legende})
+            return {"id": f"M{len(PUBLIES)}"}
+        if chemin.endswith("/insights"):
+            if "online_followers" in str(p):
+                return {"data": [{"values": [{"value": {"8": 100, "18": 300}}]}]}
+            return {"data": [{"name": n, "values": [{"value": 5200 if n == "ig_reels_avg_watch_time" else 1000}]}
+                             for n in p["metric"].split(",")]}
+        if chemin.endswith("/media") and methode == "GET":
+            vieux = [{"id": f"V{i}", "caption": f"vieux reel {i}", "media_product_type": "REELS",
+                      "timestamp": f"2026-11-2{i}T18:00:00+0000"} for i in range(8)]
+            return {"data": SUR_INSTAGRAM + vieux}
+        if chemin == "/debug_token":
+            return {"data": {"is_valid": True, "expires_at": int(time.time()) + 50 * 86400, "scopes": jobs.DROITS}}
+        if "business_discovery" in champs:
+            nom = champs.split("username(")[1].split(")")[0]
+            if nom in ("swanperisse", "alixearle"):
+                raise meta.MetaErreur("introuvable", code=110)
+            ici = temps.maintenant()
+            medias = [{"id": f"{nom}{i}", "caption": f"légende {nom} {i}", "like_count": 10, "comments_count": 2,
+                       "view_count": 90000 if i == 0 else 10000, "media_product_type": "REELS",
+                       "timestamp": (ici - temps.timedelta(hours=10 + 30 * i)).strftime("%Y-%m-%dT%H:%M:%S+0000")}
+                      for i in range(6)]
+            return {"business_discovery": {"username": nom, "followers_count": 50000, "media": {"data": medias}}}
+        if "media_audio_type" in champs:
+            return {"media_audio_type": "MUSIC"}
+        if "permalink" in champs:
+            return {"permalink": "https://www.instagram.com/reel/XYZ/"}
+        if "status_code" in champs:
+            return {"status_code": "FINISHED"}
+        if "media_url" in champs:
+            return {}
+        if "biography" in champs:
+            return {"username": "moncompte", "followers_count": 6000, "biography": "bio"}
+        raise AssertionError(f"appel Meta non simulé : {methode} {chemin} {p}")
+
+    def televerser(self, uri, chemin):
+        assert os.path.getsize(chemin) > 10_000
+
+
+mod_app.Meta = FauxMeta
+
+# ------------------------------------------------------------------ faux Claude
+PHRASES = ["Moi quand le réveil sonne et que je négocie cinq minutes", "POV tu ouvres le frigo pour la quatrième fois",
+           "Cette phrase est beaucoup trop longue pour respecter la règle des douze mots maximum imposée ici",
+           "Personne : rien du tout. Moi : je réorganise ma vie à minuit", "Mon budget le 2 du mois versus le 25",
+           "Quand ton pote dit qu'il est en route", "Le dimanche soir a encore frappé"]
+appels = [0]
+
+
+def faux_claude(consigne, schema=None, images=None, max_tokens=16000):
+    appels[0] += 1
+    k = appels[0]
+    if schema is llm.SCHEMA_PLAN:
+        nb = int(consigne.split("Prépare ")[1].split(" ")[0])
+        return {"reels": [{
+            "candidates": [f"Candidate {k} {i} qui marche aussi très bien"] * 5, "phrase": f"{PHRASES[i % 7]} n{k}",
+            "structure": "moi quand", "inspiration": ["FR", "US", "STATS"][i % 3], "source": "test",
+            "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅",
+            "hashtags": ["humour", "#relatable", "vie quotidienne"]} for i in range(nb)]}
+    if schema is llm.SCHEMA_VEILLE:
+        return {"monte_us": ["format A"], "monte_fr": ["format B"], "essouffle": ["format C"],
+                "a_adapter": [{"structure": "X", "origine": "US", "pourquoi": "y", "exemple_fr": "exemple"}]}
+    if schema is llm.SCHEMA_HEBDO:
+        return {"bilan": "bilan", "consignes": ["plus de POV"], "clips_a_privilegier": ["clip1.mp4"],
+                "clips_a_reposer": ["absent.mp4"], "creneaux": ["08:10", "12:00", "14:00", "18:00", "21:00"],
+                "cadence_proposee": 6}
+    if schema is llm.SCHEMA_LECTURE:
+        return {"textes": []}
+    return "Texte d'analyse."
+
+
+llm.demander = faux_claude
+
+
+# ------------------------------------------------------------------ scénario
+def passage(quand):
+    os.environ["BOT_MAINTENANT"] = quand
+    debut = len(ENVOIS)
+    jobs.tick()
+    return [texte for _, texte in ENVOIS[debut:]]
+
+
+def statuts():
+    return {r["creneau"]: r["statut"] for r in store.lire("plan", {})["reels"]}
+
+
+def verifier(condition, libelle):
+    print(("  ok  " if condition else "  ÉCHEC  ") + libelle)
+    if not condition:
+        raise SystemExit(1)
+
+
+print("Jour 1 — démarrage et mode validation")
+messages = passage("2026-12-01 06:30")
+verifier(sum("Audit de" in m for m in messages) == 1 and any("Comptes à surveiller" in m for m in messages),
+         "bienvenue, comptes proposés, un seul audit")
+clic("comptes_ok")
+passage("2026-12-01 06:58")
+plan = store.lire("plan", {})
+ids = [r["id"] for r in plan["reels"]]
+verifier(len(ids) == 5 and len({r["clip"] for r in plan["reels"]}) == 5, "plan de 5 Reels, 5 clips différents")
+verifier(all(len(r["phrase"].split()) <= 12 for r in plan["reels"]), "phrases de 12 mots maximum")
+verifier(len({r["legende"] for r in plan["reels"]}) == 5, "légendes toutes différentes")
+verifier(sum(r["essai"] for r in plan["reels"]) == 3, "3 réels d'essai et 2 normaux")
+clic(f"ok:{ids[0]}"), clic(f"no:{ids[1]}"), clic(f"re:{ids[2]}"), clic(f"ok:{ids[3]}")
+passage("2026-12-01 07:28")
+clic(f"rs:{ids[1]}:pd"), clic(f"ok:{ids[2]}")
+passage("2026-12-01 07:58")
+verifier(statuts()["08:00"] == "publie" and len(PUBLIES) == 1, "08:00 publié dès le passage de 07:58")
+passage("2026-12-01 08:58")
+passage("2026-12-01 13:58")
+verifier(statuts()["11:30"] == "refuse" and statuts()["14:00"] == "publie", "refus respecté, version régénérée publiée")
+verifier(store.lire("preferences", {})["refus"][0]["motif"] == "pas drôle", "motif du refus mémorisé")
+
+print("Publication : jamais de doublon")
+TG_EN_PANNE[0] = True
+passage("2026-12-01 17:58")
+TG_EN_PANNE[0] = False
+verifier(statuts()["18:00"] == "publie" and len(PUBLIES) == 3, "Telegram en panne : publié quand même, et noté comme publié")
+passage("2026-12-01 18:28")
+verifier(len(PUBLIES) == 3, "passage suivant : rien n'est renvoyé")
+plan = store.lire("plan", {})
+plan["reels"][4]["statut"] = "valide"
+store.ecrire("plan", plan)
+SUR_INSTAGRAM.append({"id": "DEJA", "caption": plan["reels"][4]["legende"],
+                      "timestamp": "2026-12-01T19:50:00+0000"})
+passage("2026-12-01 20:58")
+verifier(statuts()["21:00"] == "publie" and len(PUBLIES) == 3, "Reel déjà présent sur Instagram : pas de second envoi")
+verifier(len(store.csv_lire()) == 4, "4 lignes dans le journal des Reels")
+verifier(store.lire("etat", {})["capacites"].get("options_en_direct") is False, "repli par URL mémorisé")
+
+print("Jour 2 — mode auto, limite d'essais, interruption")
+SUR_INSTAGRAM.clear()
+commande("/auto")
+passage("2026-12-02 06:58")
+plan = store.lire("plan", {})
+passage("2026-12-02 07:58")
+verifier(statuts()["08:00"] == "publie", "mode auto : part sans validation")
+verifier(PUBLIES[-1]["essai"] is False and any("réel d'essai refusé" in t for _, t in ENVOIS[-3:]),
+         "limite d'essais atteinte : bascule en Reel normal, avec explication")
+plan = store.lire("plan", {})
+plan["reels"][1]["statut"] = "en_cours"
+store.ecrire("plan", plan)
+avant = len(PUBLIES)
+messages = passage("2026-12-02 11:28")
+verifier(statuts()["11:30"] == "echec" and len(PUBLIES) == avant and any("interrompue" in m for m in messages),
+         "publication interrompue : pas de renvoi à l'aveugle, alerte envoyée")
+messages = passage("2026-12-02 20:58")
+verifier(sum("sauté" in m for m in messages) == 2 and statuts()["21:00"] == "publie",
+         "créneaux en retard de plus de 2 h sautés, celui de 21 h publié")
+verifier(all(l["h24_vues"] == "1000" for l in store.csv_lire() if l["date"] == "2026-12-01"), "relevés à 24 h remplis")
+
+print("Jour 3 — écoute en direct des boutons et clic tardif")
+commande("/validation")
+regler(ecoute_min=0.05)
+jour3 = [f"2026-12-03-{n}" for n in range(1, 6)]
+APRES_APERCUS.extend([f"ok:{i}" for i in jour3[:4]] + [f"no:{jour3[4]}"])
+passage("2026-12-03 06:58")
+verifier(list(statuts().values()) == ["valide"] * 4 + ["refuse"], "boutons pris en compte pendant le passage de 7 h")
+regler(ecoute_min=0)
+plan = store.lire("plan", {})
+plan["reels"][0]["statut"] = "propose"
+store.ecrire("plan", plan)
+clic(f"ok:{jour3[0]}")
+passage("2026-12-03 10:28")
+verifier(statuts()["08:00"] == "expire", "validation plus de 2 h après le créneau : refusée proprement")
+
+print("Dimanche — bilan")
+messages = passage("2026-12-06 19:00")
+verifier(any("Bilan de la semaine" in m for m in messages) and "2026-S49" in learn.JOURNAL.read_text(),
+         "bilan envoyé et ligne ajoutée au journal")
+verifier(store.lire("preferences", {})["clips_plus"] == ["clip1.mp4"], "consignes et clips à privilégier mémorisés")
+
+print(f"\nTout est bon ({len(PUBLIES)} publications simulées, {appels[0]} appels à Claude simulés).")

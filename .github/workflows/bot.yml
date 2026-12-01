@@ -34,6 +34,11 @@ jobs:
       - name: Installer les dépendances
         run: pip install -q -r requirements.txt
 
+      - name: Identité git du bot
+        run: |
+          git config user.name "bot-insta"
+          git config user.email "bot-insta@users.noreply.github.com"
+
       - name: Lancer le bot
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
@@ -50,8 +55,6 @@ jobs:
       - name: Enregistrer la mémoire du bot (state, logs, réglages, journal)
         if: always()
         run: |
-          git config user.name "bot-insta"
-          git config user.email "bot-insta@users.noreply.github.com"
           git add -A state logs
           for f in config.json JOURNAL.md; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0

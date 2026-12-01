@@ -39,6 +39,14 @@ state/           mémoire du bot (plan, veille, préférences)
 logs/reels.csv   une ligne par Reel publié
 ```
 
+## Vérifier que rien n'est cassé après une modification
+
+```bash
+.venv/bin/python outils/simulation.py
+```
+
+Rejoue plusieurs journées avec de faux services (aucun appel réseau, rien n'est publié).
+
 ## Test de montage sur le Mac (sans aucun secret)
 
 ```bash

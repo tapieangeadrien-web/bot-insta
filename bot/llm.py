@@ -1,10 +1,21 @@
-"""Choix créatifs et analyses, via l'API Anthropic (clé lue dans ANTHROPIC_API_KEY)."""
+"""Choix créatifs et analyses, faits par Claude via l'abonnement Claude du créateur (pas de clé API payante).
+
+Le bot lance Claude Code en ligne de commande, sans aucun outil : il ne fait que lire la consigne et répondre.
+Sur GitHub, il s'identifie avec le secret CLAUDE_CODE_OAUTH_TOKEN (créé une fois avec `claude setup-token`) ;
+sur le Mac, il utilise la connexion Claude déjà en place.
+"""
 import base64
 import json
-
-import anthropic
+import os
+import shutil
+import subprocess
+import tempfile
 
 from . import config
+
+PAQUET = "@anthropic-ai/claude-code"
+SECRET = "CLAUDE_CODE_OAUTH_TOKEN"
+EXPIRATION = None          # date ISO de fin de validité de la connexion, relevée à chaque appel
 
 
 class LLMErreur(RuntimeError):
@@ -98,44 +109,93 @@ SCHEMA_LECTURE = {
 }
 
 
-def demander(consigne: str, schema: dict | None = None, images: list[bytes] | None = None,
-             max_tokens: int = 16000):
+def _sur_github() -> bool:
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def _claude() -> str:
+    """Chemin de Claude Code ; sur GitHub, il est installé au premier besoin (pas à chaque passage)."""
+    chemin = shutil.which("claude")
+    if chemin:
+        return chemin
+    if _sur_github() and shutil.which("npm"):
+        try:
+            subprocess.run(["npm", "install", "-g", "--silent", PAQUET], check=True, capture_output=True, timeout=300)
+        except (subprocess.SubprocessError, OSError):
+            raise LLMErreur("Installation de Claude Code impossible sur GitHub.") from None
+        chemin = shutil.which("claude")
+    if not chemin:
+        raise LLMErreur("Claude Code est introuvable (commande « claude »).")
+    return chemin
+
+
+def _diagnostic(texte: str, statut) -> str:
+    bas = (texte or "").lower()
+    if statut in (401, 403) or "authenticat" in bas or "oauth" in bas or "/login" in bas or "api key" in bas:
+        return (f"Connexion à l'abonnement Claude refusée : refais « claude setup-token » sur le Mac et mets à jour "
+                f"le secret {SECRET}.")
+    if statut == 429 or "limit" in bas or "quota" in bas:
+        return "Limite d'utilisation de l'abonnement Claude atteinte : nouvel essai au prochain passage."
+    if statut in (500, 502, 503, 529) or "overloaded" in bas:
+        return "Claude est momentanément indisponible."
+    return "Claude n'a pas pu répondre" + (f" : {texte.strip()[:160]}" if texte and texte.strip() else ".")
+
+
+def demander(consigne: str, schema: dict | None = None, images: list[bytes] | None = None):
     """Un appel à Claude. Avec un schéma : renvoie un dict ; sinon : renvoie le texte."""
+    global EXPIRATION
     cfg = config.charger()
+    if _sur_github() and not os.environ.get(SECRET, "").strip():
+        raise LLMErreur(f"Le secret {SECRET} est absent (abonnement Claude, étape 4 du guide).")
     contenu = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
                                             "data": base64.standard_b64encode(img).decode()}}
                for img in (images or [])]
     contenu.append({"type": "text", "text": consigne})
-    sortie = {"effort": "medium"}
+    message = json.dumps({"type": "user", "message": {"role": "user", "content": contenu}})
+    commande = [_claude(), "-p", "--system-prompt", SYSTEME,
+                "--tools", "",                       # aucun outil : Claude lit et répond, rien d'autre
+                "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
+                "--model", cfg["modele"], "--effort", "medium",
+                "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
+    if cfg.get("modele_secours") and cfg["modele_secours"] != cfg["modele"]:
+        commande += ["--fallback-model", cfg["modele_secours"]]
     if schema:
-        sortie["format"] = {"type": "json_schema", "schema": schema}
-    args = dict(model=cfg["modele"], max_tokens=max_tokens, system=SYSTEME,
-                messages=[{"role": "user", "content": contenu}], output_config=sortie)
-    client = anthropic.Anthropic()
-    try:
+        commande += ["--json-schema", json.dumps(schema)]
+    # jamais de clé API dans l'environnement de Claude Code : tout passe par l'abonnement
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    with tempfile.TemporaryDirectory() as vide:      # dossier vide : Claude ne voit ni le dépôt ni ses fichiers
         try:
-            # repli automatique côté serveur si le modèle décline la demande
-            rep = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **args)
-        except (anthropic.BadRequestError, TypeError):
-            rep = client.messages.create(**args)
-    except anthropic.AuthenticationError:
-        raise LLMErreur("Clé API Anthropic invalide (secret ANTHROPIC_API_KEY).") from None
-    except anthropic.RateLimitError:
-        raise LLMErreur("API Anthropic : limite de débit ou crédit épuisé.") from None
-    except anthropic.APIStatusError as err:
-        raise LLMErreur(f"API Anthropic : erreur {err.status_code}.") from None
-    except anthropic.APIConnectionError:
-        raise LLMErreur("API Anthropic injoignable.") from None
-    if rep.stop_reason == "refusal":
+            proc = subprocess.run(commande, input=message + "\n", capture_output=True, text=True,
+                                  timeout=420, cwd=vide, env=env)
+        except subprocess.TimeoutExpired:
+            raise LLMErreur("Claude n'a pas répondu à temps.") from None
+        except OSError:
+            raise LLMErreur("Claude Code n'a pas pu être lancé.") from None
+    final = None
+    for ligne in proc.stdout.splitlines():
+        try:
+            objet = json.loads(ligne)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(objet, dict) and objet.get("type") == "result":
+            final = objet
+    if final is None:
+        raise LLMErreur(_diagnostic(proc.stderr or proc.stdout, None))
+    EXPIRATION = final.get("credential_expires_at") or EXPIRATION
+    if final.get("is_error") or final.get("subtype") != "success":
+        raise LLMErreur(_diagnostic(str(final.get("result") or ""), final.get("api_error_status")))
+    if final.get("stop_reason") == "refusal":
         raise LLMErreur("Le modèle a décliné la demande.")
-    if rep.stop_reason == "max_tokens":
+    if final.get("stop_reason") == "max_tokens":
         raise LLMErreur("Réponse du modèle tronquée.")
-    texte = next((b.text for b in rep.content if b.type == "text"), "")
     if not schema:
-        return texte.strip()
+        return str(final.get("result") or "").strip()
+    sortie = final.get("structured_output")
+    if isinstance(sortie, dict):
+        return sortie
     try:
-        return json.loads(texte)
-    except json.JSONDecodeError:
+        return json.loads(final.get("result") or "")
+    except (json.JSONDecodeError, TypeError):
         raise LLMErreur("Réponse du modèle illisible.") from None
 
 
@@ -169,7 +229,7 @@ def lire_phrases(images: list[bytes]) -> dict[int, str]:
     rep = demander(
         f"Voici {len(images)} captures de Reels, numérotées de 1 à {len(images)} dans l'ordre. "
         "Pour chacune, recopie uniquement le texte incrusté sur la vidéo (chaîne vide s'il n'y en a pas).",
-        SCHEMA_LECTURE, images=images, max_tokens=4000)
+        SCHEMA_LECTURE, images=images)
     return {t["numero"]: t["texte"].strip() for t in rep["textes"]}
 
 

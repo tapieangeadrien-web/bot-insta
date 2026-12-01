@@ -12,7 +12,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
-for cle in ("TELEGRAM_BOT_TOKEN", "META_ACCESS_TOKEN", "ANTHROPIC_API_KEY", "META_APP_ID", "META_APP_SECRET"):
+for cle in ("TELEGRAM_BOT_TOKEN", "META_ACCESS_TOKEN", "META_APP_ID", "META_APP_SECRET"):
     os.environ[cle] = "x"
 os.environ["TELEGRAM_CHAT_ID"] = "42"
 os.environ.pop("GITHUB_ACTIONS", None)
@@ -156,7 +156,7 @@ PHRASES = ["Moi quand le réveil sonne et que je négocie cinq minutes", "POV tu
 appels = [0]
 
 
-def faux_claude(consigne, schema=None, images=None, max_tokens=16000):
+def faux_claude(consigne, schema=None, images=None):
     appels[0] += 1
     k = appels[0]
     if schema is llm.SCHEMA_PLAN:

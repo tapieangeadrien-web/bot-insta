@@ -48,6 +48,19 @@ En relisant le code comme si quelqu'un d'autre l'avait écrit, un vrai risque es
 
 Leçon pour la formation : un automate qui publie doit d'abord être pensé pour ce qui se passe quand il s'arrête au mauvais moment. Un test de non-régression (`outils/simulation.py`) rejoue ces scénarios à chaque modification.
 
+### Changement de moteur : l'abonnement Claude à la place de la clé API (1er décembre, pendant l'installation)
+Au moment de créer la clé API payante, question légitime : pourquoi payer une API alors que j'ai déjà un abonnement Claude ?
+
+| Problème | Solution |
+|---|---|
+| Une clé API Anthropic se paie à l'usage, en plus de l'abonnement. | Le bot lance Claude Code en ligne de commande (`claude -p`), identifié par un jeton d'abonnement créé une fois avec `claude setup-token` et rangé dans le secret `CLAUDE_CODE_OAUTH_TOKEN`. Plus aucune clé API. |
+| Claude Code est un agent capable de lire des fichiers et de lancer des commandes, et la veille lui fait lire des légendes écrites par d'autres comptes. | Il est lancé sans aucun outil (`--tools ""`), dans un dossier vide, sans réglages ni extensions : il ne peut que lire la consigne et répondre. |
+| Il faut des réponses structurées et la lecture d'images (phrases des Reels concurrents). | `--json-schema` pour la structure, et les images sont passées directement dans le message (`--input-format stream-json`). |
+| Installer Claude Code à chaque passage coûterait des minutes GitHub. | Il n'est installé que lors des passages qui en ont besoin (veille, plan, bilan), pas aux 30 autres de la journée. |
+| Le jeton d'abonnement expire au bout d'un an environ. | Chaque réponse donne sa date de fin : alerte Telegram trois semaines avant. |
+
+Essai réel sur le Mac : un plan de 2 Reels en 21 secondes, lecture d'une image réussie. Contrepartie assumée : les demandes du bot comptent dans les limites d'utilisation de l'abonnement.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

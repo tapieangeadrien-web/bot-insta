@@ -51,6 +51,7 @@ def tick() -> None:
         _une_fois(app, "hebdo", app.maintenant.strftime("%G-S%V"), learn.hebdo, meme_si_echec=True)
     if app.maintenant.day == 1 and app.maintenant.hour >= 10:
         _une_fois(app, "audit", app.maintenant.strftime("%Y-%m"), learn.audit, meme_si_echec=True)
+    surveiller_abonnement(app)
     app.sauver()
 
 
@@ -123,6 +124,25 @@ def surveiller_jeton(app) -> None:
                             "reconnecter une fois (guide, étape « jeton ») et mettre à jour META_ACCESS_TOKEN.")
 
 
+# ------------------------------------------------------------------ connexion à l'abonnement Claude
+def jours_abonnement() -> int | None:
+    """Jours restants avant la fin de la connexion à l'abonnement Claude (connue après un appel à Claude)."""
+    if not llm.EXPIRATION:
+        return None
+    try:
+        fin = temps.datetime.fromisoformat(llm.EXPIRATION.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return int((fin.timestamp() - time.time()) / 86400)
+
+
+def surveiller_abonnement(app) -> None:
+    jours = jours_abonnement()
+    if jours is not None and jours < 21 and os.environ.get("GITHUB_ACTIONS") == "true":
+        app.alerte("abonnement", f"La connexion du bot à ton abonnement Claude expire dans {jours} jours : refais "
+                                 f"« claude setup-token » sur le Mac et mets à jour le secret {llm.SECRET}.")
+
+
 # ------------------------------------------------------------------ test complet, sans publication
 def test(app) -> None:
     lignes = []
@@ -181,8 +201,9 @@ def test(app) -> None:
         if not liste:
             raise RuntimeError("aucune phrase valide renvoyée")
         idee.update(liste[0])
-        return f"« {idee['phrase']} »"
-    ia_ok = etape("API Anthropic (phrase, son, légende)", phrases)
+        jours = jours_abonnement()
+        return f"« {idee['phrase']} »" + (f" · connexion valable {jours} jours" if jours is not None else "")
+    ia_ok = etape("Claude, via ton abonnement (phrase, son, légende)", phrases)
 
     reel = None
     if clips_ok:

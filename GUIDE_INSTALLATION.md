@@ -9,7 +9,7 @@ Tu vas récupérer 7 valeurs secrètes et les coller **dans GitHub uniquement** 
 | `META_ACCESS_TOKEN` | jeton longue durée (60 jours, renouvelé tout seul) | 2 |
 | `META_APP_ID` | identifiant de ton app Meta | 2 |
 | `META_APP_SECRET` | clé secrète de ton app Meta | 2 |
-| `ANTHROPIC_API_KEY` | clé de l'API Anthropic (phrases, analyses) | 4 |
+| `CLAUDE_CODE_OAUTH_TOKEN` | connexion du bot à ton abonnement Claude (phrases, analyses) | 4 |
 | `TELEGRAM_BOT_TOKEN` | jeton de ton bot Telegram | 5 |
 | `TELEGRAM_CHAT_ID` | ton identifiant Telegram (un nombre) | 5 |
 | `GH_PAT` | jeton GitHub qui permet au bot de renouveler seul le jeton Meta | 6 |
@@ -59,13 +59,15 @@ Ce jeton dure 60 jours. Le bot le renouvelle seul (grâce à `GH_PAT`) et te pr�
 
 Le dépôt est en ligne, privé. Pour y aller : dans GitHub Desktop, menu **Repository** → **View on GitHub**.
 
-## Étape 4 — Clé API Anthropic
+## Étape 4 — Relier le bot à ton abonnement Claude
 
-1. Va sur <https://console.anthropic.com> → crée un compte.
-2. **Billing** → ajoute un moyen de paiement et un petit crédit (5 à 10 $ pour commencer).
-3. **API keys** → **Create key** → nom `bot-insta` → copie la clé → secret `ANTHROPIC_API_KEY`.
+Le bot écrit ses phrases et ses analyses avec **ton abonnement Claude** : pas de clé API, rien à payer en plus.
 
-Ordre de grandeur (estimation, non mesuré) : 5 à 15 $ par mois pour 5 Reels par jour.
+1. Sur le Mac, ouvre l'app **Terminal** (Spotlight : ⌘ + Espace, tape `Terminal`).
+2. Tape `claude setup-token` puis Entrée. Ton navigateur s'ouvre : connecte-toi à ton compte Claude et clique **Autoriser**.
+3. De retour dans le Terminal, un long jeton s'affiche (il commence par `sk-ant-oat`). Copie-le → secret `CLAUDE_CODE_OAUTH_TOKEN`.
+
+Ce jeton dure environ un an ; le bot te prévient sur Telegram trois semaines avant la fin. Les demandes du bot (une dizaine de courtes par jour) comptent dans les limites d'utilisation de ton abonnement, comme tes propres conversations.
 
 ## Étape 5 — Bot Telegram
 
@@ -136,5 +138,7 @@ Rien d'autre à faire : le bot passe tout seul toutes les 30 minutes.
 | Aucun message Telegram | `TELEGRAM_BOT_TOKEN` ou `TELEGRAM_CHAT_ID` faux, ou tu n'as pas appuyé sur Démarrer | Actions → dernier passage → lire l'erreur ; refaire l'étape 5 |
 | « Aucun compte Instagram professionnel relié » | étape 1 incomplète, ou Page non cochée à l'étape 2.8 | relier la Page, régénérer le jeton en cochant compte et Page |
 | « droits manquants » dans le test | autorisation oubliée à l'étape 2.7 | régénérer le jeton avec les 5 autorisations |
+| « Connexion à l'abonnement Claude refusée » | jeton d'abonnement expiré ou révoqué | refaire l'étape 4 et mettre à jour `CLAUDE_CODE_OAUTH_TOKEN` |
+| « Limite d'utilisation de l'abonnement Claude atteinte » | tu as beaucoup utilisé Claude ce jour-là | rien à faire : le bot réessaie au passage suivant |
 | « Le jeton Meta n'est plus valide » | mot de passe Facebook changé, ou 60 jours sans renouvellement | refaire l'étape 2 (points 5 à 10) et mettre à jour `META_ACCESS_TOKEN` |
 | Plus aucun passage dans Actions | workflows désactivés | Actions → Bot Instagram → **Enable workflow** |

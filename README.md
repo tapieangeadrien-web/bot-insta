@@ -30,7 +30,7 @@ bot/
   learn.py       relevés, analyse hebdo, audit
   recap.py       récap quotidien
   control.py     commandes et boutons Telegram
-  llm.py         appels à l'API Anthropic
+  llm.py         appels à Claude (abonnement, via Claude Code)
   meta.py        API Instagram / Facebook
   telegram.py    API Telegram
   sources/       source des vidéos : clips aujourd'hui, IA demain

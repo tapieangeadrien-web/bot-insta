@@ -72,6 +72,15 @@ Essai réel sur le Mac : un plan de 2 Reels en 21 secondes, lecture d'une image 
 
 Contrôle visuel sur les 19 clips : visage dégagé partout. Leçon : un test sur des vidéos factices ne remplace pas un essai sur le vrai contenu.
 
+### Premier test complet sur GitHub (1er décembre, 20 h 24)
+7 contrôles sur 9 au vert : Telegram, compte @ange_inlife (11 244 abonnés), limite de publication (0/100), 25 sons tendance, 19 clips, montage, envoi à Instagram sans publication. Bonne nouvelle : Instagram accepte la musique et le réel d'essai en envoi direct, pas besoin du repli par URL.
+
+| Problème | Solution |
+|---|---|
+| « Aucun compte Instagram relié » au premier essai, alors qu'Instagram et Facebook étaient liés dans l'Espace Comptes. | L'API ne voit Instagram qu'à travers une Page Facebook : création d'une Page dédiée, reliée au compte, puis nouveau jeton qui inclut cette Page. Le lien de l'Espace Comptes ne suffit pas. |
+| Connexion à l'abonnement Claude refusée. | Cause probable : le jeton affiché sur deux lignes dans le Terminal, collé avec un retour à la ligne (reproduit sur le Mac : Claude Code le refuse). Le bot retire désormais espaces et retours à la ligne du jeton, et le message d'erreur donne la raison exacte. |
+| Droit `instagram_manage_insights` absent du jeton. | Il était resté hors de la liste cochée : nouveau jeton avec ce droit. |
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -146,9 +146,11 @@ def _claude() -> str:
 
 def _diagnostic(texte: str, statut) -> str:
     bas = (texte or "").lower()
-    if statut in (401, 403) or "authenticat" in bas or "oauth" in bas or "/login" in bas or "api key" in bas:
-        return (f"Connexion à l'abonnement Claude refusée : refais « claude setup-token » sur le Mac et mets à jour "
-                f"le secret {SECRET}.")
+    if statut in (401, 403) or "authenticat" in bas or "oauth" in bas or "/login" in bas or "api key" in bas \
+            or "auth token" in bas:
+        detail = " ".join((texte or "").split())[:140]
+        return (f"Connexion à l'abonnement Claude refusée ({detail}) : refais « claude setup-token » sur le Mac et "
+                f"mets à jour le secret {SECRET}, en copiant le jeton d'un seul tenant.")
     if statut == 429 or "limit" in bas or "quota" in bas:
         return "Limite d'utilisation de l'abonnement Claude atteinte : nouvel essai au prochain passage."
     if statut in (500, 502, 503, 529) or "overloaded" in bas:
@@ -178,6 +180,9 @@ def demander(consigne: str, schema: dict | None = None, images: list[bytes] | No
         commande += ["--json-schema", json.dumps(schema)]
     # jamais de clé API dans l'environnement de Claude Code : tout passe par l'abonnement
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    if env.get(SECRET):
+        # jeton copié depuis le Terminal : il est souvent coupé sur deux lignes ou entouré d'espaces
+        env[SECRET] = "".join(env[SECRET].split())
     with tempfile.TemporaryDirectory() as vide:      # dossier vide : Claude ne voit ni le dépôt ni ses fichiers
         try:
             proc = subprocess.run(commande, input=message + "\n", capture_output=True, text=True,

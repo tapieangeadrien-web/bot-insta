@@ -2,8 +2,8 @@ name: Bot Instagram
 
 on:
   schedule:
-    # Toutes les 30 minutes, 2 min avant l'heure ronde, de ~6 h à ~23 h (heure de Paris, été comme hiver).
-    - cron: "28,58 4-21 * * *"
+    # Toutes les 30 minutes, 3 min avant l'heure ronde, de ~6 h à ~23 h (heure de Paris, été comme hiver).
+    - cron: "27,57 4-21 * * *"
   workflow_dispatch:
     inputs:
       commande:

@@ -186,8 +186,20 @@ def test(app) -> None:
         manquants = [d for d in DROITS if d not in etat["droits"]]
         if manquants:
             raise RuntimeError("droits manquants : " + ", ".join(manquants))
-        fin = "n'expire pas" if not etat["expire"] else f"expire dans {int((etat['expire'] - time.time()) / 86400)} jours"
-        auto = "renouvellement auto prêt" if config.secret("GH_PAT", False) else "renouvellement auto NON configuré (GH_PAT)"
+        pat = config.secret("GH_PAT", False)
+        jours = (etat["expire"] - time.time()) / 86400 if etat["expire"] else None
+        if jours is not None and jours < 45:
+            # jeton court (1 à 2 h) ou bientôt périmé : le bot le prolonge lui-même à 60 jours
+            if not pat:
+                raise RuntimeError(f"le jeton expire dans {max(0, int(jours))} jour(s) et le secret GH_PAT est absent : "
+                                   "impossible de le prolonger automatiquement")
+            nouveau = app.meta.nouveau_jeton(app_id, app_secret)
+            os.environ.setdefault("GH_REPO", os.environ.get("GITHUB_REPOSITORY", ""))
+            enregistrer_secret("META_ACCESS_TOKEN", nouveau, pat)
+            app.meta.jeton = nouveau
+            return "tous les droits · jeton prolongé à 60 jours et enregistré dans GitHub par le bot"
+        fin = "n'expire pas" if jours is None else f"expire dans {int(jours)} jours"
+        auto = "renouvellement auto prêt" if pat else "renouvellement auto NON configuré (GH_PAT)"
         return f"tous les droits · {fin} · {auto}"
     sons = []
 

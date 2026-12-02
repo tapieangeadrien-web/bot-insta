@@ -103,6 +103,14 @@ Demande du créateur : 10 réels d'essai par jour. Créneaux toutes les 1 h 30, 
 
 Par ailleurs, une commande lancée à la main depuis GitHub qui échoue l'explique désormais sur Telegram au lieu de s'arrêter sans rien dire.
 
+### Le jeton Meta avait expiré dans la nuit (2 décembre, matin)
+Aucun aperçu à 7 h : tous les passages échouaient avec « Session has expired on Tuesday, 01-Dec-26 13:00:00 PST ». Le jeton collé la veille au soir était la version courte (1 à 2 h) de l'Explorateur, pas la version prolongée du débogueur. Autre constat : GitHub n'avait encore déclenché aucun passage automatique depuis la création du dépôt.
+
+| Problème | Solution |
+|---|---|
+| Une erreur humaine facile (oublier « Étendre le token d'accès ») paralyse tout le bot. | Le test complet prolonge maintenant lui-même un jeton court à 60 jours et l'enregistre dans les secrets GitHub (grâce à GH_PAT), tant qu'il est encore valide au moment du test. |
+| Aucun passage automatique déclenché par GitHub depuis la veille. | Planification réinscrite (cron décalé d'une minute) pour forcer GitHub à la reprendre en compte. À vérifier dans l'onglet Actions : des lignes « Scheduled » doivent apparaître. |
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

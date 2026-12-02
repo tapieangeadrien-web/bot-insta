@@ -123,6 +123,9 @@ Demande du créateur : ne pas suivre de gros comptes, mais repérer ce que l'alg
 
 Essai réel : capture lue en 6 secondes, phrase et @ reconnus, rattachée au bon format.
 
+### Style du texte (2 décembre)
+Choix du créateur : texte plus petit, police classique, contour noir conservé. Police Inter en SemiBold (libre, licence OFL, proche du texte « Classique » d'Instagram) à la place de Poppins ExtraBold ; taille réduite d'environ un quart (64 px au plus sur 1080). La graisse se règle d'une ligne (`GRAISSE` dans `bot/render.py`).
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -14,8 +14,10 @@ L, H = 1080, 1920
 ZONE_HAUT = int(H * 0.15) + 10      # rien dans les 15 % du haut
 ZONE_BAS = int(H * 0.75) - 10       # rien dans les 25 % du bas
 MARGE_VISAGE = 45                   # pixels laissés entre le visage et la phrase
-LARGEUR_TEXTE = 920
+LARGEUR_TEXTE = 860
+GRAISSE = "SemiBold"                # police Inter (variable) : Regular, Medium, SemiBold, Bold…
 POLICES = [
+    RACINE / "assets" / "fonts" / "Inter.ttf",
     RACINE / "assets" / "fonts" / "Poppins-ExtraBold.ttf",
     Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
     Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
@@ -90,7 +92,12 @@ def nettoyer(phrase: str) -> str:
 def _police(taille: int) -> ImageFont.FreeTypeFont:
     for p in POLICES:
         if p.exists():
-            return ImageFont.truetype(str(p), taille)
+            police = ImageFont.truetype(str(p), taille)
+            try:
+                police.set_variation_by_name(GRAISSE)      # police variable : choisir la graisse
+            except (OSError, ValueError):
+                pass                                        # police fixe : rien à régler
+            return police
     raise MontageErreur("Aucune police grasse trouvée (assets/fonts).")
 
 
@@ -112,12 +119,12 @@ def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36, eviter: tuple[fl
     « eviter » : haut et bas du visage en pixels. La phrase se place alors juste dessous, sinon juste dessus.
     """
     mots = nettoyer(phrase).split()
-    for taille in range(88, 50, -6):
+    for taille in range(64, 40, -4):              # texte de taille moyenne (plus petit que les gros titres)
         police = _police(taille)
         lignes = _lignes(mots, police, LARGEUR_TEXTE)
         if len(lignes) <= 4 and all(police.getlength(l) <= LARGEUR_TEXTE for l in lignes):
             break
-    contour = max(5, round(taille * 0.09))
+    contour = max(4, round(taille * 0.09))
     texte = "\n".join(lignes)
     img = Image.new("RGBA", (L, H), (0, 0, 0, 0))
     dessin = ImageDraw.Draw(img)

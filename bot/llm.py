@@ -49,7 +49,9 @@ SCHEMA_PLAN = {
             "source": {"type": "string", "description": "en quelques mots : quel format / quel compte / quelle stat a inspiré la phrase"},
             "ambiance": {"type": "string", "description": "ambiance en 2-3 mots (ex. ironique, cosy, énergie)"},
             "audio_id": {"type": "string", "description": "audio_id choisi dans la liste des sons fournie, ou chaîne vide si la liste est vide"},
-            "legende": {"type": "string", "description": "1 ligne d'accroche pour la légende, emoji autorisés"},
+            "legende": {"type": "string", "description": "UNE seule phrase courte (15 mots max) : drôle, ou qui "
+                        "donne envie de répondre en commentaire ; ton parlé et humain, comme tapée vite sur un téléphone ; ne répète "
+                        "pas la phrase à l'écran ; 1 emoji max"},
             "hashtags": {"type": "array", "items": {"type": "string"}, "description": "3 à 5 hashtags ciblés, sans le #"},
         },
         "required": ["candidates", "phrase", "structure", "inspiration", "source", "ambiance", "audio_id",
@@ -276,7 +278,12 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "Pour chacun : écris 5 phrases candidates, garde la meilleure, donne sa structure, son inspiration "
         "(FR = veille France, US = format américain adapté, STATS = ce qui marche déjà sur le compte), "
         "choisis dans la liste des sons celui qui colle à l'ambiance de la phrase (un son différent par Reel si possible), "
-        "puis écris la légende (1 ligne d'accroche) et 3 à 5 hashtags ciblés.\n"
+        "puis écris la légende : UNE seule phrase courte, soit drôle (elle prolonge la blague sans la répéter), soit "
+        "qui pousse à répondre en commentaire (ex. « Dites-moi que je suis pas le seul », « Team 5 minutes ou team "
+        "1 heure ? », « Tag celui qui fait ça »), et 3 à 5 hashtags ciblés. La légende doit sonner HUMAIN, comme "
+        "écrite vite par le créateur sur son téléphone : langage parlé, minuscules possibles, abréviations naturelles "
+        "(« jsuis », « tkt », « jpp »), jamais de tournure de pub ou d'IA (« Découvrez », « N'hésitez pas à… », "
+        "« Qui d'autre ? 👇✨ », tiret long, empilement d'emojis).\n"
         "Au moins un tiers des Reels doit venir d'un format US adapté s'il y en a dans la veille."
         + _bloc("TENDANCES vues sur plusieurs Reels différents ces derniers jours. Les « confirmees » sont la "
                 "priorité absolue : au moins la moitié des Reels du jour doit reprendre l'une d'elles, avec une "

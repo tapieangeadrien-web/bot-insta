@@ -1,5 +1,6 @@
 """Plan du jour : idées (phrase, son, légende), choix du clip, variation, montage, aperçus Telegram."""
 import random
+import re
 from datetime import date
 
 from . import llm, render, store, temps, tendances
@@ -55,12 +56,16 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
     if not phrase:
         return None
     tags = [t.strip().lstrip("#").replace(" ", "") for t in idee.get("hashtags", []) if t.strip()][:5]
+    legende = " ".join(idee.get("legende", "").split())
+    coupe = re.search(r"^(.+?[.!?…])\s+\S", legende)        # une seule phrase, pas plus
+    if coupe:
+        legende = coupe.group(1)
     par_id = {s["audio_id"]: s for s in sons}
     son = par_id.get(str(idee.get("audio_id", ""))) or (rng.choice(sons) if sons else None)
     return {
         "phrase": phrase, "structure": idee.get("structure", "")[:60], "inspiration": idee.get("inspiration", "STATS"),
         "source_idee": idee.get("source", "")[:120], "ambiance": idee.get("ambiance", "")[:40],
-        "son": son, "legende": (idee.get("legende", "").strip() + "\n\n" + " ".join("#" + t for t in tags)).strip(),
+        "son": son, "legende": (legende + "\n\n" + " ".join("#" + t for t in tags)).strip(),
     }
 
 

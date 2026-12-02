@@ -1,4 +1,251 @@
 {
-  "date": "2026-12-01",
-  "reels": []
+  "date": "2026-12-02",
+  "reels": [
+    {
+      "id": "2026-12-02-1",
+      "version": 1,
+      "creneau": "14:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "POV : tu ouvres la case 3 en disant c'est pour demain",
+      "structure": "POV :",
+      "inspiration": "US",
+      "source_idee": "Format POV américain classique, adapté au calendrier de l'Avent (veille vide ce jour)",
+      "ambiance": "chaos coupable",
+      "son": {
+        "audio_id": "670946448463671",
+        "titre": "Carol of the Bells from Home Alone Christmas Movie",
+        "artiste": "John Williams",
+        "duree_s": 85
+      },
+      "legende": "Le chocolat de la case 24 n'a pas survécu 🍫😅\n\n#calendrierdelavent #humourfrancais #decembre #noel2026 #cestmoi",
+      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
+      "recette": {
+        "debut": 1.83,
+        "duree": 7.89,
+        "vitesse": 1.078,
+        "miroir": false,
+        "zoom": 1.038,
+        "cadre_x": 0.34,
+        "cadre_y": 0.64,
+        "lum": 0.02,
+        "sat": 1.024,
+        "texte_y": 0.434,
+        "visage": [
+          0.37,
+          0.64
+        ]
+      },
+      "signature": "08747a1f09",
+      "tg_message_id": 19,
+      "tg_file_id": "BAACAgQAAxkDAAMTaxAJMTfOd0BGLkiuZIlHOwKTycoAApgiAALvdIBQWX7EXkNfxVk9BA"
+    },
+    {
+      "id": "2026-12-02-2",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Personne : / Moi le 1er décembre : c'est bon, c'est Noël",
+      "structure": "personne : / moi :",
+      "inspiration": "US",
+      "source_idee": "Format « nobody: / me: » américain, adapté au lancement des fêtes",
+      "ambiance": "euphorie festive",
+      "son": {
+        "audio_id": "203193731254034",
+        "titre": "All I Want For Christmas Is You (Magical Christmas Mix)",
+        "artiste": "Mariah Carey",
+        "duree_s": 270
+      },
+      "legende": "Le 1er décembre, c'est officiel, je suis en mode Noël 🎄✨\n\n#noel #esprittdenoel #humour #decembre #reelsfrance",
+      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 4.24,
+        "vitesse": 0.948,
+        "miroir": false,
+        "zoom": 1.0,
+        "cadre_x": 0.38,
+        "cadre_y": 0.32,
+        "lum": -0.014,
+        "sat": 0.992,
+        "texte_y": 0.323,
+        "visage": [
+          0.29,
+          0.51
+        ]
+      },
+      "signature": "0f4a17c6f8",
+      "tg_message_id": 20,
+      "tg_file_id": "BAACAgQAAxkDAAMUaxAJP-e-_s82G97N5TzVSPiRSlgAApkiAALvdIBQvTu-rAbvE3Q9BA"
+    },
+    {
+      "id": "2026-12-02-3",
+      "version": 1,
+      "creneau": "17:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Dites-moi que vous êtes nul en cadeaux sans me le dire",
+      "structure": "dis-moi que… sans me le dire",
+      "inspiration": "US",
+      "source_idee": "Format « tell me … without telling me » adapté, réponses attendues en commentaires",
+      "ambiance": "taquin, complice",
+      "son": {
+        "audio_id": "654235102189426",
+        "titre": "Santa Tell Me",
+        "artiste": "Ariana Grande",
+        "duree_s": 204
+      },
+      "legende": "Je commence : une bougie parfumée vanille, à tout le monde 🕯️👇\n\n#cadeauxdenoel #humourfrancais #secretsanta #noel2026",
+      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.48,
+        "vitesse": 1.081,
+        "miroir": true,
+        "zoom": 1.005,
+        "cadre_x": 0.54,
+        "cadre_y": 0.44,
+        "lum": -0.02,
+        "sat": 1.046,
+        "texte_y": 0.274,
+        "visage": [
+          0.32,
+          0.52
+        ]
+      },
+      "signature": "1a124a024a",
+      "tg_message_id": 21,
+      "tg_file_id": "BAACAgQAAxkDAAMVaxAJUbO8nllpXluoxWRcuM5dZFwAApoiAALvdIBQpCg-gXqjSGs9BA"
+    },
+    {
+      "id": "2026-12-02-4",
+      "version": 1,
+      "creneau": "18:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Moi quand mon pote propose un resto en terrasse en décembre",
+      "structure": "moi quand…",
+      "inspiration": "FR",
+      "source_idee": "Structure « moi quand » très utilisée en FR, thème du froid de décembre",
+      "ambiance": "drame exagéré",
+      "son": {
+        "audio_id": "721305401580917",
+        "titre": "L'Hiver",
+        "artiste": "Armand Amar, Sarah Nemtanu",
+        "duree_s": 81
+      },
+      "legende": "Une expédition polaire, tous les mardis soir ❄️🗑️\n\n#hiver #froid #humourfrancais #cestmoi #viedetouslesjours",
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.58,
+        "vitesse": 1.071,
+        "miroir": false,
+        "zoom": 1.032,
+        "cadre_x": 0.53,
+        "cadre_y": 0.42,
+        "lum": 0.009,
+        "sat": 1.007,
+        "texte_y": 0.284,
+        "visage": [
+          0.17,
+          0.42
+        ]
+      },
+      "signature": "efea918cf3",
+      "tg_message_id": 22,
+      "tg_file_id": "BAACAgQAAxkDAAMWaxAJZSWDBR8FiG6ew_e2I3gbW78AApsiAALvdIBQIBrd3V6RRAI9BA"
+    },
+    {
+      "id": "2026-12-02-5",
+      "version": 1,
+      "creneau": "20:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Petit, j'attendais les cadeaux. Maintenant j'attends juste de dormir.",
+      "structure": "avant / maintenant",
+      "inspiration": "FR",
+      "source_idee": "Format nostalgie « petit vs maintenant », fort sur les comptes humour FR",
+      "ambiance": "nostalgie drôle",
+      "son": {
+        "audio_id": "827885959027317",
+        "titre": "Hier encore (Instrumental)",
+        "artiste": "Charles Aznavour",
+        "duree_s": 145
+      },
+      "legende": "Grandir, c'est s'émerveiller devant un plaid 🥲\n\n#nostalgie #noel #adulting #humourfrancais",
+      "clip": "DB81494B-71A1-4298-9FB5-0B78F5DDD172.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.83,
+        "vitesse": 1.081,
+        "miroir": false,
+        "zoom": 1.019,
+        "cadre_x": 0.34,
+        "cadre_y": 0.49,
+        "lum": -0.009,
+        "sat": 1.035,
+        "texte_y": 0.317,
+        "visage": [
+          0.14,
+          0.36
+        ]
+      },
+      "signature": "68f327946f",
+      "tg_message_id": 23,
+      "tg_file_id": "BAACAgQAAxkDAAMXaxAJgDVdpAZFXtYPfkNRWaJR8bwAApwiAALvdIBQa8f85BQqbSU9BA"
+    },
+    {
+      "id": "2026-12-02-6",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Deux types de gens : ceux qui emballent bien, et moi",
+      "structure": "il y a deux types de gens :",
+      "inspiration": "FR",
+      "source_idee": "Format « deux types de personnes » qui fait voter en commentaires",
+      "ambiance": "débat léger",
+      "son": {
+        "audio_id": "2519800484733231",
+        "titre": "It's Beginning to Look a Lot like Christmas",
+        "artiste": "Michael Bublé",
+        "duree_s": 207
+      },
+      "legende": "Team 1er ou team 24 ? Dites-le en commentaire 🎄👇\n\n#sapindenoel #teamnoel #humour #decembre #debat",
+      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
+      "recette": {
+        "debut": 0.11,
+        "duree": 7.98,
+        "vitesse": 0.901,
+        "miroir": true,
+        "zoom": 1.037,
+        "cadre_x": 0.4,
+        "cadre_y": 0.43,
+        "lum": 0.017,
+        "sat": 0.983,
+        "texte_y": 0.28,
+        "visage": [
+          0.21,
+          0.39
+        ]
+      },
+      "signature": "b473bceab2",
+      "tg_message_id": 24,
+      "tg_file_id": "BAACAgQAAxkDAAMYaxAJnBc3cHpNzP2-qzV_pW97zhoAAp0iAALvdIBQ3rORly7xm2k9BA"
+    }
+  ]
 }

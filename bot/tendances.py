@@ -68,14 +68,44 @@ def _ranger(app, pool: dict, lus: list[dict], source: str) -> list[tuple[dict, i
                                              "modele": lu.get("modele", "")})
         signal = {"date": app.jour, "source": source, "format": cle, "phrase": lu["phrase"][:160],
                   "compte": (lu.get("compte") or "").lstrip("@").lower(), "pays": lu.get("pays", "")}
+        avant = len(_sources(pool, cle))
         pool["signaux"].append(signal)
-        faits.append((signal, len(_sources(pool, cle))))
+        apres = len(_sources(pool, cle))
+        faits.append((signal, apres))
+        if avant < SEUIL <= apres:
+            pool.setdefault("nouvelles", []).append(cle)          # vient de devenir une tendance
     store.ecrire("tendances", pool)
     return faits
 
 
 def _formats_connus(pool: dict) -> list[dict]:
     return [{"id": k, "nom": v["nom"], "modele": v.get("modele", "")} for k, v in pool["formats"].items()]
+
+
+def reagir(app) -> None:
+    """Une phrase vient de passer le seuil : annonce, et Reel prêt sur cette tendance au prochain créneau libre."""
+    from . import planner
+    pool = store.lire("tendances", {"signaux": [], "formats": {}})
+    nouvelles, pool["nouvelles"] = pool.get("nouvelles", []), []
+    store.ecrire("tendances", pool)
+    for cle in dict.fromkeys(nouvelles):
+        fmt = pool["formats"].get(cle)
+        if not fmt:
+            continue
+        exemples = [s["phrase"] for s in pool["signaux"] if s["format"] == cle][-3:]
+        tendance = {"format": fmt["nom"], "modele": fmt.get("modele", ""), "exemples": exemples}
+        plan = app.plan()
+        libres = [r for r in plan.get("reels", []) if plan.get("date") == app.jour and r["statut"] == "propose"
+                  and temps.a_heure(app.maintenant, r["creneau"]) > app.maintenant + temps.timedelta(minutes=40)]
+        texte = (f"🔥 <b>Nouvelle tendance</b> : {e(fmt['nom'])}, vue sur {SEUIL} Reels différents.\n"
+                 + "\n".join(f"• « {e(x)} »" for x in exemples))
+        if libres:
+            app.tg.message(texte + f"\n\nJe prépare tout de suite un Reel dessus pour {libres[0]['creneau']} "
+                                   "(il remplace l'aperçu en attente).")
+            planner.regenerer(app, plan, libres[0], impose=tendance)
+        else:
+            app.tg.message(texte + "\n\nPas de créneau libre aujourd'hui : elle passe en priorité dans le prochain "
+                                   "plan (ou /refaire pour un nouveau tour).")
 
 
 def depuis_veille(app, fiches: list[dict]) -> None:
@@ -91,6 +121,7 @@ def depuis_veille(app, fiches: list[dict]) -> None:
     except llm.LLMErreur:
         return
     _ranger(app, pool, lus, "veille")
+    reagir(app)
 
 
 def _telecharger(app, file_id: str) -> bytes:
@@ -133,6 +164,7 @@ def depuis_message(app, message: dict) -> None:
         if signal["compte"]:
             lignes.append(_suivre(app, signal["compte"], signal.get("pays") or "fr"))
     app.tg.message("📥 <b>Capture reçue</b>\n" + "\n\n".join(l for l in lignes if l), silencieux=True)
+    reagir(app)
 
 
 def _suivre(app, nom: str, pays: str) -> str:

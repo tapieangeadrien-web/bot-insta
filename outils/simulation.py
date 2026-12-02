@@ -140,6 +140,7 @@ class FauxMeta(meta.Meta):
             ici = temps.maintenant()
             medias = [{"id": f"{nom}{i}", "caption": f"légende {nom} {i}", "like_count": 10, "comments_count": 2,
                        "view_count": 90000 if i == 0 else 10000, "media_product_type": "REELS",
+                       "media_url": str(tmp / "clips" / "clip0.mp4"),
                        "timestamp": (ici - temps.timedelta(hours=10 + 30 * i)).strftime("%Y-%m-%dT%H:%M:%S+0000")}
                       for i in range(6)]
             return {"business_discovery": {"username": nom, "followers_count": 50000, "media": {"data": medias}}}
@@ -187,7 +188,7 @@ def faux_claude(consigne, schema=None, images=None):
                 "clips_a_reposer": ["absent.mp4"], "creneaux": ["08:10", "12:00", "14:00", "18:00", "21:00"],
                 "cadence_proposee": 6}
     if schema is llm.SCHEMA_LECTURE:
-        return {"textes": []}
+        return {"textes": [{"numero": i + 1, "texte": "POV : t'avais dit 5 minutes"} for i in range(len(images or []))]}
     if schema is llm.SCHEMA_SIGNAUX:
         if "Le créateur m'envoie" in consigne:
             numeros = [1]
@@ -335,13 +336,27 @@ verifier(any("nouveau format" in m for m in messages) and any("ajouté à la vei
          "1re capture : phrase lue, format créé, compte moyen ajouté à la veille")
 capture(), capture()
 messages = passage("2026-12-03 13:28")
-verifier(any("vue 2 fois" in m for m in messages) and any("tendance confirmée" in m for m in messages),
-         "3 Reels avec la même phrase : tendance confirmée")
+# (entre deux captures, la surveillance du compte ajouté peut déjà apporter un Reel de plus : c'est voulu)
+verifier(any("tendance confirmée" in m for m in messages), "même phrase sur 3 Reels différents : tendance confirmée")
+verifier(any("Nouvelle tendance" in m and "Je prépare tout de suite un Reel dessus pour 21:00" in m for m in messages)
+         and store.lire("plan", {})["reels"][-1]["version"] == 2,
+         "tendance confirmée : Reel préparé dessus pour le prochain créneau libre")
 c = tendances.classement(jobs.App())
-verifier(c["confirmees"] and c["confirmees"][0]["vu_sur"] == 3, "la tendance est transmise au plan du jour")
+verifier(c["confirmees"] and c["confirmees"][0]["vu_sur"] >= 3, "la tendance est transmise au plan du jour")
 commande("/tendances")
 messages = passage("2026-12-03 13:58")
 verifier(any("🔥" in m and "POV cinq minutes" in m for m in messages), "/tendances affiche la tendance")
+
+print("Surveillance continue des comptes repérés")
+etat = store.lire("etat", {})
+etat["vus_veille"] = []
+store.ecrire("etat", etat)
+avant = len(store.lire("tendances", {})["signaux"])
+passage("2026-12-03 15:28")
+verifier(len(store.lire("tendances", {})["signaux"]) > avant, "nouveaux Reels qui sur-performent lus et rangés")
+avant = len(store.lire("tendances", {})["signaux"])
+passage("2026-12-03 15:58")
+verifier(len(store.lire("tendances", {})["signaux"]) == avant, "un Reel déjà vu n'est pas relu au passage suivant")
 
 print("Jour 4 — uniquement des réels d'essai")
 regler(essais_seulement=True)

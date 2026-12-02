@@ -253,10 +253,13 @@ def construire(app) -> dict:
     return plan
 
 
-def regenerer(app, plan: dict, reel: dict) -> None:
-    """🔄 : nouvelle phrase, nouveau son, nouvelle variation, même créneau."""
+def regenerer(app, plan: dict, reel: dict, impose: dict | None = None) -> None:
+    """🔄 : nouvelle phrase, nouveau son, nouvelle variation, même créneau (sur une tendance imposée si donnée)."""
     ctx = contexte(app)
-    ctx["refus"] = ctx["refus"] + [{"phrase": reel["phrase"], "motif": "le créateur a demandé une autre version"}]
+    if impose:
+        ctx["imposee"] = impose
+    else:
+        ctx["refus"] = ctx["refus"] + [{"phrase": reel["phrase"], "motif": "le créateur a demandé une autre version"}]
     nouvelles = idees(app, 1, ctx)
     if not nouvelles:
         raise RuntimeError("Pas de nouvelle phrase valide.")

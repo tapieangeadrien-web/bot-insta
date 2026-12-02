@@ -286,6 +286,8 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "« N'hésitez pas à… », « Qui d'autre ? 👇✨ », tiret long, empilement d'emojis), pas de « tag celui qui » à "
         "chaque fois. De l'autodérision ou une vraie question, pas une punchline forcée.\n"
         "Au moins un tiers des Reels doit venir d'un format US adapté s'il y en a dans la veille."
+        + _bloc("TENDANCE IMPOSÉE : le Reel doit reprendre ce format (même modèle de phrase, même idée), avec "
+                "une phrase originale qui ne recopie aucun exemple", contexte.get("imposee"))
         + _bloc("TENDANCES vues sur plusieurs Reels différents ces derniers jours. Les « confirmees » sont la "
                 "priorité absolue : au moins la moitié des Reels du jour doit reprendre l'une d'elles, avec une "
                 "phrase originale sur le même modèle (jamais recopiée). Les « naissantes » peuvent être tentées.",

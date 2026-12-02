@@ -132,6 +132,15 @@ Choix du créateur : la légende tient en une seule phrase, drôle ou qui pousse
 ### Refaire un tour dans la journée (2 décembre)
 Demande du créateur : pouvoir redemander des Reels quand ceux du jour ne plaisent pas. Commande Telegram `/refaire` (ou « plan » depuis GitHub) : nouveau tour pour les créneaux restants. Les Reels déjà validés ou publiés sont gardés ; les anciens aperçus en attente sont marqués « remplacé » et leurs boutons retirés. Les nouveaux Reels ont des identifiants neufs, pour qu'un clic sur un vieux bouton ne valide jamais un Reel qu'on n'a pas vu.
 
+### Surveillance continue et réaction aux tendances (2 décembre)
+Remarque du créateur : trouver les tendances n'est pas simple, il faudrait vérifier tout le temps.
+
+| Besoin | Solution |
+|---|---|
+| Vérifier en continu, pas seulement à 6 h. | À chaque passage (toutes les 30 min, de 6 h à 22 h), le bot relève les derniers Reels des comptes repérés sur les captures (Business Discovery, quelques appels légers). Claude n'est appelé que si un nouveau Reel sur-performe, pour lire sa phrase. Un Reel déjà vu n'est jamais relu. |
+| Réagir vite quand une phrase prend. | Dès qu'un format passe le seuil des 3 Reels différents (capture ou veille), le bot l'annonce sur Telegram et remplace le prochain aperçu encore en attente par un Reel sur cette tendance. Sans créneau libre, elle passe en priorité dans le prochain plan. |
+| Limite assumée. | Le bot ne voit que ce que le créateur lui envoie et les comptes repérés : l'API officielle ne donne pas le fil « Pour toi ». Telegram n'est lu qu'à chaque passage (30 min au plus), et les minutes gratuites de GitHub restent le facteur limitant. |
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

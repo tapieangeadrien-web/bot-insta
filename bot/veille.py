@@ -123,6 +123,47 @@ def lancer(app) -> dict | None:
     return resultat
 
 
+def surveiller(app) -> None:
+    """À chaque passage : nouveaux Reels qui sur-performent chez les comptes surveillés (repérés sur tes captures).
+
+    Léger : quelques appels Business Discovery ; Claude n'est appelé que s'il y a un nouveau Reel à lire.
+    """
+    liste = comptes()
+    noms = [(n, p) for p in ("fr", "us") for n in liste.get(p, [])]
+    if not noms:
+        return
+    app.compte()
+    vus = app.etat.setdefault("vus_veille", [])
+    limite = app.maintenant - temps.timedelta(hours=48)
+    nouveaux = []
+    for nom, pays in noms:
+        try:
+            bd = app.meta.decouverte(nom, 8)
+        except MetaErreur as err:
+            if err.jeton_invalide:
+                raise
+            continue
+        reels = _reels(bd["medias"])
+        vues = [r.get("view_count") or 0 for r in reels]
+        if len(reels) < 3 or not any(vues):
+            continue
+        moyenne = mean(vues)
+        for r in reels:
+            v = r.get("view_count") or 0
+            if (r.get("id") in vus or not r.get("timestamp") or temps.depuis_iso(r["timestamp"]) < limite
+                    or v <= app.cfg["veille_facteur"] * moyenne):
+                continue
+            vus.append(r["id"])
+            nouveaux.append({"compte": nom, "pays": pays.upper(), "vues": v, "x_moyenne": round(v / moyenne, 2),
+                             "legende": (r.get("caption") or "")[:200], "lien": r.get("permalink", ""),
+                             "_image": r.get("thumbnail_url") or "", "_video": r.get("media_url") or ""})
+    app.etat["vus_veille"] = vus[-400:]
+    app.sauver()
+    if nouveaux:
+        _lire_phrases(nouveaux[:8])
+        tendances.depuis_veille(app, nouveaux[:8])
+
+
 def _lire_phrases(fiches: list) -> None:
     """Lit la phrase incrustée des Reels qui sur-performent, à partir de leur image de couverture."""
     dossier, images, concernes = RACINE / "sorties", [], []

@@ -56,6 +56,8 @@ def tick() -> None:
             for demande in dict.fromkeys(control.ecouter(app, app.cfg["ecoute_min"])):
                 _essayer(app, demande, COMMANDES[demande], alerte_unique=False)
             app.horloge()
+    if actif and apres("heure_veille") and app.maintenant.hour < 22:
+        _essayer(app, "surveillance des tendances", veille.surveiller)
     if actif:
         _essayer(app, "publication", publisher.publier_dus)
     if actif and apres("heure_recap"):

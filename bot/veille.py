@@ -5,22 +5,18 @@ from statistics import mean
 import requests
 from PIL import Image
 
-from . import llm, render, store, temps
+from . import llm, render, store, temps, tendances
 from .config import RACINE
 from .meta import MetaErreur
 from .telegram import e
 
-# Candidats de départ : chacun est vérifié par l'API (compte pro, public, Reels récents) avant validation.
-CANDIDATS = {
-    "fr": ["lenasituations", "noholita", "natoogram", "paulmirabel", "camillelellouche", "inesreg",
-           "justriadh", "pierrecroce", "enjoyphoenix", "swanperisse"],
-    "us": ["corporatenatalie", "loewhaley", "brittany_broski", "delaneyrowe", "sabrinabrier", "hannahberner",
-           "kallmekris", "itscaitlinhello", "elysemyers", "alixearle"],
-}
+# Pas de liste de gros comptes imposée : la veille se remplit avec les comptes de taille moyenne repérés sur les
+# captures que le créateur envoie depuis son fil (voir tendances.py), ou ajoutés à la main (/ajouter).
+CANDIDATS = {"fr": [], "us": []}
 
 
 def comptes() -> dict:
-    return store.lire("comptes", {"valides": False, **CANDIDATS})
+    return store.lire("comptes", {"valides": True, "fr": list(CANDIDATS["fr"]), "us": list(CANDIDATS["us"])})
 
 
 def _reels(medias: list) -> list:
@@ -28,10 +24,22 @@ def _reels(medias: list) -> list:
             or (not m.get("media_product_type") and m.get("view_count") is not None)]
 
 
+EXPLICATION_TENDANCES = """🔎 <b>Comment je repère les tendances</b>
+Je ne suis pas une liste de gros comptes. Quand un Reel avec une phrase te fait tilt dans ton fil, fais une <b>capture d'écran</b> et envoie-la-moi ici (tu peux aussi m'écrire la phrase).
+• Je lis la phrase et je la range avec celles qui reprennent la même idée.
+• Dès qu'un format revient sur <b>3 Reels différents</b>, c'est une tendance : je l'utilise en priorité dans les plans du jour, avec une phrase originale.
+• Si le @ du créateur est visible et que c'est un compte de taille moyenne, je l'ajoute seul à ma veille quotidienne.
+Je relève mes messages toutes les 30 minutes : la réponse peut mettre un peu de temps."""
+
+
 def verifier_comptes(app) -> None:
     """Contrôle chaque compte proposé et demande une validation unique sur Telegram."""
     app.compte()
     liste, lignes = comptes(), []
+    if not liste["fr"] and not liste["us"]:
+        app.tg.message(EXPLICATION_TENDANCES)
+        store.ecrire("comptes", liste)
+        return
     for pays in ("fr", "us"):
         lignes.append(f"\n<b>{'🇫🇷 France' if pays == 'fr' else '🇺🇸 États-Unis'}</b>")
         gardes = []
@@ -95,6 +103,7 @@ def lancer(app) -> dict | None:
                     sur.append(fiche)
     sur.sort(key=lambda f: f["x_moyenne"], reverse=True)
     _lire_phrases(sur[:8])
+    tendances.depuis_veille(app, sur[:8])
     publics = lambda fiches: [{k: v for k, v in f.items() if not k.startswith("_")} for f in fiches]
     resultat = {"date": app.jour, "nb_reels_48h": len(recents), "surperformants": publics(sur[:15]),
                 "legendes_fr": legendes_fr[:40], "comptes_en_erreur": erreurs, "analyse": {}}

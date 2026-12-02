@@ -10,7 +10,8 @@ Publie automatiquement des Reels (mes clips + une phrase incrustée + une musiqu
 
 | Quand (heure de Paris) | Quoi |
 |---|---|
-| 6 h | veille FR + US (Business Discovery), Reels des 48 dernières heures |
+| à tout moment | tu envoies au bot Telegram des captures de Reels vus dans ton fil : une phrase vue sur 3 Reels différents devient une tendance prioritaire |
+| 6 h | veille des comptes repérés sur tes captures (Business Discovery), Reels des 48 dernières heures |
 | 7 h | plan du jour : phrases, sons, légendes, montage, aperçus Telegram |
 | aux créneaux (`config.json`) | publication des Reels validés (ou de tous en mode auto) |
 | 9 h | récap quotidien |
@@ -26,6 +27,7 @@ bot/
   planner.py     plan du jour, rotation des clips, aperçus
   render.py      montage ffmpeg : variation unique + phrase incrustée
   publisher.py   publication (musique, réel d'essai, limites, replis)
+  tendances.py   phrases qui reviennent sur plusieurs Reels (captures + veille)
   veille.py      veille FR/US
   learn.py       relevés, analyse hebdo, audit
   recap.py       récap quotidien

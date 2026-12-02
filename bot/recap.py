@@ -1,7 +1,7 @@
 """Récap quotidien de 9 h : hier en chiffres, veille FR/US, phrases du jour, alertes utiles."""
 from statistics import mean
 
-from . import llm, store, temps
+from . import llm, store, temps, tendances
 from .meta import MetaErreur
 from .telegram import e
 
@@ -58,6 +58,8 @@ def envoyer(app) -> None:
         for a in analyse.get("a_adapter", [])[:2]:
             v.append(f"💡 À adapter ({e(a['origine'])}) : {e(a['structure'])} → « {e(a['exemple_fr'])} »")
         blocs.append("\n".join(v))
+
+    blocs.append(tendances.resume_telegram(app))
 
     # --- Aujourd'hui
     if plan.get("date") == app.jour and plan["reels"]:

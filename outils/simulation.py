@@ -4,6 +4,7 @@ Aucun appel réseau, aucun secret, rien n'est publié. À lancer après toute mo
     .venv/bin/python outils/simulation.py
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,7 +20,7 @@ os.environ.pop("GITHUB_ACTIONS", None)
 
 import bot.app as mod_app  # noqa: E402
 import bot.learn as learn  # noqa: E402
-from bot import config, jobs, llm, meta, planner, render, store, telegram, temps  # noqa: E402
+from bot import config, jobs, llm, meta, planner, render, store, telegram, temps, tendances, veille  # noqa: E402
 from bot.sources import clips as mod_clips  # noqa: E402
 
 # ------------------------------------------------------------------ bac à sable
@@ -42,6 +43,9 @@ def regler(**valeurs):
 
 
 regler(ecoute_min=0)
+# comptes de test pour la veille (le vrai bot démarre sans liste : elle se remplit avec les captures)
+veille.CANDIDATS = {"fr": ["lenasituations", "paulmirabel", "swanperisse"], "us": ["loewhaley", "alixearle"]}
+tendances._telecharger = lambda app, file_id: b"capture"
 
 # ------------------------------------------------------------------ faux Telegram
 ENVOIS, FILE, compteur = [], [], [100]
@@ -52,6 +56,12 @@ APRES_APERCUS = []          # clics qui n'arrivent qu'une fois les aperçus du j
 def commande(texte):
     compteur[0] += 1
     FILE.append({"update_id": compteur[0], "message": {"from": {"id": 42}, "text": texte}})
+
+
+def capture(legende=""):
+    compteur[0] += 1
+    FILE.append({"update_id": compteur[0], "message": {"from": {"id": 42}, "caption": legende,
+                                                       "photo": [{"file_id": "petit"}, {"file_id": "grand"}]}})
 
 
 def clic(data):
@@ -178,6 +188,14 @@ def faux_claude(consigne, schema=None, images=None):
                 "cadence_proposee": 6}
     if schema is llm.SCHEMA_LECTURE:
         return {"textes": []}
+    if schema is llm.SCHEMA_SIGNAUX:
+        if "Le créateur m'envoie" in consigne:
+            numeros = [1]
+        else:
+            numeros = [int(n) for n in re.findall(r'"numero": (\d+)', consigne)]
+        return {"phrases": [{"numero": n, "phrase": f"POV : t'avais dit 5 minutes ({k}.{n})", "compte": f"createur{k}{n}",
+                             "pays": "fr", "format_existant": "", "nouveau_format": "POV cinq minutes",
+                             "modele": "POV : t'avais dit [durée]"} for n in numeros]}
     if schema is llm.SCHEMA_PORTRAIT:
         return {"ton": "ironique et tendre", "sujets_qui_marchent": ["le lundi"], "sujets_a_eviter": ["le sport"],
                 "structures_gagnantes": ["moi quand"], "phrases_reperes": ["Moi le lundi"],
@@ -291,6 +309,28 @@ store.ecrire("plan", plan)
 clic(f"ok:{jour3[0]}")
 passage("2026-12-03 10:28")
 verifier(statuts()["08:00"] == "expire", "validation plus de 2 h après le créneau : refusée proprement")
+
+print("Tendances — captures envoyées depuis le fil")
+sauvegarde = store.lire("comptes", {})
+store.ecrire("comptes", {"valides": True, "fr": [], "us": []})
+commande("/comptes")
+messages = passage("2026-12-03 12:28")
+verifier(any("Comment je repère les tendances" in m for m in messages), "sans liste de comptes : le mode d'emploi des captures")
+store.ecrire("comptes", sauvegarde)
+store.ecrire("tendances", {"signaux": [], "formats": {}})
+capture("vu ce matin")
+messages = passage("2026-12-03 12:58")
+verifier(any("nouveau format" in m for m in messages) and any("ajouté à la veille" in m for m in messages),
+         "1re capture : phrase lue, format créé, compte moyen ajouté à la veille")
+capture(), capture()
+messages = passage("2026-12-03 13:28")
+verifier(any("vue 2 fois" in m for m in messages) and any("tendance confirmée" in m for m in messages),
+         "3 Reels avec la même phrase : tendance confirmée")
+c = tendances.classement(jobs.App())
+verifier(c["confirmees"] and c["confirmees"][0]["vu_sur"] == 3, "la tendance est transmise au plan du jour")
+commande("/tendances")
+messages = passage("2026-12-03 13:58")
+verifier(any("🔥" in m and "POV cinq minutes" in m for m in messages), "/tendances affiche la tendance")
 
 print("Jour 4 — uniquement des réels d'essai")
 regler(essais_seulement=True)

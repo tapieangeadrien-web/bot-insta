@@ -1,15 +1,18 @@
 """Commandes et boutons Telegram : validation des Reels, modes, comptes surveillés."""
 import time
 
-from . import learn, planner, recap, store, temps, veille
+from . import learn, planner, recap, store, temps, tendances, veille
 from .telegram import e
 
-AIDE = """🤖 <b>Commandes</b>
+AIDE = """📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel de ton fil (ou écris la phrase). Dès qu'une phrase revient sur 3 Reels différents, je la travaille en priorité.
+
+🤖 <b>Commandes</b>
 /validation — je valide chaque Reel (✅ ❌ 🔄), c'est le mode par défaut
 /auto — tout part sans validation
 /pause — tout s'arrête (plus aucun plan ni publication)
 /statut — mode, plan du jour, limite de publication
-/comptes — revoir les comptes surveillés
+/comptes — revoir les comptes surveillés (remplis seuls grâce à tes captures)
+/tendances — les tendances repérées
 /ajouter fr nomducompte · /ajouter us nomducompte · /retirer nomducompte
 /veille — relancer la veille maintenant
 /recap — récap maintenant
@@ -52,6 +55,8 @@ def traiter(app, attente: int = 0) -> list[str]:
                 _clic(app, clic)
             elif message and message.get("text", "").startswith("/"):
                 demandes += _commande(app, message["text"].strip())
+            elif message:
+                tendances.depuis_message(app, message)     # capture d'écran ou phrase vue dans le fil
         except Exception as err:
             app.tg.message(f"⚠️ Action non exécutée : {e(err)}")
     return demandes
@@ -142,6 +147,8 @@ def _commande(app, texte: str) -> list[str]:
                 planner.rafraichir(app, reel, len(plan["reels"]))
     elif cmd == "/statut":
         _statut(app)
+    elif cmd == "/tendances":
+        app.tg.message(tendances.resume_telegram(app))
     elif cmd == "/ajouter" and len(mots) == 3 and mots[1].lower() in ("fr", "us"):
         liste, nom = veille.comptes(), mots[2].lstrip("@").lower()
         if nom not in liste[mots[1].lower()]:

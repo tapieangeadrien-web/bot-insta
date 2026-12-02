@@ -45,7 +45,7 @@ SCHEMA_PLAN = {
                            "description": "5 phrases candidates différentes"},
             "phrase": {"type": "string", "description": "la meilleure des 5, 12 mots maximum"},
             "structure": {"type": "string", "description": "étiquette courte et réutilisable de la structure, ex. « POV : », « moi quand… », « personne : / moi : »"},
-            "inspiration": {"type": "string", "enum": ["FR", "US", "STATS"]},
+            "inspiration": {"type": "string", "enum": ["TENDANCE", "FR", "US", "STATS"]},
             "source": {"type": "string", "description": "en quelques mots : quel format / quel compte / quelle stat a inspiré la phrase"},
             "ambiance": {"type": "string", "description": "ambiance en 2-3 mots (ex. ironique, cosy, énergie)"},
             "audio_id": {"type": "string", "description": "audio_id choisi dans la liste des sons fournie, ou chaîne vide si la liste est vide"},
@@ -140,6 +140,33 @@ SCHEMA_PORTRAIT = {
                  "style_visuel"],
     "additionalProperties": False,
 }
+
+
+SCHEMA_SIGNAUX = {
+    "type": "object",
+    "properties": {"phrases": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "numero": {"type": "integer"},
+            "phrase": {"type": "string", "description": "la phrase à l'écran, recopiée telle quelle ; vide si aucune"},
+            "compte": {"type": "string", "description": "le @ du créateur s'il est lisible, sinon chaîne vide"},
+            "pays": {"type": "string", "enum": ["fr", "us", "autre"]},
+            "format_existant": {"type": "string", "description": "id d'un format connu si c'est le même, sinon vide"},
+            "nouveau_format": {"type": "string", "description": "si nouveau : nom court du format (3 à 6 mots)"},
+            "modele": {"type": "string", "description": "le modèle de phrase avec des trous, ex. « Moi quand [situation] »"},
+        },
+        "required": ["numero", "phrase", "compte", "pays", "format_existant", "nouveau_format", "modele"],
+        "additionalProperties": False}}},
+    "required": ["phrases"],
+    "additionalProperties": False,
+}
+
+CONSIGNE_FORMATS = (
+    "Un « format » regroupe les Reels qui reprennent la même blague ou le même modèle de phrase, même si les mots "
+    "changent un peu (ex. « POV : t'as dit que tu passais 5 min » et « POV : t'avais dit 5 minutes » = même format ; "
+    "deux phrases qui commencent juste par « POV » sans la même idée = formats différents). Une phrase en anglais "
+    "peut rejoindre un format français si c'est la même idée. Rattache à un format connu dès que c'est le cas, "
+    "sinon crée-en un.")
 
 
 def _sur_github() -> bool:
@@ -251,6 +278,10 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "choisis dans la liste des sons celui qui colle à l'ambiance de la phrase (un son différent par Reel si possible), "
         "puis écris la légende (1 ligne d'accroche) et 3 à 5 hashtags ciblés.\n"
         "Au moins un tiers des Reels doit venir d'un format US adapté s'il y en a dans la veille."
+        + _bloc("TENDANCES vues sur plusieurs Reels différents ces derniers jours. Les « confirmees » sont la "
+                "priorité absolue : au moins la moitié des Reels du jour doit reprendre l'une d'elles, avec une "
+                "phrase originale sur le même modèle (jamais recopiée). Les « naissantes » peuvent être tentées.",
+                contexte.get("tendances"))
         + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
         + _bloc("Portrait du compte : garde ce ton et cette voix, les phrases repères montrent le niveau attendu "
                 "(ne les réutilise pas)", contexte.get("portrait"))
@@ -298,6 +329,25 @@ def portrait(images: list[bytes], fiches: list[dict]) -> dict:
         "quelles, et sa direction artistique (texte et image). Appuie-toi uniquement sur ce que tu vois et sur les "
         "chiffres ; si un point n'est pas visible, dis-le plutôt que d'inventer."
         + _bloc("Fiches", fiches), SCHEMA_PORTRAIT, images=images)
+
+
+def lire_capture(images: list[bytes], texte: str, formats: list[dict]) -> list[dict]:
+    """Lit une capture d'écran de Reel (ou une phrase tapée) et la range dans un format connu ou nouveau."""
+    consigne = ("Le créateur m'envoie ce qu'il a vu dans son fil Instagram. "
+                + (f"Voici {len(images)} capture(s) d'écran de Reel : recopie la phrase incrustée sur la vidéo "
+                   "(pas la légende, pas les commentaires), le @ du créateur s'il est visible, et la langue. "
+                   if images else "Voici une phrase qu'il a vue sur un Reel. ")
+                + (f"Son message : « {texte} ». " if texte else "")
+                + CONSIGNE_FORMATS + _bloc("Formats connus", formats))
+    return demander(consigne, SCHEMA_SIGNAUX, images=images)["phrases"]
+
+
+def ranger_phrases(phrases: list[dict], formats: list[dict]) -> list[dict]:
+    """Range des phrases déjà lues (veille) dans des formats connus ou nouveaux."""
+    rep = demander("Range chacune de ces phrases à l'écran de Reels dans un format. Recopie phrase, compte et pays "
+                   "tels quels. " + CONSIGNE_FORMATS + _bloc("Phrases", phrases) + _bloc("Formats connus", formats),
+                   SCHEMA_SIGNAUX)
+    return rep["phrases"]
 
 
 def analyser_veille(donnees: dict) -> dict:

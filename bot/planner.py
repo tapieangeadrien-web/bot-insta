@@ -2,7 +2,7 @@
 import random
 from datetime import date
 
-from . import llm, render, store, temps
+from . import llm, render, store, temps, tendances
 from .config import RACINE
 from .telegram import e
 
@@ -35,6 +35,7 @@ def contexte(app) -> dict:
         "veille": {"analyse": analyse, "surperformants": [
             {k: s.get(k) for k in ("compte", "pays", "phrase_ecran", "legende", "vues", "x_moyenne")}
             for s in veille.get("surperformants", [])[:12]]} if veille else {},
+        "tendances": tendances.classement(app),
         "portrait": prefs.get("portrait", {}),
         "stats": stats,
         "consignes": prefs["consignes"],

@@ -111,6 +111,18 @@ Aucun aperçu à 7 h : tous les passages échouaient avec « Session has expired
 | Une erreur humaine facile (oublier « Étendre le token d'accès ») paralyse tout le bot. | Le test complet prolonge maintenant lui-même un jeton court à 60 jours et l'enregistre dans les secrets GitHub (grâce à GH_PAT), tant qu'il est encore valide au moment du test. |
 | Aucun passage automatique déclenché par GitHub depuis la veille. | Planification réinscrite (cron décalé d'une minute) pour forcer GitHub à la reprendre en compte. À vérifier dans l'onglet Actions : des lignes « Scheduled » doivent apparaître. |
 
+### Nouvelle veille : les tendances viennent du fil du créateur (2 décembre)
+Demande du créateur : ne pas suivre de gros comptes, mais repérer ce que l'algorithme fait remonter, par exemple « 3 Reels avec la même phrase ».
+
+| Contrainte | Solution |
+|---|---|
+| L'API officielle ne donne pas accès au fil « Pour toi » ni à l'onglet Explorer, et lire l'app avec un robot risquerait le bannissement. | Le créateur envoie au bot Telegram une capture d'écran des Reels qui lui font tilt dans son fil : c'est son algorithme qui fait le tri. Claude lit la phrase et le @ du créateur, et range la phrase dans un « format » (même blague, même modèle de phrase). |
+| Distinguer une tendance d'un Reel isolé. | Règle chiffrée, pas d'avis de l'IA : un format vu sur au moins 3 Reels de comptes différents en 10 jours est « confirmé » et prioritaire (au moins la moitié des Reels du jour) ; vu 2 fois, il est « naissant ». |
+| Une liste de gros comptes ne reflète pas la niche. | Plus de liste imposée : les comptes de taille moyenne (3 000 à 600 000 abonnés) repérés sur les captures sont ajoutés seuls à la veille quotidienne, dont les Reels qui sur-performent alimentent aussi les formats. |
+| Piste écartée : la recherche par hashtag de l'API (top_media). | Elle demande une vérification de l'app par Meta, et ne renvoie pas encore les Reels (prévu par Meta pour février 2027). À réévaluer à ce moment-là. |
+
+Essai réel : capture lue en 6 secondes, phrase et @ reconnus, rattachée au bon format.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

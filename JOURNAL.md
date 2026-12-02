@@ -127,7 +127,7 @@ Essai réel : capture lue en 6 secondes, phrase et @ reconnus, rattachée au bon
 Choix du créateur : texte plus petit, police classique, contour noir conservé. Police Inter en SemiBold (libre, licence OFL, proche du texte « Classique » d'Instagram) à la place de Poppins ExtraBold ; taille réduite d'environ un quart (64 px au plus sur 1080). La graisse se règle d'une ligne (`GRAISSE` dans `bot/render.py`).
 
 ### Légendes : une phrase, humaine, qui fait réagir (2 décembre)
-Choix du créateur : la légende tient en une seule phrase, drôle ou qui pousse à répondre en commentaire, et doit sonner humain. Consigne donnée à Claude : langage parlé, comme tapé vite sur un téléphone, interdiction des tournures de pub ou d'IA (« Découvrez… », « N'hésitez pas à… », tiret long, empilement d'emojis). Garde-fou dans le code : si plusieurs phrases reviennent, seule la première est gardée. Exemple réel : « mes voisins ont déjà porté plainte jpp ».
+Choix du créateur : la légende tient en une seule phrase, drôle ou qui pousse à répondre en commentaire, et doit sonner humain. Consigne donnée à Claude : langage parlé, comme tapé vite sur un téléphone, interdiction des tournures de pub ou d'IA (« Découvrez… », « N'hésitez pas à… », tiret long, empilement d'emojis). Garde-fou dans le code : si plusieurs phrases reviennent, seule la première est gardée. Premier essai jugé « super nul » par le créateur : les abréviations (« jpp », « tkt ») sonnaient faux. Corrigé : français simple et naturel, aucune abréviation ni argot, de l'autodérision ou une vraie question plutôt qu'une punchline forcée. Exemple réel après correction : « En ma défense, le chocolat de la case 24 me regardait bizarrement. »
 
 ## Chiffres semaine par semaine
 

@@ -16,7 +16,11 @@ CANDIDATS = {"fr": [], "us": []}
 
 
 def comptes() -> dict:
-    return store.lire("comptes", {"valides": True, "fr": list(CANDIDATS["fr"]), "us": list(CANDIDATS["us"])})
+    liste = store.lire("comptes", None)
+    if not liste or not liste.get("valides"):
+        # rien encore, ou ancienne liste de gros comptes jamais validée : on repart d'une liste vide
+        liste = {"valides": True, "fr": list(CANDIDATS["fr"]), "us": list(CANDIDATS["us"])}
+    return liste
 
 
 def _reels(medias: list) -> list:

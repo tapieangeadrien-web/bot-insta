@@ -309,6 +309,17 @@ store.ecrire("plan", plan)
 clic(f"ok:{jour3[0]}")
 passage("2026-12-03 10:28")
 verifier(statuts()["08:00"] == "expire", "validation plus de 2 h après le créneau : refusée proprement")
+plan = store.lire("plan", {})
+plan["reels"][4]["statut"] = "propose"          # un aperçu encore en attente : il doit être marqué remplacé
+store.ecrire("plan", plan)
+commande("/refaire")
+messages = passage("2026-12-03 10:58")
+plan = store.lire("plan", {})
+nouveaux = [r for r in plan["reels"] if "-t2-" in r["id"]]
+verifier(any("Nouveau tour" in m for m in messages) and any("Remplacé" in m for m in messages)
+         and [r["creneau"] for r in nouveaux] == ["21:00"]
+         and [r["statut"] for r in plan["reels"] if r["creneau"] in ("11:30", "14:00", "18:00")] == ["valide"] * 3,
+         "/refaire : nouveau tour, validés gardés, ancien aperçu marqué remplacé")
 
 print("Tendances — captures envoyées depuis le fil")
 sauvegarde = store.lire("comptes", {})

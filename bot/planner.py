@@ -197,9 +197,25 @@ def construire(app) -> dict:
     if not app.source.lister():
         raise RuntimeError("Aucun clip dans le dossier /clips : dépose tes vidéos (GUIDE_INSTALLATION.md, étape 6).")
     marge = app.maintenant - temps.timedelta(minutes=20)
-    creneaux = [c for c in sorted(cfg["creneaux"])[:cfg["reels_par_jour"]] if temps.a_heure(app.maintenant, c) > marge]
-    if not creneaux:                       # plan demandé trop tard dans la journée : rien à prévoir
-        store.ecrire("plan", {"date": app.jour, "reels": []})
+    # nouveau tour dans la même journée : on garde ce qui est publié ou validé, on remplace le reste
+    ancien, gardes, tour = app.plan(), [], 1
+    if ancien.get("date") == app.jour:
+        tour = ancien.get("tour", 1) + 1
+        for r in ancien.get("reels", []):
+            if r["statut"] in ("publie", "en_cours", "valide"):
+                gardes.append(r)
+            elif r.get("tg_message_id") and r["statut"] == "propose":
+                try:
+                    app.tg.maj_legende(r["tg_message_id"], f"🔁 <i>Remplacé par un nouveau tour</i>\n« {e(r['phrase'])} »", [])
+                except Exception:
+                    pass
+    occupes = {r["creneau"] for r in gardes}
+    creneaux = [c for c in sorted(cfg["creneaux"])[:cfg["reels_par_jour"]]
+                if temps.a_heure(app.maintenant, c) > marge and c not in occupes]
+    if not creneaux:                       # plus rien à prévoir aujourd'hui
+        store.ecrire("plan", {"date": app.jour, "tour": tour, "reels": gardes})
+        if tour > 1:
+            app.tg.message("Plus aucun créneau libre aujourd'hui : rien à refaire.")
         return app.plan()
     visages(app, app.source.lister())
     liste = idees(app, len(creneaux))
@@ -208,21 +224,26 @@ def construire(app) -> dict:
     # mélange essais / normaux : on alterne en commençant par un essai
     ordre = [i for i in range(len(creneaux)) if i % 2 == 0] + [i for i in range(len(creneaux)) if i % 2 == 1]
     essais = set(range(len(creneaux))) if cfg.get("essais_seulement") else set(ordre[:cfg["essais_par_jour"]])
-    plan, pris = {"date": app.jour, "reels": []}, set()
+    plan, pris = {"date": app.jour, "tour": tour, "reels": list(gardes)}, {r["clip"] for r in gardes}
+    prefixe = app.jour if tour == 1 else f"{app.jour}-t{tour}"     # ids neufs : les vieux boutons ne servent plus
     for i, (creneau, idee) in enumerate(zip(creneaux, liste)):
-        reel = {"id": f"{app.jour}-{i + 1}", "version": 1, "creneau": creneau, "statut": "propose",
+        reel = {"id": f"{prefixe}-{i + 1}", "version": 1, "creneau": creneau, "statut": "propose",
                 "essai": i in essais, "tentatives": 0, "media_id": "", **idee}
         habiller(app, reel, pris)
         legende_unique(reel, plan["reels"])
         pris.add(reel["clip"])
         plan["reels"].append(reel)
+    plan["reels"].sort(key=lambda r: r["creneau"])
     store.ecrire("plan", plan)
     mode = app.etat["mode"]
     intro = ("Mode validation : seuls les Reels validés (✅) partiront, à leur heure."
              if mode == "validation" else "Mode auto : tout part à l'heure prévue, sauf ceux que tu annules (❌).")
     titre = "Le Reel du jour" if len(creneaux) == 1 else f"Les {len(creneaux)} Reels du jour"
+    if tour > 1:
+        titre = f"Nouveau tour : {len(creneaux)} Reel(s)" + (f" (je garde les {len(gardes)} déjà validés ou publiés)"
+                                                              if gardes else "")
     app.tg.message(f"☀️ <b>{titre}</b>\n{intro}", silencieux=(mode == "auto"))
-    for reel in plan["reels"]:
+    for reel in (r for r in plan["reels"] if r["statut"] == "propose"):
         try:
             envoyer_apercu(app, reel, len(creneaux))
         except Exception as err:           # un aperçu raté ne doit pas bloquer les autres

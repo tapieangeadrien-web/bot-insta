@@ -129,6 +129,9 @@ Choix du créateur : texte plus petit, police classique, contour noir conservé.
 ### Légendes : une phrase, humaine, qui fait réagir (2 décembre)
 Choix du créateur : la légende tient en une seule phrase, drôle ou qui pousse à répondre en commentaire, et doit sonner humain. Consigne donnée à Claude : langage parlé, comme tapé vite sur un téléphone, interdiction des tournures de pub ou d'IA (« Découvrez… », « N'hésitez pas à… », tiret long, empilement d'emojis). Garde-fou dans le code : si plusieurs phrases reviennent, seule la première est gardée. Premier essai jugé « super nul » par le créateur : les abréviations (« jpp », « tkt ») sonnaient faux. Corrigé : français simple et naturel, aucune abréviation ni argot, de l'autodérision ou une vraie question plutôt qu'une punchline forcée. Exemple réel après correction : « En ma défense, le chocolat de la case 24 me regardait bizarrement. » Un deuxième tour plus « travaillé » (détails vécus, légendes très courtes) a été essayé puis abandonné : le créateur préférait cette version, plus spontanée. Leçon : faire valider chaque réglage de ton sur des exemples réels.
 
+### Refaire un tour dans la journée (2 décembre)
+Demande du créateur : pouvoir redemander des Reels quand ceux du jour ne plaisent pas. Commande Telegram `/refaire` (ou « plan » depuis GitHub) : nouveau tour pour les créneaux restants. Les Reels déjà validés ou publiés sont gardés ; les anciens aperçus en attente sont marqués « remplacé » et leurs boutons retirés. Les nouveaux Reels ont des identifiants neufs, pour qu'un clic sur un vieux bouton ne valide jamais un Reel qu'on n'a pas vu.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

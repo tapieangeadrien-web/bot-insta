@@ -11,6 +11,7 @@ AIDE = """📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel de t
 /auto — tout part sans validation
 /pause — tout s'arrête (plus aucun plan ni publication)
 /statut — mode, plan du jour, limite de publication
+/refaire — un nouveau tour de Reels pour le reste de la journée (garde ceux déjà validés ou publiés)
 /comptes — revoir les comptes surveillés (remplis seuls grâce à tes captures)
 /tendances — les tendances repérées
 /ajouter fr nomducompte · /ajouter us nomducompte · /retirer nomducompte
@@ -161,6 +162,9 @@ def _commande(app, texte: str) -> list[str]:
             liste[pays] = [c for c in liste[pays] if c != nom]
         store.ecrire("comptes", liste)
         app.tg.message(f"➖ @{e(nom)} retiré.")
+    elif cmd == "/refaire":
+        app.tg.message("🔁 C'est noté : je prépare un nouveau tour de Reels (je garde ceux déjà validés ou publiés).")
+        return ["plan"]
     elif cmd in ("/comptes", "/veille", "/recap", "/audit", "/test"):
         return [cmd[1:]]
     else:

@@ -140,9 +140,23 @@ def audit(app) -> None:
         return
     fiches.sort(key=lambda f: f["vues"], reverse=True)
     extremes = fiches[:5] + fiches[-5:]
-    _detailler(app, extremes)
+    images = _detailler(app, extremes)
     for f in fiches:
         f.pop("id", None)
+    da = ""
+    if images:
+        try:
+            vus = [f for f in extremes if "phrase_ecran" in f]
+            portrait = llm.portrait(images, vus)
+            prefs = app.prefs
+            prefs["portrait"] = {k: v for k, v in portrait.items() if k != "style_visuel"}
+            prefs["style_visuel"] = portrait["style_visuel"]
+            store.ecrire("preferences", prefs)
+            da = ("\n\n🎨 <b>Ton et direction artistique repérés</b>\n"
+                  f"Ton : {e(portrait['ton'])}\nStyle visuel : {e(portrait['style_visuel'])}\n"
+                  "Les phrases du bot suivent maintenant ce ton.")
+        except llm.LLMErreur:
+            pass
     texte = llm.redaction(
         "Audit du compte Instagram. Structure imposée, courte et chiffrée :\n"
         "1) Les 5 meilleurs Reels et pourquoi (type de phrase, accroche, durée, son, heure de publication).\n"
@@ -155,11 +169,14 @@ def audit(app) -> None:
                                                 "follows_count", "media_count")},
          "top5": extremes[:5], "flop5": extremes[5:], "tous_les_reels": fiches,
          "vues_medianes": sorted(f["vues"] for f in fiches)[len(fiches) // 2]})
-    app.tg.message(f"🔍 <b>Audit de @{e(profil.get('username', ''))}</b> ({len(fiches)} Reels analysés)\n\n{e(texte)}")
+    app.tg.message(f"🔍 <b>Audit de @{e(profil.get('username', ''))}</b> ({len(fiches)} Reels analysés)\n\n{e(texte)}{da}")
 
 
-def _detailler(app, fiches: list) -> None:
-    """Pour les meilleurs et les pires : durée de la vidéo et phrase à l'écran (lue sur une capture)."""
+def _detailler(app, fiches: list) -> list[bytes]:
+    """Pour les meilleurs et les pires : durée de la vidéo et phrase à l'écran (lue sur une capture).
+
+    Renvoie les captures, dans l'ordre des fiches qui ont reçu une « phrase_ecran ».
+    """
     dossier, images, concernes = RACINE / "sorties", [], []
     dossier.mkdir(exist_ok=True)
     for i, f in enumerate(fiches):
@@ -179,8 +196,10 @@ def _detailler(app, fiches: list) -> None:
             textes = llm.lire_phrases(images)
             for n, f in enumerate(concernes, start=1):
                 f["phrase_ecran"] = textes.get(n, "")
+            return images
         except llm.LLMErreur:
             pass
+    return []
 
 
 __all__ = ["releves", "hebdo", "audit", "changer_cadence", "veille"]

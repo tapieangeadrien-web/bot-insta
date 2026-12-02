@@ -26,11 +26,25 @@ def tick() -> None:
     if not app.etat["demarre"]:
         app.tg.message(BIENVENUE)
         app.etat["demarre"] = True
+        app.etat["a_faire"] = ["comptes", "audit"]
         app.sauver()
-        demandes = ["comptes", "audit"] + demandes
+    elif "a_faire" not in app.etat:        # bot démarré avant ce suivi : la liste des comptes a-t-elle été faite ?
+        app.etat["a_faire"] = [] if store.lire("comptes", None) else ["comptes", "audit"]
+    # étapes de démarrage : retentées à chaque passage tant qu'elles n'ont pas réussi (alerte une fois par jour)
+    for etape in list(app.etat["a_faire"]):
+        if etape in demandes:
+            continue                       # demandée à la main sur Telegram : traitée juste en dessous
+        if _essayer(app, etape, COMMANDES[etape]):
+            app.etat["a_faire"].remove(etape)
+            if etape == "audit":
+                app.marquer("audit", app.maintenant.strftime("%Y-%m"))
+            app.sauver()
     for demande in dict.fromkeys(demandes):
-        if _essayer(app, demande, COMMANDES[demande], alerte_unique=False) and demande == "audit":
-            app.marquer("audit", app.maintenant.strftime("%Y-%m"))
+        if _essayer(app, demande, COMMANDES[demande], alerte_unique=False):
+            if demande in app.etat["a_faire"]:
+                app.etat["a_faire"].remove(demande)
+            if demande == "audit":
+                app.marquer("audit", app.maintenant.strftime("%Y-%m"))
 
     apres = lambda cle: app.bientot >= temps.a_heure(app.maintenant, app.cfg[cle])
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
@@ -285,6 +299,8 @@ def _veille_bavarde(app) -> None:
 def commande(nom: str) -> None:
     app = App()
     COMMANDES[nom](app)
+    if nom in app.etat.get("a_faire", []):     # étape de démarrage faite à la main : plus besoin de la retenter
+        app.etat["a_faire"].remove(nom)
     app.sauver()
 
 

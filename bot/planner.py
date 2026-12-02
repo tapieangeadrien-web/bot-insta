@@ -35,6 +35,7 @@ def contexte(app) -> dict:
         "veille": {"analyse": analyse, "surperformants": [
             {k: s.get(k) for k in ("compte", "pays", "phrase_ecran", "legende", "vues", "x_moyenne")}
             for s in veille.get("surperformants", [])[:12]]} if veille else {},
+        "portrait": prefs.get("portrait", {}),
         "stats": stats,
         "consignes": prefs["consignes"],
         "refus": prefs["refus"][-40:],

@@ -86,6 +86,15 @@ Test complet tout vert après l'ajout du droit `instagram_manage_insights` dans 
 
 Choix du créateur : ne publier que des réels d'essai, montrés d'abord à des non-abonnés. Nouveau réglage `essais_seulement` : les 5 Reels du jour sont des essais, et si Meta refuse un essai (limite atteinte par exemple), le créneau est sauté avec une alerte au lieu de partir en Reel normal.
 
+### Jour 2 — 2 décembre : la liste des comptes n'est jamais arrivée, et le bot ne connaissait pas le ton du compte
+
+| Problème | Solution |
+|---|---|
+| La liste des comptes à surveiller n'a jamais été envoyée. Le tout premier passage du bot a eu lieu avant que le compte Instagram soit relié à une Page : la vérification des comptes a échoué, mais le démarrage était déjà noté comme fait, donc jamais retenté. Sans liste validée, pas de veille, donc pas de tendances. | Les étapes de démarrage (liste des comptes, audit) sont notées « à faire » et retentées à chaque passage tant qu'elles n'ont pas réussi. Leçon : ne jamais cocher une étape avant qu'elle ait réellement abouti. |
+| Le bot écrivait ses phrases sans connaître le ton ni la direction artistique du compte : l'audit analysait les meilleurs Reels mais n'en gardait rien pour la suite. | L'audit dresse maintenant un portrait du compte à partir des captures des meilleurs et des pires Reels (ton, sujets et structures qui marchent, meilleures phrases, style visuel du texte et de l'image). Le portrait est mémorisé et transmis à chaque plan du jour ; le style visuel est affiché dans l'audit pour ajuster le montage. |
+
+À retenir pour la formation : « tendance » n'est pas décidé par l'IA mais par un calcul (un Reel qui fait plus de 2 fois la moyenne de son compte sur 48 h) ; l'IA sert ensuite à lire les phrases, à regrouper les structures et à les adapter.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -84,12 +84,15 @@ mod_app.Telegram = FauxTelegram
 
 # ------------------------------------------------------------------ faux Meta
 PUBLIES, SUR_INSTAGRAM = [], []
+SANS_PAGE = [False]         # Instagram pas encore relié à une Page Facebook
 
 
 class FauxMeta(meta.Meta):
     def _appel(self, methode, chemin, params=None, delai=60, auth=True):
         p = params or {}
         champs = str(p.get("fields", ""))
+        if chemin == "/me/accounts" and SANS_PAGE[0]:
+            return {"data": []}
         if chemin == "/me/accounts":
             return {"data": [{"name": "Page", "instagram_business_account": {"id": "IG1", "username": "moncompte"}}]}
         if chemin == "/ig_audio":
@@ -137,7 +140,7 @@ class FauxMeta(meta.Meta):
         if "status_code" in champs:
             return {"status_code": "FINISHED"}
         if "media_url" in champs:
-            return {}
+            return {"media_url": str(tmp / "clips" / "clip0.mp4")}
         if "biography" in champs:
             return {"username": "moncompte", "followers_count": 6000, "biography": "bio"}
         raise AssertionError(f"appel Meta non simulé : {methode} {chemin} {p}")
@@ -175,6 +178,10 @@ def faux_claude(consigne, schema=None, images=None):
                 "cadence_proposee": 6}
     if schema is llm.SCHEMA_LECTURE:
         return {"textes": []}
+    if schema is llm.SCHEMA_PORTRAIT:
+        return {"ton": "ironique et tendre", "sujets_qui_marchent": ["le lundi"], "sujets_a_eviter": ["le sport"],
+                "structures_gagnantes": ["moi quand"], "phrases_reperes": ["Moi le lundi"],
+                "style_visuel": "texte blanc centré"}
     if schema is llm.SCHEMA_VISAGES:
         return {"visages": [{"numero": i + 1, "haut": 20, "bas": 40} for i in range(len(images))]}
     return "Texte d'analyse."
@@ -202,7 +209,16 @@ def verifier(condition, libelle):
 
 
 print("Jour 1 — démarrage et mode validation")
+SANS_PAGE[0] = True
+messages = passage("2026-12-01 05:30")
+verifier(any("en ligne" in m for m in messages) and not any("Comptes à surveiller" in m for m in messages)
+         and store.lire("etat", {})["a_faire"] == ["comptes", "audit"],
+         "Instagram pas encore relié : bienvenue envoyée, comptes et audit restent à faire")
+SANS_PAGE[0] = False
 messages = passage("2026-12-01 06:30")
+verifier(store.lire("etat", {})["a_faire"] == [], "une fois le compte relié : étapes de démarrage rattrapées")
+verifier(store.lire("preferences", {}).get("portrait", {}).get("ton") == "ironique et tendre"
+         and any("direction artistique" in m for m in messages), "audit : portrait du compte mémorisé et annoncé")
 verifier(sum("Audit de" in m for m in messages) == 1 and any("Comptes à surveiller" in m for m in messages),
          "bienvenue, comptes proposés, un seul audit")
 clic("comptes_ok")

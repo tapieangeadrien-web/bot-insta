@@ -124,6 +124,24 @@ SCHEMA_VISAGES = {
 }
 
 
+SCHEMA_PORTRAIT = {
+    "type": "object",
+    "properties": {
+        "ton": {"type": "string", "description": "le ton du compte en une phrase (registre, niveau de langue, type d'humour)"},
+        "sujets_qui_marchent": {"type": "array", "items": {"type": "string"}},
+        "sujets_a_eviter": {"type": "array", "items": {"type": "string"}, "description": "ce qui fait moins de vues sur ce compte"},
+        "structures_gagnantes": {"type": "array", "items": {"type": "string"}},
+        "phrases_reperes": {"type": "array", "items": {"type": "string"},
+                            "description": "les meilleures phrases à l'écran du compte, recopiées telles quelles"},
+        "style_visuel": {"type": "string", "description": "la direction artistique du texte et de l'image : place du "
+                         "texte, taille, casse, couleur, contour ou fond, emoji, cadrage, lumière, décor"},
+    },
+    "required": ["ton", "sujets_qui_marchent", "sujets_a_eviter", "structures_gagnantes", "phrases_reperes",
+                 "style_visuel"],
+    "additionalProperties": False,
+}
+
+
 def _sur_github() -> bool:
     return os.environ.get("GITHUB_ACTIONS") == "true"
 
@@ -234,6 +252,8 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "puis écris la légende (1 ligne d'accroche) et 3 à 5 hashtags ciblés.\n"
         "Au moins un tiers des Reels doit venir d'un format US adapté s'il y en a dans la veille."
         + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
+        + _bloc("Portrait du compte : garde ce ton et cette voix, les phrases repères montrent le niveau attendu "
+                "(ne les réutilise pas)", contexte.get("portrait"))
         + _bloc("Ce qui marche et ne marche pas sur le compte", contexte.get("stats"))
         + _bloc("Consignes issues de l'analyse hebdomadaire", contexte.get("consignes"))
         + _bloc("Phrases REFUSÉES par le créateur (ne propose rien qui y ressemble, respecte les motifs)", contexte.get("refus"))
@@ -267,6 +287,17 @@ def reperer_visages(planches: list[bytes]) -> dict[int, tuple[float, float]]:
         if 0 <= v["haut"] < v["bas"] <= 100:
             zones[v["numero"]] = (v["haut"] / 100, v["bas"] / 100)
     return zones
+
+
+def portrait(images: list[bytes], fiches: list[dict]) -> dict:
+    """Portrait du compte (ton, sujets, structures, direction artistique) d'après ses meilleurs et pires Reels."""
+    return demander(
+        f"Voici {len(images)} captures de Reels de ce compte, dans l'ordre des fiches ci-dessous (les plus vus "
+        "d'abord, les moins vus à la fin), avec leurs chiffres. Dresse le portrait du compte : son ton, les sujets "
+        "et les structures de phrase qui marchent, ceux qui marchent moins, ses meilleures phrases recopiées telles "
+        "quelles, et sa direction artistique (texte et image). Appuie-toi uniquement sur ce que tu vois et sur les "
+        "chiffres ; si un point n'est pas visible, dis-le plutôt que d'inventer."
+        + _bloc("Fiches", fiches), SCHEMA_PORTRAIT, images=images)
 
 
 def analyser_veille(donnees: dict) -> dict:

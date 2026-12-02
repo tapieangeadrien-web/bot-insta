@@ -298,7 +298,14 @@ def _veille_bavarde(app) -> None:
 
 def commande(nom: str) -> None:
     app = App()
-    COMMANDES[nom](app)
+    try:
+        COMMANDES[nom](app)
+    except Exception as err:
+        if isinstance(err, MetaErreur) and err.jeton_invalide:
+            err = ("le jeton Meta n'est plus valide. Refais-le (Explorateur → Generate Access Token → Débogueur → "
+                   "Étendre le token d'accès) et mets à jour le secret META_ACCESS_TOKEN")
+        app.dire(f"⚠️ « {e(nom)} » a échoué : {e(err)}")
+        raise
     if nom in app.etat.get("a_faire", []):     # étape de démarrage faite à la main : plus besoin de la retenter
         app.etat["a_faire"].remove(nom)
     app.sauver()

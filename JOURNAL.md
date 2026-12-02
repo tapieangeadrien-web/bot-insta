@@ -95,6 +95,14 @@ Choix du créateur : ne publier que des réels d'essai, montrés d'abord à des 
 
 À retenir pour la formation : « tendance » n'est pas décidé par l'IA mais par un calcul (un Reel qui fait plus de 2 fois la moyenne de son compte sur 48 h) ; l'IA sert ensuite à lire les phrases, à regrouper les structures et à les adapter.
 
+### Passage à 10 réels d'essai par jour (2 décembre)
+Demande du créateur : 10 réels d'essai par jour. Créneaux toutes les 1 h 30, de 8 h à 21 h 30. Points de vigilance notés au moment du choix :
+- **Clips** : avec 19 clips, chacun revient un jour sur deux. Il en faudrait une soixantaine pour tenir la règle « pas plus d'une fois tous les 3 jours ».
+- **Minutes GitHub** : estimation de 1 750 à 1 850 minutes par mois sur les 2 000 gratuites (non mesuré). À surveiller dans Settings → Billing.
+- **Limite des réels d'essai** : inconnue. Si Meta en refuse, le créneau est sauté et signalé, jamais publié en Reel normal.
+
+Par ailleurs, une commande lancée à la main depuis GitHub qui échoue l'explique désormais sur Telegram au lieu de s'arrêter sans rien dire.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

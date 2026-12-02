@@ -68,7 +68,7 @@ def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
     rng = random.Random()
     deja = {p.lower() for p in ctx["deja"]}
     bonnes = []
-    for idee in llm.plan_reels(nb + 1, ctx):          # +1 : marge si une idée ne respecte pas les règles
+    for idee in llm.plan_reels(nb + max(1, nb // 4), ctx):   # marge si une idée ne respecte pas les règles
         propre = _normaliser(idee, ctx["sons"], deja, rng)
         if propre:
             deja.add(propre["phrase"].lower())

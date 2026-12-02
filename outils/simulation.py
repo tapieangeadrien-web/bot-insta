@@ -302,7 +302,15 @@ messages = passage("2026-12-04 07:58")
 verifier(len(PUBLIES) == avant, "essai refusé par Meta : rien n'est publié en Reel normal")
 verifier(statuts()["08:00"] == "echec" and any("sauté" in m and "essais seulement" in m for m in messages),
          "créneau sauté après 2 tentatives, avec la raison")
-regler(essais_seulement=False)
+print("Jour 5 — 10 réels d'essai par jour")
+DIX = ["08:00", "09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "18:30", "20:00", "21:30"]
+regler(reels_par_jour=10, creneaux=DIX, essais_par_jour=10)
+passage("2026-12-05 06:58")
+plan = store.lire("plan", {})
+verifier([r["creneau"] for r in plan["reels"]] == DIX and all(r["essai"] for r in plan["reels"])
+         and len({r["legende"] for r in plan["reels"]}) == 10 and len({r["signature"] for r in plan["reels"]}) == 10,
+         "plan de 10 réels d'essai, légendes et montages tous différents")
+regler(essais_seulement=False, reels_par_jour=5, creneaux=["08:00", "11:30", "14:00", "18:00", "21:00"], essais_par_jour=3)
 commande("/validation")
 
 print("Dimanche — bilan")

@@ -314,7 +314,7 @@ def hebdo(donnees: dict) -> dict:
         "Analyse hebdomadaire. À partir du journal des Reels (relevés à 24 h et 72 h), dis ce qui gagne et ce qui perd : "
         "structures, sons, clips, heures, inspiration FR ou US, essai ou normal. Donne des consignes concrètes pour la "
         "semaine suivante, réajuste les créneaux (heure de Paris, à la demi-heure, entre 07:00 et 22:30, même nombre "
-        "qu'aujourd'hui, au moins 2 h d'écart) et ne propose d'augmenter la cadence (6 à 8 par jour) que si les vues "
+        "qu'aujourd'hui, au moins 2 h d'écart jusqu'à 6 Reels par jour et 1 h au-delà) et ne propose d'augmenter la cadence (6 à 8 par jour) que si les vues "
         "moyennes progressent nettement. S'il y a trop peu de données, garde les créneaux actuels et dis-le."
         + _bloc("Données", donnees), SCHEMA_HEBDO)
 

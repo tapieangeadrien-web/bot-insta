@@ -14,7 +14,7 @@ AIDE = """📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel de t
 /refaire — un nouveau tour de Reels pour le reste de la journée (garde ceux déjà validés ou publiés)
 /comptes — revoir les comptes surveillés (remplis seuls grâce à tes captures)
 /tendances — les tendances repérées
-/ajouter fr nomducompte · /ajouter us nomducompte · /retirer nomducompte
+/ajouter nomducompte (ou /ajouter us nomducompte) · /retirer nomducompte
 /veille — relancer la veille maintenant
 /recap — récap maintenant
 /audit — audit du compte maintenant
@@ -150,12 +150,11 @@ def _commande(app, texte: str) -> list[str]:
         _statut(app)
     elif cmd == "/tendances":
         app.tg.message(tendances.resume_telegram(app))
-    elif cmd == "/ajouter" and len(mots) == 3 and mots[1].lower() in ("fr", "us"):
-        liste, nom = veille.comptes(), mots[2].lstrip("@").lower()
-        if nom not in liste[mots[1].lower()]:
-            liste[mots[1].lower()].append(nom)
-        store.ecrire("comptes", liste)
-        app.tg.message(f"➕ @{e(nom)} ajouté ({mots[1].upper()}). /comptes pour vérifier la liste.")
+    elif cmd == "/ajouter" and len(mots) in (2, 3):
+        pays = mots[1].lower() if len(mots) == 3 and mots[1].lower() in ("fr", "us") else "fr"
+        nom = mots[-1].lstrip("@").lower()
+        reponse = tendances._suivre(app, nom, pays, forcer=True)
+        app.tg.message(reponse or f"@{e(nom)} est déjà suivi.")
     elif cmd == "/retirer" and len(mots) == 2:
         liste, nom = veille.comptes(), mots[1].lstrip("@").lower()
         for pays in ("fr", "us"):

@@ -167,7 +167,7 @@ def depuis_message(app, message: dict) -> None:
     reagir(app)
 
 
-def _suivre(app, nom: str, pays: str) -> str:
+def _suivre(app, nom: str, pays: str, forcer: bool = False) -> str:
     """Ajoute à la veille un compte de taille moyenne repéré sur une capture (vérifié par l'API)."""
     from . import veille
     liste = veille.comptes()
@@ -182,7 +182,7 @@ def _suivre(app, nom: str, pays: str) -> str:
             raise
         return f"(@{e(nom)} : compte introuvable ou pas en compte pro public, non suivi)"
     abonnes = bd.get("followers_count") or 0
-    if not ABONNES_MIN <= abonnes <= ABONNES_MAX:
+    if not forcer and not ABONNES_MIN <= abonnes <= ABONNES_MAX:
         return f"(@{e(nom)} · {abonnes:,} abonnés : hors cible, non suivi)".replace(",", " ")
     liste[pays].append(nom)
     liste["valides"] = True

@@ -152,6 +152,9 @@ Autre retour : « il n'y a pas de musique sur les Reels ». Les sons tendance so
 - Le créateur ne boit pas d'alcool et fait du sport : interdiction gravée dans les règles données à Claude (aucune blague sur l'alcool, l'apéro, les soirées arrosées), sport et bouffe en terrain de jeu. Essai réel : « Personne : Moi à 6h du mat : allez, une petite séance ».
 - Son d'origine des clips retiré : la vidéo envoyée à Instagram porte une piste silencieuse, seule la musique tendance s'entend (réglage `garder_son_clip`). Garde-fou : si la musique ne peut pas être attachée, le Reel n'est pas publié muet, le créneau est sauté avec une alerte.
 
+### Niche recentrée : humour sport & lifestyle (3 décembre)
+Les consignes de Claude décrivent maintenant la vraie niche : la vie d'un sportif qui ne boit pas d'alcool (salle, course, motivation du matin, bouffe saine et écarts, routines). `/ajouter nomducompte` vérifie tout de suite le compte par l'API avant de le suivre. Recherche web de comptes sport-humour de taille moyenne : résultats trop peu fiables (classements sponsorisés, gros comptes), donc aucun compte n'est ajouté au hasard ; la liste se construit avec les captures et les ajouts du créateur. Essai réel : « POV : t'as prévu jambes et t'as encore fait les bras ».
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

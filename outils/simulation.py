@@ -347,6 +347,13 @@ commande("/tendances")
 messages = passage("2026-12-03 13:58")
 verifier(any("🔥" in m and "POV cinq minutes" in m for m in messages), "/tendances affiche la tendance")
 
+commande("/ajouter natoogram")
+commande("/ajouter swanperisse")
+messages = passage("2026-12-03 14:28")
+verifier(any("@natoogram" in m and "ajouté à la veille FR" in m for m in messages)
+         and any("@swanperisse" in m and "introuvable" in m for m in messages),
+         "/ajouter : compte vérifié par l'API avant d'être suivi")
+
 print("Surveillance continue des comptes repérés")
 etat = store.lire("etat", {})
 etat["vus_veille"] = []

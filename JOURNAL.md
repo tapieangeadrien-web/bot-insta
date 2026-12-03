@@ -141,6 +141,13 @@ Remarque du créateur : trouver les tendances n'est pas simple, il faudrait vér
 | Réagir vite quand une phrase prend. | Dès qu'un format passe le seuil des 3 Reels différents (capture ou veille), le bot l'annonce sur Telegram et remplace le prochain aperçu encore en attente par un Reel sur cette tendance. Sans créneau libre, elle passe en priorité dans le prochain plan. |
 | Limite assumée. | Le bot ne voit que ce que le créateur lui envoie et les comptes repérés : l'API officielle ne donne pas le fil « Pour toi ». Telegram n'est lu qu'à chaque passage (30 min au plus), et les minutes gratuites de GitHub restent le facteur limitant. |
 
+### GitHub ne lance jamais le bot tout seul (3 décembre)
+Rien reçu ce matin. La page Actions le prouve : depuis la création du dépôt, aucun passage « Scheduled », uniquement des lancements manuels. La planification de GitHub (cron) ne s'est jamais déclenchée sur ce dépôt récent, même après l'avoir réinscrite. GitHub ne garantit pas ces déclenchements.
+
+Solution : un réveil externe gratuit (cron-job.org) appelle l'API officielle de GitHub toutes les 30 minutes pour lancer le passage, avec un jeton limité au seul droit « lancer les Actions » de ce dépôt. Le cron de GitHub reste en secours ; la file d'attente du workflow empêche tout double passage. Leçon : vérifier dès le premier jour que les passages automatiques apparaissent vraiment, au lieu de le supposer.
+
+Autre retour : « il n'y a pas de musique sur les Reels ». Les sons tendance sont bien choisis (liste officielle /ig_audio : chants de Noël en ce début décembre), mais c'est Instagram qui ajoute la musique au moment de la publication : l'API ne fournit pas le fichier audio, donc l'aperçu Telegram garde le son du clip. L'aperçu le dit désormais clairement.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

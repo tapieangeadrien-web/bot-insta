@@ -154,7 +154,8 @@ def legende_apercu(reel: dict, total: int, mode: str) -> str:
     lignes = [
         f"🎬 <b>Reel {n}/{total} · {reel['creneau']}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
         f"<b>« {e(reel['phrase'])} »</b>",
-        f"🎵 {e(son)}",
+        f"🎵 {e(son)}" + (" <i>(son tendance, ajouté par Instagram à la publication : l'aperçu garde le son du clip)</i>"
+                          if reel.get("son") else ""),
         f"📝 {e(reel['legende'])}",
         f"🎞 {e(reel['clip'])} · {e(render.etiquette(reel['recette']))}",
         f"💡 {e(reel['inspiration'])} · {e(reel['structure'])}" + (f" · {e(reel['source_idee'])}" if reel.get("source_idee") else ""),

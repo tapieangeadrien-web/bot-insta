@@ -121,6 +121,29 @@ Rien d'autre à faire : le bot passe tout seul toutes les 30 minutes.
 
 ---
 
+
+## Étape 10 — Un réveil fiable pour le bot (cron-job.org, gratuit)
+
+GitHub est censé lancer le bot toutes les 30 minutes tout seul, mais sur certains dépôts récents il ne le fait jamais. Un service gratuit, cron-job.org, le réveille à la place, à heure fixe.
+
+**1. Un jeton GitHub qui sert uniquement à lancer le bot**
+1. GitHub → ta photo → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. Nom `bot-insta-reveil`, expiration la plus longue. **Only select repositories** → `bot-insta`.
+3. **Repository permissions** → **Actions** → **Read and write**. Rien d'autre.
+4. **Generate token** → copie-le (ne le colle nulle part ailleurs que dans cron-job.org).
+
+**2. Le réveil sur cron-job.org**
+1. Crée un compte gratuit sur <https://cron-job.org> → **Create cronjob**.
+2. **Title** : `bot-insta`. **URL** : `https://api.github.com/repos/tapieangeadrien-web/bot-insta/actions/workflows/bot.yml/dispatches`
+3. **Execution schedule** → **Custom** : minutes `27,57`, heures `5-22`, tous les jours. Fuseau : **Europe/Paris**.
+4. Onglet **Advanced** :
+   - **Request method** : `POST`
+   - **Headers** (3 lignes) : `Accept` = `application/vnd.github+json` · `Authorization` = `Bearer ` suivi du jeton · `X-GitHub-Api-Version` = `2022-11-28`
+   - **Request body** : `{"ref":"main","inputs":{"commande":"tick"}}`
+5. **Create**, puis **Test run** : la réponse doit être `204`. Sur GitHub, onglet Actions, un passage démarre.
+
+Le réveil de GitHub reste en place en secours : si les deux se déclenchent en même temps, GitHub les met en file, rien n'est fait deux fois.
+
 ## Bon à savoir (limites réelles)
 
 - **Réactivité** : juste après l'envoi des aperçus de 7 h, le bot reste à l'écoute 8 minutes et réagit tout de suite à tes ✅ / ❌ / 🔄. Le reste du temps il relève Telegram toutes les 30 minutes : un bouton peut alors mettre jusqu'à 30 min à réagir. Un Reel validé en retard part au passage suivant, jusqu'à 2 h après son créneau ; au-delà il est abandonné. GitHub peut aussi avoir quelques minutes de retard.

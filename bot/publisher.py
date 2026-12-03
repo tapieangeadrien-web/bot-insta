@@ -95,7 +95,8 @@ def publier(app, plan: dict, reel: dict) -> None:
             erreur = err
             if err.jeton_invalide or err.limite_atteinte:
                 break
-            sans_musique = "audio" in str(err).lower()   # 2e tentative sans musique si c'est elle qui bloque
+            # 2e tentative sans musique si c'est elle qui bloque, sauf en « musique seule » (jamais de Reel muet)
+            sans_musique = app.cfg.get("garder_son_clip", True) and "audio" in str(err).lower()
             time.sleep(20)
             continue
         _succes(app, plan, reel, media_id, notes, essai_reel, son_reel)
@@ -121,7 +122,8 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
     combinaisons = [(audio, reel["essai"])]
     if reel["essai"] and not seulement:
         combinaisons.append((audio, False))
-    if audio:
+    if audio and cfg.get("garder_son_clip", True):
+        # sans musique, le Reel garde le son du clip ; si on a choisi « musique seule », on ne publie pas un Reel muet
         combinaisons.append((None, reel["essai"] if seulement else False))
     derniere = None
     for son, essai in combinaisons:
@@ -168,7 +170,8 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
             if reel["essai"] and not essai:
                 notes.append(f"réel d'essai refusé par Meta ({derniere}) → publié en Reel normal")
             if reel.get("son") and not son and not any("ignoré la musique" in n for n in notes):
-                notes.append("musique non attachée → publié avec le son d'origine"
+                notes.append("musique non attachée → publié " + ("avec le son d'origine" if cfg.get("garder_son_clip", True)
+                                                                   else "sans son")
                              + (f" ({derniere})" if derniere and not sans_musique else ""))
             return media_id, notes, essai, bool(son)
     if seulement and derniere:

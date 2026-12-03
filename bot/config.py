@@ -20,6 +20,7 @@ DEFAUT = {
     "duree_min": 6,
     "duree_max": 12,
     "video_volume": 1,             # volume du son d'origine quand une musique est attachée (1 = minimum)
+    "garder_son_clip": False,      # False : le son d'origine du clip est retiré, seule la musique tendance reste
     "audio_volume": 100,
     "repli_url_telegram": True,    # si l'envoi direct refuse musique/essai : passer par une URL Telegram
     "modele": "claude-opus-5-5",

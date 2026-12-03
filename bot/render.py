@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .config import RACINE
+from .config import RACINE, charger
 
 L, H = 1080, 1920
 ZONE_HAUT = int(H * 0.15) + 10      # rien dans les 15 % du haut
@@ -167,9 +167,10 @@ def monter(source: Path, phrase: str, v: dict, sortie: Path) -> Path:
     cmd = [ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
            "-ss", str(v["debut"]), "-t", str(round(v["duree"] * v["vitesse"], 3)), "-i", str(source),
            "-i", str(calque)]
-    if info["audio"]:
+    garder = v.get("son_clip", charger().get("garder_son_clip", True))
+    if info["audio"] and garder:
         filtres = video + f";[0:a]atempo={v['vitesse']},aresample=48000[a]"
-    else:  # Instagram préfère une piste son : on ajoute un silence
+    else:  # son du clip retiré (seule la musique ajoutée par Instagram s'entendra) ou absent : piste silencieuse
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
         filtres = video + ";[2:a]anull[a]"
     cmd += ["-filter_complex", filtres, "-map", "[v]", "-map", "[a]", "-t", str(v["duree"]),

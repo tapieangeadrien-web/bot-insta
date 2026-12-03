@@ -29,6 +29,7 @@ Règles pour les phrases à l'écran :
 - en français naturel, parlé, comme on l'écrirait à un ami ; 12 mots maximum ; comprise en moins d'une seconde ;
 - ton humour / lifestyle, situations du quotidien dans lesquelles on se reconnaît (« c'est trop moi »), qui donnent envie d'envoyer le Reel à quelqu'un ;
 - aucun sujet sensible : politique, religion, santé, drames, sexualité explicite, moqueries sur le physique ou l'origine, marques dénigrées ;
+- le créateur ne boit JAMAIS d'alcool et fait beaucoup de sport : aucune blague sur l'alcool, l'apéro, les soirées arrosées, la gueule de bois, le vin ou la bière (ni dans la phrase, ni dans la légende) ; le sport, la salle, la course, la bouffe saine ou les écarts de régime sont de bons terrains ;
 - pas d'emoji, pas de hashtag, pas de guillemets dans la phrase à l'écran ;
 - tu t'inspires des STRUCTURES qui marchent (FR et US), tu ne recopies jamais une phrase française existante ;
 - un format américain s'adapte : références culturelles et expressions françaises, jamais de traduction littérale ;

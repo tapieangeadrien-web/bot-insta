@@ -37,14 +37,14 @@ def tick() -> None:
         if _essayer(app, etape, COMMANDES[etape]):
             app.etat["a_faire"].remove(etape)
             if etape == "audit":
-                app.marquer("audit", app.maintenant.strftime("%Y-%m"))
+                app.marquer("audit", app.maintenant.strftime("%G-S%V"))
             app.sauver()
     for demande in dict.fromkeys(demandes):
         if _essayer(app, demande, COMMANDES[demande], alerte_unique=False):
             if demande in app.etat["a_faire"]:
                 app.etat["a_faire"].remove(demande)
             if demande == "audit":
-                app.marquer("audit", app.maintenant.strftime("%Y-%m"))
+                app.marquer("audit", app.maintenant.strftime("%G-S%V"))
 
     apres = lambda cle: app.bientot >= temps.a_heure(app.maintenant, app.cfg[cle])
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
@@ -65,8 +65,8 @@ def tick() -> None:
     _essayer(app, "releves", learn.releves)
     if app.maintenant.weekday() == 6 and app.maintenant.hour >= 19:
         _une_fois(app, "hebdo", app.maintenant.strftime("%G-S%V"), learn.hebdo, meme_si_echec=True)
-    if app.maintenant.day == 1 and app.maintenant.hour >= 10:
-        _une_fois(app, "audit", app.maintenant.strftime("%Y-%m"), learn.audit, meme_si_echec=True)
+    if app.maintenant.weekday() == 6 and app.maintenant.hour >= 20:       # étude du compte chaque dimanche soir
+        _une_fois(app, "audit", app.maintenant.strftime("%G-S%V"), learn.audit, meme_si_echec=True)
     surveiller_abonnement(app)
     app.sauver()
 

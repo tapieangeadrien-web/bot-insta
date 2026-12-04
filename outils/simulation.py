@@ -176,7 +176,7 @@ PHRASES = ["Moi quand le réveil sonne et que je négocie cinq minutes", "POV tu
 appels = [0]
 
 
-def faux_claude(consigne, schema=None, images=None):
+def faux_claude(consigne, schema=None, images=None, effort="medium"):
     appels[0] += 1
     k = appels[0]
     if schema is llm.SCHEMA_PLAN:
@@ -203,6 +203,9 @@ def faux_claude(consigne, schema=None, images=None):
         return {"phrases": [{"numero": n, "phrase": f"POV : t'avais dit 5 minutes ({k}.{n})", "compte": f"createur{k}{n}",
                              "pays": "fr", "format_existant": "", "nouveau_format": "POV cinq minutes",
                              "modele": "POV : t'avais dit [durée]"} for n in numeros]}
+    if schema is llm.SCHEMA_JURY:
+        nb = consigne.count('"numero"')
+        return {"notes": [{"numero": n, "note": (n * 7) % 10, "pourquoi": "test"} for n in range(1, nb + 1)]}
     if schema is llm.SCHEMA_PORTRAIT:
         return {"ton": "ironique et tendre", "sujets_qui_marchent": ["le lundi"], "sujets_a_eviter": ["le sport"],
                 "structures_gagnantes": ["moi quand"], "phrases_reperes": ["Moi le lundi"],
@@ -242,6 +245,8 @@ verifier(any("en ligne" in m for m in messages) and not any("Comptes à surveill
 SANS_PAGE[0] = False
 messages = passage("2026-12-01 06:30")
 verifier(store.lire("etat", {})["a_faire"] == [], "une fois le compte relié : étapes de démarrage rattrapées")
+verifier(len(store.lire("preferences", {}).get("meilleures_phrases", [])) > 0,
+         "étude du compte : phrases de ses Reels lues et classées par vues")
 verifier(store.lire("preferences", {}).get("portrait", {}).get("ton") == "ironique et tendre"
          and any("direction artistique" in m for m in messages), "audit : portrait du compte mémorisé et annoncé")
 verifier(sum("Audit de" in m for m in messages) == 1 and any("Comptes à surveiller" in m for m in messages),

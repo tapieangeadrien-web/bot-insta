@@ -140,13 +140,21 @@ def audit(app) -> None:
         return
     fiches.sort(key=lambda f: f["vues"], reverse=True)
     extremes = fiches[:5] + fiches[-5:]
-    images = _detailler(app, extremes)
+    etudies = fiches if len(fiches) <= 25 else fiches[:15] + fiches[-10:]   # étude large : 15 meilleurs, 10 pires
+    images = _detailler(app, etudies)
+    lus = [f for f in etudies if f.get("phrase_ecran")]
+    if lus:
+        prefs = app.prefs
+        garde = lambda f: {"phrase": f["phrase_ecran"], "vues": f["vues"], "partages": f.get("partages", 0)}
+        prefs["meilleures_phrases"] = [garde(f) for f in lus[:10]]
+        prefs["pires_phrases"] = [garde(f) for f in lus[-5:]] if len(lus) >= 10 else []
+        store.ecrire("preferences", prefs)
     for f in fiches:
         f.pop("id", None)
     da = ""
     if images:
         try:
-            vus = [f for f in extremes if "phrase_ecran" in f]
+            vus = [f for f in etudies if "phrase_ecran" in f]
             portrait = llm.portrait(images, vus)
             prefs = app.prefs
             prefs["portrait"] = {k: v for k, v in portrait.items() if k != "style_visuel"}
@@ -191,15 +199,17 @@ def _detailler(app, fiches: list) -> list[bytes]:
                 concernes.append(f)
         except Exception:
             continue
-    if images:
+    gardees = []
+    for debut in range(0, len(images), 10):            # par paquets de 10 captures
+        paquet = images[debut:debut + 10]
         try:
-            textes = llm.lire_phrases(images)
-            for n, f in enumerate(concernes, start=1):
-                f["phrase_ecran"] = textes.get(n, "")
-            return images
+            textes = llm.lire_phrases(paquet)
         except llm.LLMErreur:
-            pass
-    return []
+            continue
+        for n, f in enumerate(concernes[debut:debut + 10], start=1):
+            f["phrase_ecran"] = textes.get(n, "")
+        gardees += paquet
+    return gardees
 
 
 __all__ = ["releves", "hebdo", "audit", "changer_cadence", "veille"]

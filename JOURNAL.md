@@ -158,6 +158,16 @@ Les consignes de Claude décrivent maintenant la vraie niche : la vie d'un sport
 ### Légende écrite par le créateur (4 décembre)
 Sur Telegram, répondre à l'aperçu d'un Reel avec un texte : ce texte devient sa légende, publiée telle quelle (hashtags compris s'il en met). L'aperçu se met à jour et affiche « ta légende » ; un 🔄 garde cette légende. Une réponse à un aperçu n'est jamais prise pour une capture de tendance. Commande `/apercus` (ou lancement « apercus » sur GitHub) : renvoie les Reels du jour encore à venir, pour les retrouver ou y répondre avec une légende ; les anciens aperçus sont marqués « renvoyé plus bas ».
 
+### Étudier le compte et chercher plus longtemps (4 décembre)
+Demande du créateur : que le bot étudie vraiment son compte et passe plus de temps à chercher ses phrases.
+
+| Avant | Maintenant |
+|---|---|
+| L'audit lisait la phrase de 10 Reels (5 meilleurs, 5 pires), une fois par mois. | L'étude lit la phrase de 25 Reels (15 meilleurs, 10 pires) avec leurs vues, et recommence chaque dimanche soir. Les 10 phrases qui ont le plus marché et les 5 qui ont le moins marché sont transmises à chaque plan comme modèle de ce qui fonctionne sur ce compte. |
+| 5 candidates par Reel, réflexion « moyenne », autant d'idées que de créneaux. | 8 candidates par Reel, réflexion poussée, 50 % d'idées en plus, puis un jury (étudiant, trentenaire, coach sportif, consigne : être sévère) note chaque idée sur 10 et seules les meilleures sont gardées. |
+
+Essai réel : 5 Reels en 83 secondes, par exemple « Je pèse mon riz mais jamais le beurre de cacahuète » → « Une cuillère, c'est une cuillère, peu importe sa taille. »
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

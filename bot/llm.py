@@ -44,7 +44,7 @@ SCHEMA_PLAN = {
         "type": "object",
         "properties": {
             "candidates": {"type": "array", "items": {"type": "string"},
-                           "description": "5 phrases candidates différentes"},
+                           "description": "8 phrases candidates vraiment différentes"},
             "phrase": {"type": "string", "description": "la meilleure des 5, 12 mots maximum"},
             "structure": {"type": "string", "description": "étiquette courte et réutilisable de la structure, ex. « POV : », « moi quand… », « personne : / moi : »"},
             "inspiration": {"type": "string", "enum": ["TENDANCE", "FR", "US", "STATS"]},
@@ -207,7 +207,7 @@ def _diagnostic(texte: str, statut) -> str:
     return "Claude n'a pas pu répondre" + (f" : {texte.strip()[:160]}" if texte and texte.strip() else ".")
 
 
-def demander(consigne: str, schema: dict | None = None, images: list[bytes] | None = None):
+def demander(consigne: str, schema: dict | None = None, images: list[bytes] | None = None, effort: str = "medium"):
     """Un appel à Claude. Avec un schéma : renvoie un dict ; sinon : renvoie le texte."""
     global EXPIRATION
     cfg = config.charger()
@@ -221,7 +221,7 @@ def demander(consigne: str, schema: dict | None = None, images: list[bytes] | No
     commande = [_claude(), "-p", "--system-prompt", SYSTEME,
                 "--tools", "",                       # aucun outil : Claude lit et répond, rien d'autre
                 "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
-                "--model", cfg["modele"], "--effort", "medium",
+                "--model", cfg["modele"], "--effort", effort,
                 "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
     if cfg.get("modele_secours") and cfg["modele_secours"] != cfg["modele"]:
         commande += ["--fallback-model", cfg["modele_secours"]]
@@ -277,7 +277,7 @@ def _bloc(titre: str, donnees) -> str:
 def plan_reels(nb: int, contexte: dict) -> list[dict]:
     consigne = (
         f"Prépare {nb} Reels pour aujourd'hui, tous différents (structures variées, pas deux fois la même idée).\n"
-        "Pour chacun : écris 5 phrases candidates, garde la meilleure, donne sa structure, son inspiration "
+        "Prends le temps de chercher : pour chacun, écris 8 phrases candidates vraiment différentes, garde la meilleure, donne sa structure, son inspiration "
         "(FR = veille France, US = format américain adapté, STATS = ce qui marche déjà sur le compte), "
         "choisis dans la liste des sons celui qui colle à l'ambiance de la phrase (un son différent par Reel si possible), "
         "puis écris la légende : UNE seule phrase courte, soit drôle (elle prolonge la blague sans la répéter), soit "
@@ -297,6 +297,10 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
         + _bloc("Portrait du compte : garde ce ton et cette voix, les phrases repères montrent le niveau attendu "
                 "(ne les réutilise pas)", contexte.get("portrait"))
+        + _bloc("Les phrases du créateur qui ont LE PLUS marché sur son compte (avec leurs vues) : comprends leur "
+                "mécanique (sujet, angle, forme) et écris dans cette veine, sans jamais les répéter",
+                contexte.get("meilleures_phrases"))
+        + _bloc("Ses phrases qui ont le MOINS marché : évite ces angles", contexte.get("pires_phrases"))
         + _bloc("Ce qui marche et ne marche pas sur le compte", contexte.get("stats"))
         + _bloc("Consignes issues de l'analyse hebdomadaire", contexte.get("consignes"))
         + _bloc("Phrases REFUSÉES par le créateur (ne propose rien qui y ressemble, respecte les motifs)", contexte.get("refus"))
@@ -304,7 +308,37 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         + _bloc("Légendes françaises vues en veille (interdiction de les recopier)", contexte.get("legendes_fr"))
         + _bloc("Sons tendance disponibles (audio_id, titre, artiste)", contexte.get("sons"))
     )
-    return demander(consigne, SCHEMA_PLAN)["reels"]
+    return demander(consigne, SCHEMA_PLAN, effort="high")["reels"]
+
+
+SCHEMA_JURY = {
+    "type": "object",
+    "properties": {"notes": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"numero": {"type": "integer"}, "note": {"type": "integer", "description": "sur 10"},
+                       "pourquoi": {"type": "string", "description": "en 10 mots"}},
+        "required": ["numero", "note", "pourquoi"], "additionalProperties": False}}},
+    "required": ["notes"],
+    "additionalProperties": False,
+}
+
+
+def juger(idees: list[dict], contexte: dict) -> dict[int, int]:
+    """Jury : note chaque idée sur 10. Renvoie {numéro: note}."""
+    rep = demander(
+        "Tu es un jury exigeant de trois personnes qui scrollent Instagram : un étudiant de 20 ans, une trentenaire "
+        "active, un coach sportif. Note chaque idée de Reel sur 10 (phrase à l'écran + légende) : est-ce que ça fait "
+        "vraiment sourire ? est-ce qu'on se reconnaît tout de suite ? est-ce qu'on l'enverrait à un pote ? est-ce que "
+        "ça colle à ce compte (humour sport et lifestyle, jamais d'alcool) et à son ton ? est-ce que ça surfe sur une "
+        "tendance ? Pénalise fort les clichés vus mille fois, les blagues forcées et ce qui sonne écrit par une IA. "
+        "Sois sévère : un 8 doit être rare."
+        + _bloc("Idées (numérotées)", [{"numero": n, "phrase": i["phrase"], "legende": i.get("legende", "")}
+                                      for n, i in enumerate(idees, start=1)])
+        + _bloc("Portrait du compte", contexte.get("portrait"))
+        + _bloc("Phrases du créateur qui ont le plus marché", contexte.get("meilleures_phrases"))
+        + _bloc("Tendances", contexte.get("tendances")),
+        SCHEMA_JURY, effort="high")
+    return {n["numero"]: n["note"] for n in rep["notes"]}
 
 
 def lire_phrases(images: list[bytes]) -> dict[int, str]:

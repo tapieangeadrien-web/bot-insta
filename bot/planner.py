@@ -38,6 +38,8 @@ def contexte(app) -> dict:
             for s in veille.get("surperformants", [])[:12]]} if veille else {},
         "tendances": tendances.classement(app),
         "portrait": prefs.get("portrait", {}),
+        "meilleures_phrases": prefs.get("meilleures_phrases", []),
+        "pires_phrases": prefs.get("pires_phrases", []),
         "stats": stats,
         "consignes": prefs["consignes"],
         "refus": prefs["refus"][-40:],
@@ -74,11 +76,19 @@ def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
     rng = random.Random()
     deja = {p.lower() for p in ctx["deja"]}
     bonnes = []
-    for idee in llm.plan_reels(nb + max(1, nb // 4), ctx):   # marge si une idée ne respecte pas les règles
+    # on en demande nettement plus que nécessaire, puis un jury garde les meilleures
+    for idee in llm.plan_reels(nb + max(2, nb // 2) if nb > 1 else 3, ctx):
         propre = _normaliser(idee, ctx["sons"], deja, rng)
         if propre:
             deja.add(propre["phrase"].lower())
             bonnes.append(propre)
+    if len(bonnes) > nb:
+        try:
+            notes = llm.juger(bonnes, ctx)
+            classees = sorted(range(len(bonnes)), key=lambda k: -notes.get(k + 1, 0))
+            bonnes = [bonnes[k] for k in classees]
+        except llm.LLMErreur:
+            pass                                        # sans jury : on garde l'ordre proposé
     return bonnes[:nb]
 
 

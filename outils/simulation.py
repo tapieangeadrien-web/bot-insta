@@ -64,6 +64,12 @@ def capture(legende=""):
                                                        "photo": [{"file_id": "petit"}, {"file_id": "grand"}]}})
 
 
+def reponse(texte, message_id):
+    compteur[0] += 1
+    FILE.append({"update_id": compteur[0], "message": {"from": {"id": 42}, "text": texte,
+                                                       "reply_to_message": {"message_id": message_id}}})
+
+
 def clic(data):
     compteur[0] += 1
     FILE.append({"update_id": compteur[0], "callback_query": {"id": "c", "from": {"id": 42}, "data": data,
@@ -248,8 +254,14 @@ verifier(len(ids) == 5 and len({r["clip"] for r in plan["reels"]}) == 5, "plan d
 verifier(all(len(r["phrase"].split()) <= 12 for r in plan["reels"]), "phrases de 12 mots maximum")
 verifier(len({r["legende"] for r in plan["reels"]}) == 5, "légendes toutes différentes")
 verifier(sum(r["essai"] for r in plan["reels"]) == 3, "3 réels d'essai et 2 normaux")
+MA_LEGENDE = "Ma légende à moi, écrite à la main 💪"
+reponse(MA_LEGENDE, plan["reels"][3]["tg_message_id"])
 clic(f"ok:{ids[0]}"), clic(f"no:{ids[1]}"), clic(f"re:{ids[2]}"), clic(f"ok:{ids[3]}")
-passage("2026-12-01 07:28")
+messages = passage("2026-12-01 07:28")
+reel4 = store.lire("plan", {})["reels"][3]
+verifier(reel4["legende"] == MA_LEGENDE and reel4.get("legende_perso")
+         and any("remplacée par la tienne" in m for m in messages)
+         and not any("Capture reçue" in m for m in messages), "réponse à un aperçu : devient la légende du Reel")
 clic(f"rs:{ids[1]}:pd"), clic(f"ok:{ids[2]}")
 passage("2026-12-01 07:58")
 verifier(statuts()["08:00"] == "publie" and len(PUBLIES) == 1, "08:00 publié dès le passage de 07:58")
@@ -274,6 +286,8 @@ passage("2026-12-01 20:58")
 verifier(statuts()["21:00"] == "publie" and len(PUBLIES) == 3, "Reel déjà présent sur Instagram : pas de second envoi")
 verifier(len(store.csv_lire()) == 4, "4 lignes dans le journal des Reels")
 verifier(store.lire("etat", {})["capacites"].get("options_en_direct") is False, "repli par URL mémorisé")
+
+verifier(any(x["legende"] == MA_LEGENDE for x in PUBLIES), "la légende écrite à la main est publiée telle quelle")
 
 print("Jour 2 — mode auto, limite d'essais, interruption")
 SUR_INSTAGRAM.clear()

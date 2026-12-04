@@ -4,7 +4,9 @@ import time
 from . import learn, planner, recap, store, temps, tendances, veille
 from .telegram import e
 
-AIDE = """📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel de ton fil (ou écris la phrase). Dès qu'une phrase revient sur 3 Reels différents, je la travaille en priorité.
+AIDE = """✏️ <b>Ta légende</b> : réponds à l'aperçu d'un Reel avec ton texte, je le publie tel quel.
+
+📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel de ton fil (ou écris la phrase). Dès qu'une phrase revient sur 3 Reels différents, je la travaille en priorité.
 
 🤖 <b>Commandes</b>
 /validation — je valide chaque Reel (✅ ❌ 🔄), c'est le mode par défaut
@@ -56,11 +58,43 @@ def traiter(app, attente: int = 0) -> list[str]:
                 _clic(app, clic)
             elif message and message.get("text", "").startswith("/"):
                 demandes += _commande(app, message["text"].strip())
+            elif message and _legende_perso(app, message):
+                pass                                        # réponse à un aperçu : légende écrite par le créateur
             elif message:
                 tendances.depuis_message(app, message)     # capture d'écran ou phrase vue dans le fil
         except Exception as err:
             app.tg.message(f"⚠️ Action non exécutée : {e(err)}")
     return demandes
+
+
+# ------------------------------------------------------------------ légende écrite par le créateur
+def _legende_perso(app, message: dict) -> bool:
+    """Une réponse texte à l'aperçu d'un Reel devient sa légende, telle quelle. Renvoie True si c'en était une."""
+    cible = (message.get("reply_to_message") or {}).get("message_id")
+    texte = (message.get("text") or "").strip()
+    if not cible or not texte:
+        return False
+    plan = app.plan()
+    reel = next((r for r in plan.get("reels", []) if r.get("tg_message_id") == cible), None)
+    if reel is None:
+        app.tg.message("Je ne retrouve pas ce Reel dans le plan du jour : réponds à un aperçu d'aujourd'hui.")
+        return True
+    if reel["statut"] not in ("propose", "valide"):
+        app.tg.message(f"Trop tard pour le Reel de {reel['creneau']} : il est déjà {ICONES_COURTES.get(reel['statut'], reel['statut'])}.")
+        return True
+    if any(r is not reel and r["legende"] == texte for r in plan["reels"]):
+        app.tg.message("Un autre Reel du jour a déjà exactement cette légende : change au moins un mot.")
+        return True
+    reel["legende"], reel["legende_perso"] = texte[:2200], True
+    store.ecrire("plan", plan)
+    planner.rafraichir(app, reel, len(plan["reels"]))
+    app.tg.message(f"✏️ Légende du Reel de {reel['creneau']} remplacée par la tienne. Je la publie telle quelle.",
+                   silencieux=True)
+    return True
+
+
+ICONES_COURTES = {"publie": "publié", "en_cours": "en cours de publication", "refuse": "refusé", "echec": "en échec",
+                  "saute": "sauté", "expire": "expiré"}
 
 
 # ------------------------------------------------------------------ boutons

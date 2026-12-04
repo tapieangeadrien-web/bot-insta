@@ -156,11 +156,13 @@ def legende_apercu(reel: dict, total: int, mode: str) -> str:
         f"<b>« {e(reel['phrase'])} »</b>",
         f"🎵 {e(son)}" + (" <i>(son tendance, ajouté par Instagram à la publication ; l'aperçu est donc muet)</i>"
                           if reel.get("son") else ""),
-        f"📝 {e(reel['legende'])}",
+        f"📝 {e(reel['legende'])}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else ""),
         f"🎞 {e(reel['clip'])} · {e(render.etiquette(reel['recette']))}",
         f"💡 {e(reel['inspiration'])} · {e(reel['structure'])}" + (f" · {e(reel['source_idee'])}" if reel.get("source_idee") else ""),
         f"<i>{ICONES.get(reel['statut'], reel['statut'])}</i>" + (" (part automatiquement)" if mode == "auto" and reel["statut"] == "propose" else ""),
     ]
+    if reel["statut"] in ("propose", "valide"):
+        lignes.append("✏️ <i>Pour mettre ta propre légende : réponds à ce message avec ton texte.</i>")
     return "\n".join(lignes)
 
 
@@ -265,7 +267,10 @@ def regenerer(app, plan: dict, reel: dict, impose: dict | None = None) -> None:
     if not nouvelles:
         raise RuntimeError("Pas de nouvelle phrase valide.")
     ancien_message = reel.get("tg_message_id")
+    perso = reel.get("legende") if reel.get("legende_perso") else None
     reel.update(nouvelles[0])
+    if perso:
+        reel["legende"] = perso                       # la légende écrite par le créateur est gardée
     reel["version"] = reel.get("version", 1) + 1
     reel["statut"] = "propose"
     legende_unique(reel, [r for r in plan["reels"] if r is not reel])

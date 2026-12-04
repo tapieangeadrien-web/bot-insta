@@ -263,6 +263,12 @@ verifier(reel4["legende"] == MA_LEGENDE and reel4.get("legende_perso")
          and any("remplacée par la tienne" in m for m in messages)
          and not any("Capture reçue" in m for m in messages), "réponse à un aperçu : devient la légende du Reel")
 clic(f"rs:{ids[1]}:pd"), clic(f"ok:{ids[2]}")
+commande("/apercus")
+messages = passage("2026-12-01 07:40")
+reste = [r for r in store.lire("plan", {})["reels"] if r["statut"] in ("propose", "valide")]
+verifier(any("Reels du jour encore à venir" in m for m in messages)
+         and sum("Renvoyé plus bas" in m for m in messages) == len(reste) > 0,
+         "/apercus : les Reels encore à venir sont renvoyés, les anciens aperçus signalés")
 passage("2026-12-01 07:58")
 verifier(statuts()["08:00"] == "publie" and len(PUBLIES) == 1, "08:00 publié dès le passage de 07:58")
 passage("2026-12-01 08:58")

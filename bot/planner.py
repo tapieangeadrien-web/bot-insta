@@ -256,6 +256,30 @@ def construire(app) -> dict:
     return plan
 
 
+def renvoyer(app) -> None:
+    """Renvoie sur Telegram les aperçus du jour encore modifiables (pour les retrouver, ou y répondre avec une légende)."""
+    plan = app.plan()
+    reels = [r for r in plan.get("reels", []) if plan.get("date") == app.jour and r["statut"] in ("propose", "valide")]
+    if not reels:
+        app.tg.message("Aucun Reel du jour en attente ou validé à renvoyer.")
+        return
+    app.tg.message(f"📬 <b>Les {len(reels)} Reels du jour encore à venir</b>\n"
+                   "✅ / ❌ / 🔄 comme d'habitude. Pour ta légende : réponds à l'aperçu avec ton texte.", silencieux=True)
+    for reel in reels:
+        ancien = reel.get("tg_message_id")
+        try:
+            envoyer_apercu(app, reel, len(plan["reels"]))
+        except Exception as err:
+            app.tg.message(f"⚠️ Aperçu de {reel['creneau']} impossible à renvoyer : {e(err)}")
+            continue
+        if ancien:
+            try:
+                app.tg.maj_legende(ancien, f"⬇️ <i>Renvoyé plus bas</i>\n« {e(reel['phrase'])} »", [])
+            except Exception:
+                pass
+        store.ecrire("plan", plan)
+
+
 def regenerer(app, plan: dict, reel: dict, impose: dict | None = None) -> None:
     """🔄 : nouvelle phrase, nouveau son, nouvelle variation, même créneau (sur une tendance imposée si donnée)."""
     ctx = contexte(app)

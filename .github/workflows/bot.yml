@@ -10,7 +10,7 @@ on:
         description: "Que lancer ?"
         type: choice
         default: tick
-        options: [tick, test, plan, recap, veille, audit, hebdo, comptes]
+        options: [tick, apercus, plan, test, recap, veille, audit, hebdo, comptes]
 
 concurrency:
   group: bot-insta

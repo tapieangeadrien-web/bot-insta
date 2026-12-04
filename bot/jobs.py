@@ -296,6 +296,7 @@ COMMANDES = {
     "audit": learn.audit,
     "hebdo": learn.hebdo,
     "plan": planner.construire,
+    "apercus": planner.renvoyer,
     "test": test,
 }
 

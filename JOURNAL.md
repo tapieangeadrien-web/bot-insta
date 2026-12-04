@@ -156,7 +156,7 @@ Autre retour : « il n'y a pas de musique sur les Reels ». Les sons tendance so
 Les consignes de Claude décrivent maintenant la vraie niche : la vie d'un sportif qui ne boit pas d'alcool (salle, course, motivation du matin, bouffe saine et écarts, routines). `/ajouter nomducompte` vérifie tout de suite le compte par l'API avant de le suivre. Recherche web de comptes sport-humour de taille moyenne : résultats trop peu fiables (classements sponsorisés, gros comptes), donc aucun compte n'est ajouté au hasard ; la liste se construit avec les captures et les ajouts du créateur. Essai réel : « POV : t'as prévu jambes et t'as encore fait les bras ».
 
 ### Légende écrite par le créateur (4 décembre)
-Sur Telegram, répondre à l'aperçu d'un Reel avec un texte : ce texte devient sa légende, publiée telle quelle (hashtags compris s'il en met). L'aperçu se met à jour et affiche « ta légende » ; un 🔄 garde cette légende. Une réponse à un aperçu n'est jamais prise pour une capture de tendance.
+Sur Telegram, répondre à l'aperçu d'un Reel avec un texte : ce texte devient sa légende, publiée telle quelle (hashtags compris s'il en met). L'aperçu se met à jour et affiche « ta légende » ; un 🔄 garde cette légende. Une réponse à un aperçu n'est jamais prise pour une capture de tendance. Commande `/apercus` (ou lancement « apercus » sur GitHub) : renvoie les Reels du jour encore à venir, pour les retrouver ou y répondre avec une légende ; les anciens aperçus sont marqués « renvoyé plus bas ».
 
 ## Chiffres semaine par semaine
 

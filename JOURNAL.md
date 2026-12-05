@@ -194,6 +194,9 @@ Leçons : un test qui vérifie « la requête est acceptée » ne prouve rien su
 ### Pilotage complet par Telegram (5 décembre, soir)
 Le créateur devait redemander plusieurs fois la même chose (modifier une légende) : les modifications avaient été ajoutées par petits bouts. Refonte en un seul menu sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée, puis ✏️ Légende · 💬 Phrase (le bot demande le texte et prend le message suivant tel quel), 🎞 Clip, 🎵 Son (choix parmi les sons tendance), 🕐 Heure (créneau libre, heure tapée, ou publication immédiate). Un Reel reste modifiable après validation, jusqu'à sa publication. Un texte envoyé sans rien demander n'est plus pris d'office pour une tendance : le bot demande quoi en faire. En écoute directe, les Reels partent à l'heure exacte. Chaque geste est couvert par la simulation et a été rejoué sur une copie de la vraie mémoire du bot.
 
+### La réserve des Reels jamais publiés (5 décembre, soir)
+Le créateur tenait surtout aux Reels de la veille. Trois manques corrigés : (1) la réserve était écrasée chaque matin, elle accumule maintenant les Reels non publiés des jours précédents (40 au plus, bouton 🗑 pour en écarter) ; (2) on ne pouvait en programmer qu'un ou deux par soirée, faute de créneaux : ils se placent désormais toutes les 30 minutes après le dernier Reel prévu ; (3) le Reel sorti par erreur en Reel normal peut être republié en réel d'essai, après vérification par l'API que l'ancien a bien été supprimé (sinon doublon).
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -453,6 +453,16 @@ verifier(len(repris) == 1 and repris[0]["legende"] == "Ma légende pour le Reel 
          and any("Ta légende est enregistrée" in m for m in messages),
          "réponse à un Reel d'hier : programmé aujourd'hui avec ma légende")
 
+print("Réserve : rien ne se perd d'un jour à l'autre")
+reserve_avant = [r["id"] for r in store.lire("plan_precedent", {})["reels"] if r["statut"] in planner.RESERVE]
+planner.archiver({"date": "2026-12-05", "reels": [dict(store.lire("plan", {})["reels"][0], id="2026-12-05-x9", statut="expire")]})
+reserve = store.lire("plan_precedent", {})["reels"]
+verifier(reserve[0]["id"] == "2026-12-05-x9" and all(i in [r["id"] for r in reserve] for i in reserve_avant),
+         "un nouveau jour s'ajoute à la réserve sans effacer les Reels d'avant")
+clic("pj:2026-12-05-x9")
+passage("2026-12-05 10:35")
+verifier(store.lire("plan_precedent", {})["reels"][0]["statut"] == "ecarte", "🗑 : un Reel écarté n'est plus proposé")
+
 print("Menu complet de modification")
 commande("/validation")
 commande("/refaire")

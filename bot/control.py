@@ -284,6 +284,35 @@ def _legende_hier(app, ancien_id: str, texte: str, message_id=None) -> str:
     return f"✏️ Ta légende est enregistrée. {reponse}"
 
 
+def _republier(app, ancien_id: str, message_id=None) -> None:
+    """Republie en réel d'essai un Reel déjà sorti aujourd'hui, une fois l'ancien supprimé d'Instagram."""
+    plan = app.plan()
+    copie = planner._copie_du_jour(plan, ancien_id)
+    if copie and copie.get("media_id"):
+        try:
+            app.compte()
+            app.meta._appel("GET", f"/{copie['media_id']}", {"fields": "id"})
+            existe = True
+        except publisher.MetaErreur as err:
+            if err.code != 100:                     # 100 = « cet objet n'existe pas » : il a bien été supprimé
+                app.tg.message(f"Je n'arrive pas à vérifier si l'ancien Reel est supprimé ({e(err)}). Réessaie dans un instant.")
+                return
+            existe = False
+        if existe:
+            app.tg.message("✋ Le Reel sorti à " + e(copie.get("creneau", "")) + " est encore sur Instagram"
+                           + (f" :\n{e(copie['lien'])}" if copie.get("lien") else "") + "\n"
+                           "Supprime-le d'abord dans l'appli (⋯ → Supprimer), puis appuie à nouveau sur "
+                           "« 🔁 Le republier en réel d'essai ». Sinon tu l'aurais en double.")
+            return
+    reponse = planner.programmer(app, ancien_id, republier=True)
+    if message_id:
+        try:
+            app.tg.maj_legende(message_id, reponse, [])
+        except Exception:
+            pass
+    app.tg.message(reponse, silencieux=True)
+
+
 # ------------------------------------------------------------------ messages (texte, captures)
 def _message(app, message: dict) -> None:
     texte = (message.get("text") or "").strip()
@@ -397,6 +426,23 @@ def _clic(app, clic: dict) -> None:
                 app.tg.maj_legende(message_id, reponse, [])
             except Exception:
                 pass
+        return
+    if action == "pj":                                  # Reel de la réserve : ne plus le proposer
+        reserve = store.lire("plan_precedent", {})
+        for r in reserve.get("reels", []):
+            if r["id"] == reste:
+                r["statut"] = "ecarte"
+        store.ecrire("plan_precedent", reserve)
+        app.tg.repondre_clic(clic["id"], "Je ne te le proposerai plus")
+        if message_id:
+            try:
+                app.tg.maj_legende(message_id, "🗑 <i>Retiré de la réserve.</i>", [])
+            except Exception:
+                pass
+        return
+    if action == "pr":                                  # Reel sorti en normal : le republier en réel d'essai
+        app.tg.repondre_clic(clic["id"], "Je vérifie…")
+        _republier(app, reste, message_id)
         return
     if action == "lh":                                  # Reel d'hier : écrire sa légende, puis le programmer
         app.tg.repondre_clic(clic["id"], "Envoie-moi ta légende")

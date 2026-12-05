@@ -232,6 +232,28 @@ def rafraichir(app, reel: dict, total: int) -> None:
             pass
 
 
+# ------------------------------------------------------------------ réserve des Reels jamais publiés
+RESERVE = ("propose", "valide", "expire")       # statuts d'un Reel qu'on peut encore reprendre
+
+
+def archiver(plan: dict) -> None:
+    """Range dans la réserve les Reels non publiés d'un plan qui se termine, sans perdre ceux des jours d'avant."""
+    reserve = store.lire("plan_precedent", {})
+    avant = [dict(r, jour=r.get("jour") or reserve.get("date", "")) for r in reserve.get("reels", [])
+             if r["statut"] in RESERVE or r["statut"] == "programme"]
+    nouveaux = [dict(r, jour=plan.get("date", "")) for r in plan.get("reels", []) if r["statut"] in RESERVE]
+    connus = {r["id"] for r in nouveaux}
+    store.ecrire("plan_precedent", {"date": plan.get("date", ""),
+                                    "reels": (nouveaux + [r for r in avant if r["id"] not in connus])[:40]})
+
+
+def _copie_du_jour(plan: dict, ancien_id: str):
+    """Le Reel du plan du jour issu d'un Reel de la réserve (ou None)."""
+    suffixe = ancien_id.rsplit("-", 1)[-1]
+    return next((r for r in plan.get("reels", [])
+                 if r.get("origine") == ancien_id or ("-h" in r["id"] and r["id"].rsplit("-", 1)[-1] == suffixe)), None)
+
+
 # ------------------------------------------------------------------ plan du jour
 def construire(app) -> dict:
     cfg = app.cfg
@@ -242,7 +264,7 @@ def construire(app) -> dict:
     ancien, gardes, tour = app.plan(), [], 1
     if ancien.get("date") and ancien["date"] != app.jour and any(
             r["statut"] in ("propose", "valide", "expire") for r in ancien.get("reels", [])):
-        store.ecrire("plan_precedent", ancien)      # pour « /hier » : reprogrammer les Reels non publiés
+        archiver(ancien)                            # pour « /hier » : reprogrammer les Reels non publiés
     if ancien.get("date") == app.jour:
         tour = ancien.get("tour", 1) + 1
         for r in ancien.get("reels", []):
@@ -330,61 +352,85 @@ def reprendre(app, plan: dict) -> bool:
 
 
 def catalogue_hier(app) -> None:
-    """Renvoie les Reels non publiés du plan précédent, chacun avec un bouton pour le programmer aujourd'hui."""
-    precedent = store.lire("plan_precedent", {})
-    reels = [r for r in precedent.get("reels", []) if r["statut"] in ("propose", "valide", "expire")]
+    """Renvoie les Reels jamais publiés des jours précédents, chacun avec ses boutons pour le programmer aujourd'hui.
+
+    Tant que les réels d'essai ne sont pas confirmés par le créateur, un Reel de la réserve déjà sorti aujourd'hui
+    (donc peut-être en Reel normal) est aussi proposé, pour pouvoir le republier en essai.
+    """
+    reserve, plan = store.lire("plan_precedent", {}), app.plan()
+    essais_ok = app.etat["capacites"].get("essai_confirme") is True
+    reels = []
+    for r in reserve.get("reels", []):
+        copie = _copie_du_jour(plan, r["id"]) if plan.get("date") == app.jour else None
+        if r["statut"] in RESERVE:
+            reels.append((r, None))
+        elif r["statut"] == "programme" and copie and copie["statut"] == "publie" and not essais_ok:
+            reels.append((r, copie))
     if not reels:
-        app.tg.message("Je n'ai pas de Reels non publiés d'un jour précédent.")
+        app.tg.message("Je n'ai aucun Reel non publié en réserve.")
         return
-    app.tg.message(f"🗂 <b>{len(reels)} Reels du {e(precedent.get('date', ''))} jamais publiés</b>\n"
-                   "• « 📅 Programmer » : le Reel part aujourd'hui avec sa légende actuelle.\n"
+    reste = max(0, len(reels) - 12)
+    reels = reels[:12]
+    app.tg.message(f"🗂 <b>{len(reels)} Reels en réserve, jamais publiés en réel d'essai</b>"
+                   + (f" (et {reste} autres : renvoie /hier ensuite)" if reste else "") + "\n"
+                   "• « 📅 Programmer » : le Reel part aujourd'hui en réel d'essai, avec sa légende actuelle.\n"
                    "• « ✏️ Écrire ma légende » : tu m'envoies ton texte, puis il part avec.\n"
+                   "• « 🗑 » : je ne te le propose plus.\n"
                    "Une fois programmé, le Reel a tous les boutons habituels (légende, phrase, clip, son, heure).",
                    silencieux=True)
-    for reel in reels:
+    for reel, copie in reels:
         if not reel.get("legende_perso"):
             reel["legende"] = sans_hashtags(reel["legende"]) or reel["phrase"]
+        jour = reel.get("jour") or reserve.get("date", "")
+        i = reel["id"]
+        if copie:
+            titre = f"⚠️ <b>Sorti aujourd'hui à {e(copie.get('creneau', ''))}, peut-être en Reel normal</b>"
+            rangees = [[("🔁 Le republier en réel d'essai", f"pr:{i}")]]
+        else:
+            titre = f"🗂 <b>Reel du {e(jour)}</b>"
+            rangees = [[("📅 Programmer aujourd'hui", f"pg:{i}")],
+                       [("✏️ Écrire ma légende, puis programmer", f"lh:{i}")],
+                       [("🗑 Ne plus me le proposer", f"pj:{i}")]]
         try:
             chemin = fabriquer(app, reel)
             reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
-                chemin, f"🗂 <b>Reel du {e(precedent.get('date', ''))}</b>\n<b>« {e(reel['phrase'])} »</b>\n📝 {e(reel['legende'])}",
-                [[("📅 Programmer aujourd'hui", f"pg:{reel['id']}")],
-                 [("✏️ Écrire ma légende, puis programmer", f"lh:{reel['id']}")]], silencieux=True)
+                chemin, f"{titre}\n💬 <b>« {e(reel['phrase'])} »</b>\n📝 {e(_court(reel['legende'], 300))}",
+                rangees, silencieux=True)
         except Exception as err:
             app.tg.message(f"⚠️ Aperçu impossible : {e(err)}")
-        store.ecrire("plan_precedent", precedent)
+        store.ecrire("plan_precedent", reserve)
 
 
-def programmer(app, identifiant: str) -> str:
-    """Place un Reel du plan précédent sur le prochain créneau libre d'aujourd'hui (validé). Renvoie un message."""
+def _heure_libre(app, plan: dict) -> str | None:
+    """Créneau pour un Reel repris : un créneau habituel encore libre, sinon 30 min après le dernier Reel prévu."""
+    limite = app.maintenant + temps.timedelta(minutes=20)
+    pris = {r["creneau"] for r in plan["reels"] if r["statut"] in ("propose", "valide", "en_cours")}
+    for c in sorted(app.cfg["creneaux"])[:app.cfg["reels_par_jour"]]:
+        if temps.a_heure(app.maintenant, c) > limite and c not in pris:
+            return c
+    dernier = max([temps.a_heure(app.maintenant, c) for c in pris] + [app.maintenant - temps.timedelta(minutes=15)])
+    quand = max(dernier + temps.timedelta(minutes=30), app.maintenant + temps.timedelta(minutes=30))
+    quand = quand.replace(minute=quand.minute - quand.minute % 5, second=0, microsecond=0)
+    return quand.strftime("%H:%M") if quand.date() == app.maintenant.date() else None
+
+
+def programmer(app, identifiant: str, republier: bool = False) -> str:
+    """Place un Reel de la réserve sur un créneau d'aujourd'hui (validé, en réel d'essai). Renvoie un message."""
     precedent = store.lire("plan_precedent", {})
     source = next((r for r in precedent.get("reels", []) if r["id"] == identifiant), None)
-    if not source or source["statut"] == "programme":
+    if not source or (source["statut"] == "programme" and not republier):
         return "Déjà programmé ou introuvable."
     plan = app.plan()
     if plan.get("date") != app.jour:
         plan = {"date": app.jour, "tour": 1, "reels": []}
-    limite = app.maintenant + temps.timedelta(minutes=40)
-    futurs = [c for c in sorted(app.cfg["creneaux"])[:app.cfg["reels_par_jour"]] if temps.a_heure(app.maintenant, c) > limite]
-    pris = {r["creneau"] for r in plan["reels"]}
-    libre = next((c for c in futurs if c not in pris), None)
-    remplace = None
-    if not libre:                                   # sinon : on remplace le prochain Reel du jour encore en attente
-        remplace = next((r for r in sorted(plan["reels"], key=lambda r: r["creneau"])
-                         if r["statut"] == "propose" and r["creneau"] in futurs), None)
-        if not remplace:
-            return "Plus aucun créneau disponible aujourd'hui (tous validés ou passés)."
-        libre = remplace["creneau"]
-        plan["reels"].remove(remplace)
-        if remplace.get("tg_message_id"):
-            try:
-                app.tg.maj_legende(remplace["tg_message_id"], f"🔁 <i>Remplacé par un Reel d'hier</i>\n« {e(remplace['phrase'])} »", [])
-            except Exception:
-                pass
-    reel = {k: v for k, v in source.items() if k not in ("tg_message_id", "tg_file_id")}
+    libre = _heure_libre(app, plan)
+    if not libre:
+        return "Il est trop tard pour programmer un Reel aujourd'hui. Il reste en réserve : /hier demain."
+    reel = {k: v for k, v in source.items() if k not in ("tg_message_id", "tg_file_id", "jour")}
     reel.update(id=f"{app.jour}-h{len(plan['reels']) + 1}-{identifiant.rsplit('-', 1)[-1]}", creneau=libre, origine=identifiant,
                 statut="valide", tentatives=0, media_id="", essai=True if app.cfg.get("essais_seulement") else source.get("essai", True))
-    legende_unique(reel, plan["reels"])
+    # même légende qu'une version déjà sortie aujourd'hui (republication en essai) : on la garde telle quelle
+    legende_unique(reel, [r for r in plan["reels"] if not (republier and r["statut"] == "publie")])
     plan["reels"].append(reel)
     plan["reels"].sort(key=lambda r: r["creneau"])
     store.ecrire("plan", plan)
@@ -395,7 +441,7 @@ def programmer(app, identifiant: str) -> str:
         store.ecrire("plan", plan)
     except Exception:
         pass
-    return f"📅 Programmé à {libre}" + (f" (à la place de « {remplace['phrase'][:40]}… »)" if remplace else "")
+    return f"📅 Programmé aujourd'hui à {libre}, en réel d'essai. Tu peux encore tout modifier sous le nouvel aperçu."
 
 
 def renvoyer(app) -> None:

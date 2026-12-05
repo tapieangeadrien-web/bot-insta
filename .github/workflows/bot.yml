@@ -10,7 +10,7 @@ on:
         description: "Que lancer ?"
         type: choice
         default: tick
-        options: [tick, apercus, plan, test, recap, veille, audit, hebdo, comptes]
+        options: [tick, apercus, plan, test, recap, veille, audit, hebdo, comptes, nettoyer]
 
 concurrency:
   # passages normaux : un seul à la fois, le suivant attend dans la file ; commandes manuelles : à part
@@ -27,6 +27,25 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: ${{ inputs.commande == 'nettoyer' && '0' || '1' }}
+
+      # Commande ponctuelle « nettoyer » : remplace dans tout l'historique les adresses e-mail personnelles
+      # par l'adresse anonyme de GitHub, puis renvoie l'historique réécrit. Rien d'autre n'est lancé.
+      - name: Nettoyer l'historique (adresses e-mail)
+        if: inputs.commande == 'nettoyer'
+        env:
+          ANONYME: ${{ github.repository_owner }}@users.noreply.github.com
+        run: |
+          git config user.name "bot-insta"
+          git config user.email "bot-insta@users.noreply.github.com"
+          export FILTER_BRANCH_SQUELCH_WARNING=1
+          git filter-branch -f --env-filter '
+            case "$GIT_AUTHOR_EMAIL" in *@users.noreply.github.com|noreply@*) ;; *) export GIT_AUTHOR_EMAIL="$ANONYME" ;; esac
+            case "$GIT_COMMITTER_EMAIL" in *@users.noreply.github.com|noreply@*) ;; *) export GIT_COMMITTER_EMAIL="$ANONYME" ;; esac
+          ' -- --all
+          echo "Adresses restantes :"; git log --format='%ae%n%ce' | sort -u
+          git push --force origin HEAD:main
 
       - uses: actions/setup-python@v6
         with:
@@ -34,14 +53,17 @@ jobs:
           cache: pip
 
       - name: Installer les dépendances
+        if: inputs.commande != 'nettoyer'
         run: pip install -q -r requirements.txt
 
       - name: Identité git du bot
+        if: inputs.commande != 'nettoyer'
         run: |
           git config user.name "bot-insta"
           git config user.email "bot-insta@users.noreply.github.com"
 
       - name: Lancer le bot
+        if: inputs.commande != 'nettoyer'
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_APP_ID: ${{ secrets.META_APP_ID }}
@@ -58,7 +80,7 @@ jobs:
           if [ "$COMMANDE" = "tick" ]; then python -m bot veilleur; else timeout 1500 python -m bot "$COMMANDE"; fi
 
       - name: Enregistrer la mémoire du bot (state, logs, réglages, journal)
-        if: always()
+        if: always() && inputs.commande != 'nettoyer'
         run: |
           git add -A state logs
           for f in config.json JOURNAL.md; do [ -f "$f" ] && git add "$f"; done

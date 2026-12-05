@@ -173,6 +173,9 @@ Le réveil externe (cron-job.org) demandait trop de manipulations au créateur. 
 
 Garde-fou : tant que le dépôt est privé, le bot détecte sa visibilité et ne fait qu'un passage court, comme avant (sinon le quota gratuit serait épuisé en deux jours). Les commandes manuelles (apercus, audit…) tournent à côté, dans leur propre file ; en cas d'enregistrements simultanés, la version la plus récente de la mémoire l'emporte.
 
+### Effacer l'e-mail perso avant de passer en public (5 décembre)
+Avant de rendre le dépôt public : aucune clé dans l'historique, mais l'adresse Gmail du créateur signait 12 enregistrements. Réécrire l'historique exige un envoi « forcé », difficile depuis GitHub Desktop pour un débutant. Solution : une commande ponctuelle « nettoyer » dans le workflow GitHub, qui réécrit l'historique sur la machine de GitHub (adresses perso remplacées par l'adresse anonyme du compte) et l'envoie elle-même. Essayée d'abord sur une copie locale : historique propre, fichiers identiques. Les prochains enregistrements du Mac utilisent déjà l'adresse anonyme.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -31,7 +31,8 @@
   ],
   "capacites": {
     "options_en_direct": false,
-    "musique_verifiee": true
+    "musique_verifiee": true,
+    "essai_confirme": "attente"
   },
   "suivi": [],
   "visages": {

@@ -20,13 +20,18 @@
   "usages": {
     "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4": [
       "2026-12-05"
+    ],
+    "51A06469-E79F-4451-889B-219CD1094A72.mp4": [
+      "2026-12-05"
     ]
   },
   "signatures": [
-    "7850e12851"
+    "7850e12851",
+    "f52fa4bab3"
   ],
   "capacites": {
-    "options_en_direct": false
+    "options_en_direct": false,
+    "musique_verifiee": true
   },
   "suivi": [],
   "visages": {

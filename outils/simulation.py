@@ -184,7 +184,7 @@ def faux_claude(consigne, schema=None, images=None, effort="medium"):
         return {"reels": [{
             "candidates": [f"Candidate {k} {i} qui marche aussi très bien"] * 5, "phrase": f"{PHRASES[i % 7]} n{k}",
             "structure": "moi quand", "inspiration": ["FR", "US", "STATS"][i % 3], "source": "test",
-            "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅",
+            "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅 #humour #pov",
             "hashtags": ["humour", "#relatable", "vie quotidienne"]} for i in range(nb)]}
     if schema is llm.SCHEMA_VEILLE:
         return {"monte_us": ["format A"], "monte_fr": ["format B"], "essouffle": ["format C"],
@@ -299,6 +299,7 @@ verifier(len(store.csv_lire()) == 4, "4 lignes dans le journal des Reels")
 verifier(store.lire("etat", {})["capacites"].get("options_en_direct") is False, "repli par URL mémorisé")
 
 verifier(any(x["legende"] == MA_LEGENDE for x in PUBLIES), "la légende écrite à la main est publiée telle quelle")
+verifier(not any("#" in x["legende"] for x in PUBLIES), "aucun hashtag dans les légendes publiées")
 
 print("Jour 2 — mode auto, limite d'essais, interruption")
 SUR_INSTAGRAM.clear()
@@ -438,6 +439,12 @@ programmes = [r for r in store.lire("plan", {})["reels"] if "-h" in r["id"]]
 verifier(len(programmes) == 1 and programmes[0]["statut"] == "valide"
          and store.lire("plan_precedent", {})["reels"][1]["statut"] == "programme",
          "📅 Programmer : le Reel d'hier prend un créneau d'aujourd'hui, validé")
+reponse("Ma légende pour le Reel d'hier", store.lire("plan_precedent", {})["reels"][0]["tg_message_id"])
+messages = passage("2026-12-05 10:28")
+repris = [r for r in store.lire("plan", {})["reels"] if r.get("origine") == "2026-12-04-1"]
+verifier(len(repris) == 1 and repris[0]["legende"] == "Ma légende pour le Reel d'hier" and repris[0]["statut"] == "valide"
+         and any("Ta légende est enregistrée" in m for m in messages),
+         "réponse à un Reel d'hier : programmé aujourd'hui avec ma légende")
 
 print("Mode veilleur — écoute Telegram en direct")
 os.environ["BOT_MAINTENANT"] = "2026-12-05 15:40"

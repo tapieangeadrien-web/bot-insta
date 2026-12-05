@@ -176,6 +176,10 @@ Garde-fou : tant que le dépôt est privé, le bot détecte sa visibilité et ne
 ### Effacer l'e-mail perso avant de passer en public (5 décembre)
 Avant de rendre le dépôt public : aucune clé dans l'historique, mais l'adresse Gmail du créateur signait 12 enregistrements. Réécrire l'historique exige un envoi « forcé », difficile depuis GitHub Desktop pour un débutant. Solution : une commande ponctuelle « nettoyer » dans le workflow GitHub, qui réécrit l'historique sur la machine de GitHub (adresses perso remplacées par l'adresse anonyme du compte) et l'envoie elle-même. Essayée d'abord sur une copie locale : historique propre, fichiers identiques. Les prochains enregistrements du Mac utilisent déjà l'adresse anonyme.
 
+### Plus de hashtags, Reels d'hier vraiment utilisables (5 décembre, après-midi)
+- **Hashtags supprimés** (« ça ne se fait plus ») : Claude n'en écrit plus, et ceux des Reels déjà préparés sont retirés à la publication. Seule une légende écrite par le créateur est publiée telle quelle.
+- **Reels d'hier** : le créateur n'arrivait ni à les programmer ni à leur mettre une légende. En rejouant ses gestes sur une copie de la vraie mémoire du bot : le bouton « Programmer » ne répondait qu'après le montage (30 s sans aucun signe), et répondre avec un texte à un Reel d'hier n'était pas prévu du tout. Désormais le bouton répond tout de suite, et **répondre à un Reel d'hier avec son texte le programme aujourd'hui avec cette légende**. Leçon : tester avec les vraies données et les vrais gestes de l'utilisateur, pas seulement le scénario imaginé.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

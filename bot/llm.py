@@ -54,10 +54,9 @@ SCHEMA_PLAN = {
             "legende": {"type": "string", "description": "UNE seule phrase courte (15 mots max) : drôle, ou qui "
                         "donne envie de répondre en commentaire ; ton humain et naturel, français simple, sans abréviation ni argot (« jpp », « tkt »…) ; ne répète "
                         "pas la phrase à l'écran ; 1 emoji max"},
-            "hashtags": {"type": "array", "items": {"type": "string"}, "description": "3 à 5 hashtags ciblés, sans le #"},
         },
         "required": ["candidates", "phrase", "structure", "inspiration", "source", "ambiance", "audio_id",
-                     "legende", "hashtags"],
+                     "legende"],
         "additionalProperties": False,
     }}},
     "required": ["reels"],
@@ -282,7 +281,7 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "choisis dans la liste des sons celui qui colle à l'ambiance de la phrase (un son différent par Reel si possible), "
         "puis écris la légende : UNE seule phrase courte, soit drôle (elle prolonge la blague sans la répéter), soit "
         "qui pousse à répondre en commentaire (ex. « Dites-moi que je suis pas le seul », « Team 5 minutes ou team "
-        "1 heure ? », « Tag celui qui fait ça »), et 3 à 5 hashtags ciblés. La légende doit sonner HUMAIN et "
+        "1 heure ? », « Tag celui qui fait ça »). AUCUN hashtag, nulle part. La légende doit sonner HUMAIN et "
         "naturelle, comme une vraie pensée du créateur, en français correct et simple : AUCUNE abréviation ni argot "
         "d'ado (pas de « jpp », « tkt », « mdr », « ptdr », « jsuis »), aucune tournure de pub ou d'IA (« Découvrez », "
         "« N'hésitez pas à… », « Qui d'autre ? 👇✨ », tiret long, empilement d'emojis), pas de « tag celui qui » à "

@@ -49,6 +49,11 @@ def contexte(app) -> dict:
     }
 
 
+def sans_hashtags(texte: str) -> str:
+    """Retire tous les hashtags d'une légende écrite par le bot (le créateur n'en veut pas)."""
+    return " ".join(re.sub(r"#[^\s#]+", " ", texte or "").split())
+
+
 def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict | None:
     """Vérifie les règles (12 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
     valide = lambda p: 2 <= len(p.split()) <= 12 and p.lower() not in deja
@@ -57,8 +62,7 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
         phrase = next((p for p in map(render.nettoyer, idee.get("candidates", [])) if valide(p)), "")
     if not phrase:
         return None
-    tags = [t.strip().lstrip("#").replace(" ", "") for t in idee.get("hashtags", []) if t.strip()][:5]
-    legende = " ".join(idee.get("legende", "").split())
+    legende = sans_hashtags(idee.get("legende", ""))
     coupe = re.search(r"^(.+?[.!?…])\s+\S", legende)        # une seule phrase, pas plus
     if coupe:
         legende = coupe.group(1)
@@ -67,7 +71,7 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
     return {
         "phrase": phrase, "structure": idee.get("structure", "")[:60], "inspiration": idee.get("inspiration", "STATS"),
         "source_idee": idee.get("source", "")[:120], "ambiance": idee.get("ambiance", "")[:40],
-        "son": son, "legende": (legende + "\n\n" + " ".join("#" + t for t in tags)).strip(),
+        "son": son, "legende": legende,
     }
 
 
@@ -110,9 +114,10 @@ def choisir_clip(app, rng: random.Random, pris: set) -> str:
 
 def legende_unique(reel: dict, autres: list) -> None:
     """Deux Reels du même jour n'ont jamais la même légende (elle sert aussi de garde anti-doublon)."""
+    if not reel.get("legende_perso"):
+        reel["legende"] = sans_hashtags(reel["legende"])
     if any(r["legende"] == reel["legende"] for r in autres):
-        tags = reel["legende"].split("\n\n")[-1] if "\n\n" in reel["legende"] else ""
-        reel["legende"] = f"{reel['phrase']}\n\n{tags}".strip()
+        reel["legende"] = reel["phrase"]
 
 
 def visages(app, clips: list[str]) -> None:
@@ -160,9 +165,10 @@ def fabriquer(app, reel: dict):
 # ------------------------------------------------------------------ aperçus Telegram
 def legende_apercu(reel: dict, total: int, mode: str) -> str:
     n = reel["id"].rsplit("-", 1)[-1]
+    titre = f"Reel {n}/{total}" if not reel.get("origine") else "Reel repris d'hier"
     son = f"{reel['son']['titre']} — {reel['son']['artiste']}" if reel.get("son") else "son d'origine du clip"
     lignes = [
-        f"🎬 <b>Reel {n}/{total} · {reel['creneau']}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
+        f"🎬 <b>{titre} · {reel['creneau']}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
         f"<b>« {e(reel['phrase'])} »</b>",
         f"🎵 {e(son)}" + (" <i>(son tendance, ajouté par Instagram à la publication ; l'aperçu est donc muet)</i>"
                           if reel.get("son") else ""),
@@ -309,10 +315,13 @@ def catalogue_hier(app) -> None:
         app.tg.message("Je n'ai pas de Reels non publiés d'un jour précédent.")
         return
     app.tg.message(f"🗂 <b>{len(reels)} Reels du {e(precedent.get('date', ''))} jamais publiés</b>\n"
-                   "« 📅 Programmer » sur ceux que tu veux : je les place sur les prochains créneaux libres "
-                   "d'aujourd'hui (validés d'office). Tu peux ensuite répondre à l'aperçu programmé pour mettre ta légende.",
+                   "• « 📅 Programmer » : le Reel part aujourd'hui avec sa légende actuelle.\n"
+                   "• Ou <b>réponds au Reel avec ton texte</b> : il part aujourd'hui avec TA légende.\n"
+                   "Dans les deux cas je te confirme l'heure, et tu peux encore l'annuler.",
                    silencieux=True)
     for reel in reels:
+        if not reel.get("legende_perso"):
+            reel["legende"] = sans_hashtags(reel["legende"]) or reel["phrase"]
         try:
             chemin = fabriquer(app, reel)
             reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
@@ -350,7 +359,7 @@ def programmer(app, identifiant: str) -> str:
             except Exception:
                 pass
     reel = {k: v for k, v in source.items() if k not in ("tg_message_id", "tg_file_id")}
-    reel.update(id=f"{app.jour}-h{len(plan['reels']) + 1}-{identifiant.rsplit('-', 1)[-1]}", creneau=libre,
+    reel.update(id=f"{app.jour}-h{len(plan['reels']) + 1}-{identifiant.rsplit('-', 1)[-1]}", creneau=libre, origine=identifiant,
                 statut="valide", tentatives=0, media_id="", essai=True if app.cfg.get("essais_seulement") else source.get("essai", True))
     legende_unique(reel, plan["reels"])
     plan["reels"].append(reel)

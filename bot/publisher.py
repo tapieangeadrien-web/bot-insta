@@ -64,6 +64,8 @@ def _reprendre(app, plan: dict, reel: dict) -> None:
 
 def publier(app, plan: dict, reel: dict) -> None:
     app.compte()
+    if not reel.get("legende_perso"):
+        reel["legende"] = planner.sans_hashtags(reel["legende"]) or reel["phrase"]
     try:
         quota = app.meta.limite()
         if quota["utilise"] >= quota["total"]:

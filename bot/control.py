@@ -79,7 +79,24 @@ def _legende_perso(app, message: dict) -> bool:
     plan = app.plan()
     reel = next((r for r in plan.get("reels", []) if r.get("tg_message_id") == cible), None)
     if reel is None:
-        app.tg.message("Je ne retrouve pas ce Reel dans le plan du jour : réponds à un aperçu d'aujourd'hui.")
+        # réponse à un Reel d'hier (/hier) : la légende est enregistrée et le Reel programmé aujourd'hui
+        precedent = store.lire("plan_precedent", {})
+        ancien = next((r for r in precedent.get("reels", []) if r.get("tg_message_id") == cible), None)
+        if ancien is not None and ancien["statut"] != "programme":
+            ancien["legende"], ancien["legende_perso"] = texte[:2200], True
+            store.ecrire("plan_precedent", precedent)
+            reponse = planner.programmer(app, ancien["id"])
+            app.tg.message(f"✏️ Ta légende est enregistrée. {reponse}")
+            try:
+                app.tg.maj_legende(cible, reponse, [])
+            except Exception:
+                pass
+            return True
+        if ancien is not None:                       # déjà programmé : on modifie le Reel programmé
+            plan = app.plan()
+            reel = next((r for r in plan.get("reels", []) if r.get("origine") == ancien["id"]), None)
+    if reel is None:
+        app.tg.message("Je ne retrouve pas ce Reel : réponds à un aperçu d'aujourd'hui, ou à un Reel envoyé par /hier.")
         return True
     if reel["statut"] not in ("propose", "valide"):
         app.tg.message(f"Trop tard pour le Reel de {reel['creneau']} : il est déjà {ICONES_COURTES.get(reel['statut'], reel['statut'])}.")
@@ -111,8 +128,8 @@ def _clic(app, clic: dict) -> None:
                        "Première veille au prochain passage du matin.")
         return
     if action == "pg":                                  # Reel d'un jour précédent à programmer aujourd'hui
+        app.tg.repondre_clic(clic["id"], "Je le programme…")     # réponse immédiate, le montage prend ~30 s
         reponse = planner.programmer(app, reste)
-        app.tg.repondre_clic(clic["id"], reponse[:190])
         if clic.get("message", {}).get("message_id"):
             try:
                 app.tg.maj_legende(clic["message"]["message_id"], reponse, [])

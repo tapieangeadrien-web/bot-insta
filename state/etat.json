@@ -17,10 +17,16 @@
     "recap": "2026-12-01",
     "audit": "2026-12-01"
   },
-  "usages": {},
-  "signatures": [],
+  "usages": {
+    "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4": [
+      "2026-12-05"
+    ]
+  },
+  "signatures": [
+    "7850e12851"
+  ],
   "capacites": {
-    "options_en_direct": true
+    "options_en_direct": false
   },
   "suivi": [],
   "visages": {

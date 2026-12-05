@@ -88,10 +88,10 @@
       "id": "2026-12-05-h5-4",
       "version": 1,
       "creneau": "18:30",
-      "statut": "valide",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "18137840308666112",
       "phrase": "Ils savent pas que mon calendrier de l'Avent est déjà vide",
       "structure": "ils savent pas que…",
       "inspiration": "US",
@@ -103,7 +103,7 @@
         "artiste": "Fairygarden",
         "duree_s": 54
       },
-      "legende": "En ma défense, les cases n'étaient pas très bien fermées.\n\n#calendrierdelavent #noel #humour #gourmand",
+      "legende": "En ma défense, les cases n'étaient pas très bien fermées.",
       "clip": "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4",
       "recette": {
         "debut": 0.0,
@@ -123,7 +123,9 @@
       },
       "signature": "7850e12851",
       "tg_message_id": 74,
-      "tg_file_id": "BAACAgQAAxkDAANKaxQtt2zvky9nOvtMRso-rrlrYFAAAkggAAJiEqFQuyW1nvlN_v89BA"
+      "tg_file_id": "BAACAgQAAxkDAANKaxQtt2zvky9nOvtMRso-rrlrYFAAAkggAAJiEqFQuyW1nvlN_v89BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dgk0FWoqseU/"
     },
     {
       "id": "2026-12-05-h5-5",

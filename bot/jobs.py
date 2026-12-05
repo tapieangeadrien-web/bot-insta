@@ -311,6 +311,25 @@ def _veille_bavarde(app) -> None:
                    + "\n".join(f"• {e(x)}" for x in (a.get("monte_us", [])[:3] + a.get("monte_fr", [])[:3])))
 
 
+def ecoute(secondes: int) -> None:
+    """Mode veilleur : écoute Telegram en direct pendant N secondes (boutons et commandes traités aussitôt)."""
+    app = App()
+    fin = time.time() + secondes
+    while time.time() < fin - 5:
+        try:
+            demandes = control.traiter(app, attente=int(min(25, max(1, fin - time.time() - 5))))
+        except Exception as err:               # Telegram momentanément injoignable : on réessaie un peu plus tard
+            print(f"Écoute Telegram : {err}")
+            time.sleep(20)
+            continue
+        for demande in dict.fromkeys(demandes):
+            if _essayer(app, demande, COMMANDES[demande], alerte_unique=False) and demande in app.etat.get("a_faire", []):
+                app.etat["a_faire"].remove(demande)
+        if demandes:
+            app.horloge()
+        app.sauver()
+
+
 def commande(nom: str) -> None:
     app = App()
     try:

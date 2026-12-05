@@ -411,6 +411,13 @@ verifier([r["creneau"] for r in plan["reels"]] == DIX and all(r["essai"] for r i
 regler(essais_seulement=False, reels_par_jour=5, creneaux=["08:00", "11:30", "14:00", "18:00", "21:00"], essais_par_jour=3)
 commande("/validation")
 
+print("Mode veilleur — écoute Telegram en direct")
+os.environ["BOT_MAINTENANT"] = "2026-12-05 15:40"
+debut = len(ENVOIS)
+commande("/tendances")
+jobs.ecoute(8)
+verifier(any("Tendances" in t for _, t in ENVOIS[debut:]), "commande Telegram traitée pendant l'écoute en direct")
+
 print("Dimanche — bilan")
 messages = passage("2026-12-06 19:00")
 verifier(any("Bilan de la semaine" in m for m in messages) and "2026-S49" in learn.JOURNAL.read_text(),

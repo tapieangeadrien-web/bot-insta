@@ -13,16 +13,18 @@ on:
         options: [tick, apercus, plan, test, recap, veille, audit, hebdo, comptes]
 
 concurrency:
-  group: bot-insta
+  # passages normaux : un seul à la fois, le suivant attend dans la file ; commandes manuelles : à part
+  group: bot-insta-${{ inputs.commande || 'tick' }}
   cancel-in-progress: false
 
 permissions:
   contents: write
+  actions: write        # pour que le bot lance lui-même son passage suivant (mode veilleur, dépôt public)
 
 jobs:
   bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
 
@@ -50,7 +52,10 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           GH_REPO: ${{ github.repository }}
           COMMANDE: ${{ inputs.commande || 'tick' }}
-        run: python -m bot "$COMMANDE"
+          GITHUB_TOKEN_RELAIS: ${{ github.token }}
+        # « tick » : mode veilleur si le dépôt est public (reste allumé ~6 h et se relance seul), sinon un passage
+        run: |
+          if [ "$COMMANDE" = "tick" ]; then python -m bot veilleur; else timeout 1500 python -m bot "$COMMANDE"; fi
 
       - name: Enregistrer la mémoire du bot (state, logs, réglages, journal)
         if: always()
@@ -61,6 +66,6 @@ jobs:
           git commit -q -m "bot : mémoire du $(TZ=Europe/Paris date '+%d/%m %H:%M')"
           for essai in 1 2 3; do
             git push -q && exit 0
-            git pull -q --rebase
+            git pull -q --rebase -X theirs
           done
           exit 1

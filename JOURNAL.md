@@ -168,6 +168,11 @@ Demande du créateur : que le bot étudie vraiment son compte et passe plus de t
 
 Essai réel : 5 Reels en 83 secondes, par exemple « Je pèse mon riz mais jamais le beurre de cacahuète » → « Une cuillère, c'est une cuillère, peu importe sa taille. »
 
+### Mode veilleur : le bot se relance tout seul, sans réveil externe (5 décembre)
+Le réveil externe (cron-job.org) demandait trop de manipulations au créateur. Autre voie, sans aucun service tiers : sur un dépôt **public**, GitHub offre des minutes illimitées. Chaque passage « tick » reste alors allumé jusqu'à 5 h 40 (GitHub coupe à 6 h) : toutes les 30 minutes il récupère les modifications du dépôt, fait un passage normal et enregistre la mémoire du bot ; entre deux passages il écoute Telegram en direct (les boutons et commandes réagissent en quelques secondes au lieu de 30 minutes). Dès son démarrage, il lance son successeur, qui attend dans la file de GitHub : si un passage plante, la relève est déjà prête. Le jeton intégré de GitHub suffit à lancer ce successeur (exception documentée pour workflow_dispatch).
+
+Garde-fou : tant que le dépôt est privé, le bot détecte sa visibilité et ne fait qu'un passage court, comme avant (sinon le quota gratuit serait épuisé en deux jours). Les commandes manuelles (apercus, audit…) tournent à côté, dans leur propre file ; en cas d'enregistrements simultanés, la version la plus récente de la mémoire l'emporte.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

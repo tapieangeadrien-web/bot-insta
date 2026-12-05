@@ -136,11 +136,13 @@ SCHEMA_PORTRAIT = {
         "structures_gagnantes": {"type": "array", "items": {"type": "string"}},
         "phrases_reperes": {"type": "array", "items": {"type": "string"},
                             "description": "les meilleures phrases à l'écran du compte, recopiées telles quelles"},
+        "style_des_legendes": {"type": "string", "description": "comment le créateur écrit ses légendes : longueur, "
+                               "ton, ponctuation, emoji, questions ou non, avec 2 ou 3 exemples recopiés"},
         "style_visuel": {"type": "string", "description": "la direction artistique du texte et de l'image : place du "
                          "texte, taille, casse, couleur, contour ou fond, emoji, cadrage, lumière, décor"},
     },
     "required": ["ton", "sujets_qui_marchent", "sujets_a_eviter", "structures_gagnantes", "phrases_reperes",
-                 "style_visuel"],
+                 "style_des_legendes", "style_visuel"],
     "additionalProperties": False,
 }
 
@@ -296,8 +298,9 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
         + _bloc("Portrait du compte : garde ce ton et cette voix, les phrases repères montrent le niveau attendu "
                 "(ne les réutilise pas)", contexte.get("portrait"))
-        + _bloc("Les phrases du créateur qui ont LE PLUS marché sur son compte (avec leurs vues) : comprends leur "
-                "mécanique (sujet, angle, forme) et écris dans cette veine, sans jamais les répéter",
+        + _bloc("Les phrases à l'écran du créateur qui ont LE PLUS marché sur son compte, avec leur légende et leurs vues : "
+                "comprends leur mécanique (sujet, angle, forme) et écris phrases et légendes dans cette veine, sans "
+                "jamais les répéter",
                 contexte.get("meilleures_phrases"))
         + _bloc("Ses phrases qui ont le MOINS marché : évite ces angles", contexte.get("pires_phrases"))
         + _bloc("Ce qui marche et ne marche pas sur le compte", contexte.get("stats"))
@@ -365,15 +368,21 @@ def reperer_visages(planches: list[bytes]) -> dict[int, tuple[float, float]]:
     return zones
 
 
-def portrait(images: list[bytes], fiches: list[dict]) -> dict:
-    """Portrait du compte (ton, sujets, structures, direction artistique) d'après ses meilleurs et pires Reels."""
+def portrait(images: list[bytes], fiches: list[dict], tous: list[dict] | None = None) -> dict:
+    """Portrait du compte (ton, sujets, structures, légendes, direction artistique) d'après ses Reels.
+
+    « images » et « fiches » : les Reels montrés en image ; « tous » : tous les Reels étudiés (texte à l'écran,
+    légende, chiffres), pour ne rien laisser de côté.
+    """
     return demander(
-        f"Voici {len(images)} captures de Reels de ce compte, dans l'ordre des fiches ci-dessous (les plus vus "
-        "d'abord, les moins vus à la fin), avec leurs chiffres. Dresse le portrait du compte : son ton, les sujets "
-        "et les structures de phrase qui marchent, ceux qui marchent moins, ses meilleures phrases recopiées telles "
-        "quelles, et sa direction artistique (texte et image). Appuie-toi uniquement sur ce que tu vois et sur les "
-        "chiffres ; si un point n'est pas visible, dis-le plutôt que d'inventer."
-        + _bloc("Fiches", fiches), SCHEMA_PORTRAIT, images=images)
+        f"Voici {len(images)} captures de Reels de ce compte, dans l'ordre des fiches « en image » ci-dessous (les plus "
+        "vus d'abord, les moins vus à la fin), avec leurs chiffres. Tu as aussi la liste de TOUS ses Reels étudiés : "
+        "phrase à l'écran, légende et chiffres. Dresse le portrait du compte : son ton, les sujets et les structures de "
+        "phrase qui marchent, ceux qui marchent moins, ses meilleures phrases recopiées telles quelles, sa façon "
+        "d'écrire ses légendes, et sa direction artistique (texte et image). Appuie-toi uniquement sur ce que tu vois "
+        "et sur les chiffres ; si un point n'est pas visible, dis-le plutôt que d'inventer."
+        + _bloc("Fiches en image", fiches) + _bloc("Tous les Reels étudiés", tous or fiches),
+        SCHEMA_PORTRAIT, images=images, effort="high")
 
 
 def lire_capture(images: list[bytes], texte: str, formats: list[dict]) -> list[dict]:

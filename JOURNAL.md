@@ -200,6 +200,9 @@ Le créateur tenait surtout aux Reels de la veille. Trois manques corrigés : (1
 ### ✅ = publication immédiate (5 décembre, 19 h)
 Demande du créateur : quand il valide, le Reel doit partir tout de suite, attendre l'heure du créneau ne lui apporte rien. Réglage `publier_a_la_validation` : ✅ publie immédiatement, et un Reel non validé n'expire plus dans la journée (il rejoint la réserve le lendemain). Les Reels de la réserve ont aussi « 🚀 Publier maintenant ». Tant que le premier réel d'essai n'est pas confirmé, les Reels validés attendent, puis partent dès la réponse ✅.
 
+### Étude complète du compte (5 décembre, soir)
+Demande du créateur : que l'audit étudie tout, le texte sur la vidéo et les descriptions, réels d'essai compris. L'étude lit maintenant le texte à l'écran des 50 derniers Reels (au lieu de 25) et leurs légendes entières, ajoute les Reels publiés par le bot (identifiants gardés dans `logs/reels.csv`, donc réels d'essai compris même si la liste d'Instagram ne les renvoie pas), et décrit aussi la façon d'écrire les légendes. Limite dite clairement dans le message d'audit : la doc de Meta ne précise pas si la liste des publications contient les réels d'essai postés depuis l'appli ; le nombre de Reels réellement vus est affiché.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

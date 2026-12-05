@@ -209,6 +209,7 @@ def faux_claude(consigne, schema=None, images=None, effort="medium"):
     if schema is llm.SCHEMA_PORTRAIT:
         return {"ton": "ironique et tendre", "sujets_qui_marchent": ["le lundi"], "sujets_a_eviter": ["le sport"],
                 "structures_gagnantes": ["moi quand"], "phrases_reperes": ["Moi le lundi"],
+                "style_des_legendes": "courtes, une question",
                 "style_visuel": "texte blanc centré"}
     if schema is llm.SCHEMA_VISAGES:
         return {"visages": [{"numero": i + 1, "haut": 20, "bas": 40} for i in range(len(images))]}

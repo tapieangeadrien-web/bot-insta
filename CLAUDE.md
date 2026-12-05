@@ -56,6 +56,6 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 
 - Premier réel d'essai par la voie `video_url` **pas encore confirmé** en vrai : attendre la réponse ✅/❌ du créateur.
 - Le Reel sorti en normal à 18 h 26 doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).
-- Étude du compte (`/audit`) pas encore lancée avec succès : le portrait (ton, direction artistique) manque.
+- Étude du compte (`/audit`) pas encore lancée avec succès : le portrait (ton, légendes, direction artistique) manque. On ne sait pas encore si l'API liste ses anciens réels d'essai : lire le nombre de Reels vus dans le message d'audit.
 - Limite quotidienne de réels d'essai côté Meta : inconnue.
 - Deuxième disque de sauvegarde prévu par le créateur (`clips_bruts/` n'existe que sur le disque).

@@ -123,7 +123,21 @@ def changer_cadence(app, nb: int) -> None:
 def audit(app) -> None:
     app.compte()
     profil = app.meta.profil()
-    reels = [m for m in app.meta.mes_medias(60) if m.get("media_product_type") == "REELS"][:50]
+    reels = [m for m in app.meta.mes_medias(100) if m.get("media_product_type") == "REELS"][:50]
+    # les Reels publiés par le bot (dont les réels d'essai, que la liste d'Instagram ne renvoie pas forcément)
+    connus, du_bot = {m["id"] for m in reels}, 0
+    for ligne in store.csv_lire()[-40:]:
+        ident = ligne.get("media_id")
+        if ident and ident not in connus:
+            try:
+                m = app.meta._appel("GET", f"/{ident}", {"fields": "id,caption,timestamp,permalink,media_product_type"})
+            except MetaErreur as err:
+                if err.jeton_invalide:
+                    raise
+                continue                             # supprimé depuis
+            reels.append(m)
+            connus.add(ident)
+            du_bot += 1
     fiches = []
     for m in reels:
         try:
@@ -134,18 +148,19 @@ def audit(app) -> None:
             continue
         quand = temps.depuis_iso(m["timestamp"])
         fiches.append({"id": m["id"], "date": quand.strftime("%Y-%m-%d"), "heure_paris": quand.strftime("%H:%M"),
-                       "jour": quand.strftime("%A"), "legende": (m.get("caption") or "")[:160], **mesures})
+                       "jour": quand.strftime("%A"), "legende": (m.get("caption") or "")[:500], **mesures})
     if len(fiches) < 5:
         app.tg.message("🔍 Audit : moins de 5 Reels avec des statistiques, je réessaierai le mois prochain.")
         return
     fiches.sort(key=lambda f: f["vues"], reverse=True)
     extremes = fiches[:5] + fiches[-5:]
-    etudies = fiches if len(fiches) <= 25 else fiches[:15] + fiches[-10:]   # étude large : 15 meilleurs, 10 pires
+    etudies = fiches                                # étude complète : le texte à l'écran de TOUS les Reels
     images = _detailler(app, etudies)
     lus = [f for f in etudies if f.get("phrase_ecran")]
     if lus:
         prefs = app.prefs
-        garde = lambda f: {"phrase": f["phrase_ecran"], "vues": f["vues"], "partages": f.get("partages", 0)}
+        garde = lambda f: {"phrase": f["phrase_ecran"], "legende": f.get("legende", "")[:300], "vues": f["vues"],
+                           "partages": f.get("partages", 0)}
         prefs["meilleures_phrases"] = [garde(f) for f in lus[:10]]
         prefs["pires_phrases"] = [garde(f) for f in lus[-5:]] if len(lus) >= 10 else []
         store.ecrire("preferences", prefs)
@@ -155,14 +170,17 @@ def audit(app) -> None:
     if images:
         try:
             vus = [f for f in etudies if "phrase_ecran" in f]
-            portrait = llm.portrait(images, vus)
+            # images : les 12 meilleurs et les 8 pires suffisent pour le style visuel ; les textes, eux, sont tous transmis
+            choisis = list(range(len(vus))) if len(vus) <= 20 else list(range(12)) + list(range(len(vus) - 8, len(vus)))
+            portrait = llm.portrait([images[k] for k in choisis if k < len(images)], [vus[k] for k in choisis], vus)
             prefs = app.prefs
             prefs["portrait"] = {k: v for k, v in portrait.items() if k != "style_visuel"}
             prefs["style_visuel"] = portrait["style_visuel"]
             store.ecrire("preferences", prefs)
             da = ("\n\n🎨 <b>Ton et direction artistique repérés</b>\n"
-                  f"Ton : {e(portrait['ton'])}\nStyle visuel : {e(portrait['style_visuel'])}\n"
-                  "Les phrases du bot suivent maintenant ce ton.")
+                  f"Ton : {e(portrait['ton'])}\nTes légendes : {e(portrait['style_des_legendes'])}\n"
+                  f"Style visuel : {e(portrait['style_visuel'])}\n"
+                  "Les phrases et les légendes du bot suivent maintenant ce ton.")
         except llm.LLMErreur:
             pass
     texte = llm.redaction(
@@ -177,7 +195,11 @@ def audit(app) -> None:
                                                 "follows_count", "media_count")},
          "top5": extremes[:5], "flop5": extremes[5:], "tous_les_reels": fiches,
          "vues_medianes": sorted(f["vues"] for f in fiches)[len(fiches) // 2]})
-    app.tg.message(f"🔍 <b>Audit de @{e(profil.get('username', ''))}</b> ({len(fiches)} Reels analysés)\n\n{e(texte)}{da}")
+    vu = (f"{len(fiches)} Reels étudiés, texte à l'écran lu sur {len(lus)}"
+          + (f", dont {du_bot} publiés par le bot (réels d'essai compris)" if du_bot else ""))
+    app.tg.message(f"🔍 <b>Audit de @{e(profil.get('username', ''))}</b> ({vu})\n\n{e(texte)}{da}\n\n"
+                   "ℹ️ <i>Je vois les Reels que l'API d'Instagram me liste, plus ceux que j'ai publiés moi-même. "
+                   "Tes anciens réels d'essai postés depuis l'appli n'apparaissent que si Instagram me les donne.</i>")
 
 
 def _detailler(app, fiches: list) -> list[bytes]:

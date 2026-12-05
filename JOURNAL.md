@@ -197,6 +197,9 @@ Le créateur devait redemander plusieurs fois la même chose (modifier une lége
 ### La réserve des Reels jamais publiés (5 décembre, soir)
 Le créateur tenait surtout aux Reels de la veille. Trois manques corrigés : (1) la réserve était écrasée chaque matin, elle accumule maintenant les Reels non publiés des jours précédents (40 au plus, bouton 🗑 pour en écarter) ; (2) on ne pouvait en programmer qu'un ou deux par soirée, faute de créneaux : ils se placent désormais toutes les 30 minutes après le dernier Reel prévu ; (3) le Reel sorti par erreur en Reel normal peut être republié en réel d'essai, après vérification par l'API que l'ancien a bien été supprimé (sinon doublon).
 
+### ✅ = publication immédiate (5 décembre, 19 h)
+Demande du créateur : quand il valide, le Reel doit partir tout de suite, attendre l'heure du créneau ne lui apporte rien. Réglage `publier_a_la_validation` : ✅ publie immédiatement, et un Reel non validé n'expire plus dans la journée (il rejoint la réserve le lendemain). Les Reels de la réserve ont aussi « 🚀 Publier maintenant ». Tant que le premier réel d'essai n'est pas confirmé, les Reels validés attendent, puis partent dès la réponse ✅.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

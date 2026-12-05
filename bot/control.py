@@ -185,6 +185,11 @@ def _publier_maintenant(app, identifiant: str) -> None:
     reel["creneau"], reel["statut"] = app.maintenant.strftime("%H:%M"), "valide"
     plan["reels"].sort(key=lambda r: r["creneau"])
     store.ecrire("plan", plan)
+    if publisher.essai_bloque(app, reel):
+        planner.rafraichir(app, reel, len(plan["reels"]))
+        app.tg.message(f"⏳ C'est validé pour {_nom(reel)}. Je le publie dès que tu as répondu ✅ à ma question sur le "
+                       "premier réel d'essai (plus haut dans la conversation).")
+        return
     app.tg.message(f"🚀 Je publie tout de suite {_nom(reel)}…", silencieux=True)
     publisher.publier(app, plan, reel)
     store.ecrire("plan", plan)
@@ -310,7 +315,11 @@ def _republier(app, ancien_id: str, message_id=None) -> None:
             app.tg.maj_legende(message_id, reponse, [])
         except Exception:
             pass
-    app.tg.message(reponse, silencieux=True)
+    copie = next((r for r in app.plan().get("reels", []) if r.get("origine") == ancien_id and r["statut"] == "valide"), None)
+    if copie and app.cfg.get("publier_a_la_validation"):
+        _publier_maintenant(app, copie["id"])       # ✅ = publication immédiate
+    else:
+        app.tg.message(reponse, silencieux=True)
 
 
 # ------------------------------------------------------------------ messages (texte, captures)
@@ -440,6 +449,21 @@ def _clic(app, clic: dict) -> None:
             except Exception:
                 pass
         return
+    if action == "pn":                                  # Reel de la réserve : le publier tout de suite
+        app.tg.repondre_clic(clic["id"], "Je le prépare…")
+        reponse = planner.programmer(app, reste)
+        plan = app.plan()
+        copie = next((r for r in plan.get("reels", []) if r.get("origine") == reste and r["statut"] == "valide"), None)
+        if message_id:
+            try:
+                app.tg.maj_legende(message_id, "🚀 Envoyé en publication." if copie else reponse, [])
+            except Exception:
+                pass
+        if copie:
+            _publier_maintenant(app, copie["id"])
+        else:
+            app.tg.message(reponse)
+        return
     if action == "pr":                                  # Reel sorti en normal : le republier en réel d'essai
         app.tg.repondre_clic(clic["id"], "Je vérifie…")
         _republier(app, reste, message_id)
@@ -460,7 +484,9 @@ def _clic(app, clic: dict) -> None:
             caps["essai_confirme"] = True
             app.sauver()
             app.tg.repondre_clic(clic["id"], "Parfait")
-            reponse = "✅ Parfait : les réels d'essai fonctionnent. Je reprends les publications normalement."
+            reponse = "✅ Parfait : les réels d'essai fonctionnent. Je publie maintenant ceux que tu as validés."
+            app.bientot = app.maintenant
+            publisher.publier_dus(app)                  # ceux qui attendaient ta réponse partent tout de suite
         else:
             caps["essai_confirme"] = False
             app.etat["mode"] = "pause"
@@ -564,6 +590,10 @@ def _clic(app, clic: dict) -> None:
         return
 
     # ---- décision
+    if action == "ok" and app.cfg.get("publier_a_la_validation"):
+        app.tg.repondre_clic(clic["id"], "Je publie tout de suite…")
+        _publier_maintenant(app, identifiant)
+        return
     limite = temps.a_heure(app.maintenant, reel["creneau"]) + temps.timedelta(minutes=app.cfg["tolerance_min"])
     if action in ("ok", "re") and app.maintenant > limite:
         reel["statut"] = "expire"

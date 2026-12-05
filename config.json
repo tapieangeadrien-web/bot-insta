@@ -2,5 +2,6 @@
   "reels_par_jour": 10,
   "creneaux": ["08:00", "09:30", "11:00", "12:30", "14:00", "15:30", "17:00", "18:30", "20:00", "21:30"],
   "essais_par_jour": 10,
-  "essais_seulement": true
+  "essais_seulement": true,
+  "publier_a_la_validation": true
 }

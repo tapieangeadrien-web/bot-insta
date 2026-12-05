@@ -197,6 +197,7 @@ def boutons(reel: dict, mode: str):
         tete = [("❌ Annuler", f"no:{i}"), ("🔄 Autre idée", f"re:{i}")]
     else:
         tete = [("✅ Publier", f"ok:{i}"), ("❌ Refuser", f"no:{i}"), ("🔄 Autre idée", f"re:{i}")]
+        # (✅ publie tout de suite si « publier_a_la_validation » est activé, sinon à l'heure du créneau)
     return [tete,
             [("✏️ Légende", f"lg:{i}"), ("💬 Phrase", f"ph:{i}")],
             [("🎞 Clip", f"cl:{i}"), ("🎵 Son", f"sn:{i}"), ("🕐 Heure", f"hr:{i}")]]
@@ -373,7 +374,8 @@ def catalogue_hier(app) -> None:
     reels = reels[:12]
     app.tg.message(f"🗂 <b>{len(reels)} Reels en réserve, jamais publiés en réel d'essai</b>"
                    + (f" (et {reste} autres : renvoie /hier ensuite)" if reste else "") + "\n"
-                   "• « 📅 Programmer » : le Reel part aujourd'hui en réel d'essai, avec sa légende actuelle.\n"
+                   "• « 🚀 Publier maintenant » : il part tout de suite en réel d'essai.\n"
+                   "• « 📅 Programmer plus tard » : il part à la prochaine heure libre.\n"
                    "• « ✏️ Écrire ma légende » : tu m'envoies ton texte, puis il part avec.\n"
                    "• « 🗑 » : je ne te le propose plus.\n"
                    "Une fois programmé, le Reel a tous les boutons habituels (légende, phrase, clip, son, heure).",
@@ -388,7 +390,8 @@ def catalogue_hier(app) -> None:
             rangees = [[("🔁 Le republier en réel d'essai", f"pr:{i}")]]
         else:
             titre = f"🗂 <b>Reel du {e(jour)}</b>"
-            rangees = [[("📅 Programmer aujourd'hui", f"pg:{i}")],
+            rangees = [[("🚀 Publier maintenant", f"pn:{i}")],
+                       [("📅 Programmer plus tard", f"pg:{i}")],
                        [("✏️ Écrire ma légende, puis programmer", f"lh:{i}")],
                        [("🗑 Ne plus me le proposer", f"pj:{i}")]]
         try:

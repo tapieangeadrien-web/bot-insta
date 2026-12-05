@@ -26,6 +26,8 @@ def publier_dus(app) -> None:
         else:
             pret = reel["statut"] == "valide" or (app.etat["mode"] == "auto" and reel["statut"] == "propose")
             if app.maintenant > heure + tolerance:
+                if not pret and app.cfg.get("publier_a_la_validation"):
+                    continue                        # pas d'heure limite : il part quand le créateur appuie sur ✅
                 reel["statut"] = "saute" if pret else "expire"
                 if pret:
                     app.dire(f"⏭ Créneau {reel['creneau']} sauté : le bot n'a pas pu tourner à temps "

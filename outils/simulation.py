@@ -514,6 +514,14 @@ clic(f"hn:{ident}")
 passage("2026-12-05 10:53")
 verifier(lire()["statut"] == "publie" and len(PUBLIES) == avant_pub + 1
          and PUBLIES[-1]["legende"] == "Légende changée après validation", "🚀 Publier maintenant : part tout de suite avec ma légende")
+regler(publier_a_la_validation=True)
+autre = [r for r in store.lire("plan", {})["reels"] if r["statut"] == "propose"][0]["id"]
+avant_pub = len(PUBLIES)
+clic(f"ok:{autre}")
+passage("2026-12-05 10:53")
+verifier(next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre)["statut"] == "publie"
+         and len(PUBLIES) == avant_pub + 1, "✅ avec publication immédiate : le Reel part tout de suite, sans attendre son heure")
+regler(publier_a_la_validation=False)
 clic(f"lg:{ident}")
 messages = passage("2026-12-05 10:54")
 verifier(not any("Écris la légende" in m for m in messages), "Reel déjà publié : plus modifiable")

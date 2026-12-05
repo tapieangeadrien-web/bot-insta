@@ -424,6 +424,21 @@ verifier(plan["date"] == "2026-12-05" and plan["reels"] and all(r["statut"] == "
          and any("Je reprends" in m for m in messages) and sum("🎬" in m for m in messages) == len(plan["reels"]),
          "/apercus le lendemain : Reels de la veille reprogrammés aujourd'hui et renvoyés")
 
+print("/hier — reprogrammer un Reel d'un jour précédent")
+precedent = {"date": "2026-12-04", "reels": [dict(r, statut="expire", id=f"2026-12-04-{i + 1}")
+                                             for i, r in enumerate(store.lire("plan", {})["reels"][:2])]}
+store.ecrire("plan_precedent", precedent)
+commande("/hier")
+messages = passage("2026-12-05 09:28")
+verifier(any("jamais publiés" in m for m in messages) and sum("Reel du 2026-12-04" in m for m in messages) == 2,
+         "/hier : les Reels non publiés de la veille sont renvoyés avec un bouton")
+clic("pg:2026-12-04-2")
+messages = passage("2026-12-05 09:58")
+programmes = [r for r in store.lire("plan", {})["reels"] if "-h" in r["id"]]
+verifier(len(programmes) == 1 and programmes[0]["statut"] == "valide"
+         and store.lire("plan_precedent", {})["reels"][1]["statut"] == "programme",
+         "📅 Programmer : le Reel d'hier prend un créneau d'aujourd'hui, validé")
+
 print("Mode veilleur — écoute Telegram en direct")
 os.environ["BOT_MAINTENANT"] = "2026-12-05 15:40"
 debut = len(ENVOIS)

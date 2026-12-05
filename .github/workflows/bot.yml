@@ -10,7 +10,7 @@ on:
         description: "Que lancer ?"
         type: choice
         default: tick
-        options: [tick, apercus, plan, test, recap, veille, audit, hebdo, comptes, nettoyer]
+        options: [tick, apercus, hier, plan, test, recap, veille, audit, hebdo, comptes, nettoyer]
 
 concurrency:
   # passages normaux : un seul à la fois, le suivant attend dans la file ; commandes manuelles : à part

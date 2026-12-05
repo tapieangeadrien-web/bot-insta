@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-04",
+  "tour": 1,
+  "reels": [
+    {
+      "id": "2026-12-04-1",
+      "version": 1,
+      "creneau": "09:30",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "POV : tu passes vite fait et tu repars à minuit",
+      "structure": "POV :",
+      "inspiration": "US",
+      "source_idee": "Format US « POV: » adapté aux visites qui s'éternisent",
+      "ambiance": "ironique, festif",
+      "son": {
+        "audio_id": "1618918741496483",
+        "titre": "Boom Clap",
+        "artiste": "Charli xcx",
+        "duree_s": 170
+      },
+      "legende": "Chez ma tante, vite fait veut dire repas, dessert et album photo.\n\n#humour #humourfrancais #pov #viedeadulte",
+      "clip": "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 9.56,
+        "vitesse": 0.902,
+        "miroir": true,
+        "zoom": 1.013,
+        "cadre_x": 0.58,
+        "cadre_y": 0.3,
+        "lum": -0.019,
+        "sat": 1.016,
+        "texte_y": 0.35,
+        "visage": [
+          0.21,
+          0.55
+        ]
+      },
+      "signature": "77b308f96f",
+      "tg_message_id": 38,
+      "tg_file_id": "BAACAgQAAxkDAAMmaxJ2zoaoDNseQjapUs72aKKxpOkAAvcfAAIVR5FQriKdSFoM2jA9BA"
+    },
+    {
+      "id": "2026-12-04-2",
+      "version": 1,
+      "creneau": "11:00",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Personne : / Moi en novembre : j'ai déjà sorti les guirlandes",
+      "structure": "personne : / moi :",
+      "inspiration": "US",
+      "source_idee": "Format US « Nobody: / Me: » adapté au sapin de Noël",
+      "ambiance": "enthousiaste, festif",
+      "son": {
+        "audio_id": "203193731254034",
+        "titre": "All I Want For Christmas Is You (Magical Christmas Mix)",
+        "artiste": "Mariah Carey",
+        "duree_s": 270
+      },
+      "legende": "Vous faites le sapin à quelle date, chez vous ?\n\n#noel #sapindenoel #humour #decembre",
+      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.72,
+        "vitesse": 1.057,
+        "miroir": false,
+        "zoom": 1.057,
+        "cadre_x": 0.4,
+        "cadre_y": 0.58,
+        "lum": -0.013,
+        "sat": 1.008,
+        "texte_y": 0.297,
+        "visage": [
+          0.25,
+          0.51
+        ]
+      },
+      "signature": "e8b842104c",
+      "tg_message_id": 39,
+      "tg_file_id": "BAACAgQAAxkDAAMnaxJ26c60YCaMG9_gWljz74Pduh8AAvgfAAIVR5FQDxwzQGBOiEo9BA"
+    },
+    {
+      "id": "2026-12-04-3",
+      "version": 1,
+      "creneau": "12:30",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Moi qui fais semblant d'aimer le cadeau devant toute la famille",
+      "structure": "moi qui…",
+      "inspiration": "FR",
+      "source_idee": "Format FR « moi qui… » sur les situations de Noël en famille",
+      "ambiance": "autodérision, gêne",
+      "son": {
+        "audio_id": "654235102189426",
+        "titre": "Santa Tell Me",
+        "artiste": "Ariana Grande",
+        "duree_s": 204
+      },
+      "legende": "Mon visage dit merci, mon cœur demande le ticket de caisse.\n\n#noel #cadeaudenoel #humourfrancais #famille",
+      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.53,
+        "vitesse": 1.07,
+        "miroir": true,
+        "zoom": 1.049,
+        "cadre_x": 0.51,
+        "cadre_y": 0.34,
+        "lum": 0.004,
+        "sat": 0.979,
+        "texte_y": 0.406,
+        "visage": [
+          0.32,
+          0.52
+        ]
+      },
+      "signature": "d29b879254",
+      "tg_message_id": 40,
+      "tg_file_id": "BAACAgQAAxkDAAMoaxJ2_HQ-hweEF-21uIajuEXwP84AAvkfAAIVR5FQe_0XgueV0dA9BA"
+    },
+    {
+      "id": "2026-12-04-4",
+      "version": 1,
+      "creneau": "14:00",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Ils savent pas que mon calendrier de l'Avent est déjà vide",
+      "structure": "ils savent pas que…",
+      "inspiration": "US",
+      "source_idee": "Format US « They don't know… » adapté au calendrier de l'Avent",
+      "ambiance": "coupable, malicieux",
+      "son": {
+        "audio_id": "680528738444185",
+        "titre": "Little Fairy",
+        "artiste": "Fairygarden",
+        "duree_s": 54
+      },
+      "legende": "En ma défense, les cases n'étaient pas très bien fermées.\n\n#calendrierdelavent #noel #humour #gourmand",
+      "clip": "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.56,
+        "vitesse": 1.076,
+        "miroir": true,
+        "zoom": 1.027,
+        "cadre_x": 0.62,
+        "cadre_y": 0.31,
+        "lum": -0.003,
+        "sat": 0.996,
+        "texte_y": 0.297,
+        "visage": [
+          0.3,
+          0.5
+        ]
+      },
+      "signature": "7850e12851",
+      "tg_message_id": 41,
+      "tg_file_id": "BAACAgQAAxkDAAMpaxJ3DjSIIMgqwzwtDD_xR5rix0IAAvofAAIVR5FQzXphcfYhQSQ9BA"
+    },
+    {
+      "id": "2026-12-04-5",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Normalisons dire non aux soirées pour rester sous le plaid",
+      "structure": "normalisons…",
+      "inspiration": "US",
+      "source_idee": "Format US « Normalize… » adapté au cocooning d'hiver",
+      "ambiance": "cosy, assumé",
+      "son": {
+        "audio_id": "721305401580917",
+        "titre": "L'Hiver",
+        "artiste": "Armand Amar, Sarah Nemtanu",
+        "duree_s": 81
+      },
+      "legende": "Dites-moi que je ne suis pas le seul à préférer le plaid.\n\n#cocooning #hiver #plaid #humourfrancais",
+      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 7.59,
+        "vitesse": 1.096,
+        "miroir": false,
+        "zoom": 1.058,
+        "cadre_x": 0.45,
+        "cadre_y": 0.67,
+        "lum": 0.001,
+        "sat": 0.984,
+        "texte_y": 0.41,
+        "visage": [
+          0.21,
+          0.39
+        ]
+      },
+      "signature": "f52fa4bab3",
+      "tg_message_id": 42,
+      "tg_file_id": "BAACAgQAAxkDAAMqaxJ3K_SeuEDynivHgQWldDU_v3IAAvsfAAIVR5FQ4JYKAVwc71g9BA"
+    },
+    {
+      "id": "2026-12-04-6",
+      "version": 1,
+      "creneau": "17:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Red flag : quelqu'un qui emballe ses cadeaux sans scotch qui dépasse",
+      "structure": "red flag :",
+      "inspiration": "STATS",
+      "source_idee": "Déclinaison inversée du « Green flag » déjà publié sur le compte",
+      "ambiance": "jaloux, piquant",
+      "son": {
+        "audio_id": "1528545238685014",
+        "titre": "Tchiki",
+        "artiste": "Aya Nakamura",
+        "duree_s": 139
+      },
+      "legende": "Vous en êtes à combien de cadeaux achetés, honnêtement ?\n\n#redflag #noel #cadeaux #humour",
+      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
+      "recette": {
+        "debut": 3.56,
+        "duree": 7.17,
+        "vitesse": 1.08,
+        "miroir": true,
+        "zoom": 1.05,
+        "cadre_x": 0.39,
+        "cadre_y": 0.33,
+        "lum": 0.017,
+        "sat": 1.027,
+        "texte_y": 0.301,
+        "visage": [
+          0.37,
+          0.64
+        ]
+      },
+      "signature": "68e1ab2a0c",
+      "tg_message_id": 43,
+      "tg_file_id": "BAACAgQAAxkDAAMraxJ3Rlx2xV0qBhrEkspLT2_tWzYAAvwfAAIVR5FQfyoqLVxbq-Q9BA"
+    },
+    {
+      "id": "2026-12-04-7",
+      "version": 1,
+      "creneau": "18:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Mon cerveau après le 15 décembre : fermé jusqu'en janvier",
+      "structure": "mon cerveau quand… :",
+      "inspiration": "STATS",
+      "source_idee": "Structure « Mon X en décembre : » qui marche déjà sur le compte, angle nouveau",
+      "ambiance": "épique, ironique",
+      "son": {
+        "audio_id": "1652488768210767",
+        "titre": "Outro",
+        "artiste": "M83",
+        "duree_s": 247
+      },
+      "legende": "Mes collègues ont reçu mon message d'absence avec deux semaines d'avance.\n\n#viedebureau #decembre #humourfrancais #vacances",
+      "clip": "DB81494B-71A1-4298-9FB5-0B78F5DDD172.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.72,
+        "vitesse": 1.099,
+        "miroir": false,
+        "zoom": 1.064,
+        "cadre_x": 0.55,
+        "cadre_y": 0.48,
+        "lum": 0.004,
+        "sat": 1.002,
+        "texte_y": 0.414,
+        "visage": [
+          0.14,
+          0.36
+        ]
+      },
+      "signature": "7ea78e48fc",
+      "tg_message_id": 44,
+      "tg_file_id": "BAACAgQAAxkDAAMsaxJ3Y8hBUDROXH382EbK_V7Oe0AAAv0fAAIVR5FQCgfJHPqHwsM9BA"
+    },
+    {
+      "id": "2026-12-04-8",
+      "version": 1,
+      "creneau": "20:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Les gens : patinoire entre amis. Moi : chauffage à fond, série",
+      "structure": "les gens : / moi :",
+      "inspiration": "FR",
+      "source_idee": "Format comparatif FR « les gens / moi » appliqué aux sorties d'hiver",
+      "ambiance": "cosy, décalé",
+      "son": {
+        "audio_id": "791100175308965",
+        "titre": "Snowman",
+        "artiste": "Sia",
+        "duree_s": 166
+      },
+      "legende": "Le marché de Noël, je le regarde très bien en story.\n\n#marchedenoel #hiver #casanier #humour",
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.82,
+        "duree": 6.63,
+        "vitesse": 0.93,
+        "miroir": false,
+        "zoom": 1.045,
+        "cadre_x": 0.33,
+        "cadre_y": 0.67,
+        "lum": 0.001,
+        "sat": 1.036,
+        "texte_y": 0.285,
+        "visage": [
+          0.17,
+          0.42
+        ]
+      },
+      "signature": "0fe331f719",
+      "tg_message_id": 45,
+      "tg_file_id": "BAACAgQAAxkDAAMtaxJ3eG1P30-45bUSPJNPbyORRZMAAv4fAAIVR5FQQzXxPEkSCEM9BA"
+    },
+    {
+      "id": "2026-12-04-9",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Je dis pas que je suis radin, mais j'offre des bougies",
+      "structure": "je dis pas que…, mais…",
+      "inspiration": "FR",
+      "source_idee": "Tournure parlée FR « je dis pas que… mais » appliquée aux cadeaux",
+      "ambiance": "autodérision, complice",
+      "son": {
+        "audio_id": "2216589442049555",
+        "titre": "Last Christmas (Instrumental)",
+        "artiste": "Wham!",
+        "duree_s": 266
+      },
+      "legende": "Une bougie, c'est personnel quand on choisit l'odeur, non ?\n\n#cadeaudenoel #noel #humourfrancais #autoderision",
+      "clip": "IMG_5205.mp4",
+      "recette": {
+        "debut": 6.99,
+        "duree": 11.12,
+        "vitesse": 1.078,
+        "miroir": false,
+        "zoom": 1.072,
+        "cadre_x": 0.66,
+        "cadre_y": 0.39,
+        "lum": 0.02,
+        "sat": 1.05,
+        "texte_y": 0.376,
+        "visage": [
+          0.26,
+          0.7
+        ]
+      },
+      "signature": "6e0b421d2f",
+      "tg_message_id": 46,
+      "tg_file_id": "BAACAgQAAxkDAAMuaxJ3ndjQ1U0SXplFTcpC3oUZNp4AAyAAAhVHkVBtY4o-kLYdYD0E"
+    }
+  ]
+}

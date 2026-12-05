@@ -297,6 +297,7 @@ COMMANDES = {
     "hebdo": learn.hebdo,
     "plan": planner.construire,
     "apercus": planner.renvoyer,
+    "hier": planner.catalogue_hier,
     "test": test,
 }
 

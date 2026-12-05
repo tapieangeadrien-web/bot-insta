@@ -2,6 +2,7 @@
 
 Publie automatiquement des Reels (mes clips + une phrase incrustée + une musique tendance) sur mon compte Instagram, avec l'API officielle de Meta. Tourne sur GitHub Actions, se pilote par Telegram.
 
+- **Fiche du projet (règles, fonctionnement, erreurs à ne pas refaire)** : [CLAUDE.md](CLAUDE.md)
 - **Installer** : [GUIDE_INSTALLATION.md](GUIDE_INSTALLATION.md)
 - **Histoire de la construction et chiffres** : [JOURNAL.md](JOURNAL.md)
 - **Journal des Reels** : `logs/reels.csv`

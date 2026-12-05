@@ -39,7 +39,8 @@ class Telegram:
             raise TelegramErreur(f"Telegram {methode} : {rep.get('description', 'erreur inconnue')}")
         return rep["result"]
 
-    def message(self, texte: str, boutons=None, silencieux=False) -> int:
+    def message(self, texte: str, boutons=None, silencieux=False, reponse_forcee: str | None = None) -> int:
+        """« reponse_forcee » : Telegram ouvre directement la zone de saisie (avec ce texte d'exemple en fond)."""
         morceaux = _decouper(texte, 3900)
         dernier = 0
         for i, bout in enumerate(morceaux):
@@ -47,6 +48,9 @@ class Telegram:
                     "disable_web_page_preview": "true", "disable_notification": str(silencieux).lower()}
             if boutons is not None and i == len(morceaux) - 1:
                 data["reply_markup"] = _clavier(boutons)
+            elif reponse_forcee and i == len(morceaux) - 1:
+                data["reply_markup"] = json.dumps({"force_reply": True,
+                                                   "input_field_placeholder": reponse_forcee[:64]})
             dernier = self._appel("sendMessage", data)["message_id"]
         return dernier
 

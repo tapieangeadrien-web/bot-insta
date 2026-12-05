@@ -326,8 +326,10 @@ def ecoute(secondes: int) -> None:
         for demande in dict.fromkeys(demandes):
             if _essayer(app, demande, COMMANDES[demande], alerte_unique=False) and demande in app.etat.get("a_faire", []):
                 app.etat["a_faire"].remove(demande)
-        if demandes:
-            app.horloge()
+        app.horloge()
+        app.bientot = app.maintenant            # en direct : publication à l'heure exacte, pas 5 min avant
+        if app.etat["mode"] != "pause":
+            _essayer(app, "publication", publisher.publier_dus)
         app.sauver()
 
 

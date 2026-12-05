@@ -163,34 +163,56 @@ def fabriquer(app, reel: dict):
 
 
 # ------------------------------------------------------------------ aperçus Telegram
+def _court(texte: str, n: int) -> str:
+    texte = str(texte or "")
+    return texte if len(texte) <= n else texte[:n - 1].rstrip() + "…"
+
+
 def legende_apercu(reel: dict, total: int, mode: str) -> str:
+    """Texte sous l'aperçu. Toujours sous 1 000 caractères (limite Telegram : 1 024)."""
     n = reel["id"].rsplit("-", 1)[-1]
     titre = f"Reel {n}/{total}" if not reel.get("origine") else "Reel repris d'hier"
     son = f"{reel['son']['titre']} — {reel['son']['artiste']}" if reel.get("son") else "son d'origine du clip"
     lignes = [
         f"🎬 <b>{titre} · {reel['creneau']}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
-        f"<b>« {e(reel['phrase'])} »</b>",
-        f"🎵 {e(son)}" + (" <i>(son tendance, ajouté par Instagram à la publication ; l'aperçu est donc muet)</i>"
-                          if reel.get("son") else ""),
-        f"📝 {e(reel['legende'])}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else ""),
-        f"🎞 {e(reel['clip'])} · {e(render.etiquette(reel['recette']))}",
-        f"💡 {e(reel['inspiration'])} · {e(reel['structure'])}" + (f" · {e(reel['source_idee'])}" if reel.get("source_idee") else ""),
+        f"💬 <b>« {e(_court(reel['phrase'], 140))} »</b>",
+        f"📝 {e(_court(reel['legende'], 300))}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else ""),
+        f"🎵 {e(_court(son, 70))}" + (" <i>(ajoutée par Instagram à la publication, l'aperçu est muet)</i>"
+                                      if reel.get("son") else ""),
+        f"🎞 {e(_court(reel['clip'], 14))} · {e(render.etiquette(reel['recette']))}",
+        f"💡 {e(reel['inspiration'])} · {e(_court(reel['structure'], 40))}",
         f"<i>{ICONES.get(reel['statut'], reel['statut'])}</i>" + (" (part automatiquement)" if mode == "auto" and reel["statut"] == "propose" else ""),
     ]
-    if reel["statut"] in ("propose", "valide"):
-        lignes.append("✏️ <i>Pour mettre ta propre légende : réponds à ce message avec ton texte.</i>")
     return "\n".join(lignes)
 
 
 def boutons(reel: dict, mode: str):
+    """Sous chaque aperçu : décision, puis modification complète (légende, phrase, clip, son, heure)."""
     if reel["statut"] not in ("propose", "valide"):
         return []
     i = reel["id"]
     if reel["statut"] == "valide":
-        return [[("❌ Annuler", f"no:{i}")]]
-    if mode == "auto":
-        return [[("❌ Annuler celui-ci", f"no:{i}"), ("🔄 Autre version", f"re:{i}")]]
-    return [[("✅", f"ok:{i}"), ("❌", f"no:{i}"), ("🔄", f"re:{i}")]]
+        tete = [("❌ Annuler", f"no:{i}"), ("🚀 Publier maintenant", f"hn:{i}")]
+    elif mode == "auto":
+        tete = [("❌ Annuler", f"no:{i}"), ("🔄 Autre idée", f"re:{i}")]
+    else:
+        tete = [("✅ Publier", f"ok:{i}"), ("❌ Refuser", f"no:{i}"), ("🔄 Autre idée", f"re:{i}")]
+    return [tete,
+            [("✏️ Légende", f"lg:{i}"), ("💬 Phrase", f"ph:{i}")],
+            [("🎞 Clip", f"cl:{i}"), ("🎵 Son", f"sn:{i}"), ("🕐 Heure", f"hr:{i}")]]
+
+
+def remplacer_apercu(app, plan: dict, reel: dict) -> None:
+    """Le Reel a changé à l'image (phrase, clip) : nouvel aperçu, l'ancien est marqué comme remplacé."""
+    ancien = reel.get("tg_message_id")
+    reel["version"] = reel.get("version", 1) + 1
+    envoyer_apercu(app, reel, len(plan["reels"]))
+    store.ecrire("plan", plan)
+    if ancien:
+        try:
+            app.tg.maj_legende(ancien, "✏️ <i>Modifié : la nouvelle version est plus bas.</i>", [])
+        except Exception:
+            pass
 
 
 def envoyer_apercu(app, reel: dict, total: int) -> None:
@@ -296,7 +318,7 @@ def reprendre(app, plan: dict) -> bool:
     reste = len(anciens) - len(nouveau["reels"])
     app.tg.message(f"♻️ <b>Je reprends {len(nouveau['reels'])} Reel(s) du {e(plan.get('date', ''))} pour aujourd'hui</b>"
                    + (f" ({reste} de trop pour les créneaux restants)" if reste > 0 else "") + ".\n"
-                   "✅ ceux que tu veux publier, ❌ les autres. Pour ta légende : réponds à l'aperçu avec ton texte.")
+                   "✅ ceux que tu veux publier, ❌ les autres. Tu peux tout modifier avec les boutons sous chaque Reel.")
     for reel in nouveau["reels"]:
         try:
             envoyer_apercu(app, reel, len(nouveau["reels"]))
@@ -316,8 +338,8 @@ def catalogue_hier(app) -> None:
         return
     app.tg.message(f"🗂 <b>{len(reels)} Reels du {e(precedent.get('date', ''))} jamais publiés</b>\n"
                    "• « 📅 Programmer » : le Reel part aujourd'hui avec sa légende actuelle.\n"
-                   "• Ou <b>réponds au Reel avec ton texte</b> : il part aujourd'hui avec TA légende.\n"
-                   "Dans les deux cas je te confirme l'heure, et tu peux encore l'annuler.",
+                   "• « ✏️ Écrire ma légende » : tu m'envoies ton texte, puis il part avec.\n"
+                   "Une fois programmé, le Reel a tous les boutons habituels (légende, phrase, clip, son, heure).",
                    silencieux=True)
     for reel in reels:
         if not reel.get("legende_perso"):
@@ -326,7 +348,8 @@ def catalogue_hier(app) -> None:
             chemin = fabriquer(app, reel)
             reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
                 chemin, f"🗂 <b>Reel du {e(precedent.get('date', ''))}</b>\n<b>« {e(reel['phrase'])} »</b>\n📝 {e(reel['legende'])}",
-                [[("📅 Programmer aujourd'hui", f"pg:{reel['id']}")]], silencieux=True)
+                [[("📅 Programmer aujourd'hui", f"pg:{reel['id']}")],
+                 [("✏️ Écrire ma légende, puis programmer", f"lh:{reel['id']}")]], silencieux=True)
         except Exception as err:
             app.tg.message(f"⚠️ Aperçu impossible : {e(err)}")
         store.ecrire("plan_precedent", precedent)
@@ -388,7 +411,7 @@ def renvoyer(app) -> None:
         app.tg.message("Aucun Reel du jour en attente ou validé à renvoyer.")
         return
     app.tg.message(f"📬 <b>Les {len(reels)} Reels du jour encore à venir</b>\n"
-                   "✅ / ❌ / 🔄 comme d'habitude. Pour ta légende : réponds à l'aperçu avec ton texte.", silencieux=True)
+                   "Tous les boutons sont sous chaque Reel.", silencieux=True)
     for reel in reels:
         ancien = reel.get("tg_message_id")
         try:

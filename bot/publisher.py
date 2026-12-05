@@ -21,7 +21,7 @@ def publier_dus(app) -> None:
         heure = temps.a_heure(app.maintenant, reel["creneau"])
         if reel["statut"] == "en_cours":            # passage précédent interrompu en pleine publication
             _reprendre(app, plan, reel)
-        elif reel["statut"] in FINIS or app.bientot < heure:
+        elif reel["statut"] in FINIS or app.bientot < heure or essai_bloque(app, reel):
             continue
         else:
             pret = reel["statut"] == "valide" or (app.etat["mode"] == "auto" and reel["statut"] == "propose")
@@ -62,7 +62,17 @@ def _reprendre(app, plan: dict, reel: dict) -> None:
                  f"« {e(reel['phrase'])} » est sorti : je ne le renvoie pas, pour éviter un doublon.")
 
 
+def essai_bloque(app, reel: dict) -> bool:
+    """Vrai tant que le créateur n'a pas confirmé que le premier réel d'essai est bien sorti en essai.
+
+    L'API ne dit pas si un Reel est un essai : seul le créateur peut le voir dans son appli.
+    """
+    return bool(reel.get("essai")) and app.etat["capacites"].get("essai_confirme") in ("attente", False)
+
+
 def publier(app, plan: dict, reel: dict) -> None:
+    if essai_bloque(app, reel):
+        return
     app.compte()
     if not reel.get("legende_perso"):
         reel["legende"] = planner.sans_hashtags(reel["legende"]) or reel["phrase"]
@@ -109,11 +119,21 @@ def publier(app, plan: dict, reel: dict) -> None:
              f"« {e(reel['phrase'])} »\nRaison donnée par Meta : {e(erreur)}")
 
 
-def _envoyer(app, reel: dict, chemin, sans_musique: bool):
-    """Crée le conteneur avec le maximum d'options acceptées, envoie le fichier, publie.
+def _url_video(app, reel: dict, chemin) -> str:
+    """Adresse web temporaire du fichier vidéo, hébergé par Telegram (elle n'est transmise qu'à Meta)."""
+    if not reel.get("tg_file_id"):
+        _, reel["tg_file_id"] = app.tg.video(chemin, "📤 Fichier transmis à Instagram pour la publication.",
+                                             silencieux=True)
+    return app.tg.url_fichier(reel["tg_file_id"])
 
-    Ordre : musique + essai → (si refusé) musique seule → (si refusé) son d'origine.
-    Pour chaque combinaison : envoi direct du fichier, sinon passage par une URL si Meta l'exige.
+
+def _envoyer(app, reel: dict, chemin, sans_musique: bool):
+    """Crée le conteneur, fournit la vidéo, publie.
+
+    RÈGLE (apprise à nos dépens le 5 décembre) : le réel d'essai et la musique ne sont pris en compte par Meta
+    que si la vidéo est fournie par une adresse web (« video_url »). En envoi direct du fichier, Meta accepte
+    ces options puis les ignore en silence : le Reel sort en Reel normal, sans musique. Donc dès qu'il y a un
+    essai ou une musique, on passe TOUJOURS par l'adresse web ; l'envoi direct ne sert qu'aux Reels sans option.
     """
     cfg, caps, notes = app.cfg, app.etat["capacites"], []
     audio = None
@@ -129,53 +149,45 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
         combinaisons.append((None, reel["essai"] if seulement else False))
     derniere = None
     for son, essai in combinaisons:
-        options = bool(son or essai)
-        modes = ["direct"]
-        if options and cfg["repli_url_telegram"] and reel.get("tg_file_id"):
-            modes.append("url")
-        for mode in modes:
-            if mode == "direct" and options and caps.get("options_en_direct") is False and "url" in modes:
-                continue
-            try:
-                if mode == "direct":
-                    conteneur, uri = app.meta.creer_conteneur(reel["legende"], son, essai)
-                else:
-                    conteneur, uri = app.meta.creer_conteneur(reel["legende"], son, essai,
-                                                              video_url=app.tg.url_fichier(reel["tg_file_id"]))
-            except MetaErreur as err:
-                if err.jeton_invalide or err.limite_atteinte:
-                    raise
-                derniere = err
-                if mode == "direct" and options and err.parametre_refuse:
-                    caps["options_en_direct"] = False
-                continue
-            except Exception as err:      # souci côté Telegram pour l'URL de repli
-                derniere = MetaErreur(f"Repli par URL impossible : {err}")
-                continue
-            if mode == "direct":
-                if options:
-                    caps["options_en_direct"] = True
-                app.meta.televerser(uri, chemin)
+        par_url = bool(son or essai)
+        try:
+            if par_url:
+                if not cfg["repli_url_telegram"]:
+                    raise MetaErreur("l'envoi par adresse web est désactivé (repli_url_telegram), or il est "
+                                     "indispensable pour un réel d'essai ou une musique")
+                conteneur, uri = app.meta.creer_conteneur(reel["legende"], son, essai,
+                                                          video_url=_url_video(app, reel, chemin))
+            else:
+                conteneur, uri = app.meta.creer_conteneur(reel["legende"])
+        except MetaErreur as err:
+            if err.jeton_invalide or err.limite_atteinte:
+                raise
+            derniere = err
+            continue
+        except Exception as err:          # souci côté Telegram pour l'adresse du fichier
+            derniere = MetaErreur(f"Adresse web du fichier impossible à obtenir : {err}")
+            continue
+        if not par_url:
+            app.meta.televerser(uri, chemin)
+        app.sauver()
+        app.meta.attendre(conteneur)
+        media_id = app.meta.publier_conteneur(conteneur)
+        if son:                           # contrôle : la musique a-t-elle vraiment été attachée ?
+            constat = app.meta.type_audio(media_id)
+            if constat == "ORIGINAL_SOUND":
+                caps["musique_verifiee"] = False
+                notes.append("⚠️ Meta n'a pas attaché la musique : ce Reel est sorti sans elle")
+                son = None
+            elif constat == "MUSIC":
+                caps["musique_verifiee"] = True
             app.sauver()
-            app.meta.attendre(conteneur)
-            media_id = app.meta.publier_conteneur(conteneur)
-            if son and mode == "direct":
-                # contrôle : Meta a-t-il vraiment attaché la musique en envoi direct ?
-                constat = app.meta.type_audio(media_id)
-                if constat == "ORIGINAL_SOUND":
-                    caps["options_en_direct"] = False
-                    notes.append("Meta a ignoré la musique en envoi direct : les prochains Reels passeront par l'URL de repli")
-                    son = None
-                elif constat == "MUSIC":
-                    caps["musique_verifiee"] = True
-                app.sauver()
-            if reel["essai"] and not essai:
-                notes.append(f"réel d'essai refusé par Meta ({derniere}) → publié en Reel normal")
-            if reel.get("son") and not son and not any("ignoré la musique" in n for n in notes):
-                notes.append("musique non attachée → publié " + ("avec le son d'origine" if cfg.get("garder_son_clip", True)
-                                                                   else "sans son")
-                             + (f" ({derniere})" if derniere and not sans_musique else ""))
-            return media_id, notes, essai, bool(son)
+        if reel["essai"] and not essai:
+            notes.append(f"réel d'essai refusé par Meta ({derniere}) → publié en Reel normal")
+        if reel.get("son") and not son and not any("pas attaché la musique" in n for n in notes):
+            notes.append("musique non attachée → publié " + ("avec le son d'origine" if cfg.get("garder_son_clip", True)
+                                                               else "sans son")
+                         + (f" ({derniere})" if derniere and not sans_musique else ""))
+        return media_id, notes, essai, bool(son)
     if seulement and derniere:
         raise MetaErreur(f"réel d'essai refusé par Meta ({derniere}) ; réglage « essais seulement » : "
                          "pas de publication en Reel normal")
@@ -208,3 +220,17 @@ def _succes(app, plan: dict, reel: dict, media_id: str, notes: list, essai_reel:
     if notes:
         texte += "\nℹ️ " + e(" ; ".join(notes))
     app.dire(texte, silencieux=not notes)
+    caps = app.etat["capacites"]
+    if essai_reel and caps.get("essai_confirme") is not True:
+        caps["essai_confirme"] = "attente"
+        app.sauver()
+        app.dire("🧪 <b>Vérification, une seule fois</b>\nCe Reel vient de partir en réel d'essai. Ouvre Instagram : "
+                 "il ne doit PAS apparaître sur ton profil public, mais dans tes réels d'essai.\n"
+                 "Je ne publie rien d'autre tant que tu ne m'as pas répondu.",
+                 boutons=[[("✅ Oui, c'est bien un essai", "ec:oui")],
+                          [("❌ Non, il est sur mon profil", "ec:non")]])
+    if caps.get("musique_verifiee") is False and app.etat["mode"] != "pause":
+        app.etat["mode"] = "pause"
+        app.sauver()
+        app.dire("⏸ <b>Je me mets en pause</b> : Instagram a publié ce Reel sans la musique demandée. "
+                 "Je ne publie plus rien tant que ce n'est pas réglé. /validation pour reprendre.")

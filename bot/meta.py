@@ -164,7 +164,8 @@ class Meta:
         params = {"media_type": "REELS", "caption": legende}
         if video_url:
             params["video_url"] = video_url
-            params["share_to_feed"] = "true"
+            if not essai:
+                params["share_to_feed"] = "true"
         else:
             params["upload_type"] = "resumable"
         if audio:

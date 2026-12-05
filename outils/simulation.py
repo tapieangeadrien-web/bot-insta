@@ -20,7 +20,7 @@ os.environ.pop("GITHUB_ACTIONS", None)
 
 import bot.app as mod_app  # noqa: E402
 import bot.learn as learn  # noqa: E402
-from bot import config, jobs, llm, meta, planner, render, store, telegram, temps, tendances, veille  # noqa: E402
+from bot import config, jobs, llm, meta, planner, publisher, render, store, telegram, temps, tendances, veille  # noqa: E402
 from bot.sources import clips as mod_clips  # noqa: E402
 
 # ------------------------------------------------------------------ bac à sable
@@ -118,11 +118,11 @@ class FauxMeta(meta.Meta):
             return {"data": [{"quota_usage": len(PUBLIES), "config": {"quota_total": 50}}]}
         if chemin.endswith("/media") and methode == "POST":
             options = "audio_configuration" in p or "trial_params" in p
-            if "upload_type" in p and options:      # comme la doc : options refusées en envoi direct
-                raise meta.MetaErreur("Unsupported parameter for resumable upload", code=100)
+            # comme le vrai Meta : en envoi direct, essai et musique sont acceptés puis IGNORÉS en silence
+            ignore = "upload_type" in p and options
             if "trial_params" in p and sum(x["essai"] for x in PUBLIES) >= 2:
                 raise meta.MetaErreur("Trial reels limit reached", code=9)
-            return {"id": f"C{len(PUBLIES)}|{'essai' if 'trial_params' in p else 'normal'}|{p['caption']}",
+            return {"id": f"C{len(PUBLIES)}|{'essai' if 'trial_params' in p and not ignore else 'normal'}|{p['caption']}",
                     "uri": "https://rupload.facebook.com/x"}
         if chemin.endswith("/media_publish"):
             _, genre, legende = p["creation_id"].split("|", 2)
@@ -265,7 +265,7 @@ clic(f"ok:{ids[0]}"), clic(f"no:{ids[1]}"), clic(f"re:{ids[2]}"), clic(f"ok:{ids
 messages = passage("2026-12-01 07:28")
 reel4 = store.lire("plan", {})["reels"][3]
 verifier(reel4["legende"] == MA_LEGENDE and reel4.get("legende_perso")
-         and any("remplacée par la tienne" in m for m in messages)
+         and any("Légende enregistrée" in m for m in messages)
          and not any("Capture reçue" in m for m in messages), "réponse à un aperçu : devient la légende du Reel")
 clic(f"rs:{ids[1]}:pd"), clic(f"ok:{ids[2]}")
 commande("/apercus")
@@ -274,8 +274,14 @@ reste = [r for r in store.lire("plan", {})["reels"] if r["statut"] in ("propose"
 verifier(any("Reels du jour encore à venir" in m for m in messages)
          and sum("Renvoyé plus bas" in m for m in messages) == len(reste) > 0,
          "/apercus : les Reels encore à venir sont renvoyés, les anciens aperçus signalés")
-passage("2026-12-01 07:58")
+messages = passage("2026-12-01 07:58")
 verifier(statuts()["08:00"] == "publie" and len(PUBLIES) == 1, "08:00 publié dès le passage de 07:58")
+verifier(PUBLIES[0]["essai"] and any("Vérification, une seule fois" in m for m in messages),
+         "1er réel d'essai : sorti en vrai essai (par adresse web), confirmation demandée au créateur")
+app_test = jobs.App()
+verifier(publisher.essai_bloque(app_test, {"essai": True}) and not publisher.essai_bloque(app_test, {"essai": False}),
+         "tant que le créateur n'a pas confirmé, aucun autre réel d'essai ne part")
+clic("ec:oui")
 passage("2026-12-01 08:58")
 passage("2026-12-01 13:58")
 verifier(statuts()["11:30"] == "refuse" and statuts()["14:00"] == "publie", "refus respecté, version régénérée publiée")
@@ -296,7 +302,8 @@ SUR_INSTAGRAM.append({"id": "DEJA", "caption": plan["reels"][4]["legende"],
 passage("2026-12-01 20:58")
 verifier(statuts()["21:00"] == "publie" and len(PUBLIES) == 3, "Reel déjà présent sur Instagram : pas de second envoi")
 verifier(len(store.csv_lire()) == 4, "4 lignes dans le journal des Reels")
-verifier(store.lire("etat", {})["capacites"].get("options_en_direct") is False, "repli par URL mémorisé")
+verifier([x["essai"] for x in PUBLIES] == [True, True, False] and store.lire("etat", {})["capacites"]["essai_confirme"] is True,
+         "les réels d'essai sortent en vrai essai, jamais par envoi direct ; confirmation enregistrée")
 
 verifier(any(x["legende"] == MA_LEGENDE for x in PUBLIES), "la légende écrite à la main est publiée telle quelle")
 verifier(not any("#" in x["legende"] for x in PUBLIES), "aucun hashtag dans les légendes publiées")
@@ -445,6 +452,71 @@ repris = [r for r in store.lire("plan", {})["reels"] if r.get("origine") == "202
 verifier(len(repris) == 1 and repris[0]["legende"] == "Ma légende pour le Reel d'hier" and repris[0]["statut"] == "valide"
          and any("Ta légende est enregistrée" in m for m in messages),
          "réponse à un Reel d'hier : programmé aujourd'hui avec ma légende")
+
+print("Menu complet de modification")
+commande("/validation")
+commande("/refaire")
+passage("2026-12-05 10:40")
+cible = [r for r in store.lire("plan", {})["reels"] if r["statut"] == "propose"][-1]
+ident, avant = cible["id"], dict(cible)
+lire = lambda: next(r for r in store.lire("plan", {})["reels"] if r["id"] == ident)
+clic(f"lg:{ident}"), commande("Ma légende écrite après le bouton 🔥")
+messages = passage("2026-12-05 10:41")
+verifier(lire()["legende"] == "Ma légende écrite après le bouton 🔥" and lire().get("legende_perso")
+         and any("Écris la légende" in m for m in messages), "✏️ Légende : bouton, puis mon texte devient la légende")
+clic(f"ph:{ident}"), commande("Moi quand je teste enfin le menu complet")
+messages = passage("2026-12-05 10:42")
+verifier(lire()["phrase"] == "Moi quand je teste enfin le menu complet" and lire()["version"] == avant["version"] + 1
+         and any("la nouvelle version est plus bas" in m for m in messages), "💬 Phrase : nouvelle phrase, nouvel aperçu")
+clic(f"ph:{ident}"), commande(" ".join(["mot"] * 25)), commande("Phrase courte et propre")
+messages = passage("2026-12-05 10:43")
+verifier(lire()["phrase"] == "Phrase courte et propre" and any("Trop long" in m for m in messages),
+         "💬 Phrase trop longue : refusée, la suivante est prise")
+clic(f"cl:{ident}")
+passage("2026-12-05 10:44")
+verifier(lire()["clip"] != avant["clip"], "🎞 Clip : une autre vidéo")
+clic(f"sn:{ident}")
+messages = passage("2026-12-05 10:45")
+clic(f"sc:{ident}:0")
+passage("2026-12-05 10:46")
+menu = store.lire("etat", {})["sons_menu"]["sons"][0]
+verifier(any("Quelle musique" in m for m in messages) and lire()["son"]["audio_id"] == menu["audio_id"],
+         "🎵 Son : choix parmi les sons tendance")
+clic(f"hr:{ident}"), clic(f"hx:{ident}"), commande("22h15")
+messages = passage("2026-12-05 10:47")
+verifier(lire()["creneau"] == "22:15" and any("Quand publier" in m for m in messages), "🕐 Heure : une autre heure tapée à la main")
+commande("Un texte envoyé sans rien demander")
+messages = passage("2026-12-05 10:48")
+clic("tx:l")
+passage("2026-12-05 10:49")
+clic(f"tl:{ident}")
+passage("2026-12-05 10:50")
+verifier(any("J'en fais quoi" in m for m in messages) and lire()["legende"] == "Un texte envoyé sans rien demander",
+         "texte libre : le bot demande quoi en faire, puis l'applique au Reel choisi")
+clic(f"ok:{ident}"), commande("Légende changée après validation")
+passage("2026-12-05 10:51")
+clic(f"lg:{ident}"), commande("Légende changée après validation")
+passage("2026-12-05 10:52")
+verifier(lire()["statut"] == "valide" and lire()["legende"] == "Légende changée après validation",
+         "un Reel validé reste modifiable")
+avant_pub = len(PUBLIES)
+clic(f"hn:{ident}")
+passage("2026-12-05 10:53")
+verifier(lire()["statut"] == "publie" and len(PUBLIES) == avant_pub + 1
+         and PUBLIES[-1]["legende"] == "Légende changée après validation", "🚀 Publier maintenant : part tout de suite avec ma légende")
+clic(f"lg:{ident}")
+messages = passage("2026-12-05 10:54")
+verifier(not any("Écris la légende" in m for m in messages), "Reel déjà publié : plus modifiable")
+commande("/annuler")
+
+print("Garde-fou : le créateur signale un Reel sorti hors essai")
+clic("ec:non")
+passage("2026-12-05 10:55")
+etat = store.lire("etat", {})
+verifier(etat["mode"] == "pause" and etat["capacites"]["essai_confirme"] is False, "tout est mis en pause")
+etat["capacites"]["essai_confirme"] = True
+store.ecrire("etat", etat)
+commande("/validation")
 
 print("Mode veilleur — écoute Telegram en direct")
 os.environ["BOT_MAINTENANT"] = "2026-12-05 15:40"

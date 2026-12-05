@@ -180,6 +180,20 @@ Avant de rendre le dépôt public : aucune clé dans l'historique, mais l'adress
 - **Hashtags supprimés** (« ça ne se fait plus ») : Claude n'en écrit plus, et ceux des Reels déjà préparés sont retirés à la publication. Seule une légende écrite par le créateur est publiée telle quelle.
 - **Reels d'hier** : le créateur n'arrivait ni à les programmer ni à leur mettre une légende. En rejouant ses gestes sur une copie de la vraie mémoire du bot : le bouton « Programmer » ne répondait qu'après le montage (30 s sans aucun signe), et répondre avec un texte à un Reel d'hier n'était pas prévu du tout. Désormais le bouton répond tout de suite, et **répondre à un Reel d'hier avec son texte le programme aujourd'hui avec cette légende**. Leçon : tester avec les vraies données et les vrais gestes de l'utilisateur, pas seulement le scénario imaginé.
 
+### Première vraie publication : sortie en Reel normal et sans musique (5 décembre, 18 h 26)
+L'erreur la plus coûteuse du projet. Le créateur avait exigé « uniquement des réels d'essai ». Le premier Reel réellement publié est sorti sur son profil comme un Reel normal, muet.
+
+| Cause | Correction |
+|---|---|
+| En envoi direct du fichier (« resumable »), Meta **accepte** les options réel d'essai et musique, puis les **ignore en silence**. La doc le dit à demi-mot (« Other parameters are not supported »). Le test du 1er décembre vérifiait seulement que Meta acceptait la demande, pas son effet, et le contrôle de la musique n'intervenait qu'après publication. | Dès qu'il y a un essai ou une musique, la vidéo est **toujours** fournie par une adresse web (fichier hébergé par Telegram), seule voie documentée. L'envoi direct ne sert plus qu'aux Reels sans option. Si l'adresse web échoue, rien n'est publié. |
+| L'API ne dit pas si un Reel publié est un essai (aucun champ). | Après le premier réel d'essai, le bot demande au créateur de vérifier dans Instagram et bloque toute autre publication tant qu'il n'a pas répondu ✅. Sur ❌, tout passe en pause. |
+| La musique peut ne pas être attachée. | Contrôle après chaque publication (`media_audio_type`) ; si la musique manque, le bot se met en pause et prévient. |
+
+Leçons : un test qui vérifie « la requête est acceptée » ne prouve rien sur le résultat ; quand une contrainte est non négociable (ici « essai uniquement »), n'emprunter que la voie documentée et prévoir une confirmation humaine quand la machine ne peut pas vérifier.
+
+### Pilotage complet par Telegram (5 décembre, soir)
+Le créateur devait redemander plusieurs fois la même chose (modifier une légende) : les modifications avaient été ajoutées par petits bouts. Refonte en un seul menu sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée, puis ✏️ Légende · 💬 Phrase (le bot demande le texte et prend le message suivant tel quel), 🎞 Clip, 🎵 Son (choix parmi les sons tendance), 🕐 Heure (créneau libre, heure tapée, ou publication immédiate). Un Reel reste modifiable après validation, jusqu'à sa publication. Un texte envoyé sans rien demander n'est plus pris d'office pour une tendance : le bot demande quoi en faire. En écoute directe, les Reels partent à l'heure exacte. Chaque geste est couvert par la simulation et a été rejoué sur une copie de la vraie mémoire du bot.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

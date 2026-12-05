@@ -1,41 +1,51 @@
-"""Commandes et boutons Telegram : validation des Reels, modes, comptes surveillés."""
+"""Pilotage par Telegram : décision et modification complète de chaque Reel, modes, tendances.
+
+Sous chaque aperçu :
+  ✅ Publier · ❌ Refuser · 🔄 Autre idée
+  ✏️ Légende · 💬 Phrase            → le bot demande le texte, le prochain message envoyé est pris tel quel
+  🎞 Clip · 🎵 Son · 🕐 Heure        → autre vidéo, choix de la musique, changement d'heure ou publication immédiate
+Un Reel reste modifiable jusqu'à sa publication, même après validation.
+"""
+import random
+import re
 import time
 
-from . import learn, planner, recap, store, temps, tendances, veille
+from . import learn, planner, publisher, render, store, temps, tendances, veille
 from .telegram import e
 
-AIDE = """✏️ <b>Ta légende</b> : réponds à l'aperçu d'un Reel avec ton texte, je le publie tel quel.
+AIDE = """🎬 <b>Sous chaque Reel</b>
+✅ Publier · ❌ Refuser · 🔄 Autre idée
+✏️ <b>Légende</b> et 💬 <b>Phrase</b> : appuie, puis envoie ton texte, je le prends tel quel
+🎞 <b>Clip</b> : une autre vidéo · 🎵 <b>Son</b> : choisir la musique
+🕐 <b>Heure</b> : changer l'heure, ou publier tout de suite
+Tu peux modifier un Reel même après l'avoir validé, jusqu'à sa publication.
 
-📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel de ton fil (ou écris la phrase). Dès qu'une phrase revient sur 3 Reels différents, je la travaille en priorité.
+📥 <b>Tendances</b> : envoie-moi une capture d'écran d'un Reel vu dans ton fil. Dès qu'une phrase revient sur 3 Reels différents, je la travaille en priorité.
 
 🤖 <b>Commandes</b>
-/validation — je valide chaque Reel (✅ ❌ 🔄), c'est le mode par défaut
-/auto — tout part sans validation
-/pause — tout s'arrête (plus aucun plan ni publication)
+/apercus — me renvoyer les Reels du jour
+/hier — les Reels d'hier jamais publiés, à reprogrammer
+/refaire — de nouveaux Reels pour le reste de la journée (garde ceux déjà validés ou publiés)
 /statut — mode, plan du jour, limite de publication
-/apercus — me renvoyer les Reels du jour encore à venir (ou reprendre ceux de la veille non publiés)
-/hier — les Reels d'hier jamais publiés, à reprogrammer d'un clic
-/refaire — un nouveau tour de Reels pour le reste de la journée (garde ceux déjà validés ou publiés)
-/comptes — revoir les comptes surveillés (remplis seuls grâce à tes captures)
-/tendances — les tendances repérées
-/ajouter nomducompte (ou /ajouter us nomducompte) · /retirer nomducompte
-/veille — relancer la veille maintenant
-/recap — récap maintenant
-/audit — audit du compte maintenant
-/test — test complet, sans rien publier
-
-Juste après l'envoi des aperçus de 7 h, je reste à l'écoute quelques minutes : tes ✅ ❌ 🔄 sont pris en compte tout de suite.
-Le reste du temps je relève mes messages toutes les 30 minutes : un bouton ou une commande peut mettre jusqu'à 30 min à réagir."""
+/auto — tout part sans validation · /validation — je valide chaque Reel · /pause — tout s'arrête
+/tendances — les tendances repérées · /veille — chercher maintenant
+/ajouter nomducompte · /retirer nomducompte · /comptes — comptes surveillés
+/recap · /audit · /test
+/annuler — abandonner une modification en cours"""
 
 MOTIFS = {"pd": "pas drôle", "ps": "pas mon style", "su": "sujet à éviter", "vi": "la vidéo ne colle pas",
           "so": "le son ne colle pas"}
 MODES = {"/auto": ("auto", "🟢 Mode auto : tout part à l'heure prévue, sans validation."),
          "/pause": ("pause", "⏸ Pause : plus aucun plan ni publication. /auto ou /validation pour reprendre."),
          "/validation": ("validation", "🟡 Mode validation : seuls les Reels que tu valides (✅) partent.")}
+ICONES_COURTES = {"publie": "publié", "en_cours": "en cours de publication", "refuse": "refusé", "echec": "en échec",
+                  "saute": "sauté", "expire": "expiré"}
+ATTENTE_MIN = 30            # temps laissé pour envoyer le texte demandé
+MOTS_MAX_PHRASE = 18        # au-delà, la phrase ne tient plus proprement à l'écran
 
 
 def ecouter(app, minutes: float) -> list[str]:
-    """Juste après l'envoi des aperçus : reste à l'écoute pour réagir tout de suite aux ✅ / ❌ / 🔄."""
+    """Juste après l'envoi des aperçus : reste à l'écoute pour réagir tout de suite aux boutons."""
     fin, demandes = time.time() + minutes * 60, []
     while time.time() < fin:
         demandes += traiter(app, attente=25)
@@ -58,67 +68,319 @@ def traiter(app, attente: int = 0) -> list[str]:
         try:
             if clic:
                 _clic(app, clic)
-            elif message and message.get("text", "").startswith("/"):
+            elif message and (message.get("text") or "").startswith("/"):
                 demandes += _commande(app, message["text"].strip())
-            elif message and _legende_perso(app, message):
-                pass                                        # réponse à un aperçu : légende écrite par le créateur
             elif message:
-                tendances.depuis_message(app, message)     # capture d'écran ou phrase vue dans le fil
+                _message(app, message)
         except Exception as err:
             app.tg.message(f"⚠️ Action non exécutée : {e(err)}")
     return demandes
 
 
-# ------------------------------------------------------------------ légende écrite par le créateur
-def _legende_perso(app, message: dict) -> bool:
-    """Une réponse texte à l'aperçu d'un Reel devient sa légende, telle quelle. Renvoie True si c'en était une."""
-    cible = (message.get("reply_to_message") or {}).get("message_id")
-    texte = (message.get("text") or "").strip()
-    if not cible or not texte:
-        return False
+# ------------------------------------------------------------------ outils communs
+def _reel(app, identifiant: str):
+    """(plan du jour, Reel) ; Reel = None s'il n'est pas dans le plan d'aujourd'hui."""
     plan = app.plan()
-    reel = next((r for r in plan.get("reels", []) if r.get("tg_message_id") == cible), None)
+    if plan.get("date") != app.jour:
+        return plan, None
+    return plan, next((r for r in plan.get("reels", []) if r["id"] == identifiant), None)
+
+
+def _refus_modif(reel) -> str:
+    """Message d'explication si le Reel ne peut plus être modifié, sinon chaîne vide."""
     if reel is None:
-        # réponse à un Reel d'hier (/hier) : la légende est enregistrée et le Reel programmé aujourd'hui
-        precedent = store.lire("plan_precedent", {})
-        ancien = next((r for r in precedent.get("reels", []) if r.get("tg_message_id") == cible), None)
-        if ancien is not None and ancien["statut"] != "programme":
-            ancien["legende"], ancien["legende_perso"] = texte[:2200], True
-            store.ecrire("plan_precedent", precedent)
-            reponse = planner.programmer(app, ancien["id"])
-            app.tg.message(f"✏️ Ta légende est enregistrée. {reponse}")
-            try:
-                app.tg.maj_legende(cible, reponse, [])
-            except Exception:
-                pass
-            return True
-        if ancien is not None:                       # déjà programmé : on modifie le Reel programmé
-            plan = app.plan()
-            reel = next((r for r in plan.get("reels", []) if r.get("origine") == ancien["id"]), None)
-    if reel is None:
-        app.tg.message("Je ne retrouve pas ce Reel : réponds à un aperçu d'aujourd'hui, ou à un Reel envoyé par /hier.")
-        return True
+        return "Ce Reel n'est plus dans le plan du jour. /apercus pour revoir ceux d'aujourd'hui, /hier pour ceux d'hier."
     if reel["statut"] not in ("propose", "valide"):
-        app.tg.message(f"Trop tard pour le Reel de {reel['creneau']} : il est déjà {ICONES_COURTES.get(reel['statut'], reel['statut'])}.")
-        return True
+        return f"Trop tard pour le Reel de {reel['creneau']} : il est déjà {ICONES_COURTES.get(reel['statut'], reel['statut'])}."
+    return ""
+
+
+def _nom(reel: dict) -> str:
+    return f"le Reel de {reel['creneau']} (« {e(planner._court(reel['phrase'], 45))} »)"
+
+
+def _attendre(app, quoi: str, identifiant: str) -> None:
+    app.etat["attente"] = {"quoi": quoi, "reel": identifiant, "jusqua": time.time() + ATTENTE_MIN * 60}
+    app.sauver()
+
+
+def _attente(app) -> dict | None:
+    attente = app.etat.get("attente")
+    if attente and attente.get("jusqua", 0) > time.time():
+        return attente
+    if attente:
+        app.etat["attente"] = None
+        app.sauver()
+    return None
+
+
+def _fin_attente(app) -> None:
+    if app.etat.get("attente"):
+        app.etat["attente"] = None
+        app.sauver()
+
+
+# ------------------------------------------------------------------ modifications d'un Reel du jour
+def _poser_legende(app, identifiant: str, texte: str) -> str:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        return refus
+    texte = texte.strip()[:2200]
     if any(r is not reel and r["legende"] == texte for r in plan["reels"]):
-        app.tg.message("Un autre Reel du jour a déjà exactement cette légende : change au moins un mot.")
-        return True
-    reel["legende"], reel["legende_perso"] = texte[:2200], True
+        return "Un autre Reel du jour a déjà exactement cette légende : change au moins un mot."
+    reel["legende"], reel["legende_perso"] = texte, True
     store.ecrire("plan", plan)
     planner.rafraichir(app, reel, len(plan["reels"]))
-    app.tg.message(f"✏️ Légende du Reel de {reel['creneau']} remplacée par la tienne. Je la publie telle quelle.",
-                   silencieux=True)
-    return True
+    return f"✏️ Légende enregistrée pour {_nom(reel)}. Je la publie telle quelle :\n« {e(texte)} »"
 
 
-ICONES_COURTES = {"publie": "publié", "en_cours": "en cours de publication", "refuse": "refusé", "echec": "en échec",
-                  "saute": "sauté", "expire": "expiré"}
+def _poser_phrase(app, identifiant: str, texte: str) -> str:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        return refus
+    phrase = render.nettoyer(texte)
+    if len(phrase.split()) < 2:
+        return "Il me faut au moins deux mots pour la phrase à l'écran."
+    if len(phrase.split()) > MOTS_MAX_PHRASE or len(phrase) > 120:
+        return (f"Trop long pour tenir à l'écran ({len(phrase.split())} mots) : {MOTS_MAX_PHRASE} mots au maximum. "
+                "Renvoie-moi une version plus courte.")
+    reel["phrase"] = phrase
+    planner.remplacer_apercu(app, plan, reel)
+    return f"💬 Phrase changée pour le Reel de {reel['creneau']} : le nouvel aperçu est juste au-dessus."
+
+
+def _lire_heure(texte: str) -> str | None:
+    """« 19:15 », « 19h15 », « 19h », « 19 » → « 19:15 » ; None si ce n'est pas une heure."""
+    trouve = re.fullmatch(r"\s*(\d{1,2})\s*(?:[hH:.]\s*(\d{2})?)?\s*", texte)
+    if not trouve:
+        return None
+    heure, minute = int(trouve.group(1)), int(trouve.group(2) or 0)
+    return f"{heure:02d}:{minute:02d}" if heure <= 23 and minute <= 59 else None
+
+
+def _poser_heure(app, identifiant: str, hhmm: str) -> str:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        return refus
+    if temps.a_heure(app.maintenant, hhmm) <= app.maintenant:
+        return f"{hhmm}, c'est déjà passé. Choisis une heure plus tard, ou 🕐 Heure → 🚀 Publier maintenant."
+    reel["creneau"] = hhmm
+    plan["reels"].sort(key=lambda r: r["creneau"])
+    store.ecrire("plan", plan)
+    planner.rafraichir(app, reel, len(plan["reels"]))
+    part_seul = reel["statut"] == "valide" or app.etat["mode"] == "auto"
+    return (f"🕐 Déplacé à {hhmm} : {_nom(reel)}. "
+            + ("Il partira à cette heure." if part_seul else "Valide-le avec ✅ pour qu'il parte."))
+
+
+def _publier_maintenant(app, identifiant: str) -> None:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        app.tg.message(refus)
+        return
+    reel["creneau"], reel["statut"] = app.maintenant.strftime("%H:%M"), "valide"
+    plan["reels"].sort(key=lambda r: r["creneau"])
+    store.ecrire("plan", plan)
+    app.tg.message(f"🚀 Je publie tout de suite {_nom(reel)}…", silencieux=True)
+    publisher.publier(app, plan, reel)
+    store.ecrire("plan", plan)
+    planner.rafraichir(app, reel, len(plan["reels"]))
+
+
+def _autre_clip(app, identifiant: str) -> None:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        app.tg.message(refus)
+        return
+    planner.habiller(app, reel, {r["clip"] for r in plan["reels"]})      # un clip pas encore utilisé aujourd'hui
+    planner.remplacer_apercu(app, plan, reel)
+
+
+def _menu_son(app, identifiant: str) -> None:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        app.tg.message(refus)
+        return
+    app.compte()
+    actuel = (reel.get("son") or {}).get("audio_id")
+    sons = [s for s in app.meta.sons_tendance()[:40] if s["audio_id"] != actuel]
+    if not sons:
+        app.tg.message("Aucun autre son tendance disponible pour l'instant.")
+        return
+    choix = random.sample(sons, min(6, len(sons)))
+    app.etat["sons_menu"] = {"reel": identifiant, "sons": choix}
+    app.sauver()
+    rangees = [[(planner._court(f"🎵 {s['titre']} — {s['artiste']}", 48), f"sc:{identifiant}:{k}")]
+               for k, s in enumerate(choix)]
+    rangees.append([("🎲 D'autres propositions", f"sn:{identifiant}")])
+    en_cours = f"{reel['son']['titre']} — {reel['son']['artiste']}" if reel.get("son") else "aucune"
+    app.tg.message(f"🎵 Quelle musique pour {_nom(reel)} ?\nActuelle : {e(en_cours)}", rangees, silencieux=True)
+
+
+def _choisir_son(app, identifiant: str, code: str, message_id) -> str:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        return refus
+    menu = app.etat.get("sons_menu") or {}
+    if menu.get("reel") != identifiant or not code.isdigit() or int(code) >= len(menu.get("sons", [])):
+        return "Cette liste n'est plus valable : appuie à nouveau sur 🎵 Son."
+    reel["son"] = menu["sons"][int(code)]
+    store.ecrire("plan", plan)
+    planner.rafraichir(app, reel, len(plan["reels"]))
+    reponse = f"🎵 Musique du Reel de {reel['creneau']} : {e(reel['son']['titre'])} — {e(reel['son']['artiste'])}"
+    if message_id:
+        try:
+            app.tg.maj_message(message_id, reponse)
+        except Exception:
+            pass
+    return reponse
+
+
+def _menu_heure(app, identifiant: str) -> None:
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        app.tg.message(refus)
+        return
+    limite = app.maintenant + temps.timedelta(minutes=5)
+    pris = {r["creneau"] for r in plan["reels"] if r is not reel and r["statut"] in ("propose", "valide", "en_cours")}
+    libres = [c for c in sorted(app.cfg["creneaux"])
+              if temps.a_heure(app.maintenant, c) > limite and c not in pris and c != reel["creneau"]]
+    rangees = [[("🚀 Publier maintenant", f"hn:{identifiant}")]]
+    for debut in range(0, len(libres), 4):
+        rangees.append([(c, f"hc:{identifiant}:{c}") for c in libres[debut:debut + 4]])
+    rangees.append([("⌨️ Une autre heure", f"hx:{identifiant}")])
+    app.tg.message(f"🕐 Quand publier {_nom(reel)} ?\nPrévu à {reel['creneau']}."
+                   + ("\nLes heures proposées sont les créneaux encore libres aujourd'hui." if libres else ""),
+                   rangees, silencieux=True)
+
+
+# ------------------------------------------------------------------ Reels d'hier
+def _legende_hier(app, ancien_id: str, texte: str, message_id=None) -> str:
+    """Légende écrite pour un Reel d'hier : enregistrée, puis le Reel est programmé aujourd'hui."""
+    precedent = store.lire("plan_precedent", {})
+    ancien = next((r for r in precedent.get("reels", []) if r["id"] == ancien_id), None)
+    if ancien is None:
+        return "Je ne retrouve plus ce Reel d'hier. /hier pour les revoir."
+    if ancien["statut"] == "programme":          # déjà programmé : c'est le Reel du jour qu'on modifie
+        plan = app.plan()
+        reel = next((r for r in plan.get("reels", []) if r.get("origine") == ancien_id), None)
+        return _poser_legende(app, reel["id"], texte) if reel else "Ce Reel a déjà été programmé puis retiré."
+    ancien["legende"], ancien["legende_perso"] = texte.strip()[:2200], True
+    store.ecrire("plan_precedent", precedent)
+    reponse = planner.programmer(app, ancien_id)
+    if message_id:
+        try:
+            app.tg.maj_legende(message_id, reponse, [])
+        except Exception:
+            pass
+    return f"✏️ Ta légende est enregistrée. {reponse}"
+
+
+# ------------------------------------------------------------------ messages (texte, captures)
+def _message(app, message: dict) -> None:
+    texte = (message.get("text") or "").strip()
+    cible = (message.get("reply_to_message") or {}).get("message_id")
+    if texte and cible:                              # réponse directe à un aperçu : c'est sa légende
+        plan = app.plan()
+        reel = next((r for r in plan.get("reels", []) if r.get("tg_message_id") == cible), None)
+        if reel is not None and plan.get("date") == app.jour:
+            _fin_attente(app)
+            app.tg.message(_poser_legende(app, reel["id"], texte), silencieux=True)
+            return
+        ancien = next((r for r in store.lire("plan_precedent", {}).get("reels", [])
+                       if r.get("tg_message_id") == cible), None)
+        if ancien is not None:
+            _fin_attente(app)
+            app.tg.message(_legende_hier(app, ancien["id"], texte, cible))
+            return
+    attente = _attente(app)
+    if texte and attente:
+        _saisie(app, attente, texte)
+        return
+    if message.get("photo") or message.get("document"):
+        tendances.depuis_message(app, message)      # capture d'écran d'un Reel vu dans le fil
+        return
+    if texte:
+        _texte_libre(app, texte)
+
+
+def _saisie(app, attente: dict, texte: str) -> None:
+    """Le texte attendu après un appui sur ✏️ Légende, 💬 Phrase ou ⌨️ Une autre heure."""
+    quoi, identifiant = attente["quoi"], attente["reel"]
+    if quoi == "legende":
+        reponse = _poser_legende(app, identifiant, texte)
+    elif quoi == "legende_hier":
+        reponse = _legende_hier(app, identifiant, texte)
+    elif quoi == "phrase":
+        reponse = _poser_phrase(app, identifiant, texte)
+        if reponse.startswith(("Trop long", "Il me faut")):
+            app.tg.message(reponse, reponse_forcee="Nouvelle phrase, plus courte")
+            return                                  # on attend toujours la phrase
+    else:
+        hhmm = _lire_heure(texte)
+        if not hhmm:
+            app.tg.message("Je n'ai pas compris l'heure. Écris par exemple 19:15 ou 19h15.", reponse_forcee="19:15")
+            return                                  # on attend toujours l'heure
+        reponse = _poser_heure(app, identifiant, hhmm)
+        if "déjà passé" in reponse:
+            app.tg.message(reponse, reponse_forcee="19:15")
+            return
+    _fin_attente(app)
+    app.tg.message(reponse, silencieux=True)
+
+
+def _texte_libre(app, texte: str) -> None:
+    """Un texte envoyé sans rien demander : le bot demande ce qu'il doit en faire."""
+    app.etat["texte_libre"] = texte[:2200]
+    app.sauver()
+    app.tg.message(f"Tu m'as écrit :\n« {e(planner._court(texte, 300))} »\nJ'en fais quoi ?", [
+        [("✏️ La légende d'un Reel", "tx:l")],
+        [("💬 La phrase à l'écran d'un Reel", "tx:p")],
+        [("📈 Une phrase vue sur Insta (tendance)", "tx:t")],
+        [("Rien", "tx:x")]], silencieux=True)
+
+
+def _choix_texte_libre(app, clic: dict, code: str) -> None:
+    texte, message_id = app.etat.get("texte_libre") or "", clic.get("message", {}).get("message_id")
+
+    def remplacer(reponse, rangees=None):
+        if message_id:
+            try:
+                app.tg.maj_message(message_id, reponse, rangees)
+                return
+            except Exception:
+                pass
+        app.tg.message(reponse, rangees)
+
+    if code == "x" or not texte:
+        remplacer("OK, je n'en fais rien." if texte else "Je n'ai plus ce texte : renvoie-le-moi.")
+        return
+    if code == "t":
+        remplacer("📈 Je l'ajoute aux phrases vues sur Insta.")
+        tendances.depuis_message(app, {"text": texte})
+        return
+    plan = app.plan()
+    reels = [r for r in plan.get("reels", []) if plan.get("date") == app.jour and r["statut"] in ("propose", "valide")]
+    if not reels:
+        remplacer("Aucun Reel du jour n'est encore modifiable. /hier pour reprendre ceux d'hier, /refaire pour un nouveau tour.")
+        return
+    prefixe = "tl" if code == "l" else "tp"
+    remplacer(("✏️ Légende" if code == "l" else "💬 Phrase à l'écran") + f" « {e(planner._court(texte, 120))} »\nPour quel Reel ?",
+              [[(planner._court(f"{r['creneau']} · {r['phrase']}", 48), f"{prefixe}:{r['id']}")] for r in reels])
 
 
 # ------------------------------------------------------------------ boutons
 def _clic(app, clic: dict) -> None:
     action, _, reste = clic.get("data", "").partition(":")
+    message_id = clic.get("message", {}).get("message_id")
     if action == "comptes_ok":
         liste = veille.comptes()
         liste["valides"] = True
@@ -130,11 +392,43 @@ def _clic(app, clic: dict) -> None:
     if action == "pg":                                  # Reel d'un jour précédent à programmer aujourd'hui
         app.tg.repondre_clic(clic["id"], "Je le programme…")     # réponse immédiate, le montage prend ~30 s
         reponse = planner.programmer(app, reste)
-        if clic.get("message", {}).get("message_id"):
+        if message_id:
             try:
-                app.tg.maj_legende(clic["message"]["message_id"], reponse, [])
+                app.tg.maj_legende(message_id, reponse, [])
             except Exception:
                 pass
+        return
+    if action == "lh":                                  # Reel d'hier : écrire sa légende, puis le programmer
+        app.tg.repondre_clic(clic["id"], "Envoie-moi ta légende")
+        _attendre(app, "legende_hier", reste)
+        app.tg.message("✏️ Écris la légende de ce Reel d'hier et envoie-la : je le programme aujourd'hui avec.\n"
+                       "/annuler pour ne rien faire.", reponse_forcee="Ta légende")
+        return
+    if action == "tx":                                  # que faire d'un texte envoyé sans rien demander
+        app.tg.repondre_clic(clic["id"])
+        _choix_texte_libre(app, clic, reste)
+        return
+    if action == "ec":                                  # le premier réel d'essai est-il bien sorti en essai ?
+        caps = app.etat["capacites"]
+        if reste == "oui":
+            caps["essai_confirme"] = True
+            app.sauver()
+            app.tg.repondre_clic(clic["id"], "Parfait")
+            reponse = "✅ Parfait : les réels d'essai fonctionnent. Je reprends les publications normalement."
+        else:
+            caps["essai_confirme"] = False
+            app.etat["mode"] = "pause"
+            app.sauver()
+            app.tg.repondre_clic(clic["id"], "Je mets tout en pause")
+            reponse = ("⏸ Je mets tout en pause : plus aucune publication tant que ce n'est pas réglé.\n"
+                       "Tu peux supprimer ce Reel dans Instagram. Préviens Claude pour qu'il corrige.")
+        if message_id:
+            try:
+                app.tg.maj_message(message_id, reponse)
+                return
+            except Exception:
+                pass
+        app.tg.message(reponse)
         return
     if action == "cad":
         nb = int(reste)
@@ -143,34 +437,95 @@ def _clic(app, clic: dict) -> None:
             learn.changer_cadence(app, nb)
             app.tg.message(f"🚀 Cadence passée à {nb} Reels par jour : {', '.join(app.cfg['creneaux'])}")
         return
-    plan = app.plan()
+
     identifiant, _, code = reste.partition(":")
-    reel = next((r for r in plan["reels"] if r["id"] == identifiant), None)
-    if not reel:
-        app.tg.repondre_clic(clic["id"], "Ce Reel n'est plus dans le plan du jour.")
+    if action == "rs":                                  # motif d'un refus
+        _motif_refus(app, clic, identifiant, code)
+        return
+    plan, reel = _reel(app, identifiant)
+    refus = _refus_modif(reel)
+    if refus:
+        app.tg.repondre_clic(clic["id"], refus[:190])
         return
     total = len(plan["reels"])
-    if action == "rs":                                  # motif d'un refus
-        prefs = app.prefs
-        for refus in reversed(prefs["refus"]):
-            if refus["phrase"] == reel["phrase"]:
-                refus["motif"] = MOTIFS.get(code, code)
-                break
-        if code == "vi" and reel["clip"] not in prefs["clips_moins"]:
-            prefs["clips_moins"].append(reel["clip"])
-        store.ecrire("preferences", prefs)
-        app.tg.repondre_clic(clic["id"], "Noté")
-        app.tg.maj_message(clic["message"]["message_id"], f"👍 Noté : {MOTIFS.get(code, code)}. Je n'en referai plus.")
+
+    # ---- modification complète
+    if action == "lg":
+        app.tg.repondre_clic(clic["id"], "Envoie-moi ta légende")
+        _attendre(app, "legende", identifiant)
+        app.tg.message(f"✏️ Écris la légende pour {_nom(reel)} et envoie-la : je la publie telle quelle.\n"
+                       f"Actuelle : « {e(planner._court(reel['legende'], 300))} »\n/annuler pour ne rien changer.",
+                       reponse_forcee="Ta légende")
         return
-    if reel["statut"] not in ("propose", "valide"):
-        app.tg.repondre_clic(clic["id"], f"Trop tard : {planner.ICONES.get(reel['statut'], reel['statut'])}")
+    if action == "ph":
+        app.tg.repondre_clic(clic["id"], "Envoie-moi ta phrase")
+        _attendre(app, "phrase", identifiant)
+        app.tg.message(f"💬 Écris la phrase à afficher sur la vidéo du Reel de {reel['creneau']} et envoie-la "
+                       f"({MOTS_MAX_PHRASE} mots au maximum).\nActuelle : « {e(reel['phrase'])} »\n/annuler pour ne rien changer.",
+                       reponse_forcee="Ta phrase à l'écran")
         return
+    if action == "tl" or action == "tp":                # texte libre appliqué au Reel choisi
+        app.tg.repondre_clic(clic["id"], "C'est parti")
+        texte = app.etat.get("texte_libre") or ""
+        reponse = (_poser_legende if action == "tl" else _poser_phrase)(app, identifiant, texte) if texte \
+            else "Je n'ai plus ce texte : renvoie-le-moi."
+        if message_id:
+            try:
+                app.tg.maj_message(message_id, reponse)
+                return
+            except Exception:
+                pass
+        app.tg.message(reponse)
+        return
+    if action == "cl":
+        app.tg.repondre_clic(clic["id"], "Je change de vidéo…")
+        _autre_clip(app, identifiant)
+        return
+    if action == "sn":
+        app.tg.repondre_clic(clic["id"], "Je cherche des musiques…")
+        _menu_son(app, identifiant)
+        return
+    if action == "sc":
+        app.tg.repondre_clic(clic["id"], "Musique changée")
+        reponse = _choisir_son(app, identifiant, code, message_id)
+        if reponse.startswith("Cette liste"):
+            app.tg.message(reponse)
+        return
+    if action == "hr":
+        app.tg.repondre_clic(clic["id"])
+        _menu_heure(app, identifiant)
+        return
+    if action == "hc":
+        app.tg.repondre_clic(clic["id"], f"Déplacé à {code}")
+        reponse = _poser_heure(app, identifiant, code)
+        if message_id:
+            try:
+                app.tg.maj_message(message_id, reponse)
+                return
+            except Exception:
+                pass
+        app.tg.message(reponse)
+        return
+    if action == "hx":
+        app.tg.repondre_clic(clic["id"], "Envoie-moi l'heure")
+        _attendre(app, "heure", identifiant)
+        app.tg.message(f"⌨️ À quelle heure publier le Reel prévu à {reel['creneau']} ? Écris par exemple 19:15.\n"
+                       "/annuler pour ne rien changer.", reponse_forcee="19:15")
+        return
+    if action == "hn":
+        app.tg.repondre_clic(clic["id"], "Je publie tout de suite…")
+        _publier_maintenant(app, identifiant)
+        return
+
+    # ---- décision
     limite = temps.a_heure(app.maintenant, reel["creneau"]) + temps.timedelta(minutes=app.cfg["tolerance_min"])
     if action in ("ok", "re") and app.maintenant > limite:
         reel["statut"] = "expire"
         store.ecrire("plan", plan)
         app.tg.repondre_clic(clic["id"], f"Trop tard : le créneau de {reel['creneau']} est passé.")
         planner.rafraichir(app, reel, total)
+        app.tg.message(f"⌛ Le créneau de {reel['creneau']} est passé depuis plus de {app.cfg['tolerance_min']} min. "
+                       "/hier demain pour le reprendre, ou /refaire pour un nouveau tour.", silencieux=True)
         return
     if action == "ok":
         reel["statut"] = "valide"
@@ -187,11 +542,31 @@ def _clic(app, clic: dict) -> None:
             [("Pas drôle", f"rs:{i}:pd"), ("Pas mon style", f"rs:{i}:ps")],
             [("Sujet", f"rs:{i}:su"), ("Vidéo", f"rs:{i}:vi"), ("Son", f"rs:{i}:so")]], silencieux=True)
     elif action == "re":
-        app.tg.repondre_clic(clic["id"], "Je prépare une autre version…")
+        app.tg.repondre_clic(clic["id"], "Je prépare une autre idée…")
         planner.regenerer(app, plan, reel)
+        return
+    else:
+        app.tg.repondre_clic(clic["id"], "Bouton inconnu")
         return
     store.ecrire("plan", plan)
     planner.rafraichir(app, reel, total)
+
+
+def _motif_refus(app, clic: dict, identifiant: str, code: str) -> None:
+    plan = app.plan()
+    reel = next((r for r in plan.get("reels", []) if r["id"] == identifiant), None)
+    if reel is not None:
+        prefs = app.prefs
+        for refus in reversed(prefs["refus"]):
+            if refus["phrase"] == reel["phrase"]:
+                refus["motif"] = MOTIFS.get(code, code)
+                break
+        if code == "vi" and reel["clip"] not in prefs["clips_moins"]:
+            prefs["clips_moins"].append(reel["clip"])
+        store.ecrire("preferences", prefs)
+    app.tg.repondre_clic(clic["id"], "Noté")
+    if clic.get("message", {}).get("message_id"):
+        app.tg.maj_message(clic["message"]["message_id"], f"👍 Noté : {MOTIFS.get(code, code)}. Je n'en referai plus.")
 
 
 # ------------------------------------------------------------------ commandes
@@ -200,6 +575,10 @@ def _commande(app, texte: str) -> list[str]:
     cmd = mots[0].split("@")[0].lower()
     if cmd in ("/start", "/aide", "/help"):
         app.tg.message(AIDE)
+    elif cmd == "/annuler":
+        app.etat["attente"], app.etat["texte_libre"] = None, ""
+        app.sauver()
+        app.tg.message("OK, je ne change rien.")
     elif cmd in MODES:
         app.etat["mode"], reponse = MODES[cmd]
         app.sauver()

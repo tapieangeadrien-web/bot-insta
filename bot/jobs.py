@@ -250,24 +250,16 @@ def test(app) -> None:
         montage_ok = etape("Montage 1080x1920 + aperçu Telegram", montage)
 
         def conteneur():
+            # même chemin que la vraie publication : vidéo fournie par adresse web, avec musique et réel d'essai
             audio_cfg = None
             if reel.get("son"):
                 audio_cfg = {"audio_id": reel["son"]["audio_id"], "audio_volume": app.cfg["audio_volume"],
                              "video_volume": app.cfg["video_volume"]}
-            try:
-                ident, uri = app.meta.creer_conteneur("Test (non publié)", audio_cfg, True)
-                note = "musique + réel d'essai acceptés en envoi direct"
-                app.etat["capacites"]["options_en_direct"] = True
-            except MetaErreur as err:
-                if err.jeton_invalide:
-                    raise
-                app.etat["capacites"]["options_en_direct"] = False
-                ident, uri = app.meta.creer_conteneur("Test (non publié)")
-                note = f"envoi direct OK ; musique/essai refusés en direct ({err}) → repli par URL à la publication"
-            app.meta.televerser(uri, planner.SORTIES / f"{reel['id']}-v{reel['version']}.mp4")
+            ident, _ = app.meta.creer_conteneur("Test (non publié)", audio_cfg, True,
+                                                video_url=app.tg.url_fichier(reel["tg_file_id"]))
             app.meta.attendre(ident)
-            app.sauver()
-            return note + " · vidéo acceptée par Instagram (non publiée, elle expire seule sous 24 h)"
+            return ("vidéo récupérée par Instagram par adresse web, avec " + ("musique et " if audio_cfg else "")
+                    + "réel d'essai (non publiée, elle expire seule sous 24 h)")
         if meta_ok and montage_ok:
             etape("Envoi à Instagram sans publication", conteneur)
 

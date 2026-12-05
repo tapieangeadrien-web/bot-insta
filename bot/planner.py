@@ -266,9 +266,46 @@ def construire(app) -> dict:
     return plan
 
 
+def reprendre(app, plan: dict) -> bool:
+    """Le dernier plan date d'un jour précédent : ses Reels non publiés sont reprogrammés aujourd'hui."""
+    anciens = [r for r in plan.get("reels", []) if r["statut"] in ("propose", "valide", "expire")]
+    if not anciens:
+        return False
+    marge = app.maintenant - temps.timedelta(minutes=20)
+    creneaux = [c for c in sorted(app.cfg["creneaux"])[:app.cfg["reels_par_jour"]]
+                if temps.a_heure(app.maintenant, c) > marge]
+    if not creneaux:
+        app.tg.message("Plus aucun créneau libre aujourd'hui : je ne peux pas reprendre les Reels d'avant.")
+        return True
+    nouveau = {"date": app.jour, "tour": 1, "repris_du": plan.get("date"), "reels": []}
+    for i, (creneau, r) in enumerate(zip(creneaux, anciens)):
+        reel = {k: v for k, v in r.items() if k not in ("tg_message_id", "tg_file_id")}
+        reel.update(id=f"{app.jour}-r{i + 1}", creneau=creneau, statut="propose", tentatives=0, media_id="",
+                    essai=True if app.cfg.get("essais_seulement") else r.get("essai", True))
+        nouveau["reels"].append(reel)
+    store.ecrire("plan", nouveau)
+    reste = len(anciens) - len(nouveau["reels"])
+    app.tg.message(f"♻️ <b>Je reprends {len(nouveau['reels'])} Reel(s) du {e(plan.get('date', ''))} pour aujourd'hui</b>"
+                   + (f" ({reste} de trop pour les créneaux restants)" if reste > 0 else "") + ".\n"
+                   "✅ ceux que tu veux publier, ❌ les autres. Pour ta légende : réponds à l'aperçu avec ton texte.")
+    for reel in nouveau["reels"]:
+        try:
+            envoyer_apercu(app, reel, len(nouveau["reels"]))
+        except Exception as err:
+            reel["statut"] = "echec"
+            app.tg.message(f"⚠️ Aperçu de {reel['creneau']} impossible : {e(err)}")
+        store.ecrire("plan", nouveau)
+    return True
+
+
 def renvoyer(app) -> None:
-    """Renvoie sur Telegram les aperçus du jour encore modifiables (pour les retrouver, ou y répondre avec une légende)."""
+    """Renvoie sur Telegram les aperçus du jour encore modifiables (pour les retrouver, ou y répondre avec une légende).
+
+    Si le dernier plan date d'un jour précédent, ses Reels non publiés sont repris pour aujourd'hui.
+    """
     plan = app.plan()
+    if plan.get("date") and plan["date"] != app.jour and reprendre(app, plan):
+        return
     reels = [r for r in plan.get("reels", []) if plan.get("date") == app.jour and r["statut"] in ("propose", "valide")]
     if not reels:
         app.tg.message("Aucun Reel du jour en attente ou validé à renvoyer.")

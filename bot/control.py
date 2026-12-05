@@ -13,7 +13,7 @@ AIDE = """✏️ <b>Ta légende</b> : réponds à l'aperçu d'un Reel avec ton t
 /auto — tout part sans validation
 /pause — tout s'arrête (plus aucun plan ni publication)
 /statut — mode, plan du jour, limite de publication
-/apercus — me renvoyer les Reels du jour encore à venir
+/apercus — me renvoyer les Reels du jour encore à venir (ou reprendre ceux de la veille non publiés)
 /refaire — un nouveau tour de Reels pour le reste de la journée (garde ceux déjà validés ou publiés)
 /comptes — revoir les comptes surveillés (remplis seuls grâce à tes captures)
 /tendances — les tendances repérées

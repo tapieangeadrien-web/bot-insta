@@ -411,6 +411,19 @@ verifier([r["creneau"] for r in plan["reels"]] == DIX and all(r["essai"] for r i
 regler(essais_seulement=False, reels_par_jour=5, creneaux=["08:00", "11:30", "14:00", "18:00", "21:00"], essais_par_jour=3)
 commande("/validation")
 
+print("Reprendre les Reels de la veille")
+plan = store.lire("plan", {})
+plan["date"] = "2026-12-04"
+for r in plan["reels"]:
+    r["statut"] = "expire"
+store.ecrire("plan", plan)
+commande("/apercus")
+messages = passage("2026-12-05 08:58")
+plan = store.lire("plan", {})
+verifier(plan["date"] == "2026-12-05" and plan["reels"] and all(r["statut"] == "propose" and "-r" in r["id"] for r in plan["reels"])
+         and any("Je reprends" in m for m in messages) and sum("🎬" in m for m in messages) == len(plan["reels"]),
+         "/apercus le lendemain : Reels de la veille reprogrammés aujourd'hui et renvoyés")
+
 print("Mode veilleur — écoute Telegram en direct")
 os.environ["BOT_MAINTENANT"] = "2026-12-05 15:40"
 debut = len(ENVOIS)

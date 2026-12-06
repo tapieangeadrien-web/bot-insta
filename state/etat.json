@@ -9,7 +9,8 @@
     "veille": "2026-12-06",
     "recap": "2026-12-06",
     "audit": "2026-12",
-    "plan_essais_2026-12-01": 2
+    "plan_essais_2026-12-01": 2,
+    "hebdo": "2026-S49"
   },
   "alertes": {
     "sons": "2026-12-01",
@@ -34,7 +35,14 @@
     "musique_verifiee": true,
     "essai_confirme": "attente"
   },
-  "suivi": [],
+  "suivi": [
+    {
+      "semaine": "2026-S49",
+      "abonnes": 11507,
+      "reels": 0,
+      "vues_moy_24h": 0
+    }
+  ],
   "visages": {
     "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4": [
       0.21,

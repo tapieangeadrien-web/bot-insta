@@ -207,3 +207,4 @@ Demande du créateur : que l'audit étudie tout, le texte sur la vidéo et les d
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |
 |---|---|---|---|---|
+| 2026-S49 | 11507 | 0 | 0 | pas assez de données, réglages inchangés |

@@ -1,7 +1,132 @@
 {
-  "date": "2026-12-04",
-  "tour": 1,
+  "date": "2026-12-05",
   "reels": [
+    {
+      "id": "2026-12-05-1",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Pourquoi personne parle de la douche après une séance de jambes",
+      "structure": "Pourquoi personne parle de…",
+      "inspiration": "US",
+      "source_idee": "Format US « Why is nobody talking about… » adapté au rituel post-séance",
+      "ambiance": "détente, bonheur simple",
+      "son": {
+        "audio_id": "1115641284390454",
+        "titre": "What a Lovely Little Day!",
+        "artiste": "EMMA JAZZ",
+        "duree_s": 231
+      },
+      "legende": "Dix minutes de douche, dont huit à regarder le mur.\n\n#legday #humoursport #salledesport #musculation",
+      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 4.37,
+        "vitesse": 0.949,
+        "miroir": false,
+        "zoom": 1.006,
+        "cadre_x": 0.32,
+        "cadre_y": 0.63,
+        "lum": -0.003,
+        "sat": 1.041,
+        "texte_y": 0.407,
+        "visage": [
+          0.2,
+          0.45
+        ]
+      },
+      "signature": "a59eed4fb8",
+      "tg_message_id": 56,
+      "tg_file_id": "BAACAgQAAxkDAAM4axQZCf5EcuhfZTS2Bxgq0FilHL4AAhQgAAJiEqFQU01evydXX0s9BA",
+      "jour": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-2",
+      "version": 1,
+      "creneau": "17:00",
+      "statut": "expire",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Jour 5 de décembre et mes macros sont déjà en vacances",
+      "structure": "Jour X de… et…",
+      "inspiration": "US",
+      "source_idee": "Format US « Day X of… » adapté au calendrier de décembre et aux macros",
+      "ambiance": "ironique, festif",
+      "son": {
+        "audio_id": "354168475074858",
+        "titre": "It's the Most Wonderful Time of the Year",
+        "artiste": "Andy Williams",
+        "duree_s": 151
+      },
+      "legende": "Elles reviennent en janvier, enfin, c'est ce qu'elles m'ont promis.\n\n#humoursport #musculation #nutritionsportive #decembre",
+      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.46,
+        "vitesse": 1.09,
+        "miroir": false,
+        "zoom": 1.018,
+        "cadre_x": 0.56,
+        "cadre_y": 0.6,
+        "lum": -0.017,
+        "sat": 0.98,
+        "texte_y": 0.324,
+        "visage": [
+          0.13,
+          0.4
+        ]
+      },
+      "signature": "34d18ad22e",
+      "tg_message_id": 57,
+      "tg_file_id": "BAACAgQAAxkDAAM5axQZFHLR8nkZqSWT7DWANKxfrhsAAhUgAAJiEqFQd3hXCnNXUPw9BA",
+      "jour": "2026-12-05"
+    },
+    {
+      "id": "2026-12-05-5",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Mon coach : régularité. Moi en décembre : raclette tous les vendredis",
+      "structure": "X : … / Moi : …",
+      "inspiration": "FR",
+      "source_idee": "Dialogue en deux temps très présent dans l'humour sport français, appliqué aux repas de décembre",
+      "ambiance": "autodérision, gourmand",
+      "son": {
+        "audio_id": "779220141805623",
+        "titre": "All I Want for Christmas Is You",
+        "artiste": "Mariah Carey",
+        "duree_s": 242
+      },
+      "legende": "Team séance ou team fromage fondu le vendredi soir ?\n\n#humoursport #coachsportif #raclette #sportif",
+      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+      "recette": {
+        "debut": 0.71,
+        "duree": 8.01,
+        "vitesse": 0.917,
+        "miroir": true,
+        "zoom": 1.023,
+        "cadre_x": 0.61,
+        "cadre_y": 0.65,
+        "lum": 0.004,
+        "sat": 1.043,
+        "texte_y": 0.436,
+        "visage": [
+          0.25,
+          0.51
+        ]
+      },
+      "signature": "58cf448dae",
+      "tg_message_id": 60,
+      "tg_file_id": "BAACAgQAAxkDAAM8axQZPqitEaf_EhPLcMfsB1bTGasAAhkgAAJiEqFQGMWeDCnT78E9BA",
+      "jour": "2026-12-05"
+    },
     {
       "id": "2026-12-04-1",
       "version": 1,
@@ -41,7 +166,8 @@
       },
       "signature": "77b308f96f",
       "tg_message_id": 65,
-      "tg_file_id": "BAACAgQAAxkDAANBaxQtNS2F-n3g7C201XhQpr9WxrIAAj8gAAJiEqFQePtvmuuqzfc9BA"
+      "tg_file_id": "BAACAgQAAxkDAANBaxQtNS2F-n3g7C201XhQpr9WxrIAAj8gAAJiEqFQePtvmuuqzfc9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-2",
@@ -82,7 +208,8 @@
       },
       "signature": "e8b842104c",
       "tg_message_id": 66,
-      "tg_file_id": "BAACAgQAAxkDAANCaxQtQE01r40rx9Xkmu1-99qiSAcAAkAgAAJiEqFQyroWxFxUdIw9BA"
+      "tg_file_id": "BAACAgQAAxkDAANCaxQtQE01r40rx9Xkmu1-99qiSAcAAkAgAAJiEqFQyroWxFxUdIw9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-3",
@@ -123,7 +250,8 @@
       },
       "signature": "d29b879254",
       "tg_message_id": 67,
-      "tg_file_id": "BAACAgQAAxkDAANDaxQtSfLzMf9Z5wwe84KMmu87UkEAAkEgAAJiEqFQPtTzatTnJWQ9BA"
+      "tg_file_id": "BAACAgQAAxkDAANDaxQtSfLzMf9Z5wwe84KMmu87UkEAAkEgAAJiEqFQPtTzatTnJWQ9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-4",
@@ -164,7 +292,8 @@
       },
       "signature": "7850e12851",
       "tg_message_id": 68,
-      "tg_file_id": "BAACAgQAAxkDAANEaxQtUbNvdAQhKTgSoC0EjqS_RYMAAkIgAAJiEqFQbuYrBB6KTCc9BA"
+      "tg_file_id": "BAACAgQAAxkDAANEaxQtUbNvdAQhKTgSoC0EjqS_RYMAAkIgAAJiEqFQbuYrBB6KTCc9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-5",
@@ -205,7 +334,8 @@
       },
       "signature": "f52fa4bab3",
       "tg_message_id": 69,
-      "tg_file_id": "BAACAgQAAxkDAANFaxQtW_iRXXXlNGYf2d26sxdfW4wAAkMgAAJiEqFQ6c2EAAFy_6LOPQQ"
+      "tg_file_id": "BAACAgQAAxkDAANFaxQtW_iRXXXlNGYf2d26sxdfW4wAAkMgAAJiEqFQ6c2EAAFy_6LOPQQ",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-6",
@@ -246,7 +376,8 @@
       },
       "signature": "68e1ab2a0c",
       "tg_message_id": 70,
-      "tg_file_id": "BAACAgQAAxkDAANGaxQtZZ4yMl1-WR70edtMC_idoY4AAkQgAAJiEqFQDZYBFQdmygY9BA"
+      "tg_file_id": "BAACAgQAAxkDAANGaxQtZZ4yMl1-WR70edtMC_idoY4AAkQgAAJiEqFQDZYBFQdmygY9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-7",
@@ -287,7 +418,8 @@
       },
       "signature": "7ea78e48fc",
       "tg_message_id": 71,
-      "tg_file_id": "BAACAgQAAxkDAANHaxQtcBEJZx7gthGNVidNo-IHRCYAAkUgAAJiEqFQe94tdpjhuoI9BA"
+      "tg_file_id": "BAACAgQAAxkDAANHaxQtcBEJZx7gthGNVidNo-IHRCYAAkUgAAJiEqFQe94tdpjhuoI9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-8",
@@ -328,7 +460,8 @@
       },
       "signature": "0fe331f719",
       "tg_message_id": 72,
-      "tg_file_id": "BAACAgQAAxkDAANIaxQteQurMsh540lM0AYilJ9nB-AAAkYgAAJiEqFQsiiMsLqg6jo9BA"
+      "tg_file_id": "BAACAgQAAxkDAANIaxQteQurMsh540lM0AYilJ9nB-AAAkYgAAJiEqFQsiiMsLqg6jo9BA",
+      "jour": "2026-12-04"
     },
     {
       "id": "2026-12-04-9",
@@ -369,7 +502,8 @@
       },
       "signature": "6e0b421d2f",
       "tg_message_id": 73,
-      "tg_file_id": "BAACAgQAAxkDAANJaxQthcAGlVe68u1QqGZUsWHUDroAAkcgAAJiEqFQf9N0lCy2es09BA"
+      "tg_file_id": "BAACAgQAAxkDAANJaxQthcAGlVe68u1QqGZUsWHUDroAAkcgAAJiEqFQf9N0lCy2es09BA",
+      "jour": "2026-12-04"
     }
   ]
 }

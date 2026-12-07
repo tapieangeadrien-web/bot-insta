@@ -90,10 +90,10 @@
       "id": "2026-12-07-6",
       "version": 1,
       "creneau": "08:56",
-      "statut": "valide",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "17876641680640337",
       "phrase": "J'ai dit oui à la sortie en espérant que quelqu'un annule.",
       "structure": "l'aveu de casanier",
       "inspiration": "STATS",
@@ -125,7 +125,9 @@
       },
       "signature": "a9ae006cc0",
       "tg_message_id": 102,
-      "tg_file_id": "BAACAgQAAxkDAANmaxZLzB-0ENswB1UTofrxLUHGn4gAAs0hAAJ5trFQae_XFNYw8O89BA"
+      "tg_file_id": "BAACAgQAAxkDAANmaxZLzB-0ENswB1UTofrxLUHGn4gAAs0hAAJ5trFQae_XFNYw8O89BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dgo8lPpDtYJ/"
     },
     {
       "id": "2026-12-07-7",

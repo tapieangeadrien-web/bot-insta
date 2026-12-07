@@ -46,47 +46,6 @@
       "lien": "https://www.instagram.com/reel/Dgo8d1Hk2Ea/"
     },
     {
-      "id": "2026-12-07-1",
-      "version": 2,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "La seule qui craque pour moi en ce moment c’est mon épaule",
-      "structure": "le seul truc qui… c'est mon [articulation]",
-      "inspiration": "STATS",
-      "source_idee": "Reel épaule (68 k vues) : double sens sur le corps qui lâche, ici « craquer pour quelqu'un » sans grivoiserie",
-      "ambiance": "dramatique, ironique",
-      "son": {
-        "audio_id": "801208472825688",
-        "titre": "Regarde-moi",
-        "artiste": "Céline Dion",
-        "duree_s": 237
-      },
-      "legende": "Un kiné dispo avant Noël, ça existe ?",
-      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 3.73,
-        "vitesse": 1.077,
-        "miroir": false,
-        "zoom": 1.042,
-        "cadre_x": 0.47,
-        "cadre_y": 0.48,
-        "lum": -0.008,
-        "sat": 1.003,
-        "texte_y": 0.39,
-        "visage": [
-          0.29,
-          0.51
-        ]
-      },
-      "signature": "b3d002585a",
-      "tg_message_id": 116,
-      "tg_file_id": "BAACAgQAAxkDAAN0axZcMw3xc8_mp_GsA0pWOHE-aawAAuQhAAJ5trFQVHDX91fgChI9BA"
-    },
-    {
       "id": "2026-12-07-6",
       "version": 1,
       "creneau": "08:56",
@@ -296,6 +255,49 @@
       "signature": "50ef105670",
       "tg_message_id": 100,
       "tg_file_id": "BAACAgQAAxkDAANkaxZLrrdaQHzYt7819O0Tb3fAyO8AAsshAAJ5trFQS7eFtX8WE0Y9BA"
+    },
+    {
+      "id": "2026-12-07-1",
+      "version": 2,
+      "creneau": "13:21",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18120026072584091",
+      "phrase": "La seule qui craque pour moi en ce moment c’est mon épaule",
+      "structure": "le seul truc qui… c'est mon [articulation]",
+      "inspiration": "STATS",
+      "source_idee": "Reel épaule (68 k vues) : double sens sur le corps qui lâche, ici « craquer pour quelqu'un » sans grivoiserie",
+      "ambiance": "dramatique, ironique",
+      "son": {
+        "audio_id": "801208472825688",
+        "titre": "Regarde-moi",
+        "artiste": "Céline Dion",
+        "duree_s": 237
+      },
+      "legende": "Un kiné dispo avant Noël, ça existe ?",
+      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 3.73,
+        "vitesse": 1.077,
+        "miroir": false,
+        "zoom": 1.042,
+        "cadre_x": 0.47,
+        "cadre_y": 0.48,
+        "lum": -0.008,
+        "sat": 1.003,
+        "texte_y": 0.39,
+        "visage": [
+          0.29,
+          0.51
+        ]
+      },
+      "signature": "b3d002585a",
+      "tg_message_id": 116,
+      "tg_file_id": "BAACAgQAAxkDAAN0axZcMw3xc8_mp_GsA0pWOHE-aawAAuQhAAJ5trFQVHDX91fgChI9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DgpavjVGU7I/"
     },
     {
       "id": "2026-12-07-5",

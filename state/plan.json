@@ -3,6 +3,47 @@
   "tour": 1,
   "reels": [
     {
+      "id": "2026-12-07-2",
+      "version": 1,
+      "creneau": "07:33",
+      "statut": "valide",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Quand tu bats ton record, mais que ta montre était en pause.",
+      "structure": "Quand tu…, mais que…",
+      "inspiration": "STATS",
+      "source_idee": "Structure « Quand tu…, mais que… » du Reel des pains perdus (122 partages), sur le running",
+      "ambiance": "frustration, comique",
+      "son": {
+        "audio_id": "1618918741496483",
+        "titre": "Boom Clap",
+        "artiste": "Charli xcx",
+        "duree_s": 170
+      },
+      "legende": "Du coup, officiellement, je suis resté chez moi.",
+      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.67,
+        "vitesse": 1.063,
+        "miroir": true,
+        "zoom": 1.024,
+        "cadre_x": 0.58,
+        "cadre_y": 0.53,
+        "lum": -0.016,
+        "sat": 1.003,
+        "texte_y": 0.371,
+        "visage": [
+          0.25,
+          0.51
+        ]
+      },
+      "signature": "126cc0b858",
+      "tg_message_id": 98,
+      "tg_file_id": "BAACAgQAAxkDAANiaxZLl2_0hx9RY5we-_pxsCFj9i8AAskhAAJ5trFQIxyTLBci3nk9BA"
+    },
+    {
       "id": "2026-12-07-1",
       "version": 1,
       "creneau": "08:00",
@@ -42,47 +83,6 @@
       "signature": "b3d002585a",
       "tg_message_id": 97,
       "tg_file_id": "BAACAgQAAxkDAANhaxZLh1hZ2lqRbR5u2jS7l2vVvDUAAsghAAJ5trFQPkncWRLZrbw9BA"
-    },
-    {
-      "id": "2026-12-07-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Quand tu bats ton record, mais que ta montre était en pause.",
-      "structure": "Quand tu…, mais que…",
-      "inspiration": "STATS",
-      "source_idee": "Structure « Quand tu…, mais que… » du Reel des pains perdus (122 partages), sur le running",
-      "ambiance": "frustration, comique",
-      "son": {
-        "audio_id": "1618918741496483",
-        "titre": "Boom Clap",
-        "artiste": "Charli xcx",
-        "duree_s": 170
-      },
-      "legende": "Du coup, officiellement, je suis resté chez moi.",
-      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 8.67,
-        "vitesse": 1.063,
-        "miroir": true,
-        "zoom": 1.024,
-        "cadre_x": 0.58,
-        "cadre_y": 0.53,
-        "lum": -0.016,
-        "sat": 1.003,
-        "texte_y": 0.371,
-        "visage": [
-          0.25,
-          0.51
-        ]
-      },
-      "signature": "126cc0b858",
-      "tg_message_id": 98,
-      "tg_file_id": "BAACAgQAAxkDAANiaxZLl2_0hx9RY5we-_pxsCFj9i8AAskhAAJ5trFQIxyTLBci3nk9BA"
     },
     {
       "id": "2026-12-07-3",

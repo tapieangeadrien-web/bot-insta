@@ -14,7 +14,8 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 8. **Tendances** : pas de liste de gros comptes. Il envoie des captures de Reels vus dans son fil ; une phrase vue sur 3 Reels de comptes différents en 10 jours devient prioritaire.
 9. **API officielle de Meta uniquement** : aucun robot sur l'appli ou le site Instagram, aucun scraping. Uniquement ses propres clips.
 10. **Aucune clé ni jeton dans le chat** : tout est dans les secrets GitHub. Dépôt public : ne jamais y écrire d'e-mail perso ni de secret.
-11. Il veut des solutions **complètes du premier coup**, pas des ajouts par petits bouts, et le moins de manipulations possible de son côté.
+11. **Voix d'un homme** : tout est écrit de son point de vue (accords au masculin ; en séduction, la personne en face est une femme : « la seule qui craque pour moi »). **Vocabulaire actuel de la salle** : « PR », jamais « record ».
+12. Il veut des solutions **complètes du premier coup**, pas des ajouts par petits bouts, et le moins de manipulations possible de son côté.
 
 ## Comment ça tourne
 
@@ -52,10 +53,10 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Points ouverts (au 5 décembre 2026, 19 h)
+## Points ouverts (au 7 décembre 2026, 7 h 30)
 
-- Premier réel d'essai par la voie `video_url` **pas encore confirmé** en vrai : attendre la réponse ✅/❌ du créateur.
-- Le Reel sorti en normal à 18 h 26 doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).
-- Étude du compte (`/audit`) pas encore lancée avec succès : le portrait (ton, légendes, direction artistique) manque. On ne sait pas encore si l'API liste ses anciens réels d'essai : lire le nombre de Reels vus dans le message d'audit.
+- **Publications bloquées depuis le 5 décembre 19 h 56** : le bot attend toujours la réponse ✅/❌ du créateur à « est-ce bien un réel d'essai ? » (`capacites.essai_confirme = "attente"`). Ce Reel (« Normalisons dire non aux soirées… ») est parti par `video_url`, musique vérifiée attachée ; reste à savoir s'il est bien en essai.
+- Le Reel sorti en normal le 5 décembre à 18 h 26 doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).
+- Étude du compte faite (14 Reels vus par l'API) : ton « autodérision de trentenaire sportif, langage très familier », légendes très courtes (3 à 7 mots), texte blanc à 60-75 % de la hauteur. On ne sait toujours pas si l'API liste ses anciens réels d'essai.
 - Limite quotidienne de réels d'essai côté Meta : inconnue.
 - Deuxième disque de sauvegarde prévu par le créateur (`clips_bruts/` n'existe que sur le disque).

@@ -203,6 +203,11 @@ Demande du créateur : quand il valide, le Reel doit partir tout de suite, atten
 ### Étude complète du compte (5 décembre, soir)
 Demande du créateur : que l'audit étudie tout, le texte sur la vidéo et les descriptions, réels d'essai compris. L'étude lit maintenant le texte à l'écran des 50 derniers Reels (au lieu de 25) et leurs légendes entières, ajoute les Reels publiés par le bot (identifiants gardés dans `logs/reels.csv`, donc réels d'essai compris même si la liste d'Instagram ne les renvoie pas), et décrit aussi la façon d'écrire les légendes. Limite dite clairement dans le message d'audit : la doc de Meta ne précise pas si la liste des publications contient les réels d'essai postés depuis l'appli ; le nombre de Reels réellement vus est affiché.
 
+### Voix d'homme, vocabulaire de la salle, et premier portrait du compte (7 décembre)
+- Retour du créateur sur des phrases reçues : « je suis un gars », il faut écrire « la seule qui craque pour moi » et non « le seul » ; et on ne dit plus « record » mais « PR ». Les consignes précisent maintenant qui parle (un homme d'une trentaine d'années, accords au masculin, la personne en face est une femme) et imposent le vocabulaire réel de la salle (PR, leg day, sèche, cheat meal), qui ne compte pas comme abréviation interdite. Essai réel : « Green flag : elle me demande mon PR avant mon prénom ».
+- L'étude du compte a tourné : 14 Reels vus. Ton : autodérision de trentenaire sportif et casanier, langage très familier. Ses légendes : très courtes, 3 à 7 mots, presque jamais de question. Texte blanc sans-serif placé vers 60-75 % de la hauteur. Les formats selfie devant un mur blanc sont tous en bas de classement.
+- Deuxième Reel publié le 5 décembre à 19 h 56 par adresse web : musique attachée (vérifié par l'API). Le créateur n'a pas encore répondu à la question « est-ce bien un essai ? » : toutes les publications attendent. Le rappel de cette question, avec ses boutons, est maintenant renvoyé à chaque validation en attente.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

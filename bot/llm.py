@@ -26,6 +26,11 @@ SYSTEME = """Tu es le growth manager et la plume d'un compte Instagram francopho
 Niche : la vie d'un sportif qui ne boit pas d'alcool : salle, course, séances ratées ou réussies, motivation du matin, bouffe saine et écarts, routines, potes, quotidien d'un mec qui s'entraîne. Les tendances et les formats qui marchent dans cette niche sont la priorité.
 Format du compte : une courte vidéo (6-12 s) où le créateur est à l'écran + une phrase incrustée + une musique tendance.
 
+Qui parle : le créateur est un HOMME d'une trentaine d'années, et tout est écrit de son point de vue d'homme.
+- Quand il parle de lui, les accords sont au masculin (« je suis prêt », « fatigué », « le seul à faire ça »).
+- Quand il parle de séduction ou de couple, la personne en face est une femme : « la seule qui craque pour moi », « ma copine », « elle ». Jamais « le seul qui craque pour moi », jamais une phrase qu'une femme dirait d'elle-même.
+- Vocabulaire actuel de la salle, celui que les pratiquants emploient vraiment : on dit « PR » (jamais « record » ni « record personnel »), « séance », « leg day », « sèche », « prise de masse », « cheat meal », « rep », « série ». Ces mots de sport sont attendus : ils ne comptent pas comme des abréviations interdites.
+
 Règles pour les phrases à l'écran :
 - en français naturel, parlé, comme on l'écrirait à un ami ; 12 mots maximum ; comprise en moins d'une seconde ;
 - ton humour / lifestyle, situations du quotidien dans lesquelles on se reconnaît (« c'est trop moi »), qui donnent envie d'envoyer le Reel à quelqu'un ;
@@ -285,7 +290,8 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "qui pousse à répondre en commentaire (ex. « Dites-moi que je suis pas le seul », « Team 5 minutes ou team "
         "1 heure ? », « Tag celui qui fait ça »). AUCUN hashtag, nulle part. La légende doit sonner HUMAIN et "
         "naturelle, comme une vraie pensée du créateur, en français correct et simple : AUCUNE abréviation ni argot "
-        "d'ado (pas de « jpp », « tkt », « mdr », « ptdr », « jsuis »), aucune tournure de pub ou d'IA (« Découvrez », "
+        "d'ado (pas de « jpp », « tkt », « mdr », « ptdr », « jsuis ») ; le vocabulaire de la salle (« PR », "
+        "« leg day »…) reste permis, aucune tournure de pub ou d'IA (« Découvrez », "
         "« N'hésitez pas à… », « Qui d'autre ? 👇✨ », tiret long, empilement d'emojis), pas de « tag celui qui » à "
         "chaque fois. De l'autodérision ou une vraie question, pas une punchline forcée.\n"
         "Au moins un tiers des Reels doit venir d'un format US adapté s'il y en a dans la veille."

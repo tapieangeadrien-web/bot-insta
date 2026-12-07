@@ -187,8 +187,10 @@ def _publier_maintenant(app, identifiant: str) -> None:
     store.ecrire("plan", plan)
     if publisher.essai_bloque(app, reel):
         planner.rafraichir(app, reel, len(plan["reels"]))
-        app.tg.message(f"⏳ C'est validé pour {_nom(reel)}. Je le publie dès que tu as répondu ✅ à ma question sur le "
-                       "premier réel d'essai (plus haut dans la conversation).")
+        app.tg.message(f"⏳ C'est validé pour {_nom(reel)}, mais j'attends d'abord ta réponse.\n"
+                       "🧪 Le dernier Reel que j'ai publié devait partir en réel d'essai. Ouvre Instagram : il ne doit "
+                       "PAS être sur ton profil public, mais dans tes réels d'essai. C'est bien le cas ?",
+                       [[("✅ Oui, c'est bien un essai", "ec:oui")], [("❌ Non, il est sur mon profil", "ec:non")]])
         return
     app.tg.message(f"🚀 Je publie tout de suite {_nom(reel)}…", silencieux=True)
     publisher.publier(app, plan, reel)

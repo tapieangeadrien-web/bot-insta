@@ -53,12 +53,9 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Où on en est (au 7 décembre 2026, 8 h 40) — à relire avant de répondre
+## Où on en est (au 7 décembre 2026, 8 h 50) — à relire avant de répondre
 
-**Le point qui bloque tout** : `capacites.essai_confirme = "attente"` depuis le 5 décembre 19 h 56. Tant que le créateur n'a pas répondu ✅/❌ au bot sur Telegram, aucun Reel validé ne part. Il le vit comme « je valide et rien ne se publie ». Le 7 décembre, 4 Reels validés attendent. Depuis le commit du 7 décembre 8 h 28, le bot repose la question tout seul (toutes les 20 min) avec le lien du Reel.
-- Reel à vérifier : « Normalisons dire non aux soirées pour rester sous le plaid », publié par `video_url`, musique attachée (vérifié). On ne sait pas encore s'il est en essai. Le créateur a dit « pour le moment j'ai rien » : sens à éclaircir (rien dans ses réels d'essai ? rien reçu ?).
-- **Si la réponse est ❌** (pas en essai) : la voie `video_url` ne suffit pas non plus. Ne rien publier, relire la doc Meta des réels d'essai (droits de l'app, type de compte, paramètres), et le dire franchement.
-- **Si la réponse est ✅** : tout ce qui attend part aussitôt ; retirer ce paragraphe.
+**Les réels d'essai fonctionnent** : le créateur a confirmé le 7 décembre que le Reel publié par `video_url` le 5 décembre à 19 h 56 est bien dans ses réels d'essai, avec la musique. La confirmation est inscrite dans `config.json` (`essai_confirme: true`), ce qui lève le blocage au passage suivant et fait partir les Reels validés en attente. Le garde-fou reste dans le code : ne jamais repasser par l'envoi direct pour un essai ou une musique.
 
 **Autres points**
 - Le Reel sorti en normal le 5 décembre à 18 h 26 (« calendrier de l'Avent ») doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).

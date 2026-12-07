@@ -561,6 +561,22 @@ clic("ec:oui")
 passage("2026-12-05 10:56")
 verifier(len(PUBLIES) == avant_pub + 1, "réponse ✅ : le Reel qui attendait part tout de suite")
 
+print("Confirmation d'essai donnée dans les réglages")
+etat = store.lire("etat", {})
+etat["capacites"]["essai_confirme"] = "attente"
+store.ecrire("etat", etat)
+plan = store.lire("plan", {})
+bloque = [r for r in plan["reels"] if r["statut"] == "propose"][0]
+bloque["statut"], bloque["creneau"], bloque["essai"] = "valide", "08:10", True      # validé il y a longtemps
+store.ecrire("plan", plan)
+avant_pub = len(PUBLIES)
+regler(essai_confirme=True)
+messages = passage("2026-12-05 10:57")
+verifier(len(PUBLIES) == avant_pub + 1 and store.lire("etat", {})["capacites"]["essai_confirme"] is True
+         and any("C'est confirmé" in m for m in messages) and not any("sauté" in m for m in messages),
+         "réglage « essai_confirme » : le blocage est levé, le Reel validé depuis longtemps part quand même")
+regler(essai_confirme=False)
+
 print("Garde-fou : le créateur signale un Reel sorti hors essai")
 clic("ec:non")
 passage("2026-12-05 10:55")

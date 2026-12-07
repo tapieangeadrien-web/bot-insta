@@ -212,6 +212,9 @@ Demande du créateur : que l'audit étudie tout, le texte sur la vidéo et les d
 - **Option sans légende** : sous ✏️ Légende, bouton « 🚫 Publier sans légende » (le Reel part avec la seule phrase sur la vidéo) ; `/legendes` bascule ce choix pour tous les Reels, la légende du bot étant gardée de côté pour pouvoir revenir en arrière. Sans légende, la garde anti-doublon par légende ne s'applique pas (rien à comparer) ; la marque « en cours » reste.
 - **« Quand je valide, ça ne publie pas »** : le créateur l'a demandé deux fois alors que c'était déjà réglé. Cause réelle : le garde-fou des réels d'essai attendait sa réponse depuis deux jours, et la question, posée une seule fois, était remontée dans la conversation. Pour lui, cela ressemblait à une fonction cassée. Correction : dès qu'un Reel validé attend, le bot repose la question lui-même (au plus toutes les 20 minutes), avec le lien du Reel à vérifier et le nombre de Reels en attente ; à la réponse ✅, tout ce qui attendait part immédiatement, même validé depuis longtemps. Leçon : un blocage volontaire doit se dire lui-même, au moment où il bloque, sinon l'utilisateur y voit un bug.
 
+### Les réels d'essai fonctionnent (7 décembre, 8 h 45)
+Confirmation du créateur : le Reel publié le 5 décembre à 19 h 56 par adresse web est bien dans ses réels d'essai, avec la musique. La voie `video_url` est donc la bonne. Comme il n'arrivait pas à répondre à la question du bot sur Telegram (4 Reels validés attendaient), sa confirmation est inscrite dans les réglages (`essai_confirme`) : au passage suivant, le blocage est levé et tout ce qui attendait part, même validé depuis plusieurs heures.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

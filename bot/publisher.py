@@ -78,6 +78,25 @@ def essai_bloque(app, reel: dict) -> bool:
     return bool(reel.get("essai")) and app.etat["capacites"].get("essai_confirme") in ("attente", False)
 
 
+def confirmer_essai(app, annonce: bool = True) -> None:
+    """Le créateur a confirmé que les réels d'essai sortent bien en essai : on lève le blocage, tout ce qui
+    attendait part maintenant (même validé depuis longtemps)."""
+    caps = app.etat["capacites"]
+    if caps.get("essai_confirme") is True:
+        return
+    en_attente = caps.get("essai_confirme") == "attente"
+    caps["essai_confirme"] = True
+    app.sauver()
+    plan = app.plan()
+    if plan.get("date") == app.jour:
+        for r in plan["reels"]:
+            if r["statut"] == "valide" and temps.a_heure(app.maintenant, r["creneau"]) <= app.maintenant:
+                r["creneau"] = app.maintenant.strftime("%H:%M")
+        store.ecrire("plan", plan)
+    if annonce and en_attente:
+        app.dire("✅ C'est confirmé : les réels d'essai sortent bien en essai. Je publie maintenant ceux que tu as validés.")
+
+
 QUESTION_ESSAI = [[("✅ Oui, c'est bien un essai", "ec:oui")], [("❌ Non, il est sur mon profil", "ec:non")]]
 
 

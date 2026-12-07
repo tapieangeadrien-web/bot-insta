@@ -487,16 +487,9 @@ def _clic(app, clic: dict) -> None:
     if action == "ec":                                  # le premier réel d'essai est-il bien sorti en essai ?
         caps = app.etat["capacites"]
         if reste == "oui":
-            caps["essai_confirme"] = True
-            app.sauver()
             app.tg.repondre_clic(clic["id"], "Parfait")
             reponse = "✅ Parfait : les réels d'essai fonctionnent. Je publie maintenant ceux que tu as validés."
-            plan = app.plan()                           # ceux qui attendaient ta réponse partent tout de suite,
-            if plan.get("date") == app.jour:            # même s'ils ont été validés il y a longtemps
-                for r in plan["reels"]:
-                    if r["statut"] == "valide" and temps.a_heure(app.maintenant, r["creneau"]) <= app.maintenant:
-                        r["creneau"] = app.maintenant.strftime("%H:%M")
-                store.ecrire("plan", plan)
+            publisher.confirmer_essai(app, annonce=False)   # ceux qui attendaient partent tout de suite
             app.bientot = app.maintenant
             publisher.publier_dus(app)
         else:

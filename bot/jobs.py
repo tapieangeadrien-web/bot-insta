@@ -46,6 +46,9 @@ def tick() -> None:
             if demande == "audit":
                 app.marquer("audit", app.maintenant.strftime("%G-S%V"))
 
+    if app.cfg.get("essai_confirme"):
+        publisher.confirmer_essai(app)
+
     apres = lambda cle: app.bientot >= temps.a_heure(app.maintenant, app.cfg[cle])
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
     actif = app.etat["mode"] != "pause"

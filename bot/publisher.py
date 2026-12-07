@@ -21,7 +21,11 @@ def publier_dus(app) -> None:
         heure = temps.a_heure(app.maintenant, reel["creneau"])
         if reel["statut"] == "en_cours":            # passage précédent interrompu en pleine publication
             _reprendre(app, plan, reel)
-        elif reel["statut"] in FINIS or app.bientot < heure or essai_bloque(app, reel):
+        elif reel["statut"] in FINIS or app.bientot < heure:
+            continue
+        elif essai_bloque(app, reel):
+            if reel["statut"] == "valide":
+                rappeler_confirmation(app)          # un Reel validé attend : on repose la question, bien visible
             continue
         else:
             pret = reel["statut"] == "valide" or (app.etat["mode"] == "auto" and reel["statut"] == "propose")
@@ -42,6 +46,8 @@ def publier_dus(app) -> None:
 
 def _deja_sorti(app, reel: dict) -> str:
     """Identifiant du Reel s'il est déjà sur Instagram aujourd'hui avec cette légende, sinon chaîne vide."""
+    if not reel["legende"].strip():
+        return ""                           # sans légende, impossible de reconnaître le Reel : pas de garde par légende
     try:
         for m in app.meta.mes_medias(12):
             if ((m.get("caption") or "").strip() == reel["legende"].strip()
@@ -72,11 +78,33 @@ def essai_bloque(app, reel: dict) -> bool:
     return bool(reel.get("essai")) and app.etat["capacites"].get("essai_confirme") in ("attente", False)
 
 
+QUESTION_ESSAI = [[("✅ Oui, c'est bien un essai", "ec:oui")], [("❌ Non, il est sur mon profil", "ec:non")]]
+
+
+def rappeler_confirmation(app, force: bool = False) -> None:
+    """Repose la question « le dernier Reel est-il bien un réel d'essai ? » (au plus toutes les 20 minutes)."""
+    if app.etat["capacites"].get("essai_confirme") != "attente":
+        return
+    if not force and time.time() - app.etat.get("rappel_essai", 0) < 20 * 60:
+        return
+    app.etat["rappel_essai"] = time.time()
+    app.sauver()
+    dernier = (store.csv_lire() or [{}])[-1]
+    attente = sum(1 for r in app.plan().get("reels", []) if r["statut"] == "valide")
+    app.dire("🧪 <b>J'ai besoin d'une réponse pour publier</b>\n"
+             + (f"{attente} Reel(s) validé(s) attendent.\n" if attente else "")
+             + f"Le dernier Reel que j'ai publié (« {e(dernier.get('phrase', ''))} ») devait partir en réel d'essai.\n"
+             + (f"{e(dernier['lien'])}\n" if dernier.get("lien") else "")
+             + "Ouvre Instagram : est-il dans tes réels d'essai, et PAS sur ton profil public ?", boutons=QUESTION_ESSAI)
+
+
 def publier(app, plan: dict, reel: dict) -> None:
     if essai_bloque(app, reel):
         return
     app.compte()
-    if not reel.get("legende_perso"):
+    if reel.get("sans_legende"):
+        reel["legende"] = ""
+    elif not reel.get("legende_perso"):
         reel["legende"] = planner.sans_hashtags(reel["legende"]) or reel["phrase"]
     try:
         quota = app.meta.limite()

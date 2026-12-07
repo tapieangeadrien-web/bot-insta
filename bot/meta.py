@@ -161,7 +161,9 @@ class Meta:
 
     def creer_conteneur(self, legende: str, audio: dict | None = None, essai: bool = False,
                         video_url: str = "") -> tuple[str, str]:
-        params = {"media_type": "REELS", "caption": legende}
+        params = {"media_type": "REELS"}
+        if legende.strip():
+            params["caption"] = legende
         if video_url:
             params["video_url"] = video_url
             if not essai:

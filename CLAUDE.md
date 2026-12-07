@@ -7,7 +7,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 1. **Uniquement des réels d'essai.** Jamais de Reel normal. Si l'essai est impossible, on ne publie pas.
 2. **Aucun hashtag** dans les légendes écrites par le bot.
 3. **Jamais d'alcool** (apéro, soirées arrosées…) : il ne boit pas. Terrain de jeu : sport, salle, course, bouffe saine, quotidien.
-4. **Légende** : une seule phrase, drôle ou qui fait réagir, ton humain, français simple, **aucune abréviation** (« jpp », « tkt »). S'il écrit sa propre légende, elle est publiée telle quelle.
+4. **Légende** : facultative (✏️ Légende → 🚫 sans légende, ou `/legendes` pour tous les Reels). Quand il y en a une : une seule phrase, drôle ou qui fait réagir, ton humain, français simple, **aucune abréviation** (« jpp », « tkt »). S'il écrit sa propre légende, elle est publiée telle quelle.
 5. **Texte à l'écran** : police Inter demi-gras, taille moyenne, blanc avec contour noir, jamais sur le visage, en français.
 6. **Son** : le son du clip est retiré, seule la musique tendance reste. Jamais de Reel muet.
 7. **✅ Publier = publication immédiate** (pas d'attente du créneau).
@@ -30,7 +30,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 
 ### Telegram
 Sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée · ✏️ Légende · 💬 Phrase · 🎞 Clip · 🎵 Son · 🕐 Heure (dont « publier maintenant »).
-Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `/statut` `/tendances` `/veille` `/auto` `/validation` `/pause` `/ajouter` `/retirer` `/comptes` `/recap` `/audit` `/test` `/annuler`.
+Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `/statut` `/tendances` `/veille` `/legendes` `/auto` `/validation` `/pause` `/ajouter` `/retirer` `/comptes` `/recap` `/audit` `/test` `/annuler`.
 
 ## Comment travailler ici
 
@@ -55,7 +55,7 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 
 ## Points ouverts (au 7 décembre 2026, 7 h 30)
 
-- **Publications bloquées depuis le 5 décembre 19 h 56** : le bot attend toujours la réponse ✅/❌ du créateur à « est-ce bien un réel d'essai ? » (`capacites.essai_confirme = "attente"`). Ce Reel (« Normalisons dire non aux soirées… ») est parti par `video_url`, musique vérifiée attachée ; reste à savoir s'il est bien en essai.
+- **Publications bloquées depuis le 5 décembre 19 h 56** (le créateur croit que « ✅ ne publie pas tout de suite » : c'est ce blocage ; le bot repose désormais la question tout seul toutes les 20 min quand un Reel validé attend) : le bot attend toujours la réponse ✅/❌ du créateur à « est-ce bien un réel d'essai ? » (`capacites.essai_confirme = "attente"`). Ce Reel (« Normalisons dire non aux soirées… ») est parti par `video_url`, musique vérifiée attachée ; reste à savoir s'il est bien en essai.
 - Le Reel sorti en normal le 5 décembre à 18 h 26 doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).
 - Étude du compte faite (14 Reels vus par l'API) : ton « autodérision de trentenaire sportif, langage très familier », légendes très courtes (3 à 7 mots), texte blanc à 60-75 % de la hauteur. On ne sait toujours pas si l'API liste ses anciens réels d'essai.
 - Limite quotidienne de réels d'essai côté Meta : inconnue.

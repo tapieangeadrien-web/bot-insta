@@ -54,6 +54,13 @@ def sans_hashtags(texte: str) -> str:
     return " ".join(re.sub(r"#[^\s#]+", " ", texte or "").split())
 
 
+def sans_legende(reel: dict) -> None:
+    """Retire la légende d'un Reel (celle du bot est gardée de côté pour pouvoir la remettre)."""
+    if reel.get("legende") and not reel.get("legende_perso"):
+        reel["legende_bot"] = reel["legende"]
+    reel.update(legende="", sans_legende=True, legende_perso=False)
+
+
 def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict | None:
     """Vérifie les règles (12 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
     valide = lambda p: 2 <= len(p.split()) <= 12 and p.lower() not in deja
@@ -86,6 +93,9 @@ def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
         if propre:
             deja.add(propre["phrase"].lower())
             bonnes.append(propre)
+    if getattr(app, "cfg", {}).get("sans_legende"):     # réglage général : aucun Reel n'a de légende
+        for propre in bonnes:
+            sans_legende(propre)
     if len(bonnes) > nb:
         try:
             notes = llm.juger(bonnes, ctx)
@@ -114,6 +124,9 @@ def choisir_clip(app, rng: random.Random, pris: set) -> str:
 
 def legende_unique(reel: dict, autres: list) -> None:
     """Deux Reels du même jour n'ont jamais la même légende (elle sert aussi de garde anti-doublon)."""
+    if reel.get("sans_legende"):
+        reel["legende"] = ""                        # choix du créateur : aucune légende
+        return
     if not reel.get("legende_perso"):
         reel["legende"] = sans_hashtags(reel["legende"])
     if any(r["legende"] == reel["legende"] for r in autres):
@@ -176,7 +189,8 @@ def legende_apercu(reel: dict, total: int, mode: str) -> str:
     lignes = [
         f"🎬 <b>{titre} · {reel['creneau']}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
         f"💬 <b>« {e(_court(reel['phrase'], 140))} »</b>",
-        f"📝 {e(_court(reel['legende'], 300))}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else ""),
+        ("📝 <i>aucune légende</i>" if reel.get("sans_legende") else
+         f"📝 {e(_court(reel['legende'], 300))}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else "")),
         f"🎵 {e(_court(son, 70))}" + (" <i>(ajoutée par Instagram à la publication, l'aperçu est muet)</i>"
                                       if reel.get("son") else ""),
         f"🎞 {e(_court(reel['clip'], 14))} · {e(render.etiquette(reel['recette']))}",
@@ -381,7 +395,7 @@ def catalogue_hier(app) -> None:
                    "Une fois programmé, le Reel a tous les boutons habituels (légende, phrase, clip, son, heure).",
                    silencieux=True)
     for reel, copie in reels:
-        if not reel.get("legende_perso"):
+        if not reel.get("legende_perso") and not reel.get("sans_legende"):
             reel["legende"] = sans_hashtags(reel["legende"]) or reel["phrase"]
         jour = reel.get("jour") or reserve.get("date", "")
         i = reel["id"]
@@ -397,7 +411,7 @@ def catalogue_hier(app) -> None:
         try:
             chemin = fabriquer(app, reel)
             reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
-                chemin, f"{titre}\n💬 <b>« {e(reel['phrase'])} »</b>\n📝 {e(_court(reel['legende'], 300))}",
+                chemin, f"{titre}\n💬 <b>« {e(reel['phrase'])} »</b>\n📝 {e(_court(reel['legende'], 300)) or '<i>aucune légende</i>'}",
                 rangees, silencieux=True)
         except Exception as err:
             app.tg.message(f"⚠️ Aperçu impossible : {e(err)}")
@@ -488,9 +502,12 @@ def regenerer(app, plan: dict, reel: dict, impose: dict | None = None) -> None:
         raise RuntimeError("Pas de nouvelle phrase valide.")
     ancien_message = reel.get("tg_message_id")
     perso = reel.get("legende") if reel.get("legende_perso") else None
+    sans = reel.get("sans_legende")
     reel.update(nouvelles[0])
     if perso:
         reel["legende"] = perso                       # la légende écrite par le créateur est gardée
+    if sans:
+        sans_legende(reel)
     reel["version"] = reel.get("version", 1) + 1
     reel["statut"] = "propose"
     legende_unique(reel, [r for r in plan["reels"] if r is not reel])

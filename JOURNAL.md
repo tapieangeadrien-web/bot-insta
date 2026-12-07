@@ -208,6 +208,10 @@ Demande du créateur : que l'audit étudie tout, le texte sur la vidéo et les d
 - L'étude du compte a tourné : 14 Reels vus. Ton : autodérision de trentenaire sportif et casanier, langage très familier. Ses légendes : très courtes, 3 à 7 mots, presque jamais de question. Texte blanc sans-serif placé vers 60-75 % de la hauteur. Les formats selfie devant un mur blanc sont tous en bas de classement.
 - Deuxième Reel publié le 5 décembre à 19 h 56 par adresse web : musique attachée (vérifié par l'API). Le créateur n'a pas encore répondu à la question « est-ce bien un essai ? » : toutes les publications attendent. Le rappel de cette question, avec ses boutons, est maintenant renvoyé à chaque validation en attente.
 
+### Sans légende, et un garde-fou qui ne doit pas ressembler à une panne (7 décembre, matin)
+- **Option sans légende** : sous ✏️ Légende, bouton « 🚫 Publier sans légende » (le Reel part avec la seule phrase sur la vidéo) ; `/legendes` bascule ce choix pour tous les Reels, la légende du bot étant gardée de côté pour pouvoir revenir en arrière. Sans légende, la garde anti-doublon par légende ne s'applique pas (rien à comparer) ; la marque « en cours » reste.
+- **« Quand je valide, ça ne publie pas »** : le créateur l'a demandé deux fois alors que c'était déjà réglé. Cause réelle : le garde-fou des réels d'essai attendait sa réponse depuis deux jours, et la question, posée une seule fois, était remontée dans la conversation. Pour lui, cela ressemblait à une fonction cassée. Correction : dès qu'un Reel validé attend, le bot repose la question lui-même (au plus toutes les 20 minutes), avec le lien du Reel à vérifier et le nombre de Reels en attente ; à la réponse ✅, tout ce qui attendait part immédiatement, même validé depuis longtemps. Leçon : un blocage volontaire doit se dire lui-même, au moment où il bloque, sinon l'utilisateur y voit un bug.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

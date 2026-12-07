@@ -122,7 +122,7 @@ class FauxMeta(meta.Meta):
             ignore = "upload_type" in p and options
             if "trial_params" in p and sum(x["essai"] for x in PUBLIES) >= 2:
                 raise meta.MetaErreur("Trial reels limit reached", code=9)
-            return {"id": f"C{len(PUBLIES)}|{'essai' if 'trial_params' in p and not ignore else 'normal'}|{p['caption']}",
+            return {"id": f"C{len(PUBLIES)}|{'essai' if 'trial_params' in p and not ignore else 'normal'}|{p.get('caption', '')}",
                     "uri": "https://rupload.facebook.com/x"}
         if chemin.endswith("/media_publish"):
             _, genre, legende = p["creation_id"].split("|", 2)
@@ -518,15 +518,48 @@ verifier(lire()["statut"] == "publie" and len(PUBLIES) == avant_pub + 1
 regler(publier_a_la_validation=True)
 autre = [r for r in store.lire("plan", {})["reels"] if r["statut"] == "propose"][0]["id"]
 avant_pub = len(PUBLIES)
+clic(f"lg:{autre}"), clic(f"ls:{autre}")
+messages = passage("2026-12-05 10:53")
+verifier(next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre).get("sans_legende")
+         and any("Pas de légende" in m for m in messages), "🚫 Sans légende : choisi depuis le bouton ✏️ Légende")
 clic(f"ok:{autre}")
 passage("2026-12-05 10:53")
 verifier(next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre)["statut"] == "publie"
-         and len(PUBLIES) == avant_pub + 1, "✅ avec publication immédiate : le Reel part tout de suite, sans attendre son heure")
+         and len(PUBLIES) == avant_pub + 1 and PUBLIES[-1]["legende"] == "",
+         "✅ avec publication immédiate : le Reel part tout de suite, et sans légende")
+commande("/legendes")
+passage("2026-12-05 10:53")
+restants = [r for r in store.lire("plan", {})["reels"] if r["statut"] in ("propose", "valide") and not r.get("legende_perso")]
+verifier(config.charger()["sans_legende"] and all(r.get("sans_legende") and r["legende"] == "" for r in restants),
+         "/legendes : tous les Reels à venir passent sans légende")
+commande("/legendes")
+passage("2026-12-05 10:53")
+restants = [r for r in store.lire("plan", {})["reels"] if r["statut"] in ("propose", "valide") and not r.get("legende_perso")]
+verifier(not config.charger()["sans_legende"] and all(r["legende"] for r in restants), "/legendes à nouveau : les légendes du bot reviennent")
 regler(publier_a_la_validation=False)
 clic(f"lg:{ident}")
 messages = passage("2026-12-05 10:54")
 verifier(not any("Écris la légende" in m for m in messages), "Reel déjà publié : plus modifiable")
 commande("/annuler")
+
+print("Confirmation d'essai : le bot repose la question tout seul")
+etat = store.lire("etat", {})
+etat["capacites"]["essai_confirme"], etat["rappel_essai"] = "attente", 0
+store.ecrire("etat", etat)
+plan = store.lire("plan", {})
+bloque = [r for r in plan["reels"] if r["statut"] == "propose"][0]
+bloque["statut"], bloque["creneau"], bloque["essai"] = "valide", "10:50", True
+store.ecrire("plan", plan)
+messages = passage("2026-12-05 10:54")
+verifier(any("J'ai besoin d'une réponse pour publier" in m for m in messages)
+         and next(r for r in store.lire("plan", {})["reels"] if r["id"] == bloque["id"])["statut"] == "valide",
+         "Reel validé en attente : la question est reposée, rien ne part")
+messages = passage("2026-12-05 10:55")
+verifier(not any("J'ai besoin d'une réponse" in m for m in messages), "pas de rappel répété dans la foulée")
+avant_pub = len(PUBLIES)
+clic("ec:oui")
+passage("2026-12-05 10:56")
+verifier(len(PUBLIES) == avant_pub + 1, "réponse ✅ : le Reel qui attendait part tout de suite")
 
 print("Garde-fou : le créateur signale un Reel sorti hors essai")
 clic("ec:non")

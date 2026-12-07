@@ -15,7 +15,7 @@ from .telegram import e
 
 AIDE = """🎬 <b>Sous chaque Reel</b>
 ✅ Publier · ❌ Refuser · 🔄 Autre idée
-✏️ <b>Légende</b> et 💬 <b>Phrase</b> : appuie, puis envoie ton texte, je le prends tel quel
+✏️ <b>Légende</b> et 💬 <b>Phrase</b> : appuie, puis envoie ton texte, je le prends tel quel (✏️ propose aussi « sans légende »)
 🎞 <b>Clip</b> : une autre vidéo · 🎵 <b>Son</b> : choisir la musique
 🕐 <b>Heure</b> : changer l'heure, ou publier tout de suite
 Tu peux modifier un Reel même après l'avoir validé, jusqu'à sa publication.
@@ -27,6 +27,7 @@ Tu peux modifier un Reel même après l'avoir validé, jusqu'à sa publication.
 /hier — les Reels d'hier jamais publiés, à reprogrammer
 /refaire — de nouveaux Reels pour le reste de la journée (garde ceux déjà validés ou publiés)
 /statut — mode, plan du jour, limite de publication
+/legendes — avec ou sans légende pour tous les Reels (bascule)
 /auto — tout part sans validation · /validation — je valide chaque Reel · /pause — tout s'arrête
 /tendances — les tendances repérées · /veille — chercher maintenant
 /ajouter nomducompte · /retirer nomducompte · /comptes — comptes surveillés
@@ -127,9 +128,9 @@ def _poser_legende(app, identifiant: str, texte: str) -> str:
     if refus:
         return refus
     texte = texte.strip()[:2200]
-    if any(r is not reel and r["legende"] == texte for r in plan["reels"]):
+    if texte and any(r is not reel and r["legende"] == texte for r in plan["reels"]):
         return "Un autre Reel du jour a déjà exactement cette légende : change au moins un mot."
-    reel["legende"], reel["legende_perso"] = texte, True
+    reel["legende"], reel["legende_perso"], reel["sans_legende"] = texte, True, False
     store.ecrire("plan", plan)
     planner.rafraichir(app, reel, len(plan["reels"]))
     return f"✏️ Légende enregistrée pour {_nom(reel)}. Je la publie telle quelle :\n« {e(texte)} »"
@@ -187,10 +188,13 @@ def _publier_maintenant(app, identifiant: str) -> None:
     store.ecrire("plan", plan)
     if publisher.essai_bloque(app, reel):
         planner.rafraichir(app, reel, len(plan["reels"]))
-        app.tg.message(f"⏳ C'est validé pour {_nom(reel)}, mais j'attends d'abord ta réponse.\n"
-                       "🧪 Le dernier Reel que j'ai publié devait partir en réel d'essai. Ouvre Instagram : il ne doit "
-                       "PAS être sur ton profil public, mais dans tes réels d'essai. C'est bien le cas ?",
-                       [[("✅ Oui, c'est bien un essai", "ec:oui")], [("❌ Non, il est sur mon profil", "ec:non")]])
+        if app.etat["capacites"].get("essai_confirme") == "attente":
+            app.tg.message(f"⏳ C'est validé pour {_nom(reel)}. Il part dès que tu as répondu à la question ci-dessous.",
+                           silencieux=True)
+            publisher.rappeler_confirmation(app, force=True)
+        else:
+            app.tg.message("⏸ Les publications sont arrêtées : tu m'as indiqué qu'un Reel était sorti hors essai. "
+                           "Préviens Claude avant de reprendre.")
         return
     app.tg.message(f"🚀 Je publie tout de suite {_nom(reel)}…", silencieux=True)
     publisher.publier(app, plan, reel)
@@ -487,8 +491,14 @@ def _clic(app, clic: dict) -> None:
             app.sauver()
             app.tg.repondre_clic(clic["id"], "Parfait")
             reponse = "✅ Parfait : les réels d'essai fonctionnent. Je publie maintenant ceux que tu as validés."
+            plan = app.plan()                           # ceux qui attendaient ta réponse partent tout de suite,
+            if plan.get("date") == app.jour:            # même s'ils ont été validés il y a longtemps
+                for r in plan["reels"]:
+                    if r["statut"] == "valide" and temps.a_heure(app.maintenant, r["creneau"]) <= app.maintenant:
+                        r["creneau"] = app.maintenant.strftime("%H:%M")
+                store.ecrire("plan", plan)
             app.bientot = app.maintenant
-            publisher.publier_dus(app)                  # ceux qui attendaient ta réponse partent tout de suite
+            publisher.publier_dus(app)
         else:
             caps["essai_confirme"] = False
             app.etat["mode"] = "pause"
@@ -527,9 +537,31 @@ def _clic(app, clic: dict) -> None:
     if action == "lg":
         app.tg.repondre_clic(clic["id"], "Envoie-moi ta légende")
         _attendre(app, "legende", identifiant)
+        actuelle = "aucune" if reel.get("sans_legende") else f"« {e(planner._court(reel['legende'], 300))} »"
+        rangees = [[("🚫 Publier sans légende", f"ls:{identifiant}")]]
+        if reel.get("sans_legende") and reel.get("legende_bot"):
+            rangees = [[("↩️ Remettre la légende du bot", f"lb:{identifiant}")]]
         app.tg.message(f"✏️ Écris la légende pour {_nom(reel)} et envoie-la : je la publie telle quelle.\n"
-                       f"Actuelle : « {e(planner._court(reel['legende'], 300))} »\n/annuler pour ne rien changer.",
-                       reponse_forcee="Ta légende")
+                       f"Actuelle : {actuelle}\n/annuler pour ne rien changer.", rangees)
+        return
+    if action == "ls" or action == "lb":                # sans légende / remettre celle du bot
+        _fin_attente(app)
+        if action == "ls":
+            planner.sans_legende(reel)
+            reponse = f"🚫 Pas de légende pour {_nom(reel)} : il partira juste avec la phrase sur la vidéo."
+        else:
+            reel.update(legende=reel.get("legende_bot", ""), sans_legende=False)
+            reponse = f"↩️ Légende du bot remise pour {_nom(reel)}."
+        store.ecrire("plan", plan)
+        planner.rafraichir(app, reel, total)
+        app.tg.repondre_clic(clic["id"], "C'est noté")
+        if message_id:
+            try:
+                app.tg.maj_message(message_id, reponse)
+                return
+            except Exception:
+                pass
+        app.tg.message(reponse)
         return
     if action == "ph":
         app.tg.repondre_clic(clic["id"], "Envoie-moi ta phrase")
@@ -665,6 +697,24 @@ def _commande(app, texte: str) -> list[str]:
         if plan.get("date") == app.jour:
             for reel in plan["reels"]:
                 planner.rafraichir(app, reel, len(plan["reels"]))
+    elif cmd == "/legendes":
+        sans = not app.cfg.get("sans_legende")
+        app.cfg["sans_legende"] = sans
+        app.sauver_cfg()
+        plan = app.plan()
+        if plan.get("date") == app.jour:
+            for reel in plan["reels"]:
+                if reel["statut"] not in ("propose", "valide") or reel.get("legende_perso"):
+                    continue
+                if sans:
+                    planner.sans_legende(reel)
+                elif reel.get("sans_legende"):
+                    reel.update(legende=reel.get("legende_bot", "") or reel["phrase"], sans_legende=False)
+                planner.rafraichir(app, reel, len(plan["reels"]))
+            store.ecrire("plan", plan)
+        app.tg.message("🚫 À partir de maintenant, les Reels partent <b>sans légende</b> (juste la phrase sur la vidéo). "
+                       "Tu peux toujours en écrire une avec ✏️ Légende. /legendes pour les remettre."
+                       if sans else "📝 Les Reels ont à nouveau une légende écrite par le bot. /legendes pour les enlever.")
     elif cmd == "/statut":
         _statut(app)
     elif cmd == "/tendances":

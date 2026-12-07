@@ -45,13 +45,13 @@
     },
     {
       "id": "2026-12-07-1",
-      "version": 1,
+      "version": 2,
       "creneau": "08:00",
       "statut": "propose",
       "essai": true,
       "tentatives": 0,
       "media_id": "",
-      "phrase": "Le seul qui craque pour moi en ce moment, c'est mon genou.",
+      "phrase": "La seule qui craque pour moi en ce moment c’est mon épaule",
       "structure": "le seul truc qui… c'est mon [articulation]",
       "inspiration": "STATS",
       "source_idee": "Reel épaule (68 k vues) : double sens sur le corps qui lâche, ici « craquer pour quelqu'un » sans grivoiserie",
@@ -81,8 +81,131 @@
         ]
       },
       "signature": "b3d002585a",
-      "tg_message_id": 97,
-      "tg_file_id": "BAACAgQAAxkDAANhaxZLh1hZ2lqRbR5u2jS7l2vVvDUAAsghAAJ5trFQPkncWRLZrbw9BA"
+      "tg_message_id": 116,
+      "tg_file_id": "BAACAgQAAxkDAAN0axZcMw3xc8_mp_GsA0pWOHE-aawAAuQhAAJ5trFQVHDX91fgChI9BA"
+    },
+    {
+      "id": "2026-12-07-6",
+      "version": 1,
+      "creneau": "08:10",
+      "statut": "valide",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "J'ai dit oui à la sortie en espérant que quelqu'un annule.",
+      "structure": "l'aveu de casanier",
+      "inspiration": "STATS",
+      "source_idee": "Sujet n°1 du compte : la joie quand une sortie est annulée (147 k vues), en aveu court",
+      "ambiance": "joie, casanier",
+      "son": {
+        "audio_id": "1013184202490476",
+        "titre": "Sleigh Ride",
+        "artiste": "Mariah Carey",
+        "duree_s": 159
+      },
+      "legende": "Vendredi, je croise les doigts très fort 🙏",
+      "clip": "IMG_5205.mp4",
+      "recette": {
+        "debut": 5.1,
+        "duree": 10.27,
+        "vitesse": 1.056,
+        "miroir": true,
+        "zoom": 1.023,
+        "cadre_x": 0.61,
+        "cadre_y": 0.41,
+        "lum": -0.009,
+        "sat": 0.973,
+        "texte_y": 0.29,
+        "visage": [
+          0.26,
+          0.7
+        ]
+      },
+      "signature": "a9ae006cc0",
+      "tg_message_id": 102,
+      "tg_file_id": "BAACAgQAAxkDAANmaxZLzB-0ENswB1UTofrxLUHGn4gAAs0hAAJ5trFQae_XFNYw8O89BA"
+    },
+    {
+      "id": "2026-12-07-7",
+      "version": 1,
+      "creneau": "08:10",
+      "statut": "valide",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "J'ai 31 ans et mes courbatures arrivent avec deux jours de retard.",
+      "structure": "J'ai 30 ans et…",
+      "inspiration": "US",
+      "source_idee": "Format américain « I'm 30 and… », sur le corps qui lâche (filon à 68 k vues sur le compte)",
+      "ambiance": "autodérision, douce",
+      "son": {
+        "audio_id": "1170648055053102",
+        "titre": "Advent Calendar",
+        "artiste": "Viacheslav Starostin",
+        "duree_s": 176
+      },
+      "legende": "Mardi la séance, jeudi la facture.",
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 7.45,
+        "vitesse": 0.946,
+        "miroir": true,
+        "zoom": 1.0,
+        "cadre_x": 0.37,
+        "cadre_y": 0.68,
+        "lum": 0.003,
+        "sat": 1.042,
+        "texte_y": 0.448,
+        "visage": [
+          0.17,
+          0.42
+        ]
+      },
+      "signature": "dd78228d1f",
+      "tg_message_id": 103,
+      "tg_file_id": "BAACAgQAAxkDAANnaxZL2VWgaYyZTqSqtBRXpxFxoiUAAs4hAAJ5trFQdZuvPWy3QIU9BA"
+    },
+    {
+      "id": "2026-12-07-9",
+      "version": 1,
+      "creneau": "08:10",
+      "statut": "valide",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Moi après une séance : je regarde mes bras dans chaque vitrine.",
+      "structure": "moi après une séance :",
+      "inspiration": "US",
+      "source_idee": "Format américain « Me after one workout », très partagé chez les comptes fitness",
+      "ambiance": "confiance, ironique",
+      "son": {
+        "audio_id": "32596939906616843",
+        "titre": "SHINE YOUR LIGHT",
+        "artiste": "JVKE, Forrest Frank",
+        "duree_s": 140
+      },
+      "legende": "Même le reflet du four, je prends.",
+      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
+      "recette": {
+        "debut": 0.12,
+        "duree": 6.24,
+        "vitesse": 1.06,
+        "miroir": false,
+        "zoom": 1.06,
+        "cadre_x": 0.5,
+        "cadre_y": 0.42,
+        "lum": -0.016,
+        "sat": 1.03,
+        "texte_y": 0.325,
+        "visage": [
+          0.18,
+          0.6
+        ]
+      },
+      "signature": "eac2ba05a8",
+      "tg_message_id": 105,
+      "tg_file_id": "BAACAgQAAxkDAANpaxZL70wX8kWsSsA-wJ-F9nEiKSMAAtAhAAJ5trFQ5jvKabTiDcM9BA"
     },
     {
       "id": "2026-12-07-3",
@@ -208,88 +331,6 @@
       "tg_file_id": "BAACAgQAAxkDAANlaxZLudI72POdi82lO5eY72wZpWcAAswhAAJ5trFQbMoxq6S5r7M9BA"
     },
     {
-      "id": "2026-12-07-6",
-      "version": 1,
-      "creneau": "15:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "J'ai dit oui à la sortie en espérant que quelqu'un annule.",
-      "structure": "l'aveu de casanier",
-      "inspiration": "STATS",
-      "source_idee": "Sujet n°1 du compte : la joie quand une sortie est annulée (147 k vues), en aveu court",
-      "ambiance": "joie, casanier",
-      "son": {
-        "audio_id": "1013184202490476",
-        "titre": "Sleigh Ride",
-        "artiste": "Mariah Carey",
-        "duree_s": 159
-      },
-      "legende": "Vendredi, je croise les doigts très fort 🙏",
-      "clip": "IMG_5205.mp4",
-      "recette": {
-        "debut": 5.1,
-        "duree": 10.27,
-        "vitesse": 1.056,
-        "miroir": true,
-        "zoom": 1.023,
-        "cadre_x": 0.61,
-        "cadre_y": 0.41,
-        "lum": -0.009,
-        "sat": 0.973,
-        "texte_y": 0.29,
-        "visage": [
-          0.26,
-          0.7
-        ]
-      },
-      "signature": "a9ae006cc0",
-      "tg_message_id": 102,
-      "tg_file_id": "BAACAgQAAxkDAANmaxZLzB-0ENswB1UTofrxLUHGn4gAAs0hAAJ5trFQae_XFNYw8O89BA"
-    },
-    {
-      "id": "2026-12-07-7",
-      "version": 1,
-      "creneau": "17:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "J'ai 31 ans et mes courbatures arrivent avec deux jours de retard.",
-      "structure": "J'ai 30 ans et…",
-      "inspiration": "US",
-      "source_idee": "Format américain « I'm 30 and… », sur le corps qui lâche (filon à 68 k vues sur le compte)",
-      "ambiance": "autodérision, douce",
-      "son": {
-        "audio_id": "1170648055053102",
-        "titre": "Advent Calendar",
-        "artiste": "Viacheslav Starostin",
-        "duree_s": 176
-      },
-      "legende": "Mardi la séance, jeudi la facture.",
-      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 7.45,
-        "vitesse": 0.946,
-        "miroir": true,
-        "zoom": 1.0,
-        "cadre_x": 0.37,
-        "cadre_y": 0.68,
-        "lum": 0.003,
-        "sat": 1.042,
-        "texte_y": 0.448,
-        "visage": [
-          0.17,
-          0.42
-        ]
-      },
-      "signature": "dd78228d1f",
-      "tg_message_id": 103,
-      "tg_file_id": "BAACAgQAAxkDAANnaxZL2VWgaYyZTqSqtBRXpxFxoiUAAs4hAAJ5trFQdZuvPWy3QIU9BA"
-    },
-    {
       "id": "2026-12-07-8",
       "version": 1,
       "creneau": "18:30",
@@ -329,47 +370,6 @@
       "signature": "477b131af4",
       "tg_message_id": 104,
       "tg_file_id": "BAACAgQAAxkDAANoaxZL49RYM93CnAABDJ-JbPRFZrgQAALPIQACebaxUBg2fkdWHrQsPQQ"
-    },
-    {
-      "id": "2026-12-07-9",
-      "version": 1,
-      "creneau": "20:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Moi après une séance : je regarde mes bras dans chaque vitrine.",
-      "structure": "moi après une séance :",
-      "inspiration": "US",
-      "source_idee": "Format américain « Me after one workout », très partagé chez les comptes fitness",
-      "ambiance": "confiance, ironique",
-      "son": {
-        "audio_id": "32596939906616843",
-        "titre": "SHINE YOUR LIGHT",
-        "artiste": "JVKE, Forrest Frank",
-        "duree_s": 140
-      },
-      "legende": "Même le reflet du four, je prends.",
-      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
-      "recette": {
-        "debut": 0.12,
-        "duree": 6.24,
-        "vitesse": 1.06,
-        "miroir": false,
-        "zoom": 1.06,
-        "cadre_x": 0.5,
-        "cadre_y": 0.42,
-        "lum": -0.016,
-        "sat": 1.03,
-        "texte_y": 0.325,
-        "visage": [
-          0.18,
-          0.6
-        ]
-      },
-      "signature": "eac2ba05a8",
-      "tg_message_id": 105,
-      "tg_file_id": "BAACAgQAAxkDAANpaxZL70wX8kWsSsA-wJ-F9nEiKSMAAtAhAAJ5trFQ5jvKabTiDcM9BA"
     },
     {
       "id": "2026-12-07-10",

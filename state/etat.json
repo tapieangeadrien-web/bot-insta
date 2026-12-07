@@ -1,7 +1,7 @@
 {
   "mode": "validation",
   "demarre": true,
-  "tg_offset": 25535073,
+  "tg_offset": 25535080,
   "ig_id": "17841401296521766",
   "username": "ange_inlife",
   "fait": {
@@ -119,9 +119,5 @@
     ]
   },
   "a_faire": [],
-  "attente": {
-    "quoi": "phrase",
-    "reel": "2026-12-07-2",
-    "jusqua": 1796627004.0961766
-  }
+  "attente": null
 }

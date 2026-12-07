@@ -133,10 +133,10 @@
       "id": "2026-12-07-7",
       "version": 1,
       "creneau": "08:56",
-      "statut": "valide",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "18045105287662037",
       "phrase": "J'ai 31 ans et mes courbatures arrivent avec deux jours de retard.",
       "structure": "J'ai 30 ans et…",
       "inspiration": "US",
@@ -168,7 +168,9 @@
       },
       "signature": "dd78228d1f",
       "tg_message_id": 103,
-      "tg_file_id": "BAACAgQAAxkDAANnaxZL2VWgaYyZTqSqtBRXpxFxoiUAAs4hAAJ5trFQdZuvPWy3QIU9BA"
+      "tg_file_id": "BAACAgQAAxkDAANnaxZL2VWgaYyZTqSqtBRXpxFxoiUAAs4hAAJ5trFQdZuvPWy3QIU9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dgo8rr5ibj2/"
     },
     {
       "id": "2026-12-07-9",

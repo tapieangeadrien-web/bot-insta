@@ -5,11 +5,11 @@
     {
       "id": "2026-12-07-2",
       "version": 1,
-      "creneau": "07:33",
-      "statut": "valide",
+      "creneau": "08:56",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "18114396578246874",
       "phrase": "Quand tu bats ton record, mais que ta montre était en pause.",
       "structure": "Quand tu…, mais que…",
       "inspiration": "STATS",
@@ -41,7 +41,9 @@
       },
       "signature": "126cc0b858",
       "tg_message_id": 98,
-      "tg_file_id": "BAACAgQAAxkDAANiaxZLl2_0hx9RY5we-_pxsCFj9i8AAskhAAJ5trFQIxyTLBci3nk9BA"
+      "tg_file_id": "BAACAgQAAxkDAANiaxZLl2_0hx9RY5we-_pxsCFj9i8AAskhAAJ5trFQIxyTLBci3nk9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dgo8d1Hk2Ea/"
     },
     {
       "id": "2026-12-07-1",
@@ -87,7 +89,7 @@
     {
       "id": "2026-12-07-6",
       "version": 1,
-      "creneau": "08:10",
+      "creneau": "08:56",
       "statut": "valide",
       "essai": true,
       "tentatives": 0,
@@ -128,7 +130,7 @@
     {
       "id": "2026-12-07-7",
       "version": 1,
-      "creneau": "08:10",
+      "creneau": "08:56",
       "statut": "valide",
       "essai": true,
       "tentatives": 0,
@@ -169,7 +171,7 @@
     {
       "id": "2026-12-07-9",
       "version": 1,
-      "creneau": "08:10",
+      "creneau": "08:56",
       "statut": "valide",
       "essai": true,
       "tentatives": 0,

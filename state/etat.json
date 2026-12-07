@@ -24,16 +24,20 @@
     ],
     "51A06469-E79F-4451-889B-219CD1094A72.mp4": [
       "2026-12-05"
+    ],
+    "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4": [
+      "2026-12-07"
     ]
   },
   "signatures": [
     "7850e12851",
-    "f52fa4bab3"
+    "f52fa4bab3",
+    "126cc0b858"
   ],
   "capacites": {
     "options_en_direct": false,
     "musique_verifiee": true,
-    "essai_confirme": "attente"
+    "essai_confirme": true
   },
   "suivi": [
     {

@@ -53,10 +53,17 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Points ouverts (au 7 décembre 2026, 7 h 30)
+## Où on en est (au 7 décembre 2026, 8 h 40) — à relire avant de répondre
 
-- **Publications bloquées depuis le 5 décembre 19 h 56** (le créateur croit que « ✅ ne publie pas tout de suite » : c'est ce blocage ; le bot repose désormais la question tout seul toutes les 20 min quand un Reel validé attend) : le bot attend toujours la réponse ✅/❌ du créateur à « est-ce bien un réel d'essai ? » (`capacites.essai_confirme = "attente"`). Ce Reel (« Normalisons dire non aux soirées… ») est parti par `video_url`, musique vérifiée attachée ; reste à savoir s'il est bien en essai.
-- Le Reel sorti en normal le 5 décembre à 18 h 26 doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).
-- Étude du compte faite (14 Reels vus par l'API) : ton « autodérision de trentenaire sportif, langage très familier », légendes très courtes (3 à 7 mots), texte blanc à 60-75 % de la hauteur. On ne sait toujours pas si l'API liste ses anciens réels d'essai.
+**Le point qui bloque tout** : `capacites.essai_confirme = "attente"` depuis le 5 décembre 19 h 56. Tant que le créateur n'a pas répondu ✅/❌ au bot sur Telegram, aucun Reel validé ne part. Il le vit comme « je valide et rien ne se publie ». Le 7 décembre, 4 Reels validés attendent. Depuis le commit du 7 décembre 8 h 28, le bot repose la question tout seul (toutes les 20 min) avec le lien du Reel.
+- Reel à vérifier : « Normalisons dire non aux soirées pour rester sous le plaid », publié par `video_url`, musique attachée (vérifié). On ne sait pas encore s'il est en essai. Le créateur a dit « pour le moment j'ai rien » : sens à éclaircir (rien dans ses réels d'essai ? rien reçu ?).
+- **Si la réponse est ❌** (pas en essai) : la voie `video_url` ne suffit pas non plus. Ne rien publier, relire la doc Meta des réels d'essai (droits de l'app, type de compte, paramètres), et le dire franchement.
+- **Si la réponse est ✅** : tout ce qui attend part aussitôt ; retirer ce paragraphe.
+
+**Autres points**
+- Le Reel sorti en normal le 5 décembre à 18 h 26 (« calendrier de l'Avent ») doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).
+- Étude du compte faite (14 Reels vus) : ton « autodérision de trentenaire sportif, langage très familier », légendes très courtes (3 à 7 mots), texte blanc vers 60-75 % de la hauteur. On ne sait pas si l'API liste ses anciens réels d'essai.
 - Limite quotidienne de réels d'essai côté Meta : inconnue.
 - Deuxième disque de sauvegarde prévu par le créateur (`clips_bruts/` n'existe que sur le disque).
+
+**Pour ne pas se perdre dans une longue session** : avant chaque réponse, regarder l'état réel (`git fetch`, puis `state/plan.json`, `state/etat.json`, `logs/reels.csv` sur `origin/main`) plutôt que se fier au fil de la conversation ; une demande déjà traitée qui revient signale presque toujours un blocage que le créateur ne voit pas, pas une fonction manquante.

@@ -176,10 +176,10 @@
       "id": "2026-12-07-9",
       "version": 1,
       "creneau": "08:56",
-      "statut": "valide",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "18149233825593265",
       "phrase": "Moi après une séance : je regarde mes bras dans chaque vitrine.",
       "structure": "moi après une séance :",
       "inspiration": "US",
@@ -211,7 +211,9 @@
       },
       "signature": "eac2ba05a8",
       "tg_message_id": 105,
-      "tg_file_id": "BAACAgQAAxkDAANpaxZL70wX8kWsSsA-wJ-F9nEiKSMAAtAhAAJ5trFQ5jvKabTiDcM9BA"
+      "tg_file_id": "BAACAgQAAxkDAANpaxZL70wX8kWsSsA-wJ-F9nEiKSMAAtAhAAJ5trFQ5jvKabTiDcM9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dgo8yGVnPVn/"
     },
     {
       "id": "2026-12-07-3",

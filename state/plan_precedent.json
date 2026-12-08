@@ -1,6 +1,216 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "reels": [
+    {
+      "id": "2026-12-07-3",
+      "version": 1,
+      "creneau": "11:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "C'est un 10, mais il pèse ses pâtes au gramme près.",
+      "structure": "C'est un 10, mais…",
+      "inspiration": "US",
+      "source_idee": "Format américain « He's a 10 but… », adapté à la manie du sportif (pas de veille US fournie aujourd'hui)",
+      "ambiance": "ironique, dating",
+      "son": {
+        "audio_id": "1389451615675043",
+        "titre": "Heather",
+        "artiste": "Conan Gray",
+        "duree_s": 198
+      },
+      "legende": "Je me suis reconnu un peu trop vite.",
+      "clip": "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4",
+      "recette": {
+        "debut": 1.23,
+        "duree": 7.32,
+        "vitesse": 0.925,
+        "miroir": true,
+        "zoom": 1.019,
+        "cadre_x": 0.45,
+        "cadre_y": 0.47,
+        "lum": -0.007,
+        "sat": 1.015,
+        "texte_y": 0.399,
+        "visage": [
+          0.21,
+          0.55
+        ]
+      },
+      "signature": "d3a88cbdac",
+      "tg_message_id": 99,
+      "tg_file_id": "BAACAgQAAxkDAANjaxZLprUdaqUoSU37iJozMhhvBz0AAsohAAJ5trFQNu6qaIgaYFw9BA",
+      "jour": "2026-12-07"
+    },
+    {
+      "id": "2026-12-07-4",
+      "version": 1,
+      "creneau": "12:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Un inconnu m'a dit beau squat en 2019. J'y pense encore.",
+      "structure": "souvenir qui me hante",
+      "inspiration": "US",
+      "source_idee": "Format américain « lives rent free in my head », appliqué au petit compliment de salle",
+      "ambiance": "émotion, autodérision",
+      "son": {
+        "audio_id": "721305401580917",
+        "titre": "L'Hiver",
+        "artiste": "Armand Amar, Sarah Nemtanu",
+        "duree_s": 81
+      },
+      "legende": "Si tu te reconnais, merci, tu as changé ma vie.",
+      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 3.82,
+        "vitesse": 1.085,
+        "miroir": false,
+        "zoom": 1.037,
+        "cadre_x": 0.48,
+        "cadre_y": 0.56,
+        "lum": 0.007,
+        "sat": 1.03,
+        "texte_y": 0.281,
+        "visage": [
+          0.2,
+          0.45
+        ]
+      },
+      "signature": "50ef105670",
+      "tg_message_id": 100,
+      "tg_file_id": "BAACAgQAAxkDAANkaxZLrrdaQHzYt7819O0Tb3fAyO8AAsshAAJ5trFQS7eFtX8WE0Y9BA",
+      "jour": "2026-12-07"
+    },
+    {
+      "id": "2026-12-07-5",
+      "version": 1,
+      "creneau": "14:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Un homme qui t'aime te garde la dernière part, même en sèche.",
+      "structure": "Un [personne] qui t'aime vraiment…",
+      "inspiration": "STATS",
+      "source_idee": "Phrase vraie sur le couple (83 enregistrements, 3e du compte), version bouffe et régime à envoyer à son partenaire",
+      "ambiance": "tendre, complice",
+      "son": {
+        "audio_id": "2370628820359785",
+        "titre": "Love is Blind (Feat. Jung Kook of BTS)",
+        "artiste": "CODE KUNST, Jung Kook",
+        "duree_s": 198
+      },
+      "legende": "Je dis ça pour quelqu'un qui se reconnaîtra 🙏",
+      "clip": "176572A1-E587-412D-866E-8B9428398FCD.mp4",
+      "recette": {
+        "debut": 0.09,
+        "duree": 6.31,
+        "vitesse": 0.908,
+        "miroir": true,
+        "zoom": 1.075,
+        "cadre_x": 0.5,
+        "cadre_y": 0.37,
+        "lum": -0.0,
+        "sat": 1.003,
+        "texte_y": 0.3,
+        "visage": [
+          0.23,
+          0.48
+        ]
+      },
+      "signature": "b9a6f98075",
+      "tg_message_id": 101,
+      "tg_file_id": "BAACAgQAAxkDAANlaxZLudI72POdi82lO5eY72wZpWcAAswhAAJ5trFQbMoxq6S5r7M9BA",
+      "jour": "2026-12-07"
+    },
+    {
+      "id": "2026-12-07-8",
+      "version": 1,
+      "creneau": "18:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "À 20 ans, mes potes m'appelaient pour sortir. À 30, pour courir.",
+      "structure": "avant / maintenant",
+      "inspiration": "US",
+      "source_idee": "Format américain « Me at 20 vs me at 30 », croisé avec le thème trentenaire n°1 du compte",
+      "ambiance": "nostalgique, autodérision",
+      "son": {
+        "audio_id": "5213434452215987",
+        "titre": "Tinsel and Memories (Reels Sound - Photo Dump)",
+        "artiste": "Daria Novo",
+        "duree_s": 30
+      },
+      "legende": "Et honnêtement, je suis bien plus heureux maintenant.",
+      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.52,
+        "vitesse": 1.073,
+        "miroir": false,
+        "zoom": 1.026,
+        "cadre_x": 0.41,
+        "cadre_y": 0.69,
+        "lum": 0.012,
+        "sat": 1.019,
+        "texte_y": 0.433,
+        "visage": [
+          0.32,
+          0.52
+        ]
+      },
+      "signature": "477b131af4",
+      "tg_message_id": 104,
+      "tg_file_id": "BAACAgQAAxkDAANoaxZL49RYM93CnAABDJ-JbPRFZrgQAALPIQACebaxUBg2fkdWHrQsPQQ",
+      "jour": "2026-12-07"
+    },
+    {
+      "id": "2026-12-07-10",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Week-end chargé : séance, sieste, et une deuxième sieste.",
+      "structure": "liste de plaisirs de trentenaire + chute",
+      "inspiration": "STATS",
+      "source_idee": "Reel n°1 du compte (147 k vues, 3 285 partages) : la liste des plaisirs de trentenaire casanier qui finit sur un aveu",
+      "ambiance": "cosy, autodérision",
+      "son": {
+        "audio_id": "1149816874296018",
+        "titre": "December Magic",
+        "artiste": "Peaceful Reveries",
+        "duree_s": 177
+      },
+      "legende": "Et j'arrive quand même épuisé le lundi 😴",
+      "clip": "DB81494B-71A1-4298-9FB5-0B78F5DDD172.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.06,
+        "vitesse": 0.916,
+        "miroir": false,
+        "zoom": 1.063,
+        "cadre_x": 0.35,
+        "cadre_y": 0.67,
+        "lum": 0.001,
+        "sat": 1.027,
+        "texte_y": 0.412,
+        "visage": [
+          0.14,
+          0.36
+        ]
+      },
+      "signature": "b38472d15e",
+      "tg_message_id": 106,
+      "tg_file_id": "BAACAgQAAxkDAANqaxZMAAFTso5zTq-r2cB6X1Nn3IRuAALRIQACebaxUH0HYUal-YdLPQQ",
+      "jour": "2026-12-07"
+    },
     {
       "id": "2026-12-06-9",
       "version": 1,

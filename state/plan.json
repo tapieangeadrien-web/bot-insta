@@ -3,47 +3,6 @@
   "tour": 1,
   "reels": [
     {
-      "id": "2026-12-09-1",
-      "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Frérot, j'ai 30 ans. Mon sport extrême, c'est sortir le samedi.",
-      "structure": "Frérot, j'ai 30 ans…",
-      "inspiration": "STATS",
-      "source_idee": "Reel n°1 du compte (147 k vues) : constat d'âge + plaisirs de casanier, pivot court",
-      "ambiance": "autodérision cosy",
-      "son": {
-        "audio_id": "1115641284390454",
-        "titre": "What a Lovely Little Day!",
-        "artiste": "EMMA JAZZ",
-        "duree_s": 231
-      },
-      "legende": "Après, il me faut trois jours de récup.",
-      "clip": "176572A1-E587-412D-866E-8B9428398FCD.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 5.37,
-        "vitesse": 1.084,
-        "miroir": true,
-        "zoom": 1.059,
-        "cadre_x": 0.64,
-        "cadre_y": 0.56,
-        "lum": -0.009,
-        "sat": 0.994,
-        "texte_y": 0.375,
-        "visage": [
-          0.23,
-          0.48
-        ]
-      },
-      "signature": "b55e8e7c24",
-      "tg_message_id": 143,
-      "tg_file_id": "BAACAgQAAxkDAAOPaxjuTr6wVp8GBs1NJI3j7J6NP8AAAsYhAAJC5slQ6PvB8ZXhgUk9BA"
-    },
-    {
       "id": "2026-12-09-2",
       "version": 1,
       "creneau": "09:30",
@@ -407,6 +366,49 @@
       "signature": "2fd321969d",
       "tg_message_id": 152,
       "tg_file_id": "BAACAgQAAxkDAAOYaxjusTafg04QkZ0YWEozg04BEoMAAs8hAAJC5slQTgx5-gnfV5k9BA"
+    },
+    {
+      "id": "2026-12-09-1",
+      "version": 1,
+      "creneau": "23:03",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "17963739447011908",
+      "phrase": "Frérot, j'ai 30 ans. Mon sport extrême, c'est sortir le samedi.",
+      "structure": "Frérot, j'ai 30 ans…",
+      "inspiration": "STATS",
+      "source_idee": "Reel n°1 du compte (147 k vues) : constat d'âge + plaisirs de casanier, pivot court",
+      "ambiance": "autodérision cosy",
+      "son": {
+        "audio_id": "1115641284390454",
+        "titre": "What a Lovely Little Day!",
+        "artiste": "EMMA JAZZ",
+        "duree_s": 231
+      },
+      "legende": "Après, il me faut trois jours de récup.",
+      "clip": "176572A1-E587-412D-866E-8B9428398FCD.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.37,
+        "vitesse": 1.084,
+        "miroir": true,
+        "zoom": 1.059,
+        "cadre_x": 0.64,
+        "cadre_y": 0.56,
+        "lum": -0.009,
+        "sat": 0.994,
+        "texte_y": 0.375,
+        "visage": [
+          0.23,
+          0.48
+        ]
+      },
+      "signature": "b55e8e7c24",
+      "tg_message_id": 143,
+      "tg_file_id": "BAACAgQAAxkDAAOPaxjuTr6wVp8GBs1NJI3j7J6NP8AAAsYhAAJC5slQ6PvB8ZXhgUk9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dgvm8m8szKa/"
     }
   ]
 }

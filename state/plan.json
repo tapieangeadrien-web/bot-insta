@@ -163,6 +163,49 @@
       "tg_file_id": "BAACAgQAAxkDAAOiaxo_7rwWhw2BebepLQb9_mL3m40AAp0lAAJC5tFQM0n_2A2RINM9BA"
     },
     {
+      "id": "2026-12-10-9",
+      "version": 1,
+      "creneau": "13:29",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18001703901099332",
+      "phrase": "Ce pote qui vient à la salle juste pour parler.",
+      "structure": "ce pote qui…",
+      "inspiration": "US",
+      "source_idee": "Format américain « that one friend who… », pensé pour être envoyé au pote concerné",
+      "ambiance": "potes, énergie",
+      "son": {
+        "audio_id": "2593338924480367",
+        "titre": "Paixão",
+        "artiste": "JUL",
+        "duree_s": 156
+      },
+      "legende": "Lui, il a fait trois séries en deux heures.",
+      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.56,
+        "vitesse": 0.909,
+        "miroir": false,
+        "zoom": 1.075,
+        "cadre_x": 0.58,
+        "cadre_y": 0.6,
+        "lum": 0.017,
+        "sat": 0.97,
+        "texte_y": 0.374,
+        "visage": [
+          0.4,
+          0.55
+        ]
+      },
+      "signature": "7ef8e9b330",
+      "tg_message_id": 167,
+      "tg_file_id": "BAACAgQAAxkDAAOnaxpALfIksTJDzEXnngLrjy0iJKQAAqIlAAJC5tFQ6crr48sTKvo9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DgxKE3OSUAr/"
+    },
+    {
       "id": "2026-12-10-5",
       "version": 1,
       "creneau": "14:00",
@@ -325,47 +368,6 @@
       "signature": "e7ee45a540",
       "tg_message_id": 166,
       "tg_file_id": "BAACAgQAAxkDAAOmaxpAH0BK1AgYQS5smaamqa0bxMIAAqElAAJC5tFQp49dBYuAjGE9BA"
-    },
-    {
-      "id": "2026-12-10-9",
-      "version": 1,
-      "creneau": "20:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Ce pote qui vient à la salle juste pour parler.",
-      "structure": "ce pote qui…",
-      "inspiration": "US",
-      "source_idee": "Format américain « that one friend who… », pensé pour être envoyé au pote concerné",
-      "ambiance": "potes, énergie",
-      "son": {
-        "audio_id": "2593338924480367",
-        "titre": "Paixão",
-        "artiste": "JUL",
-        "duree_s": 156
-      },
-      "legende": "Lui, il a fait trois séries en deux heures.",
-      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 8.56,
-        "vitesse": 0.909,
-        "miroir": false,
-        "zoom": 1.075,
-        "cadre_x": 0.58,
-        "cadre_y": 0.6,
-        "lum": 0.017,
-        "sat": 0.97,
-        "texte_y": 0.374,
-        "visage": [
-          0.4,
-          0.55
-        ]
-      },
-      "signature": "7ef8e9b330",
-      "tg_message_id": 167,
-      "tg_file_id": "BAACAgQAAxkDAAOnaxpALfIksTJDzEXnngLrjy0iJKQAAqIlAAJC5tFQ6crr48sTKvo9BA"
     },
     {
       "id": "2026-12-10-10",

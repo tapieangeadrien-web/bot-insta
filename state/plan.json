@@ -44,43 +44,6 @@
       "tg_file_id": "BAACAgQAAxkDAAPFax40YhG15fgliWKcAAEqXq7lqNQiAAK8HgACfAn4UPV_-ch7mOTFPQQ"
     },
     {
-      "id": "2026-12-13-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "J'ai 31 ans et je choisis l'hôtel selon sa salle de sport.",
-      "structure": "« J'ai 30 ans et… »",
-      "inspiration": "US",
-      "source_idee": "Format US « I'm 30 and… », n°1 du top 24 h du compte (2 861 vues)",
-      "ambiance": "lifestyle, autodérision",
-      "son": {
-        "audio_id": "2387834618643651",
-        "titre": "VOGUE (feat. Tame Impala & FKA Twigs)",
-        "artiste": "Don Toliver",
-        "duree_s": 188
-      },
-      "legende": "Vue sur mer, d'accord, mais les haltères montent jusqu'à combien ?",
-      "clip": "27924169-3D1A-41F0-9C30-6E2BF4CC21E1.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 8.13,
-        "vitesse": 0.925,
-        "miroir": false,
-        "zoom": 1.061,
-        "cadre_x": 0.32,
-        "cadre_y": 0.53,
-        "lum": -0.009,
-        "sat": 1.047,
-        "texte_y": 0.368
-      },
-      "signature": "8ad6aa20bf",
-      "tg_message_id": 198,
-      "tg_file_id": "BAACAgQAAxkDAAPGax40bjbP7obKszUO9A2xJ4LXHGYAAr0eAAJ8CfhQsmCLl7YPR489BA"
-    },
-    {
       "id": "2026-12-13-3",
       "version": 1,
       "creneau": "11:00",
@@ -284,6 +247,45 @@
       "signature": "345d045d17",
       "tg_message_id": 203,
       "tg_file_id": "BAACAgQAAxkDAAPLax40oZsMLP7IqFr1PkyKYUDgGRkAAsIeAAJ8CfhQAb9vgbMxpb89BA"
+    },
+    {
+      "id": "2026-12-13-2",
+      "version": 1,
+      "creneau": "17:33",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18122058125088046",
+      "phrase": "J'ai 31 ans et je choisis l'hôtel selon sa salle de sport.",
+      "structure": "« J'ai 30 ans et… »",
+      "inspiration": "US",
+      "source_idee": "Format US « I'm 30 and… », n°1 du top 24 h du compte (2 861 vues)",
+      "ambiance": "lifestyle, autodérision",
+      "son": {
+        "audio_id": "2387834618643651",
+        "titre": "VOGUE (feat. Tame Impala & FKA Twigs)",
+        "artiste": "Don Toliver",
+        "duree_s": 188
+      },
+      "legende": "Vue sur mer, d'accord, mais les haltères montent jusqu'à combien ?",
+      "clip": "27924169-3D1A-41F0-9C30-6E2BF4CC21E1.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.13,
+        "vitesse": 0.925,
+        "miroir": false,
+        "zoom": 1.061,
+        "cadre_x": 0.32,
+        "cadre_y": 0.53,
+        "lum": -0.009,
+        "sat": 1.047,
+        "texte_y": 0.368
+      },
+      "signature": "8ad6aa20bf",
+      "tg_message_id": 198,
+      "tg_file_id": "BAACAgQAAxkDAAPGax40bjbP7obKszUO9A2xJ4LXHGYAAr0eAAJ8CfhQsmCLl7YPR489BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dg5UYdRApDO/"
     },
     {
       "id": "2026-12-13-8",

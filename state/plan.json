@@ -44,47 +44,6 @@
       "tg_file_id": "BAACAgQAAxkDAAPFax40YhG15fgliWKcAAEqXq7lqNQiAAK8HgACfAn4UPV_-ch7mOTFPQQ"
     },
     {
-      "id": "2026-12-13-3",
-      "version": 1,
-      "creneau": "11:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Green flag : elle annule la sortie avant moi.",
-      "structure": "« green flag : »",
-      "inspiration": "US",
-      "source_idee": "Format US « green flag / red flag », croisé avec le casanier qui aime les sorties annulées (n°1 du compte)",
-      "ambiance": "romantique, casanier",
-      "son": {
-        "audio_id": "233931417560630",
-        "titre": "To Build A Home (feat. Patrick Watson)",
-        "artiste": "The Cinematic Orchestra",
-        "duree_s": 371
-      },
-      "legende": "Je l'épouse quand elle veut.",
-      "clip": "2720FF0F-4686-476A-B6B7-06E174703F75.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 7.73,
-        "vitesse": 0.912,
-        "miroir": true,
-        "zoom": 1.055,
-        "cadre_x": 0.6,
-        "cadre_y": 0.3,
-        "lum": 0.004,
-        "sat": 0.98,
-        "texte_y": 0.419,
-        "visage": [
-          0.28,
-          0.63
-        ]
-      },
-      "signature": "223f5e497f",
-      "tg_message_id": 199,
-      "tg_file_id": "BAACAgQAAxkDAAPHax40ejLsYyAZJGytut5eBY_zUycAAr4eAAJ8CfhQ8e1roIMrEFQ9BA"
-    },
-    {
       "id": "2026-12-13-4",
       "version": 1,
       "creneau": "12:30",
@@ -286,6 +245,49 @@
       "tg_file_id": "BAACAgQAAxkDAAPGax40bjbP7obKszUO9A2xJ4LXHGYAAr0eAAJ8CfhQsmCLl7YPR489BA",
       "essai_effectif": true,
       "lien": "https://www.instagram.com/reel/Dg5UYdRApDO/"
+    },
+    {
+      "id": "2026-12-13-3",
+      "version": 1,
+      "creneau": "17:34",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18135804307834667",
+      "phrase": "Green flag : elle annule la sortie avant moi.",
+      "structure": "« green flag : »",
+      "inspiration": "US",
+      "source_idee": "Format US « green flag / red flag », croisé avec le casanier qui aime les sorties annulées (n°1 du compte)",
+      "ambiance": "romantique, casanier",
+      "son": {
+        "audio_id": "233931417560630",
+        "titre": "To Build A Home (feat. Patrick Watson)",
+        "artiste": "The Cinematic Orchestra",
+        "duree_s": 371
+      },
+      "legende": "Je l'épouse quand elle veut.",
+      "clip": "2720FF0F-4686-476A-B6B7-06E174703F75.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 7.73,
+        "vitesse": 0.912,
+        "miroir": true,
+        "zoom": 1.055,
+        "cadre_x": 0.6,
+        "cadre_y": 0.3,
+        "lum": 0.004,
+        "sat": 0.98,
+        "texte_y": 0.419,
+        "visage": [
+          0.28,
+          0.63
+        ]
+      },
+      "signature": "223f5e497f",
+      "tg_message_id": 199,
+      "tg_file_id": "BAACAgQAAxkDAAPHax40ejLsYyAZJGytut5eBY_zUycAAr4eAAJ8CfhQ8e1roIMrEFQ9BA",
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dg5Ue4Xhh7L/"
     },
     {
       "id": "2026-12-13-8",

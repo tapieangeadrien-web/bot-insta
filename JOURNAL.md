@@ -223,3 +223,4 @@ L'option existait déjà, cachée derrière ✏️ Légende : le créateur ne l'
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |
 |---|---|---|---|---|
 | 2026-S49 | 11507 | 0 | 0 | pas assez de données, réglages inchangés |
+| 2026-S50 | 12582 | 8 | 2074 | Priorité absolue : publier vraiment 10 Reels par jour sur les créneaux prévus. Cette semaine, seulement 9 Reels sont sortis, à 08:56, 13:21, 19:56 et 23:03. Il faut vérifier la file de publication avant d'ajuster quoi que ce soit d'autre. ; Ne plus rien publier après 22:30 : les 2 Reels de 23:03 font 1 869 vues en moyenne, en dessous de la moyenne. ; Faire plus de « casanier qui fuit les sorties » : dire oui pour annuler, préférer la séance ou le plaid à la soirée. C'est le thème le plus partagé (9 et 5 partages) : viser 3 Reels par jour sur cet angle, avec des variantes. |

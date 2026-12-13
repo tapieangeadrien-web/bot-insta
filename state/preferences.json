@@ -1,8 +1,29 @@
 {
   "refus": [],
-  "consignes": [],
-  "clips_plus": [],
-  "clips_moins": [],
+  "consignes": [
+    "Priorité absolue : publier vraiment 10 Reels par jour sur les créneaux prévus. Cette semaine, seulement 9 Reels sont sortis, à 08:56, 13:21, 19:56 et 23:03. Il faut vérifier la file de publication avant d'ajuster quoi que ce soit d'autre.",
+    "Ne plus rien publier après 22:30 : les 2 Reels de 23:03 font 1 869 vues en moyenne, en dessous de la moyenne.",
+    "Faire plus de « casanier qui fuit les sorties » : dire oui pour annuler, préférer la séance ou le plaid à la soirée. C'est le thème le plus partagé (9 et 5 partages) : viser 3 Reels par jour sur cet angle, avec des variantes.",
+    "Décliner la structure « J'ai 30 ans et… » (ou 31 ans) sur le corps de sportif qui vieillit : courbatures, échauffement, récupération. 2 Reels par jour, en tournant avec « Frérot, j'ai 30 ans… ».",
+    "Garder « normalisons… » et « Quand tu…, mais que… » à 1 Reel par jour chacun.",
+    "Couper « ce pote qui… » et « moi après une séance : » (moins de 1 700 vues, 0 partage), sauf avec un angle beaucoup plus personnel.",
+    "Réécrire la piste « mon articulation » ou la mettre en pause : 3,4 s de temps moyen, la phrase est trop longue à comprendre. Viser 8 mots maximum.",
+    "Vocabulaire : on dit PR, jamais « record ». La phrase « Quand tu bats ton record » doit devenir « Quand tu bats ton PR ».",
+    "Sons : garder les musiques d'hiver ou de Noël (Advent Calendar, Sleigh Ride, L'Hiver, Let It Snow) jusqu'au 25/12, plus 1 son pop tendance par jour (type Boom Clap). Éviter de rejouer les sons des Reels les plus faibles (Paixão, Regarde-moi).",
+    "Garder 50/50 entre inspiration FR et US, et faire 3 Reels par jour en mode normal (non essai) pour avoir une base de comparaison.",
+    "Viser la première heure : phrases d'entrée courtes et partageables (« c'est trop toi »), car la vue à 72 h n'ajoute que +4 %."
+  ],
+  "clips_plus": [
+    "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+    "IMG_5205.mp4",
+    "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+    "51A06469-E79F-4451-889B-219CD1094A72.mp4"
+  ],
+  "clips_moins": [
+    "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
+    "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
+    "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4"
+  ],
   "meilleures_phrases": [
     {
       "phrase": "Les gens me demandent ce que je fais pour m'amuser.\n\nFrérot, j'ai passé la trentaine.\n\nCafé, muscu, running, envoyer des Reels à mes deux potes et être heureux quand quelqu'un annule une sortie.",

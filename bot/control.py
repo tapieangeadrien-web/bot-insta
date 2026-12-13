@@ -543,11 +543,13 @@ def _clic(app, clic: dict) -> None:
             planner.sans_legende(reel)
             reponse = f"🚫 Pas de légende pour {_nom(reel)} : il partira juste avec la phrase sur la vidéo."
         else:
-            reel.update(legende=reel.get("legende_bot", ""), sans_legende=False)
-            reponse = f"↩️ Légende du bot remise pour {_nom(reel)}."
+            reel.update(legende=reel.get("legende_bot") or reel["phrase"], sans_legende=False)
+            reponse = f"↩️ Légende remise pour {_nom(reel)} : « {e(planner._court(reel['legende'], 200))} »"
         store.ecrire("plan", plan)
         planner.rafraichir(app, reel, total)
-        app.tg.repondre_clic(clic["id"], "C'est noté")
+        app.tg.repondre_clic(clic["id"], "Sans légende" if action == "ls" else "Légende remise")
+        if message_id == reel.get("tg_message_id"):
+            return                                  # bouton sous l'aperçu : l'aperçu mis à jour suffit
         if message_id:
             try:
                 app.tg.maj_message(message_id, reponse)

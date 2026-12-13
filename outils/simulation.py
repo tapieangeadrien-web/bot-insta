@@ -518,10 +518,22 @@ verifier(lire()["statut"] == "publie" and len(PUBLIES) == avant_pub + 1
 regler(publier_a_la_validation=True)
 autre = [r for r in store.lire("plan", {})["reels"] if r["statut"] == "propose"][0]["id"]
 avant_pub = len(PUBLIES)
-clic(f"lg:{autre}"), clic(f"ls:{autre}")
+apercu = next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre)
+verifier(any(f"ls:{autre}" == b[1] for rangee in planner.boutons(apercu, "validation") for b in rangee),
+         "🚫 Sans légende : bouton directement sous l'aperçu")
+FILE.append({"update_id": compteur[0] + 1, "callback_query": {"id": "c", "from": {"id": 42}, "data": f"ls:{autre}",
+                                                             "message": {"message_id": apercu["tg_message_id"]}}})
+compteur[0] += 1
 messages = passage("2026-12-05 10:53")
-verifier(next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre).get("sans_legende")
-         and any("Pas de légende" in m for m in messages), "🚫 Sans légende : choisi depuis le bouton ✏️ Légende")
+apercu = next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre)
+verifier(apercu.get("sans_legende") and apercu["legende"] == "" and any("aucune légende" in m for m in messages)
+         and any(f"lb:{autre}" == b[1] for rangee in planner.boutons(apercu, "validation") for b in rangee),
+         "🚫 Sans légende : l'aperçu se met à jour et propose ↩️ Remettre une légende")
+clic(f"lb:{autre}")
+passage("2026-12-05 10:53")
+verifier(next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre)["legende"] != "", "↩️ Remettre une légende")
+clic(f"ls:{autre}")
+passage("2026-12-05 10:53")
 clic(f"ok:{autre}")
 passage("2026-12-05 10:53")
 verifier(next(r for r in store.lire("plan", {})["reels"] if r["id"] == autre)["statut"] == "publie"

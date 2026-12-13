@@ -212,8 +212,12 @@ def boutons(reel: dict, mode: str):
     else:
         tete = [("✅ Publier", f"ok:{i}"), ("❌ Refuser", f"no:{i}"), ("🔄 Autre idée", f"re:{i}")]
         # (✅ publie tout de suite si « publier_a_la_validation » est activé, sinon à l'heure du créneau)
+    if reel.get("sans_legende"):
+        legende = ("↩️ Remettre une légende", f"lb:{i}")
+    else:
+        legende = ("🚫 Sans légende", f"ls:{i}")
     return [tete,
-            [("✏️ Légende", f"lg:{i}"), ("💬 Phrase", f"ph:{i}")],
+            [("✏️ Légende", f"lg:{i}"), legende, ("💬 Phrase", f"ph:{i}")],
             [("🎞 Clip", f"cl:{i}"), ("🎵 Son", f"sn:{i}"), ("🕐 Heure", f"hr:{i}")]]
 
 

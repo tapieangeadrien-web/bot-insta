@@ -215,6 +215,9 @@ Demande du créateur : que l'audit étudie tout, le texte sur la vidéo et les d
 ### Les réels d'essai fonctionnent (7 décembre, 8 h 45)
 Confirmation du créateur : le Reel publié le 5 décembre à 19 h 56 par adresse web est bien dans ses réels d'essai, avec la musique. La voie `video_url` est donc la bonne. Comme il n'arrivait pas à répondre à la question du bot sur Telegram (4 Reels validés attendaient), sa confirmation est inscrite dans les réglages (`essai_confirme`) : au passage suivant, le blocage est levé et tout ce qui attendait part, même validé depuis plusieurs heures.
 
+### Bouton « Sans légende » sous chaque Reel (13 décembre)
+L'option existait déjà, cachée derrière ✏️ Légende : le créateur ne l'a pas trouvée et l'a redemandée. Elle est maintenant directement sous chaque aperçu (🚫 Sans légende), et devient ↩️ Remettre une légende une fois choisie. Leçon : une option qu'il faut chercher derrière un autre bouton n'existe pas pour l'utilisateur.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

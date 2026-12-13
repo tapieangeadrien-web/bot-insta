@@ -7,7 +7,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 1. **Uniquement des réels d'essai.** Jamais de Reel normal. Si l'essai est impossible, on ne publie pas.
 2. **Aucun hashtag** dans les légendes écrites par le bot.
 3. **Jamais d'alcool** (apéro, soirées arrosées…) : il ne boit pas. Terrain de jeu : sport, salle, course, bouffe saine, quotidien.
-4. **Légende** : facultative (✏️ Légende → 🚫 sans légende, ou `/legendes` pour tous les Reels). Quand il y en a une : une seule phrase, drôle ou qui fait réagir, ton humain, français simple, **aucune abréviation** (« jpp », « tkt »). S'il écrit sa propre légende, elle est publiée telle quelle.
+4. **Légende** : facultative (bouton 🚫 Sans légende sous chaque Reel, ou `/legendes` pour tous les Reels). Quand il y en a une : une seule phrase, drôle ou qui fait réagir, ton humain, français simple, **aucune abréviation** (« jpp », « tkt »). S'il écrit sa propre légende, elle est publiée telle quelle.
 5. **Texte à l'écran** : police Inter demi-gras, taille moyenne, blanc avec contour noir, jamais sur le visage, en français.
 6. **Son** : le son du clip est retiré, seule la musique tendance reste. Jamais de Reel muet.
 7. **✅ Publier = publication immédiate** (pas d'attente du créneau).
@@ -29,7 +29,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 `jobs.py` orchestration · `planner.py` plan, aperçus, réserve · `control.py` boutons et commandes Telegram · `publisher.py` publication · `render.py` montage ffmpeg · `tendances.py` + `veille.py` tendances · `learn.py` étude du compte, bilan · `llm.py` appels à Claude · `meta.py` API Instagram · `telegram.py` · `veilleur.py`.
 
 ### Telegram
-Sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée · ✏️ Légende · 💬 Phrase · 🎞 Clip · 🎵 Son · 🕐 Heure (dont « publier maintenant »).
+Sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée · ✏️ Légende · 🚫 Sans légende (↩️ pour la remettre) · 💬 Phrase · 🎞 Clip · 🎵 Son · 🕐 Heure (dont « publier maintenant »).
 Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `/statut` `/tendances` `/veille` `/legendes` `/auto` `/validation` `/pause` `/ajouter` `/retirer` `/comptes` `/recap` `/audit` `/test` `/annuler`.
 
 ## Comment travailler ici

@@ -1,6 +1,300 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "reels": [
+    {
+      "id": "2026-12-13-1",
+      "version": 1,
+      "creneau": "08:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Un homme qui t'aime vraiment décale sa séance pour toi. Une fois.",
+      "structure": "« un homme qui t'aime vraiment… » + chute",
+      "inspiration": "STATS",
+      "source_idee": "La phrase vraie sur le couple (27 969 vues, 83 enregistrements), retournée en autodérision",
+      "ambiance": "romantique, ironique",
+      "son": {
+        "audio_id": "4518779028379069",
+        "titre": "Another Love",
+        "artiste": "Piano Glow",
+        "duree_s": 123
+      },
+      "legende": "Envoie ça à ta copine, elle mesurera le sacrifice 🙏",
+      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
+      "recette": {
+        "debut": 0.37,
+        "duree": 7.02,
+        "vitesse": 1.053,
+        "miroir": false,
+        "zoom": 1.017,
+        "cadre_x": 0.36,
+        "cadre_y": 0.58,
+        "lum": 0.0,
+        "sat": 1.045,
+        "texte_y": 0.367,
+        "visage": [
+          0.18,
+          0.6
+        ]
+      },
+      "signature": "7cb569fda9",
+      "tg_message_id": 197,
+      "tg_file_id": "BAACAgQAAxkDAAPFax40YhG15fgliWKcAAEqXq7lqNQiAAK8HgACfAn4UPV_-ch7mOTFPQQ",
+      "jour": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-4",
+      "version": 1,
+      "creneau": "12:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Le vrai luxe à 30 ans : un rack libre à 18h.",
+      "structure": "« le vrai luxe à 30 ans : »",
+      "inspiration": "US",
+      "source_idee": "Format US « Luxury is… / small joys », adapté à l'heure de pointe à la salle",
+      "ambiance": "rêveur, ironique",
+      "son": {
+        "audio_id": "32596939906616843",
+        "titre": "SHINE YOUR LIGHT",
+        "artiste": "JVKE, Forrest Frank",
+        "duree_s": 140
+      },
+      "legende": "Je l'ai vu une seule fois et je m'en souviens encore.",
+      "clip": "80EB0946-0B73-4399-B4C2-5F7DAE1F4D8B.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 7.3,
+        "vitesse": 1.08,
+        "miroir": true,
+        "zoom": 1.013,
+        "cadre_x": 0.55,
+        "cadre_y": 0.31,
+        "lum": 0.015,
+        "sat": 0.987,
+        "texte_y": 0.381,
+        "visage": [
+          0.19,
+          0.36
+        ]
+      },
+      "signature": "77e687b748",
+      "tg_message_id": 200,
+      "tg_file_id": "BAACAgQAAxkDAAPIax40hhu6xAwUFeiYDgnVSBh1DzUAAr8eAAJ8CfhQIa_mLFunJRk9BA",
+      "jour": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-5",
+      "version": 1,
+      "creneau": "14:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "J'ai le cardio d'un athlète et les genoux de mon grand-père.",
+      "structure": "antithèse « j'ai le X d'un… et les Y d'un… »",
+      "inspiration": "STATS",
+      "source_idee": "Le corps qui lâche à 30 ans (épaule et kiné, 68 k vues), antithèse âge en forme / articulation qui lâche",
+      "ambiance": "ironique, flex raté",
+      "son": {
+        "audio_id": "1803017030846726",
+        "titre": "Aura Farming",
+        "artiste": "Mustafa Saboori",
+        "duree_s": 181
+      },
+      "legende": "Ils craquent même quand je me lève du canapé.",
+      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.08,
+        "vitesse": 0.901,
+        "miroir": false,
+        "zoom": 1.001,
+        "cadre_x": 0.65,
+        "cadre_y": 0.63,
+        "lum": -0.006,
+        "sat": 1.032,
+        "texte_y": 0.365,
+        "visage": [
+          0.29,
+          0.61
+        ]
+      },
+      "signature": "078b1f1253",
+      "tg_message_id": 201,
+      "tg_file_id": "BAACAgQAAxkDAAPJax40jop91R2qgW2UKLrwhUjEn2IAAsAeAAJ8CfhQIuiUiLpg37s9BA",
+      "jour": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-6",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Le muscle brûle des calories au repos. Donc là, je travaille.",
+      "structure": "faux fait sérieux + chute",
+      "inspiration": "STATS",
+      "source_idee": "« Tu savais que… ? Le seul problème… », meilleur taux de partage du compte (3,1 %)",
+      "ambiance": "ironique, flemme assumée",
+      "son": {
+        "audio_id": "1162230486265554",
+        "titre": "Vintage December",
+        "artiste": "Peaceful Reveries",
+        "duree_s": 123
+      },
+      "legende": "Avec mon canapé, on a fait une séance de quatre heures.",
+      "clip": "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.67,
+        "vitesse": 1.055,
+        "miroir": false,
+        "zoom": 1.056,
+        "cadre_x": 0.32,
+        "cadre_y": 0.56,
+        "lum": -0.005,
+        "sat": 0.979,
+        "texte_y": 0.353,
+        "visage": [
+          0.3,
+          0.5
+        ]
+      },
+      "signature": "2af22848b5",
+      "tg_message_id": 202,
+      "tg_file_id": "BAACAgQAAxkDAAPKax40l0Qtuqg1pEOumQ7fiU0k5JMAAsEeAAJ8CfhQlRYW_x9U7vc9BA",
+      "jour": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-8",
+      "version": 1,
+      "creneau": "18:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Normalisons poser un jour de congé pour se remettre du leg day.",
+      "structure": "« normalisons… »",
+      "inspiration": "US",
+      "source_idee": "Format US « Normalize… », déjà testé sur le compte (2 494 vues en 24 h)",
+      "ambiance": "revendication, ironique",
+      "son": {
+        "audio_id": "827521675836668",
+        "titre": "Detroit and Square's Mod (Radio Edit)",
+        "artiste": "Viillar",
+        "duree_s": 217
+      },
+      "legende": "Ma demande est partie, mon manager n'a toujours pas répondu.",
+      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
+      "recette": {
+        "debut": 1.32,
+        "duree": 9.85,
+        "vitesse": 0.923,
+        "miroir": true,
+        "zoom": 1.055,
+        "cadre_x": 0.4,
+        "cadre_y": 0.66,
+        "lum": 0.001,
+        "sat": 1.013,
+        "texte_y": 0.415,
+        "visage": [
+          0.37,
+          0.64
+        ]
+      },
+      "signature": "e7783da187",
+      "tg_message_id": 204,
+      "tg_file_id": "BAACAgQAAxkDAAPMax40sJCwL4whFFsipxT_V_omZSwAAsMeAAJ8CfhQ7xCdemoYcu49BA",
+      "jour": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-9",
+      "version": 1,
+      "creneau": "20:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Ma copine sait que lundi, c'est pecs. Elle a pas choisi.",
+      "structure": "« ma copine… » + chute",
+      "inspiration": "US",
+      "source_idee": "Meme US « International Chest Day » (le lundi, c'est pecs), vu du côté de la copine",
+      "ambiance": "couple, complice",
+      "son": {
+        "audio_id": "1477960260168585",
+        "titre": "Santa Baby",
+        "artiste": "Gwen Stefani",
+        "duree_s": 173
+      },
+      "legende": "Elle sait aussi que le mardi, on parle des pecs de lundi.",
+      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.84,
+        "vitesse": 0.941,
+        "miroir": true,
+        "zoom": 1.011,
+        "cadre_x": 0.66,
+        "cadre_y": 0.36,
+        "lum": 0.015,
+        "sat": 1.043,
+        "texte_y": 0.319,
+        "visage": [
+          0.21,
+          0.39
+        ]
+      },
+      "signature": "08ccbf030e",
+      "tg_message_id": 205,
+      "tg_file_id": "BAACAgQAAxkDAAPNax40vkOPB2Q93QPz--8ZG3deVpsAAsQeAAJ8CfhQWUvAyfHrZBE9BA",
+      "jour": "2026-12-13"
+    },
+    {
+      "id": "2026-12-13-10",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "On me demande mes plans du week-end. Salle, sieste, plaid.",
+      "structure": "question des autres + aveu de trentenaire",
+      "inspiration": "STATS",
+      "source_idee": "Le n°1 du compte (147 k vues) : les gens me demandent ce que je fais pour m'amuser / j'ai passé la trentaine",
+      "ambiance": "cosy, autodérision",
+      "son": {
+        "audio_id": "1131397459622829",
+        "titre": "Hot Cocoa Swing",
+        "artiste": "Peaceful Reveries",
+        "duree_s": 146
+      },
+      "legende": "Hier j'en ai fait 14 000 et personne ne m'a applaudi.",
+      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.26,
+        "vitesse": 0.946,
+        "miroir": true,
+        "zoom": 1.012,
+        "cadre_x": 0.6,
+        "cadre_y": 0.62,
+        "lum": 0.005,
+        "sat": 1.021,
+        "texte_y": 0.286,
+        "visage": [
+          0.32,
+          0.52
+        ]
+      },
+      "signature": "3de030ef76",
+      "tg_message_id": 206,
+      "tg_file_id": "BAACAgQAAxkDAAPOax40yLxD54GO3e_adCpOBAUQEs0AAsUeAAJ8CfhQN12tfKVgwGI9BA",
+      "jour": "2026-12-13"
+    },
     {
       "id": "2026-12-12-1",
       "version": 1,
@@ -1370,300 +1664,6 @@
       "tg_message_id": 147,
       "tg_file_id": "BAACAgQAAxkDAAOTaxjufnvYGPKa3P4YkDbJT-hJl3sAAsohAAJC5slQ1Pjtrl_s6VY9BA",
       "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-09-6",
-      "version": 1,
-      "creneau": "15:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Moi qui fais semblant que la dernière série était facile.",
-      "structure": "moi qui fais semblant…",
-      "inspiration": "US",
-      "source_idee": "Format US « me pretending I'm fine » appliqué à la salle",
-      "ambiance": "énergie, faux calme",
-      "son": {
-        "audio_id": "709336878171538",
-        "titre": "Pump It",
-        "artiste": "The Black Eyed Peas",
-        "duree_s": 213
-      },
-      "legende": "Dans ma tête, j'ai appelé ma mère.",
-      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 5.55,
-        "vitesse": 1.072,
-        "miroir": false,
-        "zoom": 1.051,
-        "cadre_x": 0.49,
-        "cadre_y": 0.46,
-        "lum": 0.011,
-        "sat": 1.039,
-        "texte_y": 0.409,
-        "visage": [
-          0.13,
-          0.4
-        ]
-      },
-      "signature": "188bc3be0e",
-      "tg_message_id": 148,
-      "tg_file_id": "BAACAgQAAxkDAAOUaxjuiCAgPy9RuJPpiUBLJTggfj0AAsshAAJC5slQS9y6UBjvp489BA",
-      "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-09-8",
-      "version": 1,
-      "creneau": "18:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Personne : Moi : je parle de protéines au repas de Noël.",
-      "structure": "personne : / moi :",
-      "inspiration": "US",
-      "source_idee": "Format US « Nobody: / Me: » transposé au repas de famille français",
-      "ambiance": "gênant, festif",
-      "son": {
-        "audio_id": "322565551554019",
-        "titre": "Deck The Halls (Jazz)",
-        "artiste": "Global Genius",
-        "duree_s": 142
-      },
-      "legende": "Ma tante m'a demandé si c'était dangereux.",
-      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.56,
-        "vitesse": 0.911,
-        "miroir": true,
-        "zoom": 1.041,
-        "cadre_x": 0.68,
-        "cadre_y": 0.32,
-        "lum": 0.008,
-        "sat": 1.036,
-        "texte_y": 0.354,
-        "visage": [
-          0.2,
-          0.45
-        ]
-      },
-      "signature": "b35bb2e58c",
-      "tg_message_id": 150,
-      "tg_file_id": "BAACAgQAAxkDAAOWaxjunmmjldw472CNCT0HyZr63K8AAs0hAAJC5slQFBgcb3m56zU9BA",
-      "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-09-9",
-      "version": 1,
-      "creneau": "20:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Tu savais qu'on progresse en dormant ? Mon canapé est mon coach.",
-      "structure": "tu savais que… ? [retournement]",
-      "inspiration": "STATS",
-      "source_idee": "Le faux fait suivi d'une chute : meilleur taux de partage du compte (3,1 %)",
-      "ambiance": "calme, pince-sans-rire",
-      "son": {
-        "audio_id": "1149816874296018",
-        "titre": "December Magic",
-        "artiste": "Peaceful Reveries",
-        "duree_s": 177
-      },
-      "legende": "Aujourd'hui, c'est double séance.",
-      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
-      "recette": {
-        "debut": 0.22,
-        "duree": 7.45,
-        "vitesse": 0.918,
-        "miroir": true,
-        "zoom": 1.026,
-        "cadre_x": 0.41,
-        "cadre_y": 0.61,
-        "lum": -0.011,
-        "sat": 1.034,
-        "texte_y": 0.333,
-        "visage": [
-          0.4,
-          0.55
-        ]
-      },
-      "signature": "a49ce33351",
-      "tg_message_id": 151,
-      "tg_file_id": "BAACAgQAAxkDAAOXaxjuqUQz_lttsmnNXTsUivmLHIsAAs4hAAJC5slQujWA0weRmAw9BA",
-      "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-09-10",
-      "version": 1,
-      "creneau": "21:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "POV : tu croises ton coach au fast-food.",
-      "structure": "POV :",
-      "inspiration": "STATS",
-      "source_idee": "POV de gêne sociale à table (23 k vues, 85 % de rétention), version écart alimentaire",
-      "ambiance": "malaise, dramatique",
-      "son": {
-        "audio_id": "1504185981592554",
-        "titre": "The End Of The World (From “Avengers: Doomsday”)",
-        "artiste": "SIENNA SPIRO",
-        "duree_s": 171
-      },
-      "legende": "Il m'a juste dit : on se voit lundi.",
-      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.18,
-        "vitesse": 1.095,
-        "miroir": false,
-        "zoom": 1.055,
-        "cadre_x": 0.59,
-        "cadre_y": 0.43,
-        "lum": 0.003,
-        "sat": 1.014,
-        "texte_y": 0.377,
-        "visage": [
-          0.29,
-          0.61
-        ]
-      },
-      "signature": "2fd321969d",
-      "tg_message_id": 152,
-      "tg_file_id": "BAACAgQAAxkDAAOYaxjusTafg04QkZ0YWEozg04BEoMAAs8hAAJC5slQTgx5-gnfV5k9BA",
-      "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-08-1",
-      "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "On me demande mes plans vendredi. Frérot, je dors à 22h.",
-      "structure": "On me demande… / Frérot, [aveu de trentenaire]",
-      "inspiration": "STATS",
-      "source_idee": "Reel n°1 du compte (147 k vues, 3 285 partages) : question des autres puis aveu, préambule coupé",
-      "ambiance": "cosy, autodérision",
-      "son": {
-        "audio_id": "1115641284390454",
-        "titre": "What a Lovely Little Day!",
-        "artiste": "EMMA JAZZ",
-        "duree_s": 231
-      },
-      "legende": "Le samedi, je me lâche : 22h30.",
-      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 5.55,
-        "vitesse": 1.067,
-        "miroir": false,
-        "zoom": 1.023,
-        "cadre_x": 0.51,
-        "cadre_y": 0.48,
-        "lum": 0.018,
-        "sat": 1.034,
-        "texte_y": 0.332,
-        "visage": [
-          0.32,
-          0.52
-        ]
-      },
-      "signature": "614869ed43",
-      "tg_message_id": 127,
-      "tg_file_id": "BAACAgQAAxkDAAN_axec8PXle6EEbpaeFMsKDYklwFMAAgwbAAIYfcBQsNp87WwHUAg9BA",
-      "jour": "2026-12-08"
-    },
-    {
-      "id": "2026-12-08-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Je tire 140 kilos, mais une chaussette m'a bloqué le dos.",
-      "structure": "antithèse force / fragilité",
-      "inspiration": "STATS",
-      "source_idee": "Reel épaule (68 k vues) : le corps qui lâche à 30 ans, pivot sur « mais »",
-      "ambiance": "dramatique, ironique",
-      "son": {
-        "audio_id": "1047925694989476",
-        "titre": "The End Of The World (From “Avengers: Doomsday”)",
-        "artiste": "SIENNA SPIRO",
-        "duree_s": 171
-      },
-      "legende": "Mon kiné pense que je mens sur l'histoire de la chaussette.",
-      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 6.27,
-        "vitesse": 0.949,
-        "miroir": false,
-        "zoom": 1.008,
-        "cadre_x": 0.7,
-        "cadre_y": 0.32,
-        "lum": -0.01,
-        "sat": 1.014,
-        "texte_y": 0.306,
-        "visage": [
-          0.13,
-          0.4
-        ]
-      },
-      "signature": "0a49b4e3f0",
-      "tg_message_id": 128,
-      "tg_file_id": "BAACAgQAAxkDAAOAaxec-eOeGaaQybtFXCDldNQ6uesAAg0bAAIYfcBQLaKnnacQ-A09BA",
-      "jour": "2026-12-08"
-    },
-    {
-      "id": "2026-12-08-3",
-      "version": 1,
-      "creneau": "11:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Une femme qui t'aime t'écoute raconter ton PR pour la quatrième fois.",
-      "structure": "Une femme qui t'aime…",
-      "inspiration": "STATS",
-      "source_idee": "« Un homme qui t'aime vraiment… » (83 enregistrements), retourné côté sportif",
-      "ambiance": "tendre, autodérision",
-      "son": {
-        "audio_id": "801208472825688",
-        "titre": "Regarde-moi",
-        "artiste": "Céline Dion",
-        "duree_s": 237
-      },
-      "legende": "Elle dit même bravo à chaque fois, c'est ça l'amour 🙏",
-      "clip": "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 5.7,
-        "vitesse": 1.05,
-        "miroir": false,
-        "zoom": 1.05,
-        "cadre_x": 0.34,
-        "cadre_y": 0.63,
-        "lum": 0.001,
-        "sat": 0.998,
-        "texte_y": 0.336,
-        "visage": [
-          0.3,
-          0.5
-        ]
-      },
-      "signature": "c2bb3109c8",
-      "tg_message_id": 129,
-      "tg_file_id": "BAACAgQAAxkDAAOBaxedA5SS1W6ObXWPRB-bkWsUkpsAAg4bAAIYfcBQNzewJ6mmIE09BA",
-      "jour": "2026-12-08"
     }
   ]
 }

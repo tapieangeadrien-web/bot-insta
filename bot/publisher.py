@@ -65,7 +65,8 @@ def _reprendre(app, plan: dict, reel: dict) -> None:
         _succes(app, plan, reel, media_id, ["retrouvé sur Instagram après une interruption du bot"],
                 reel["essai"], bool(reel.get("son")))
     else:
-        reel["statut"] = "echec"
+        reel["statut"], reel["erreur"] = "echec", "publication interrompue (le passage du bot s'est arrêté en cours)"
+        store.erreur(f"publication {reel['id']}", reel["erreur"])
         app.dire(f"⚠️ La publication de {reel['creneau']} a été interrompue. Vérifie sur Instagram si le Reel "
                  f"« {e(reel['phrase'])} » est sorti : je ne le renvoie pas, pour éviter un doublon.")
 
@@ -154,6 +155,8 @@ def publier(app, plan: dict, reel: dict) -> None:
             media_id, notes, essai_reel, son_reel = _envoyer(app, reel, chemin, sans_musique)
         except MetaErreur as err:
             erreur = err
+            store.erreur(f"publication {reel['id']} (essai {tentative})",
+                         f"{err} [code {err.code}, sous-code {err.sous_code}, http {err.http}]")
             if err.jeton_invalide or err.limite_atteinte:
                 break
             # 2e tentative sans musique si c'est elle qui bloque, sauf en « musique seule » (jamais de Reel muet)
@@ -162,7 +165,7 @@ def publier(app, plan: dict, reel: dict) -> None:
             continue
         _succes(app, plan, reel, media_id, notes, essai_reel, son_reel)
         return
-    reel["statut"] = "echec"
+    reel["statut"], reel["erreur"] = "echec", str(erreur)[:300]
     store.ecrire("plan", plan)
     app.dire(f"❌ <b>Créneau {reel['creneau']} sauté</b> après {reel['tentatives']} échec(s).\n"
              f"« {e(reel['phrase'])} »\nRaison donnée par Meta : {e(erreur)}")

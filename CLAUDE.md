@@ -38,7 +38,7 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 2. **Rejouer sur la vraie mémoire** : copier `state/` (ou `git show origin/main:state/…`) dans le dossier temporaire et exécuter le geste avec un faux Telegram. C'est ce qui a révélé les vrais bugs.
 3. **Enregistrer** (commit) avec l'identité anonyme déjà réglée dans le dépôt, puis **`git pull --rebase`**.
 4. **Envoyer** : Claude ne peut pas pousser (pas d'identifiants en ligne de commande). Le créateur clique **Push origin** dans GitHub Desktop. Le bot prend la nouvelle version à son passage suivant (30 min au plus).
-5. **Vérifier l'état réel** sans rien demander : `git fetch` puis `git show origin/main:state/plan.json`, `logs/reels.csv` ; liste des passages : `curl https://api.github.com/repos/tapieangeadrien-web/bot-insta/actions/runs`. Les journaux détaillés d'un passage ne sont visibles que sur l'écran du créateur (Chrome en lecture seule).
+5. **Vérifier l'état réel** sans rien demander : `git fetch` puis `git show origin/main:state/plan.json`, `logs/reels.csv`, **`logs/erreurs.csv`** (raison exacte de chaque échec) ; liste des passages : `curl https://api.github.com/repos/tapieangeadrien-web/bot-insta/actions/runs`. Les journaux détaillés d'un passage ne sont visibles que sur l'écran du créateur (Chrome en lecture seule).
 6. Mettre à jour `JOURNAL.md` (problème, cause, solution, leçon) et cette fiche si une règle change.
 
 ## Erreurs déjà commises, à ne pas refaire

@@ -59,24 +59,51 @@ def _git(*args) -> int:
     return subprocess.run(["git", *args], check=False).returncode
 
 
+def _debloquer() -> None:
+    """Si une récupération a échoué en plein milieu, remet le dépôt dans un état propre (sinon plus rien ne
+    s'enregistre ensuite, ce qui a coupé le bot de 11 h à 16 h 30 le 14 décembre)."""
+    if os.path.isdir(".git/rebase-merge") or os.path.isdir(".git/rebase-apply"):
+        print("Récupération interrompue : annulation.")
+        _git("rebase", "--abort")
+    if os.path.exists(".git/MERGE_HEAD"):
+        _git("merge", "--abort")
+
+
+def _recuperer() -> bool:
+    """Récupère les modifications du dépôt ; en cas de conflit, fusion en gardant notre mémoire."""
+    if _git("pull", "-q", "--rebase", "-X", "theirs") == 0:
+        return True
+    _debloquer()
+    if _git("pull", "-q", "--no-rebase", "--no-edit", "-X", "ours") == 0:
+        return True
+    _debloquer()
+    print("Récupération impossible : le dépôt reste tel quel.")
+    return False
+
+
 def synchroniser() -> None:
     """Récupère les modifications poussées entre-temps (code, clips, réglages)."""
-    _git("pull", "-q", "--rebase", "-X", "theirs")
+    _debloquer()
+    _recuperer()
 
 
 def memoire() -> None:
     """Enregistre la mémoire du bot dans le dépôt (même logique que l'étape finale du workflow)."""
+    _debloquer()
     _git("add", "-A", "state", "logs")
     for f in ("config.json", "JOURNAL.md"):
         if os.path.exists(f):
             _git("add", f)
     if _git("diff", "--cached", "--quiet") == 0:
         return
-    _git("commit", "-q", "-m", f"bot : mémoire du {temps.maintenant().strftime('%d/%m %H:%M')}")
+    if _git("commit", "-q", "-m", f"bot : mémoire du {temps.maintenant().strftime('%d/%m %H:%M')}") != 0:
+        _debloquer()
+        _git("commit", "-q", "-m", f"bot : mémoire du {temps.maintenant().strftime('%d/%m %H:%M')}")
     for _ in range(3):
         if _git("push", "-q") == 0:
             return
-        _git("pull", "-q", "--rebase", "-X", "theirs")
+        _recuperer()
+    print("Mémoire non envoyée : nouvel essai au prochain passage.")
 
 
 def prochain_passage(maintenant: datetime) -> datetime:

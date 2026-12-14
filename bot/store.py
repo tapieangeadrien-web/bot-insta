@@ -53,6 +53,30 @@ def csv_ecrire(lignes: list[dict]) -> None:
             w.writerow({c: ligne.get(c, "") for c in COLONNES})
 
 
+ERREURS = RACINE / "logs" / "erreurs.csv"
+
+
+def erreur(contexte: str, message) -> None:
+    """Garde la raison exacte d'un échec (logs/erreurs.csv, 300 dernières lignes) : pour comprendre après coup."""
+    import csv as _csv
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    try:
+        ERREURS.parent.mkdir(parents=True, exist_ok=True)
+        lignes = []
+        if ERREURS.exists():
+            with ERREURS.open(encoding="utf-8") as f:
+                lignes = list(_csv.reader(f))[1:]
+        quand = datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M")
+        lignes.append([quand, contexte[:80], " ".join(str(message).split())[:400]])
+        with ERREURS.open("w", encoding="utf-8", newline="") as f:
+            w = _csv.writer(f)
+            w.writerow(["quand", "contexte", "message"])
+            w.writerows(lignes[-300:])
+    except Exception as err:                       # le journal d'erreurs ne doit jamais faire planter le bot
+        print(f"Journal d'erreurs : {err}")
+
+
 def csv_ajouter(ligne: dict) -> None:
     lignes = csv_lire()
     lignes.append(ligne)

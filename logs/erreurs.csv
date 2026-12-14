@@ -1,0 +1,6 @@
+quand,contexte,message
+2026-12-14 19:11,comptes,"MetaErreur: Aucun compte Instagram professionnel relié à une Page Facebook n'a été trouvé avec ce jeton (voir GUIDE_INSTALLATION.md, étape 1)."
+2026-12-14 19:11,audit,"MetaErreur: Aucun compte Instagram professionnel relié à une Page Facebook n'a été trouvé avec ce jeton (voir GUIDE_INSTALLATION.md, étape 1)."
+2026-12-14 19:13,publication 2026-12-02-2,publication interrompue (le passage du bot s'est arrêté en cours)
+2026-12-14 19:14,publication 2026-12-04-1 (essai 1),"réel d'essai refusé par Meta (Trial reels limit reached) ; réglage « essais seulement » : pas de publication en Reel normal [code None, sous-code None, http None]"
+2026-12-14 19:14,publication 2026-12-04-1 (essai 2),"réel d'essai refusé par Meta (Trial reels limit reached) ; réglage « essais seulement » : pas de publication en Reel normal [code None, sous-code None, http None]"

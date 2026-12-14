@@ -218,6 +218,9 @@ Confirmation du créateur : le Reel publié le 5 décembre à 19 h 56 par adress
 ### Bouton « Sans légende » sous chaque Reel (13 décembre)
 L'option existait déjà, cachée derrière ✏️ Légende : le créateur ne l'a pas trouvée et l'a redemandée. Elle est maintenant directement sous chaque aperçu (🚫 Sans légende), et devient ↩️ Remettre une légende une fois choisie. Leçon : une option qu'il faut chercher derrière un autre bouton n'existe pas pour l'utilisateur.
 
+### Le bot muet de 11 h à 16 h 30, et des échecs sans trace (14 décembre)
+En relisant la mémoire du bot : deux Reels en échec (7 h 22 après deux tentatives, 14 h interrompu), et aucun enregistrement pendant tout un passage du veilleur (10 h 56 → 16 h 37). Cause probable de la coupure : une récupération du dépôt restée coincée au milieu (« rebase » interrompu) ; ensuite plus rien ne s'enregistre jusqu'à la fin du passage. Reproduit sur deux copies du dépôt, corrigé : le veilleur détecte et annule une récupération coincée avant chaque enregistrement, et se rabat sur une fusion en cas de conflit. Les raisons exactes des échecs n'étaient gardées nulle part (seulement dans un message Telegram) : elles vont maintenant dans `logs/erreurs.csv` (contexte, message, codes Meta), et dans le Reel concerné (`erreur`).
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

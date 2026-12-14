@@ -80,6 +80,7 @@ def _essayer(app, nom: str, fonction, alerte_unique: bool = True) -> bool:
         fonction(app)
         return True
     except Exception as err:
+        store.erreur(nom, f"{type(err).__name__}: {err}")
         if isinstance(err, MetaErreur) and err.jeton_invalide:
             app.alerte("jeton", "Le jeton Meta n'est plus valide. Refais l'étape « jeton » du guide puis mets à jour "
                                 "le secret META_ACCESS_TOKEN.")

@@ -1,5 +1,48 @@
 {
-  "refus": [],
+  "refus": [
+    {
+      "date": "2026-12-14",
+      "phrase": "Un homme qui t'aime vraiment partage son cheat meal.",
+      "structure": "Un homme qui t'aime vraiment…",
+      "son": "Fade Into You",
+      "motif": "pas drôle"
+    },
+    {
+      "date": "2026-12-14",
+      "phrase": "Je suis né à la mauvaise époque, je range encore mes poids.",
+      "structure": "Je suis né à la mauvaise époque…",
+      "son": "To Build A Home (feat. Patrick Watson)",
+      "motif": "pas drôle"
+    },
+    {
+      "date": "2026-12-14",
+      "phrase": "Mon date idéal : courir 10 km et se quitter à 21h.",
+      "structure": "Idée de date :",
+      "son": "My Only Vice (feat. The Weeknd) (from GTAVI)",
+      "motif": "pas drôle"
+    },
+    {
+      "date": "2026-12-14",
+      "phrase": "POV : t'es en sèche et c'est le repas de Noël.",
+      "structure": "POV :",
+      "son": "Christmas Joy",
+      "motif": "pas drôle"
+    },
+    {
+      "date": "2026-12-14",
+      "phrase": "Quand tu bats ton PR, mais que ton voisin s'échauffe avec.",
+      "structure": "Quand tu…, mais que…",
+      "son": "Aura Farming",
+      "motif": "pas drôle"
+    },
+    {
+      "date": "2026-12-14",
+      "phrase": "Toujours célibataire, mais au moins mes squats progressent.",
+      "structure": "constat d'échec, mais au moins…",
+      "son": "White Silence",
+      "motif": "pas drôle"
+    }
+  ],
   "consignes": [
     "Priorité absolue : publier vraiment 10 Reels par jour sur les créneaux prévus. Cette semaine, seulement 9 Reels sont sortis, à 08:56, 13:21, 19:56 et 23:03. Il faut vérifier la file de publication avant d'ajuster quoi que ce soit d'autre.",
     "Ne plus rien publier après 22:30 : les 2 Reels de 23:03 font 1 869 vues en moyenne, en dessous de la moyenne.",

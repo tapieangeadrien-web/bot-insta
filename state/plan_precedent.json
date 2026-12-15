@@ -1,6 +1,90 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "reels": [
+    {
+      "id": "2026-12-14-6",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Frérot, j'ai 30 ans. Je m'échauffe pour descendre les poubelles.",
+      "structure": "Frérot, j'ai 30 ans…",
+      "inspiration": "STATS",
+      "source_idee": "Déclinaison de « Frérot, j'ai 30 ans… » demandée par l'analyse hebdo",
+      "ambiance": "absurde, festif",
+      "son": {
+        "audio_id": "322565551554019",
+        "titre": "Deck The Halls (Jazz)",
+        "artiste": "Global Genius",
+        "duree_s": 142
+      },
+      "legende": "Le dos, ça se respecte.",
+      "clip": "80EB0946-0B73-4399-B4C2-5F7DAE1F4D8B.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 8.37,
+        "vitesse": 0.941,
+        "miroir": true,
+        "zoom": 1.015,
+        "cadre_x": 0.45,
+        "cadre_y": 0.42,
+        "lum": -0.011,
+        "sat": 0.983,
+        "texte_y": 0.284,
+        "visage": [
+          0.19,
+          0.36
+        ]
+      },
+      "signature": "e2b5d65ea4",
+      "tg_message_id": 225,
+      "tg_file_id": "BAACAgQAAxkDAAPhax-F-LJ_HLptw5f7dEmldSFW1h0AAjwhAAKfaAABUZBLrbBu3KWwPQQ",
+      "jour": "2026-12-14"
+    },
+    {
+      "id": "2026-12-14-10",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Je suis un 10, mais je pèse mes pâtes crues.",
+      "structure": "Je suis un 10, mais…",
+      "inspiration": "US",
+      "source_idee": "Trend US « He's a 10 but… », retournée en autodérision",
+      "ambiance": "ego trip, ironique",
+      "son": {
+        "audio_id": "1670535227978184",
+        "titre": "vintage vuitton",
+        "artiste": "earfzilla",
+        "duree_s": 87
+      },
+      "legende": "Et vous, vous êtes un 10 mais quoi ?",
+      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 3.68,
+        "vitesse": 1.093,
+        "miroir": false,
+        "zoom": 1.028,
+        "cadre_x": 0.55,
+        "cadre_y": 0.61,
+        "lum": 0.018,
+        "sat": 0.982,
+        "texte_y": 0.327,
+        "visage": [
+          0.29,
+          0.51
+        ]
+      },
+      "signature": "c1bd8954f3",
+      "tg_message_id": 229,
+      "tg_file_id": "BAACAgQAAxkDAAPlax-GHegGTHcX4_sONW-1CQuMhUQAAkAhAAKfaAABUatPPVg40JnRPQQ",
+      "jour": "2026-12-14"
+    },
     {
       "id": "2026-12-13-1",
       "version": 1,
@@ -1579,90 +1663,6 @@
       "signature": "a0d98a67e8",
       "tg_message_id": 145,
       "tg_file_id": "BAACAgQAAxkDAAORaxjuY_8NYofCVXfsROmtYF0O1RsAAsghAAJC5slQTGK4-bMBFQE9BA",
-      "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-09-4",
-      "version": 1,
-      "creneau": "12:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Meilleure forme de ma vie, mais mes genoux font du pop-corn.",
-      "structure": "meilleure forme de ma vie, mais mon [articulation]",
-      "inspiration": "STATS",
-      "source_idee": "2e meilleur Reel (68 k vues) : antithèse âge/forme puis l'articulation qui lâche",
-      "ambiance": "ironique, rythmé",
-      "son": {
-        "audio_id": "1618918741496483",
-        "titre": "Boom Clap",
-        "artiste": "Charli xcx",
-        "duree_s": 170
-      },
-      "legende": "Je préviens les voisins avant chaque squat.",
-      "clip": "80EB0946-0B73-4399-B4C2-5F7DAE1F4D8B.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 8.54,
-        "vitesse": 0.923,
-        "miroir": true,
-        "zoom": 1.024,
-        "cadre_x": 0.6,
-        "cadre_y": 0.57,
-        "lum": -0.004,
-        "sat": 0.986,
-        "texte_y": 0.282,
-        "visage": [
-          0.19,
-          0.36
-        ]
-      },
-      "signature": "2c0a0c1ddb",
-      "tg_message_id": 146,
-      "tg_file_id": "BAACAgQAAxkDAAOSaxjucIFB-Xi6XCKr5AsiSqH07X4AAskhAAJC5slQau65zcSVBsE9BA",
-      "jour": "2026-12-09"
-    },
-    {
-      "id": "2026-12-09-5",
-      "version": 1,
-      "creneau": "14:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Green flag : elle me laisse finir ma série avant de répondre.",
-      "structure": "green flag :",
-      "inspiration": "US",
-      "source_idee": "Format US « green flag / red flag » appliqué au couple de sportif",
-      "ambiance": "romantique, second degré",
-      "son": {
-        "audio_id": "2370628820359785",
-        "titre": "Love is Blind (Feat. Jung Kook of BTS)",
-        "artiste": "CODE KUNST, Jung Kook",
-        "duree_s": 198
-      },
-      "legende": "Elle mérite une bague, celle-là.",
-      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 9.17,
-        "vitesse": 0.907,
-        "miroir": false,
-        "zoom": 1.057,
-        "cadre_x": 0.53,
-        "cadre_y": 0.35,
-        "lum": 0.012,
-        "sat": 1.045,
-        "texte_y": 0.371,
-        "visage": [
-          0.21,
-          0.39
-        ]
-      },
-      "signature": "432c077ce0",
-      "tg_message_id": 147,
-      "tg_file_id": "BAACAgQAAxkDAAOTaxjufnvYGPKa3P4YkDbJT-hJl3sAAsohAAJC5slQ1Pjtrl_s6VY9BA",
       "jour": "2026-12-09"
     }
   ]

@@ -5,11 +5,11 @@
     {
       "id": "2026-12-15-1",
       "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
+      "creneau": "09:11",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "17926129395464131",
       "phrase": "Quand tu bats ton PR, mais que ton téléphone filmait le plafond.",
       "structure": "Quand tu…, mais que…",
       "inspiration": "STATS",
@@ -21,7 +21,7 @@
         "artiste": "Cleffy",
         "duree_s": 172
       },
-      "legende": "Donc officiellement, ça n'a jamais existé.",
+      "legende": "",
       "clip": "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4",
       "recette": {
         "debut": 0.06,
@@ -41,7 +41,12 @@
       },
       "signature": "c3b67bb366",
       "tg_message_id": 240,
-      "tg_file_id": "BAACAgQAAxkDAAPwayDXW8NnXuMjrgpjGNXxmtbZF5IAAsEhAAKfaAhR5KNmAQrll6w9BA"
+      "tg_file_id": "BAACAgQAAxkDAAPwayDXW8NnXuMjrgpjGNXxmtbZF5IAAsEhAAKfaAhR5KNmAQrll6w9BA",
+      "legende_bot": "Donc officiellement, ça n'a jamais existé.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dg9kmpVw-4p/"
     },
     {
       "id": "2026-12-15-2",

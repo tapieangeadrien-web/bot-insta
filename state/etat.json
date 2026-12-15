@@ -1,7 +1,7 @@
 {
   "mode": "validation",
   "demarre": true,
-  "tg_offset": 25535116,
+  "tg_offset": 25535118,
   "ig_id": "17841401296521766",
   "username": "ange_inlife",
   "fait": {
@@ -55,6 +55,9 @@
     ],
     "2720FF0F-4686-476A-B6B7-06E174703F75.mp4": [
       "2026-12-13"
+    ],
+    "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4": [
+      "2026-12-15"
     ]
   },
   "signatures": [
@@ -70,7 +73,8 @@
     "7ef8e9b330",
     "8ad6aa20bf",
     "223f5e497f",
-    "345d045d17"
+    "345d045d17",
+    "c3b67bb366"
   ],
   "capacites": {
     "options_en_direct": false,

@@ -49,6 +49,52 @@
       "lien": "https://www.instagram.com/reel/Dg9kmpVw-4p/"
     },
     {
+      "id": "2026-12-15-4",
+      "version": 1,
+      "creneau": "09:13",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18123348613787949",
+      "phrase": "Green flag : elle attend la fin de ma série pour parler.",
+      "structure": "« green flag : »",
+      "inspiration": "US",
+      "source_idee": "format US « green flag », meilleur Reel récent du compte (5 727 vues en 24 h)",
+      "ambiance": "pop, complice",
+      "son": {
+        "audio_id": "32596939906616843",
+        "titre": "SHINE YOUR LIGHT",
+        "artiste": "JVKE, Forrest Frank",
+        "duree_s": 140
+      },
+      "legende": "",
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.47,
+        "vitesse": 1.09,
+        "miroir": true,
+        "zoom": 1.024,
+        "cadre_x": 0.66,
+        "cadre_y": 0.38,
+        "lum": 0.008,
+        "sat": 0.98,
+        "texte_y": 0.313,
+        "visage": [
+          0.17,
+          0.42
+        ]
+      },
+      "signature": "3fbc97cead",
+      "tg_message_id": 243,
+      "tg_file_id": "BAACAgQAAxkDAAPzayDXfaLrA-JeUOvI5CD-gMkSK74AAsQhAAKfaAhRmb0ZRvTrdWI9BA",
+      "legende_bot": "Elle existe vraiment ou c'est une légende ?",
+      "sans_legende": true,
+      "legende_perso": false,
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/Dg9kslIyK13/"
+    },
+    {
       "id": "2026-12-15-2",
       "version": 1,
       "creneau": "09:30",
@@ -129,47 +175,6 @@
       "signature": "58e648fca0",
       "tg_message_id": 242,
       "tg_file_id": "BAACAgQAAxkDAAPyayDXc_6hzh7Q3WtTAAHWqWrEsKmSAALDIQACn2gIURbfanzFXj34PQQ"
-    },
-    {
-      "id": "2026-12-15-4",
-      "version": 1,
-      "creneau": "12:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Green flag : elle attend la fin de ma série pour parler.",
-      "structure": "« green flag : »",
-      "inspiration": "US",
-      "source_idee": "format US « green flag », meilleur Reel récent du compte (5 727 vues en 24 h)",
-      "ambiance": "pop, complice",
-      "son": {
-        "audio_id": "32596939906616843",
-        "titre": "SHINE YOUR LIGHT",
-        "artiste": "JVKE, Forrest Frank",
-        "duree_s": 140
-      },
-      "legende": "Elle existe vraiment ou c'est une légende ?",
-      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 6.47,
-        "vitesse": 1.09,
-        "miroir": true,
-        "zoom": 1.024,
-        "cadre_x": 0.66,
-        "cadre_y": 0.38,
-        "lum": 0.008,
-        "sat": 0.98,
-        "texte_y": 0.313,
-        "visage": [
-          0.17,
-          0.42
-        ]
-      },
-      "signature": "3fbc97cead",
-      "tg_message_id": 243,
-      "tg_file_id": "BAACAgQAAxkDAAPzayDXfaLrA-JeUOvI5CD-gMkSK74AAsQhAAKfaAhRmb0ZRvTrdWI9BA"
     },
     {
       "id": "2026-12-15-5",

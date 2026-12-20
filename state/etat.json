@@ -10,7 +10,7 @@
     "recap": "2026-12-20",
     "audit": "2026-S50",
     "plan_essais_2026-12-01": 2,
-    "hebdo": "2026-S50"
+    "hebdo": "2026-S51"
   },
   "alertes": {
     "sons": "2026-12-01",
@@ -99,6 +99,12 @@
       "abonnes": 12582,
       "reels": 8,
       "vues_moy_24h": 2074
+    },
+    {
+      "semaine": "2026-S51",
+      "abonnes": 12820,
+      "reels": 6,
+      "vues_moy_24h": 2874
     }
   ],
   "visages": {

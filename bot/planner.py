@@ -1,6 +1,7 @@
 """Plan du jour : idées (phrase, son, légende), choix du clip, variation, montage, aperçus Telegram."""
 import random
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -43,7 +44,9 @@ def contexte(app) -> dict:
         sons = app.meta.sons_tendance()[:30]
     except Exception as err:  # l'absence de sons ne doit jamais bloquer le plan
         app.alerte("sons", f"Sons tendance indisponibles ({err}). Les Reels partiront avec le son d'origine.")
-    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme")} for f in recherche.formats(app)[:24]]
+    usages = Counter(p.get("source") for p in variete.historique())
+    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme")} 
+               for f in sorted(recherche.formats(app), key=lambda f: usages.get(f["id"], 0))[:24]]
     reels = [{"id": f"reel-{n}", **{k: r.get(k) for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct")}}
              for n, r in enumerate(store.lire("inspirations", {"reels": []})["reels"][:24], start=1)]
     noms_sources = {f["id"]: f"tendance US « {f['nom']} »" for f in formats}
@@ -84,15 +87,22 @@ def sans_legende(reel: dict) -> None:
     reel.update(legende="", sans_legende=True, legende_perso=False)
 
 
+# il a une copine et ne boit pas d'alcool : vérifié par le code, pas seulement demandé à Claude
+HORS_SUJET = re.compile(r"célibat|\b(?:mon|une?|mes) ex\b|\bcrush\b|\b(?:un|mon|premier|mes) dates?\b|vie amoureuse|histoires? d.amour|tinder|bumble|\bhinge\b|appli de rencontre|\bapéro|\bbière|\bvin\b|"
+                        r"\bcuite|gueule de bois|bourré|\bshots?\b", re.IGNORECASE)
+
+
 def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict | None:
     """Vérifie les règles (28 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
-    valide = lambda p: 2 <= len(p.split()) <= 28 and p.lower() not in deja
+    valide = lambda p: 2 <= len(p.split()) <= 28 and not HORS_SUJET.search(p) and p.lower() not in deja
     phrase = render.nettoyer(idee.get("phrase", ""))
     if not valide(phrase):
         phrase = next((p for p in map(render.nettoyer, idee.get("candidates", [])) if valide(p)), "")
     if not phrase:
         return None
     legende = sans_hashtags(idee.get("legende", ""))
+    if HORS_SUJET.search(legende):
+        legende = ""
     coupe = re.search(r"^(.+?[.!?…])\s+\S", legende)        # une seule phrase, pas plus
     if coupe:
         legende = coupe.group(1)
@@ -332,7 +342,7 @@ def rafraichir(app, reel: dict, total: int) -> None:
 
 
 # ------------------------------------------------------------------ réserve des Reels jamais publiés
-MOTEUR = 3          # version de la recherche d'idées : un plan du jour fait par une ancienne version est refait tout seul
+MOTEUR = 4          # version de la recherche d'idées : un plan du jour fait par une ancienne version est refait tout seul
 RESERVE = ("propose", "valide", "expire")       # statuts d'un Reel qu'on peut encore reprendre
 
 
@@ -384,7 +394,7 @@ def construire(app) -> dict:
             app.tg.message("Plus aucun créneau libre aujourd'hui : rien à refaire.")
         return app.plan()
     visages(app, app.source.lister())
-    if not app.deja_fait("recherche", app.jour):       # jamais de plan sans les tendances du jour
+    if not recherche.fraiche(app):                     # chaque nouveau tour repart de tendances toutes fraîches
         try:
             recherche.lancer(app)
             app.marquer("recherche", app.jour)

@@ -23,6 +23,20 @@ DEPART = {"us": ["dallasc_lifts", "kippingitrealcrossfit", "hotoakmilk.latte", "
           "fr": ["clemquicourt", "mustapha.salmi__", "laflechetarnaise", "b_labourde", "latrentainetmtc"]}
 
 
+# chaque recherche prend 3 angles différents, à tour de rôle : on ne lit pas toujours les mêmes pages
+ANGLES = [
+    "récapitulatifs hebdomadaires des tendances Reels et TikTok (Later, NewEngen, Ramdam, Buffer, Hootsuite, Social Media Today)",
+    "vie de couple vue par un mec : boyfriend / girlfriend trend, « my girlfriend » text on screen, couple one-liners",
+    "mèmes récents avec du texte (Know Your Meme, Daily Dot, Reddit, X) devenus des formats de vidéo à une phrase",
+    "humour de trentenaire : late twenties / thirties, adulting, work, money, tired, « in my 30s » reels",
+    "salle, course, sportifs du quotidien : gym trend, running trend, fitness humor text on screen",
+    "questions au public qui font exploser les commentaires : « be honest », « what's your first impression », comment bait reels",
+    "rapports et outils de tendances en temps réel (Virlo, YPulse, Exploding Topics, newsletters de créateurs, TikTok Creative Center)",
+    "ce qui marche chez de petits créateurs : « went viral with one sentence », simple reels small account million views",
+    "saison et actualité des deux prochaines semaines aux États-Unis : fêtes, météo, rentrée, événements, sorties, avec un format de phrase",
+]
+
+
 def lire() -> dict:
     return store.lire("recherche", {"date": "", "formats": [], "a_verifier": [[n, p] for p in ("us", "fr")
                                                                              for n in DEPART[p]],
@@ -35,17 +49,27 @@ def formats(app) -> list[dict]:
     return [f for f in lire()["formats"] if f["vu_le"] >= limite]
 
 
+def fraiche(app, heures: int = 3) -> bool:
+    """La dernière recherche date-t-elle de moins de quelques heures ?"""
+    quand = lire().get("quand")
+    return bool(quand) and temps.depuis_iso(quand) > app.maintenant - temps.timedelta(hours=heures)
+
+
 def lancer(app) -> dict:
     r = lire()
     connus = formats(app)
-    with ThreadPoolExecutor(2) as duo:              # les deux recherches en même temps
-        tache_f = duo.submit(llm.chercher_formats, app.jour, [f["nom"] for f in connus])
-        tache_c = duo.submit(llm.chercher_comptes, app.jour)
+    tour = r.get("tour", 0)
+    angles = [ANGLES[(3 * tour + k) % len(ANGLES)] for k in range(3)]
+    with ThreadPoolExecutor(4) as equipe:           # trois angles et la recherche de comptes en même temps
+        taches = [equipe.submit(llm.chercher_formats, app.jour, [f["nom"] for f in connus], a) for a in angles]
+        tache_c = equipe.submit(llm.chercher_comptes, app.jour)
         erreurs, trouves, noms = [], [], []
-        try:
-            trouves = tache_f.result()
-        except llm.LLMErreur as err:
-            erreurs.append(err)
+        for tache in taches:
+            try:
+                trouves += tache.result()
+            except llm.LLMErreur as err:
+                erreurs.append(err)
+                store.erreur("recherche de formats", err)
         try:
             noms = tache_c.result()
         except llm.LLMErreur as err:
@@ -58,12 +82,12 @@ def lancer(app) -> dict:
         deja.add(f["nom"].lower())
         cle = re.sub(r"[^a-z0-9]+", "-", f["nom"].lower()).strip("-")[:40]
         gardes.append({**f, "id": f"web-{cle}", "vu_le": app.jour})
-    r.update(date=app.jour, formats=(gardes + connus)[:40])
+    r.update(date=app.jour, quand=app.maintenant.isoformat(timespec="minutes"), tour=tour + 1, formats=(gardes + connus)[:60])
     r["bilan"] = {"formats_trouves": len(trouves), "formats_gardes": len(gardes), "comptes_proposes": len(noms)}
     store.ecrire("recherche", r)
     proposer([(c["nom"], c["pays"]) for c in noms])
     verifier(app)
-    if erreurs and not connus:
+    if erreurs and not trouves and not connus:
         raise erreurs[0]
     return lire()
 

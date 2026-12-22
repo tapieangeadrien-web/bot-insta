@@ -5,6 +5,7 @@ Aucun appel réseau, aucun secret, rien n'est publié. À lancer après toute mo
 """
 import itertools
 import os
+import random
 import re
 import subprocess
 import sys
@@ -689,6 +690,12 @@ verifier(render.nettoyer("Un\n\n deux  \ntrois\nquatre 😀") == "Un\ndeux\ntroi
 ctx = planner.contexte(app)
 verifier(ctx["choisies"] and ctx["ignorees"] and not set(ctx["ignorees"]) & {c["phrase"] for c in ctx["choisies"]},
          "le bot apprend de ce qui a été choisi et de ce qui a été ignoré")
+
+base = {"candidates": [], "legende": "Et vous ?"}
+refus = ["Toujours célibataire en 2026.", "Ce que je laisse en 2026 : mon ex.", "Ma vie amoureuse est en sèche.", "Une bière et au lit."]
+verifier(not any(planner._normaliser({**base, "phrase": p}, [], set(), random.Random()) for p in refus)
+         and planner._normaliser({**base, "phrase": "Ma copine a validé ma tenue. J'ai tout changé."}, [], set(), random.Random()),
+         "il a une copine et ne boit pas : célibat, ex et alcool refusés par le code")
 
 print("Dimanche — bilan")
 messages = passage("2026-12-06 19:00")

@@ -248,6 +248,12 @@ Constat : les Reels faits à la main par le créateur font 34 000 à 62 000 vues
 
 Modèle passé à Claude Opus 5.6. Leçon : lire les résultats avant d'ajouter des fonctions ; le problème n'était pas l'outil mais ce qu'on lui demandait d'écrire.
 
+### Il a une copine, et une recherche plus large (22 décembre)
+- **Problème** : le bot écrivait des blagues de célibataire (« ma vie amoureuse est en sèche ») alors que le créateur a une copine. **Cause** : son meilleur Reel et l'étude du compte parlaient de célibat, et la consigne écrite le jour même l'avait repris sans lui demander. **Solution** : consigne corrigée, et filtre dans le code (célibat, ex, rencontres, alcool) sur les textes et les légendes.
+- **Problème** : toujours les mêmes idées. **Solution** : trois recherches web en parallèle sur des angles qui changent à chaque tour (neuf angles : couple, mèmes, trentaine, salle, questions au public…), refaites quand la dernière a plus de 3 h ; les formats les moins utilisés passent en premier.
+- **Essai réel sur le Mac** : 19 formats trouvés, 13 nouveaux gardés en 86 s ; 10 textes, 9 tirés d'une tendance, chacun d'un format différent.
+- **Leçon** : un fait sur la vie du créateur se demande, il ne se déduit pas de ses anciens Reels.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

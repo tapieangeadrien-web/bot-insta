@@ -14,7 +14,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 8. **Tendances** : partir de ce qui marche EN CE MOMENT aux États-Unis, chez des comptes de **moins de 100 000 abonnés**, avec beaucoup de vues et d'interactions, en **une seule phrase** à l'écran. **Jamais deux fois la même chose** : il s'en est plaint le 22 décembre. Il peut aussi envoyer des captures de Reels vus dans son fil ; une phrase vue sur 3 Reels de comptes différents en 10 jours devient prioritaire.
 9. **API officielle de Meta uniquement** : aucun robot sur l'appli ou le site Instagram, aucun scraping. Uniquement ses propres clips.
 10. **Aucune clé ni jeton dans le chat** : tout est dans les secrets GitHub. Dépôt public : ne jamais y écrire d'e-mail perso ni de secret.
-11. **Voix d'un homme** : tout est écrit de son point de vue (accords au masculin ; en séduction, la personne en face est une femme : « la seule qui craque pour moi »). **Vocabulaire actuel de la salle** : « PR », jamais « record ».
+11. **Il a une copine** (dit le 22 décembre) : jamais de blague de célibataire, d'ex, de date ou d'appli de rencontre ; l'amour, c'est la vie avec elle. **Voix d'un homme** : tout est écrit de son point de vue (accords au masculin ; en séduction, la personne en face est une femme : « la seule qui craque pour moi »). **Vocabulaire actuel de la salle** : « PR », jamais « record ».
 12. Il veut des solutions **complètes du premier coup**, pas des ajouts par petits bouts, et le moins de manipulations possible de son côté.
 
 ## Comment ça tourne

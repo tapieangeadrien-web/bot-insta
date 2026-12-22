@@ -92,6 +92,10 @@ def lancer(app) -> dict:
     return lire()
 
 
+# il a une copine : les comptes de célibataires donneraient des idées hors sujet
+COMPTE_HORS_SUJET = re.compile(r"single|celib|dating|tinder|divorc", re.IGNORECASE)
+
+
 def proposer(paires: list[tuple[str, str]]) -> None:
     """Met des comptes en attente de vérification (jamais ceux déjà suivis, en attente ou écartés)."""
     from . import veille
@@ -99,7 +103,7 @@ def proposer(paires: list[tuple[str, str]]) -> None:
     connus = {n for n, _ in r["a_verifier"]} | set(r["ecartes"]) | set(liste["fr"]) | set(liste["us"])
     for nom, pays in paires:
         nom = nom.strip().lstrip("@").lower().rstrip(".")
-        if re.fullmatch(r"[a-z0-9._]{2,30}", nom) and nom not in connus:
+        if re.fullmatch(r"[a-z0-9._]{2,30}", nom) and nom not in connus and not COMPTE_HORS_SUJET.search(nom):
             r["a_verifier"].append([nom, "fr" if pays.lower() == "fr" else "us"])
             connus.add(nom)
     r["a_verifier"] = r["a_verifier"][-300:]

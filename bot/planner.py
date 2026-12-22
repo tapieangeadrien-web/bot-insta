@@ -88,7 +88,7 @@ def sans_legende(reel: dict) -> None:
 
 
 # il a une copine et ne boit pas d'alcool : vérifié par le code, pas seulement demandé à Claude
-HORS_SUJET = re.compile(r"célibat|\b(?:mon|une?|mes) ex\b|\bcrush\b|\b(?:un|mon|premier|mes) dates?\b|vie amoureuse|histoires? d.amour|tinder|bumble|\bhinge\b|appli de rencontre|\bapéro|\bbière|\bvin\b|"
+HORS_SUJET = re.compile(r"célibat|belle-fille|\b(?:mon|une?|mes) ex\b|\bcrush\b|\b(?:un|mon|premier|mes) dates?\b|vie amoureuse|histoires? d.amour|tinder|bumble|\bhinge\b|appli de rencontre|\bapéro|\bbière|\bvin\b|"
                         r"\bcuite|gueule de bois|bourré|\bshots?\b", re.IGNORECASE)
 
 

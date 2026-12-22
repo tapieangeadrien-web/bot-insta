@@ -95,7 +95,8 @@ def surveiller(app, lot: int = 20) -> None:
     phrase à l'écran. Claude n'est appelé que s'il y a un nouveau Reel à lire.
     """
     liste = comptes()
-    noms = [(n, p) for p in ("us", "fr") for n in liste.get(p, [])]
+    noms = [(n, p) for p in ("us", "fr") for n in liste.get(p, [])
+            if not recherche.COMPTE_HORS_SUJET.search(n)]
     if not noms:
         return
     app.compte()

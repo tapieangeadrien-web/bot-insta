@@ -692,7 +692,8 @@ verifier(ctx["choisies"] and ctx["ignorees"] and not set(ctx["ignorees"]) & {c["
          "le bot apprend de ce qui a été choisi et de ce qui a été ignoré")
 
 base = {"candidates": [], "legende": "Et vous ?"}
-refus = ["Toujours célibataire en 2026.", "Ce que je laisse en 2026 : mon ex.", "Ma vie amoureuse est en sèche.", "Une bière et au lit."]
+refus = ["Toujours célibataire en 2026.", "Ce que je laisse en 2026 : mon ex.", "Ma vie amoureuse est en sèche.", "Une bière et au lit.",
+         "Maman, arrête de demander une belle-fille au Père Noël."]
 verifier(not any(planner._normaliser({**base, "phrase": p}, [], set(), random.Random()) for p in refus)
          and planner._normaliser({**base, "phrase": "Ma copine a validé ma tenue. J'ai tout changé."}, [], set(), random.Random()),
          "il a une copine et ne boit pas : célibat, ex et alcool refusés par le code")

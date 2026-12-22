@@ -233,6 +233,21 @@ Vérification faite, le créateur avait raison, et la cause était grave : **la 
 
 Essai réel : 7 formats américains sourcés en 72 secondes, puis 10 phrases à partir de 7 sources différentes. Leçon : une étiquette (« US ») ne prouve rien ; montrer la source de chaque idée sous l'aperçu, et faire dire au bot quand une de ses sources est vide.
 
+### Relecture complète du bot, à partir des vrais chiffres (22 décembre)
+Constat : les Reels faits à la main par le créateur font 34 000 à 62 000 vues, ceux du bot 1 450 à 5 700. Et sur 199 propositions, il n'en a publié que 16. Le bot écrivait l'inverse de ce qui marche chez lui.
+
+| Constat dans les chiffres | Changement |
+|---|---|
+| Son n°1 (62 215 vues, 2 635 partages) est un texte en deux temps de 20 mots. Le bot s'interdisait plus de 12 mots et supprimait les retours à la ligne. | Une phrase courte, ou deux temps séparés par une ligne vide (26 mots au plus). Lignes équilibrées, plus de mot seul. |
+| Une question sur lui a fait 444 commentaires ; la vanne de salle pure plafonne à 2 000 vues. | Consignes réécrites à partir de ses résultats : autodérision, ego ironique, questions au public ; le sport comme décor. |
+| Le clip était tiré au hasard, sans rapport avec le texte. | Claude a décrit les 19 clips (lieu, action, expression) ; il choisit celui dont l'attitude renforce la blague. |
+| Son meilleur Reel est regardé 13 s pour une vidéo de 7,5 s (revu en boucle). | La durée est calée sur le temps de lecture, 5 à 9 s. |
+| 183 propositions ignorées n'apprenaient rien au bot. | Ce qu'il choisit et ce qu'il ignore est transmis à Claude et au jury. |
+| Une publication coupée finissait en échec (14 décembre, 14 h), par peur du doublon. | Le conteneur Meta est noté avant de publier : après une coupure, le bot demande à Meta s'il est sorti, sinon il publie ce même conteneur. |
+| À la validation, le montage était refait pour rien. | La vidéo de l'aperçu est publiée telle quelle (environ 30 s de gagnées). Aperçus montés deux par deux. |
+
+Modèle passé à Claude Opus 5.6. Leçon : lire les résultats avant d'ajouter des fonctions ; le problème n'était pas l'outil mais ce qu'on lui demandait d'écrire.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -14,6 +14,17 @@ ICONES = {"propose": "🕓 En attente", "valide": "✅ Validé", "refuse": "❌ 
 
 
 # ------------------------------------------------------------------ contexte créatif
+def gouts(app, lignes: list) -> tuple[list, list]:
+    """Ce que le créateur a choisi de publier, et ce qu'il a vu sans le vouloir : son goût, appris de ses gestes."""
+    choisies = [{"phrase": l["phrase"], "vues": l.get("h72_vues") or l.get("h24_vues") or "en cours",
+                 "partages": l.get("h72_partages") or l.get("h24_partages") or "",
+                 "commentaires": l.get("h72_commentaires") or l.get("h24_commentaires") or ""} for l in lignes[-40:]]
+    publiees = {l["phrase"] for l in lignes}
+    avant_hier = temps.jour_iso(app.maintenant - temps.timedelta(days=1))
+    ignorees = [p["phrase"] for p in variete.historique() if p["date"] < avant_hier and p["phrase"] not in publiees]
+    return choisies, ignorees[-45:]
+
+
 def contexte(app) -> dict:
     veille = store.lire("veille", {})
     prefs = app.prefs
@@ -37,7 +48,12 @@ def contexte(app) -> dict:
              for n, r in enumerate(store.lire("inspirations", {"reels": []})["reels"][:24], start=1)]
     noms_sources = {f["id"]: f"tendance US « {f['nom']} »" for f in formats}
     noms_sources |= {r["id"]: f"Reel de @{r['compte']} ({r['vues']:,} vues)".replace(",", " ") for r in reels}
+    choisies, ignorees = gouts(app, lignes)
+    vus = descriptions(app) if hasattr(app, "source") else {}
     return {
+        "choisies": choisies,
+        "ignorees": ignorees,
+        "clips": {c: d for c, d in vus.items() if _repos(app, c) >= 3} or vus,
         "formats": formats,
         "reels": reels,
         "noms_sources": noms_sources,
@@ -69,8 +85,8 @@ def sans_legende(reel: dict) -> None:
 
 
 def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict | None:
-    """Vérifie les règles (16 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
-    valide = lambda p: 2 <= len(p.split()) <= 16 and p.lower() not in deja
+    """Vérifie les règles (28 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
+    valide = lambda p: 2 <= len(p.split()) <= 28 and p.lower() not in deja
     phrase = render.nettoyer(idee.get("phrase", ""))
     if not valide(phrase):
         phrase = next((p for p in map(render.nettoyer, idee.get("candidates", [])) if valide(p)), "")
@@ -85,7 +101,7 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
     return {
         "phrase": phrase, "structure": idee.get("structure", "")[:60], "inspiration": idee.get("inspiration", "STATS"),
         "source_idee": idee.get("source", "")[:120], "ambiance": idee.get("ambiance", "")[:40],
-        "son": son, "legende": legende,
+        "son": son, "legende": legende, "clips_voulus": [c for c in idee.get("clips", []) if isinstance(c, str)][:4],
     }
 
 
@@ -148,9 +164,8 @@ def choisir_clip(app, rng: random.Random, pris: set) -> str:
     clips = app.source.lister()
     if not clips:
         raise RuntimeError("Aucun clip dans le dossier /clips.")
-    usages, prefs = app.etat["usages"], app.prefs
-    jour = date.fromisoformat(app.jour)
-    repos = lambda c: (jour - date.fromisoformat(usages[c][-1])).days if usages.get(c) else 999
+    prefs = app.prefs
+    repos = lambda c: _repos(app, c)
     libres = [c for c in clips if c not in pris] or clips
     frais = [c for c in libres if repos(c) >= 3]
     reserve = frais or sorted(libres, key=repos, reverse=True)[:max(1, len(libres) // 2)]
@@ -169,36 +184,65 @@ def legende_unique(reel: dict, autres: list) -> None:
         reel["legende"] = reel["phrase"]
 
 
+def _planches(app, clips: list[str]):
+    """Planches (3 instants) des clips, par paquets de 8 : [(clip, image)]."""
+    for debut in range(0, len(clips), 8):
+        lot = []
+        for k, clip in enumerate(clips[debut:debut + 8]):
+            fichier = render.planche(app.source.chemin(clip), SORTIES / f"planche-{k}.jpg")
+            if fichier:
+                lot.append((clip, fichier.read_bytes()))
+                fichier.unlink(missing_ok=True)
+        if lot:
+            yield lot
+
+
 def visages(app, clips: list[str]) -> None:
     """Repère une fois pour toutes où est le visage dans chaque clip (mémorisé), pour ne jamais écrire dessus."""
     connus = app.etat.setdefault("visages", {})
-    manquants = [c for c in clips if c not in connus]
-    for debut in range(0, len(manquants), 8):
-        planches = []
-        for k, clip in enumerate(manquants[debut:debut + 8]):
-            fichier = render.planche(app.source.chemin(clip), SORTIES / f"planche-{k}.jpg")
-            if fichier:
-                planches.append((clip, fichier.read_bytes()))
-                fichier.unlink(missing_ok=True)
-        if not planches:
-            continue
+    for lot in _planches(app, [c for c in clips if c not in connus]):
         try:
-            zones = llm.reperer_visages([image for _, image in planches])
+            zones = llm.reperer_visages([image for _, image in lot])
         except llm.LLMErreur:
             return                          # pas grave : placement par défaut, nouvel essai au prochain plan
-        for numero, (clip, _) in enumerate(planches, start=1):
+        for numero, (clip, _) in enumerate(lot, start=1):
             connus[clip] = [round(x, 3) for x in zones[numero]] if numero in zones else []
 
 
+def descriptions(app) -> dict[str, str]:
+    """Ce qu'on voit dans chaque clip (décrit une seule fois, mémorisé dans state/clips.json)."""
+    connus = store.lire("clips", {})
+    presents = app.source.lister()
+    for lot in _planches(app, [c for c in presents if c not in connus]):
+        try:
+            textes = llm.decrire_clips([image for _, image in lot])
+        except llm.LLMErreur:
+            break
+        connus.update({clip: textes[n] for n, (clip, _) in enumerate(lot, start=1) if n in textes})
+        store.ecrire("clips", connus)
+    return {c: connus[c] for c in presents if c in connus}
+
+
+def _repos(app, clip: str) -> int:
+    """Jours depuis la dernière utilisation du clip."""
+    dates = app.etat["usages"].get(clip)
+    return (date.fromisoformat(app.jour) - date.fromisoformat(dates[-1])).days if dates else 999
+
+
 def habiller(app, reel: dict, pris: set) -> None:
-    """Ajoute clip + variation unique à un reel."""
+    """Ajoute à un Reel son clip (celui qui va avec le texte, s'il est libre) et une variation de montage unique."""
     rng = random.Random()
-    reel["clip"] = choisir_clip(app, rng, pris)
+    presents = set(app.source.lister())
+    voulus = [c for c in reel.pop("clips_voulus", []) if c in presents and c not in pris and _repos(app, c) >= 2]
+    reel["clip"] = voulus[0] if voulus else choisir_clip(app, rng, pris)
     duree = render.infos(app.source.chemin(reel["clip"]))["duree"]
     visages(app, [reel["clip"]])
     zone = app.etat.get("visages", {}).get(reel["clip"])
+    # la vidéo dure à peine le temps de lire : on la revoit en boucle (ses meilleurs Reels sont regardés 1,7 fois)
+    lecture = 1.2 + len(reel["phrase"].split()) / 3.2
+    cible = {**app.cfg, "duree_min": max(5.0, min(lecture * 0.95, 9.0)), "duree_max": max(5.8, min(lecture * 1.15, 9.5))}
     for _ in range(20):
-        reel["recette"] = render.variation(rng, duree, app.cfg)
+        reel["recette"] = render.variation(rng, duree, cible)
         if zone:
             reel["recette"]["visage"] = zone
         reel["signature"] = render.signature(reel["clip"], reel["recette"])
@@ -270,8 +314,8 @@ def remplacer_apercu(app, plan: dict, reel: dict) -> None:
             pass
 
 
-def envoyer_apercu(app, reel: dict, total: int) -> None:
-    chemin = fabriquer(app, reel)
+def envoyer_apercu(app, reel: dict, total: int, chemin=None) -> None:
+    chemin = chemin or fabriquer(app, reel)
     mode = app.etat["mode"]
     reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
         chemin, legende_apercu(reel, total, mode), boutons(reel, mode), silencieux=(mode == "auto"))
@@ -288,7 +332,7 @@ def rafraichir(app, reel: dict, total: int) -> None:
 
 
 # ------------------------------------------------------------------ réserve des Reels jamais publiés
-MOTEUR = 2          # version de la recherche d'idées : un plan du jour fait par une ancienne version est refait tout seul
+MOTEUR = 3          # version de la recherche d'idées : un plan du jour fait par une ancienne version est refait tout seul
 RESERVE = ("propose", "valide", "expire")       # statuts d'un Reel qu'on peut encore reprendre
 
 
@@ -372,13 +416,17 @@ def construire(app) -> dict:
         titre = f"Nouveau tour : {len(creneaux)} Reel(s)" + (f" (je garde les {len(gardes)} déjà validés ou publiés)"
                                                               if gardes else "")
     app.tg.message(f"☀️ <b>{titre}</b>\n{intro}", silencieux=(mode == "auto"))
-    for reel in (r for r in plan["reels"] if r["statut"] == "propose"):
-        try:
-            envoyer_apercu(app, reel, len(creneaux))
-        except Exception as err:           # un aperçu raté ne doit pas bloquer les autres
-            reel["statut"] = "echec"
-            app.tg.message(f"⚠️ Aperçu du Reel de {reel['creneau']} impossible : {e(err)}")
-        store.ecrire("plan", plan)
+    nouveaux = [r for r in plan["reels"] if r["statut"] == "propose"]
+    with ThreadPoolExecutor(2) as duo:     # montages deux par deux : les aperçus arrivent plus vite
+        montages = [duo.submit(fabriquer, app, r) for r in nouveaux]
+        for reel, montage in zip(nouveaux, montages):
+            try:
+                envoyer_apercu(app, reel, len(creneaux), montage.result())
+            except Exception as err:       # un aperçu raté ne doit pas bloquer les autres
+                reel["statut"], reel["erreur"] = "echec", str(err)[:300]
+                store.erreur(f"aperçu {reel['id']}", err)
+                app.dire(f"⚠️ Aperçu du Reel de {reel['creneau']} impossible : {e(err)}")
+            store.ecrire("plan", plan)
     return plan
 
 

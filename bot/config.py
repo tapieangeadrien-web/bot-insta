@@ -26,8 +26,8 @@ DEFAUT = {
     "garder_son_clip": False,      # False : le son d'origine du clip est retiré, seule la musique tendance reste
     "audio_volume": 100,
     "repli_url_telegram": True,    # si l'envoi direct refuse musique/essai : passer par une URL Telegram
-    "modele": "claude-opus-5-5",
-    "modele_secours": "claude-sonnet-5-5",
+    "modele": "claude-opus-5-6",
+    "modele_secours": "claude-opus-5-5",
     "version_api": "v27.0",
     "source_video": "clips",       # « clips » aujourd'hui, « ia » plus tard (voir bot/sources)
     "veille_medias": 12,

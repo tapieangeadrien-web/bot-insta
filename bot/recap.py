@@ -59,7 +59,8 @@ def envoyer(app) -> None:
             v.append(f"💡 À adapter ({e(a['origine'])}) : {e(a['structure'])} → « {e(a['exemple_fr'])} »")
         blocs.append("\n".join(v))
 
-    blocs.append(tendances.resume_telegram(app))
+    if any(tendances.classement(app).values()):
+        blocs.append(tendances.resume_telegram(app))
 
     # --- Aujourd'hui
     if plan.get("date") == app.jour and plan["reels"]:

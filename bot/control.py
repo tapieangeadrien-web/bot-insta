@@ -42,7 +42,7 @@ MODES = {"/auto": ("auto", "🟢 Mode auto : tout part à l'heure prévue, sans 
 ICONES_COURTES = {"publie": "publié", "en_cours": "en cours de publication", "refuse": "refusé", "echec": "en échec",
                   "saute": "sauté", "expire": "expiré"}
 ATTENTE_MIN = 30            # temps laissé pour envoyer le texte demandé
-MOTS_MAX_PHRASE = 18        # au-delà, la phrase ne tient plus proprement à l'écran
+MOTS_MAX_PHRASE = 32        # au-delà, la phrase ne tient plus proprement à l'écran
 
 
 def ecouter(app, minutes: float) -> list[str]:
@@ -144,7 +144,7 @@ def _poser_phrase(app, identifiant: str, texte: str) -> str:
     phrase = render.nettoyer(texte)
     if len(phrase.split()) < 2:
         return "Il me faut au moins deux mots pour la phrase à l'écran."
-    if len(phrase.split()) > MOTS_MAX_PHRASE or len(phrase) > 120:
+    if len(phrase.split()) > MOTS_MAX_PHRASE or len(phrase) > 220:
         return (f"Trop long pour tenir à l'écran ({len(phrase.split())} mots) : {MOTS_MAX_PHRASE} mots au maximum. "
                 "Renvoie-moi une version plus courte.")
     reel["phrase"] = phrase
@@ -562,7 +562,7 @@ def _clic(app, clic: dict) -> None:
         app.tg.repondre_clic(clic["id"], "Envoie-moi ta phrase")
         _attendre(app, "phrase", identifiant)
         app.tg.message(f"💬 Écris la phrase à afficher sur la vidéo du Reel de {reel['creneau']} et envoie-la "
-                       f"({MOTS_MAX_PHRASE} mots au maximum).\nActuelle : « {e(reel['phrase'])} »\n/annuler pour ne rien changer.",
+                       f"({MOTS_MAX_PHRASE} mots au maximum ; va à la ligne pour séparer la chute).\nActuelle : « {e(reel['phrase'])} »\n/annuler pour ne rien changer.",
                        reponse_forcee="Ta phrase à l'écran")
         return
     if action == "tl" or action == "tp":                # texte libre appliqué au Reel choisi

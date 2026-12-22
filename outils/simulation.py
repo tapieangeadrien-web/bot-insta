@@ -103,6 +103,7 @@ mod_app.Telegram = FauxTelegram
 
 # ------------------------------------------------------------------ faux Meta
 PUBLIES, SUR_INSTAGRAM = [], []
+CONTENEURS_SORTIS = set()
 SANS_PAGE = [False]         # Instagram pas encore relié à une Page Facebook
 
 
@@ -130,6 +131,7 @@ class FauxMeta(meta.Meta):
         if chemin.endswith("/media_publish"):
             _, genre, legende = p["creation_id"].split("|", 2)
             PUBLIES.append({"essai": genre == "essai", "legende": legende})
+            CONTENEURS_SORTIS.add(p["creation_id"])
             return {"id": f"M{len(PUBLIES)}"}
         if chemin.endswith("/insights"):
             if "online_followers" in str(p):
@@ -158,7 +160,7 @@ class FauxMeta(meta.Meta):
         if "permalink" in champs:
             return {"permalink": "https://www.instagram.com/reel/XYZ/"}
         if "status_code" in champs:
-            return {"status_code": "FINISHED"}
+            return {"status_code": "PUBLISHED" if chemin.strip("/") in CONTENEURS_SORTIS else "FINISHED"}
         if "media_url" in champs:
             return {"media_url": str(tmp / "clips" / "clip0.mp4")}
         if "biography" in champs:
@@ -185,7 +187,7 @@ NUMERO = itertools.count(1)
 def phrase_neuve(i):
     """Phrases toutes différentes (comme le vrai Claude), avec régulièrement une phrase trop longue et une répétition."""
     if i % 7 == 2:
-        return PHRASES[2] + " mot de trop"
+        return " ".join(["mot"] * 30)
     if i % 7 == 5:
         return "Toujours la même entame et la même blague"
     n = next(NUMERO)
@@ -202,7 +204,7 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
             "source_id": (lambda ids: ids[i % len(ids)] if ids and i % 4 else "")(
                 re.findall(r'"id": "((?:web|reel)-[^"]+)"', consigne)),
             "structure": "moi quand", "inspiration": ["FR", "US", "STATS"][i % 3], "source": "test",
-            "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅 #humour #pov",
+            "clips": [f"clip{(i + 3) % 7}.mp4"], "effet": "envoyer", "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅 #humour #pov",
             "hashtags": ["humour", "#relatable", "vie quotidienne"]} for i in range(nb)]}
     if schema is llm.SCHEMA_VEILLE:
         return {"monte_us": ["format A"], "monte_fr": ["format B"], "essouffle": ["format C"],
@@ -211,6 +213,8 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
         return {"bilan": "bilan", "consignes": ["plus de POV"], "clips_a_privilegier": ["clip1.mp4"],
                 "clips_a_reposer": ["absent.mp4"], "creneaux": ["08:10", "12:00", "14:00", "18:00", "21:00"],
                 "cadence_proposee": 6}
+    if schema is llm.SCHEMA_CLIPS:
+        return {"clips": [{"numero": i + 1, "description": f"clip numéro {i}"} for i in range(len(images))]}
     if schema is llm.SCHEMA_FORMATS:
         assert web, "la recherche de formats doit utiliser le web"
         base = {"modele_us": "People who ___", "exemple_us": "People who run", "mecanisme": "autodérision",
@@ -350,14 +354,21 @@ verifier(statuts()["08:00"] == "publie", "mode auto : part sans validation")
 verifier(PUBLIES[-1]["essai"] is False and any("réel d'essai refusé" in t for _, t in ENVOIS[-3:]),
          "limite d'essais atteinte : bascule en Reel normal, avec explication")
 plan = store.lire("plan", {})
-plan["reels"][1]["statut"] = "en_cours"
+sorti = "C9|normal|" + plan["reels"][1]["legende"]
+CONTENEURS_SORTIS.add(sorti)
+plan["reels"][1].update(statut="en_cours", conteneur={"id": sorti, "essai": False, "son": True})
 store.ecrire("plan", plan)
 avant = len(PUBLIES)
-messages = passage("2026-12-02 11:28")
-verifier(statuts()["11:30"] == "echec" and len(PUBLIES) == avant and any("interrompue" in m for m in messages),
-         "publication interrompue : pas de renvoi à l'aveugle, alerte envoyée")
+passage("2026-12-02 11:28")
+verifier(statuts()["11:30"] == "publie" and len(PUBLIES) == avant, "coupure APRÈS la publication : Meta confirme, aucun doublon")
+plan = store.lire("plan", {})
+plan["reels"][2].update(statut="en_cours", conteneur={"id": "C10|normal|repris", "essai": False, "son": True})
+store.ecrire("plan", plan)
+passage("2026-12-02 11:58")
+verifier(statuts()["14:00"] == "publie" and len(PUBLIES) == avant + 1 and PUBLIES[-1]["legende"] == "repris",
+         "coupure AVANT la publication : le même conteneur est publié, une seule fois")
 messages = passage("2026-12-02 20:58")
-verifier(sum("sauté" in m for m in messages) == 2 and statuts()["21:00"] == "publie",
+verifier(sum("sauté" in m for m in messages) == 1 and statuts()["21:00"] == "publie",
          "créneaux en retard de plus de 2 h sautés, celui de 21 h publié")
 verifier(all(l["h24_vues"] == "1000" for l in store.csv_lire() if l["date"] == "2026-12-01"), "relevés à 24 h remplis")
 
@@ -511,7 +522,7 @@ clic(f"ph:{ident}"), commande("Moi quand je teste enfin le menu complet")
 messages = passage("2026-12-05 10:42")
 verifier(lire()["phrase"] == "Moi quand je teste enfin le menu complet" and lire()["version"] == avant["version"] + 1
          and any("la nouvelle version est plus bas" in m for m in messages), "💬 Phrase : nouvelle phrase, nouvel aperçu")
-clic(f"ph:{ident}"), commande(" ".join(["mot"] * 25)), commande("Phrase courte et propre")
+clic(f"ph:{ident}"), commande(" ".join(["mot"] * 40)), commande("Phrase courte et propre")
 messages = passage("2026-12-05 10:43")
 verifier(lire()["phrase"] == "Phrase courte et propre" and any("Trop long" in m for m in messages),
          "💬 Phrase trop longue : refusée, la suivante est prise")
@@ -667,6 +678,17 @@ essai = [{"phrase": x, "source_id": f"s{n}"} for n, x in enumerate(
 verifier([x["phrase"] for x in variete.choisir(app, essai, 5)] ==
          ["J'ai 31 ans et mal au dos", "Mon chef écrit des mails la nuit", "Le micro-ondes juge mes choix"],
          "même entame, même idée redite ou même thème : écartés")
+
+print("Choix du clip, texte en deux temps, goûts")
+verifier(set(store.lire("clips", {})) == {f"clip{i}.mp4" for i in range(7)}, "chaque clip est décrit une fois pour toutes")
+r = {"phrase": "Je finis l'année célibataire.\nMais au moins j'ai fait rire mes amis.", "clips_voulus": ["absent.mp4", "clip5.mp4"]}
+app.etat["usages"] = {}
+planner.habiller(app, r, set())
+verifier(r["clip"] == "clip5.mp4" and 5 <= r["recette"]["duree"] <= 9.5, "le clip qui va avec le texte est pris, durée calée sur la lecture")
+verifier(render.nettoyer("Un\n\n deux  \ntrois\nquatre 😀") == "Un\ndeux\ntrois quatre", "mise en place et chute sur des lignes séparées")
+ctx = planner.contexte(app)
+verifier(ctx["choisies"] and ctx["ignorees"] and not set(ctx["ignorees"]) & {c["phrase"] for c in ctx["choisies"]},
+         "le bot apprend de ce qui a été choisi et de ce qui a été ignoré")
 
 print("Dimanche — bilan")
 messages = passage("2026-12-06 19:00")

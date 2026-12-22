@@ -58,8 +58,40 @@ def _deja_sorti(app, reel: dict) -> str:
     return ""
 
 
+def _publier_conteneur(app, conteneur: str) -> str:
+    """Publie ; si la réponse de Meta se perd en route, vérifie s'il est sorti avant de conclure à un échec."""
+    try:
+        return app.meta.publier_conteneur(conteneur)
+    except MetaErreur:
+        time.sleep(5)
+        if app.meta.statut_conteneur(conteneur) == "PUBLISHED":
+            return ""                       # sorti, mais identifiant inconnu : surtout ne pas renvoyer
+        raise
+
+
 def _reprendre(app, plan: dict, reel: dict) -> None:
+    """Une publication a été coupée : Meta sait si ce conteneur est sorti. Sinon, on publie ce même conteneur."""
     app.compte()
+    garde = reel.get("conteneur")
+    if garde:
+        statut = app.meta.statut_conteneur(garde["id"])
+        if statut in ("", "IN_PROGRESS"):
+            return                          # Meta ne répond pas encore : on redemandera au prochain passage
+        media_id = None
+        if statut == "PUBLISHED":
+            media_id = _deja_sorti(app, reel)
+        elif statut == "FINISHED":
+            try:
+                media_id = _publier_conteneur(app, garde["id"])
+            except MetaErreur as err:
+                store.erreur(f"reprise {reel['id']}", err)
+        if media_id is not None:
+            _succes(app, plan, reel, media_id, ["terminé après une interruption du bot"], garde["essai"], garde["son"])
+            return
+    elif reel.get("reprises", 0) < 2:       # coupé avant l'étape de publication : rien n'est sorti, aucun doublon possible
+        reel["statut"], reel["reprises"] = "valide", reel.get("reprises", 0) + 1
+        publier(app, plan, reel)
+        return
     media_id = _deja_sorti(app, reel)
     if media_id:
         _succes(app, plan, reel, media_id, ["retrouvé sur Instagram après une interruption du bot"],
@@ -145,14 +177,16 @@ def publier(app, plan: dict, reel: dict) -> None:
         _succes(app, plan, reel, media_id, ["déjà présent sur Instagram : pas de second envoi"],
                 reel["essai"], bool(reel.get("son")))
         return
-    chemin = planner.fabriquer(app, reel)
+    # l'aperçu validé est déjà hébergé par Telegram : inutile de refaire le montage (30 s de gagnées)
+    pret = reel.get("tg_file_id") and (reel["essai"] or reel.get("son"))
+    chemin = None if pret else planner.fabriquer(app, reel)
     reel["statut"] = "en_cours"
     store.ecrire("plan", plan)
     sans_musique, erreur = False, None
     for tentative in (1, 2):
         reel["tentatives"] = tentative
         try:
-            media_id, notes, essai_reel, son_reel = _envoyer(app, reel, chemin, sans_musique)
+            media_id, notes, essai_reel, son_reel = _envoyer(app, plan, reel, chemin, sans_musique)
         except MetaErreur as err:
             erreur = err
             store.erreur(f"publication {reel['id']} (essai {tentative})",
@@ -179,7 +213,7 @@ def _url_video(app, reel: dict, chemin) -> str:
     return app.tg.url_fichier(reel["tg_file_id"])
 
 
-def _envoyer(app, reel: dict, chemin, sans_musique: bool):
+def _envoyer(app, plan: dict, reel: dict, chemin, sans_musique: bool):
     """Crée le conteneur, fournit la vidéo, publie.
 
     RÈGLE (apprise à nos dépens le 5 décembre) : le réel d'essai et la musique ne sont pris en compte par Meta
@@ -223,8 +257,12 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
             app.meta.televerser(uri, chemin)
         app.sauver()
         app.meta.attendre(conteneur)
-        media_id = app.meta.publier_conteneur(conteneur)
-        if son:                           # contrôle : la musique a-t-elle vraiment été attachée ?
+        # gravé AVANT de publier, avec ses options : en cas de coupure, on demande à Meta si ce conteneur est sorti
+        reel["conteneur"] = {"id": conteneur, "essai": essai, "son": bool(son)}
+        store.ecrire("plan", plan)
+        store.synchroniser(f"bot : publication en cours ({reel['creneau']})")
+        media_id = _publier_conteneur(app, conteneur)
+        if son and media_id:              # contrôle : la musique a-t-elle vraiment été attachée ?
             constat = app.meta.type_audio(media_id)
             if constat == "ORIGINAL_SOUND":
                 caps["musique_verifiee"] = False
@@ -249,7 +287,7 @@ def _envoyer(app, reel: dict, chemin, sans_musique: bool):
 def _succes(app, plan: dict, reel: dict, media_id: str, notes: list, essai_reel: bool, son_reel: bool) -> None:
     reel.update(statut="publie", media_id=media_id, essai_effectif=essai_reel)
     store.ecrire("plan", plan)                       # d'abord : graver que c'est publié
-    lien = app.meta.lien(media_id)
+    lien = app.meta.lien(media_id) if media_id else ""
     reel["lien"] = lien
     app.etat["usages"].setdefault(reel["clip"], []).append(app.jour)
     app.etat["usages"][reel["clip"]] = app.etat["usages"][reel["clip"]][-30:]
@@ -281,7 +319,7 @@ def _succes(app, plan: dict, reel: dict, media_id: str, notes: list, essai_reel:
                  "Je ne publie rien d'autre tant que tu ne m'as pas répondu.",
                  boutons=[[("✅ Oui, c'est bien un essai", "ec:oui")],
                           [("❌ Non, il est sur mon profil", "ec:non")]])
-    if caps.get("musique_verifiee") is False and app.etat["mode"] != "pause":
+    if any("pas attaché la musique" in n for n in notes) and app.etat["mode"] != "pause":
         app.etat["mode"] = "pause"
         app.sauver()
         app.dire("⏸ <b>Je me mets en pause</b> : Instagram a publié ce Reel sans la musique demandée. "

@@ -205,6 +205,13 @@ class Meta:
                 raise MetaErreur("La vidéo n'a pas fini d'être traitée par Meta au bout de 5 minutes.")
             time.sleep(10)
 
+    def statut_conteneur(self, conteneur: str) -> str:
+        """PUBLISHED, FINISHED, IN_PROGRESS, ERROR, EXPIRED… ou chaîne vide si Meta ne répond pas."""
+        try:
+            return self._appel("GET", f"/{conteneur}", {"fields": "status_code"}).get("status_code", "")
+        except MetaErreur:
+            return ""
+
     def publier_conteneur(self, conteneur: str) -> str:
         return self._appel("POST", f"/{self.ig_id}/media_publish", {"creation_id": conteneur}, delai=120)["id"]
 

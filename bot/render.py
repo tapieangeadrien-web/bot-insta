@@ -86,8 +86,12 @@ def etiquette(v: dict) -> str:
 
 
 def nettoyer(phrase: str) -> str:
-    phrase = _EMOJI.sub("", phrase).replace("\n", " ")
-    return re.sub(r"\s+", " ", phrase).strip(" \"«»")
+    """Sans emoji ni guillemets autour ; les retours à la ligne (mise en place / chute) sont gardés, 3 blocs au plus."""
+    blocs = [re.sub(r"\s+", " ", b).strip() for b in _EMOJI.sub("", phrase).split("\n")]
+    blocs = [b for b in blocs if b]
+    if len(blocs) > 3:
+        blocs = blocs[:2] + [" ".join(blocs[2:])]
+    return "\n".join(blocs).strip(" \"«»")
 
 
 def _police(taille: int) -> ImageFont.FreeTypeFont:
@@ -114,16 +118,36 @@ def _lignes(mots: list[str], police, largeur: int) -> list[str]:
     return lignes + [courante] if courante else lignes
 
 
+def _equilibrer(bloc: str, police, largeur: int) -> list[str]:
+    """Coupe en lignes de longueurs proches : jamais un « ? » ou un dernier mot tout seul sur sa ligne."""
+    mots = []
+    for mot in bloc.split():                      # la ponctuation double reste collée au mot d'avant
+        if mots and mot in ("?", "!", ":", ";", "%", "»", "?!", "!!", "…"):
+            mots[-1] += f" {mot}"
+        else:
+            mots.append(mot)
+    lignes = _lignes(mots, police, largeur)
+    while largeur > 300:                          # on resserre tant que le nombre de lignes ne change pas
+        essai = _lignes(mots, police, largeur - 20)
+        if len(essai) > len(lignes) or any(police.getlength(l) > largeur - 20 for l in essai):
+            break
+        lignes, largeur = essai, largeur - 20
+    return lignes
+
+
 def image_texte(phrase: str, sortie: Path, pos_y: float = 0.36, eviter: tuple[float, float] | None = None) -> Path:
     """Phrase en blanc gras avec contour noir, centrée, dans la zone sûre. PNG transparent 1080x1920.
 
     « eviter » : haut et bas du visage en pixels. La phrase se place alors juste dessous, sinon juste dessus.
     """
-    mots = nettoyer(phrase).split()
+    blocs = nettoyer(phrase).split("\n")
+    maximum = 4 if len(" ".join(blocs).split()) <= 14 else 7
     for taille in range(64, 40, -4):              # texte de taille moyenne (plus petit que les gros titres)
         police = _police(taille)
-        lignes = _lignes(mots, police, LARGEUR_TEXTE)
-        if len(lignes) <= 4 and all(police.getlength(l) <= LARGEUR_TEXTE for l in lignes):
+        lignes = []
+        for bloc in blocs:                        # une ligne vide entre la mise en place et la chute
+            lignes += ([""] if lignes else []) + _equilibrer(bloc, police, LARGEUR_TEXTE)
+        if len([l for l in lignes if l]) <= maximum and all(police.getlength(l) <= LARGEUR_TEXTE for l in lignes):
             break
     contour = max(4, round(taille * 0.09))
     texte = "\n".join(lignes)

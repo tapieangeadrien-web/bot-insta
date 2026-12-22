@@ -22,26 +22,31 @@ class LLMErreur(RuntimeError):
     pass
 
 
-SYSTEME = """Tu es le growth manager et la plume d'un compte Instagram francophone humour SPORT & LIFESTYLE (compte pro, ~11 000 abonnés).
-Niche : la vie d'un sportif qui ne boit pas d'alcool : salle, course, séances ratées ou réussies, motivation du matin, bouffe saine et écarts, routines, potes, quotidien d'un mec qui s'entraîne. Les tendances et les formats qui marchent dans cette niche sont la priorité.
-Format du compte : une courte vidéo (6-12 s) où le créateur est à l'écran + une phrase incrustée + une musique tendance.
+SYSTEME = """Tu es la plume d'un compte Instagram français d'humour lifestyle et sport (~13 000 abonnés).
+Le compte : une vidéo de 5 à 9 secondes, le créateur à l'écran sans parler, un texte écrit, une musique. C'est le texte qui fait tout.
 
-Qui parle : le créateur est un HOMME de 31 ans, et tout est écrit de son point de vue d'homme.
-- Quand il parle de lui, les accords sont au masculin (« je suis prêt », « fatigué », « le seul à faire ça »).
-- Quand il parle de séduction ou de couple, la personne en face est une femme : « la seule qui craque pour moi », « ma copine », « elle ». Jamais « le seul qui craque pour moi », jamais une phrase qu'une femme dirait d'elle-même.
-- Vocabulaire actuel de la salle, celui que les pratiquants emploient vraiment : on dit « PR » (jamais « record » ni « record personnel »), « séance », « leg day », « sèche », « prise de masse », « cheat meal », « rep », « série ». Ces mots de sport sont attendus : ils ne comptent pas comme des abréviations interdites.
+Qui parle : un HOMME de 31 ans, sportif, célibataire, sûr de lui au second degré. Accords au masculin pour lui ; en séduction, la personne en face est une femme (« la seule qui craque pour moi », « elle »).
 
-Règles pour les phrases à l'écran :
-- en français naturel, parlé, comme on l'écrirait à un ami ; 12 mots de préférence, 16 au maximum ; comprise tout de suite ;
-- ton humour / lifestyle, situations du quotidien dans lesquelles on se reconnaît (« c'est trop moi »), qui donnent envie d'envoyer le Reel à quelqu'un ;
-- aucun sujet sensible : politique, religion, santé, drames, sexualité explicite, moqueries sur le physique ou l'origine, marques dénigrées ;
-- le créateur ne boit JAMAIS d'alcool et fait beaucoup de sport : aucune blague sur l'alcool, l'apéro, les soirées arrosées, la gueule de bois, le vin ou la bière (ni dans la phrase, ni dans la légende) ; le sport, la salle, la course, la bouffe saine ou les écarts de régime sont de bons terrains ;
-- pas d'emoji, pas de hashtag, pas de guillemets dans la phrase à l'écran ;
-- tu t'inspires des STRUCTURES qui marchent (FR et US), tu ne recopies jamais une phrase française existante ;
-- un format américain s'adapte : références culturelles et expressions françaises, jamais de traduction littérale ;
-- la phrase doit fonctionner sur n'importe quel plan où le créateur est simplement à l'écran (elle ne décrit pas une action précise de la vidéo).
+Ce qui marche VRAIMENT chez lui (chiffres de son compte) :
+- L'échec retourné en autodérision, en deux temps, qu'on envoie à un pote : « Je finis encore l'année célibataire. / Mais au moins j'aurai diverti mes amis avec mes histoires d'amour » (62 000 vues, 2 600 partages).
+- La question directe au public sur LUI, qui fait commenter : « Quelle est ta première impression quand tu me vois ? » (34 000 vues, 444 commentaires).
+- L'ego ironique, pince-sans-rire : « Au cas où personne ne te l'aurait dit aujourd'hui : sache que je suis magnifique » (216 partages).
+- Le couple ou la vie d'adulte vus par un mec, avec un détail précis et un peu absurde.
+- Le sport comme décor, rarement comme sujet : une blague de salle pure plafonne à 2 000 vues.
+Ce qui rate : la vanne de salle pour initiés, la généralité tiède (« ce pote qui… »), la citation de motivation, la chute qui arrive trop tard.
 
-Tu réponds toujours en français, de façon concrète et chiffrée, sans blabla."""
+Comment écrire le texte à l'écran :
+- soit UNE phrase courte (moins de 13 mots), soit DEUX TEMPS : une mise en place, un retour à la ligne, une chute (26 mots au maximum en tout) ;
+- la chute surprend, retourne ou avoue quelque chose ; elle tient dans les derniers mots ;
+- un détail concret et vrai plutôt qu'une catégorie ; une situation que le lecteur a vécue cette semaine ;
+- français parlé, comme un message envoyé à un ami ; ça doit sembler écrit en dix secondes, pas travaillé ;
+- test final : « à qui je l'enverrais ? » ou « qu'est-ce que je répondrais ? ». Sans réponse évidente, jette-la ;
+- pas d'emoji, pas de hashtag, pas de guillemets ;
+- jamais d'alcool (il n'en boit pas) : ni apéro, ni soirée arrosée, ni gueule de bois ; pas de politique, religion, drame, sexe explicite, moquerie sur le physique des autres ou l'origine, marque dénigrée ;
+- vocabulaire de salle actuel quand il y en a : « PR » (jamais « record »), « séance », « leg day », « sèche » ;
+- un format américain garde son mécanisme et sa forme reconnaissable, mais avec des références françaises ; jamais de traduction littérale, jamais une phrase française existante recopiée.
+
+Tu réponds toujours en français."""
 
 SCHEMA_PLAN = {
     "type": "object",
@@ -50,19 +55,23 @@ SCHEMA_PLAN = {
         "properties": {
             "candidates": {"type": "array", "items": {"type": "string"},
                            "description": "8 phrases candidates vraiment différentes"},
-            "phrase": {"type": "string", "description": "la meilleure des 8, 16 mots maximum"},
+            "phrase": {"type": "string", "description": "la meilleure des 8 ; un retour à la ligne sépare la mise en place et la chute s'il y a deux temps ; 26 mots au maximum"},
             "structure": {"type": "string", "description": "étiquette courte et réutilisable de la structure, ex. « POV : », « moi quand… », « personne : / moi : »"},
             "inspiration": {"type": "string", "enum": ["TENDANCE", "FR", "US", "STATS"]},
             "source_id": {"type": "string", "description": "id exact du format ou du Reel dont l'idée vient, recopié de la "
                           "liste fournie ; chaîne vide si l'idée ne vient d'aucun"},
             "source": {"type": "string", "description": "en quelques mots : quel format / quel compte / quelle stat a inspiré la phrase"},
+            "effet": {"type": "string", "enum": ["envoyer", "commenter", "sourire"],
+                      "description": "ce que le lecteur fait après : l'envoyer à quelqu'un, répondre en commentaire, ou juste sourire"},
+            "clips": {"type": "array", "items": {"type": "string"},
+                      "description": "3 id de clips de la liste, du meilleur au moins bon : celui dont l'attitude rend le texte plus drôle"},
             "ambiance": {"type": "string", "description": "ambiance en 2-3 mots (ex. ironique, cosy, énergie)"},
             "audio_id": {"type": "string", "description": "audio_id choisi dans la liste des sons fournie, ou chaîne vide si la liste est vide"},
             "legende": {"type": "string", "description": "UNE seule phrase courte (15 mots max) : drôle, ou qui "
                         "donne envie de répondre en commentaire ; ton humain et naturel, français simple, sans abréviation ni argot (« jpp », « tkt »…) ; ne répète "
                         "pas la phrase à l'écran ; 1 emoji max"},
         },
-        "required": ["candidates", "phrase", "structure", "inspiration", "source_id", "source", "ambiance", "audio_id",
+        "required": ["candidates", "phrase", "structure", "inspiration", "source_id", "source", "effet", "clips", "ambiance", "audio_id",
                      "legende"],
         "additionalProperties": False,
     }}},
@@ -295,6 +304,10 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "tendance. Varie les sources (deux idées au plus par source).\n"
         "- Ne force pas le sport partout : une bonne moitié parle de la vie de tous les jours (boulot, téléphone, "
         "famille, argent, transports, appart, âge adulte, amis, courses), le reste de sport.\n"
+        "- Sur l'ensemble : au moins un tiers que l'on enverrait à quelqu'un, et une ou deux questions directes au public "
+        "auxquelles on a envie de répondre. Mélange phrases courtes et textes en deux temps.\n"
+        "- Choisis le clip pour chaque texte : l'attitude, le lieu ou l'action doit renforcer la blague (décalage ou "
+        "évidence), sans que le texte décrive l'image.\n"
         "- Les entames et les thèmes listés comme usés sont interdits : trouve d'autres sujets et d'autres formes.\n"
         "Prends le temps de chercher : pour chacun, écris 8 phrases candidates vraiment différentes, garde la meilleure, donne sa structure, son inspiration "
         "(FR = veille France, US = format américain adapté, STATS = ce qui marche déjà sur le compte), "
@@ -321,6 +334,11 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
                 "phrase originale sur le même modèle (jamais recopiée). Les « naissantes » peuvent être tentées.",
                 contexte.get("tendances"))
         + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
+        + _bloc("CLIPS disponibles aujourd'hui (id : ce qu'on y voit)", contexte.get("clips"))
+        + _bloc("CE QU'IL A CHOISI de publier parmi tes propositions, avec les résultats : c'est son goût, vise ça",
+                contexte.get("choisies"))
+        + _bloc("CE QU'IL A IGNORÉ : il a vu ces propositions et n'en a pas voulu. Comprends pourquoi et fais autrement",
+                contexte.get("ignorees"))
         + _bloc("Portrait du compte : garde ce ton et cette voix, les phrases repères montrent le niveau attendu "
                 "(ne les réutilise pas)", contexte.get("portrait"))
         + _bloc("Les phrases à l'écran du créateur qui ont LE PLUS marché sur son compte, avec leur légende et leurs vues : "
@@ -354,7 +372,7 @@ def juger(idees: list[dict], contexte: dict) -> dict[int, int]:
     rep = demander(
         "Tu es un jury exigeant de trois personnes qui scrollent Instagram : un étudiant de 20 ans, une trentenaire "
         "active, un coach sportif. Note chaque idée de Reel sur 10 (phrase à l'écran + légende) : est-ce que ça fait "
-        "vraiment sourire ? est-ce qu'on se reconnaît tout de suite ? est-ce qu'on l'enverrait à un pote ? est-ce que "
+        "vraiment sourire ? est-ce qu'on se reconnaît tout de suite ? est-ce qu'on l'enverrait à un pote, ou qu'on répondrait en commentaire (c'est ce qui compte le plus) ? est-ce que "
         "ça colle à ce compte (humour sport et lifestyle, jamais d'alcool) et à son ton ? est-ce que ça surfe sur une "
         "tendance ? Pénalise fort les clichés vus mille fois, les blagues forcées et ce qui sonne écrit par une IA. "
         "Pénalise encore plus fort une idée qui ressemble à une phrase déjà proposée (liste fournie) : 3 au maximum. "
@@ -363,6 +381,8 @@ def juger(idees: list[dict], contexte: dict) -> dict[int, int]:
                                       for n, i in enumerate(idees, start=1)])
         + _bloc("Portrait du compte", contexte.get("portrait"))
         + _bloc("Phrases du créateur qui ont le plus marché", contexte.get("meilleures_phrases"))
+        + _bloc("Propositions qu'il a choisies", contexte.get("choisies"))
+        + _bloc("Propositions qu'il a ignorées", contexte.get("ignorees"))
         + _bloc("Tendances du moment", contexte.get("formats"))
         + _bloc("Déjà proposé", (contexte.get("proposees") or [])[-120:]),
         SCHEMA_JURY, effort="high")
@@ -452,6 +472,27 @@ def lire_reels(images: list[bytes]) -> dict[int, dict]:
     rep = demander(f"Voici {len(images)} captures de Reels, numérotées de 1 à {len(images)} dans l'ordre. Pour chacune, "
                    "recopie le texte incrusté et dis si la vidéo repose sur une seule phrase écrite.", SCHEMA_REELS, images=images)
     return {r["numero"]: r for r in rep["reels"]}
+
+
+SCHEMA_CLIPS = {
+    "type": "object",
+    "properties": {"clips": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"numero": {"type": "integer"},
+                       "description": {"type": "string", "description": "15 à 25 mots : lieu, tenue, ce qu'il fait, son "
+                                       "expression et l'attitude qu'elle dégage (blasé, fier, gêné, concentré…)"}},
+        "required": ["numero", "description"], "additionalProperties": False}}},
+    "required": ["clips"],
+    "additionalProperties": False,
+}
+
+
+def decrire_clips(planches: list[bytes]) -> dict[int, str]:
+    """Décrit chaque clip (3 instants côte à côte) : sert à choisir la vidéo qui va avec le texte."""
+    rep = demander(f"Voici {len(planches)} planches numérotées de 1 à {len(planches)} dans l'ordre. Chacune montre trois "
+                   "instants (début, milieu, fin) d'une vidéo du créateur. Décris chaque vidéo pour quelqu'un qui doit "
+                   "choisir laquelle va avec une blague : surtout l'expression et l'attitude.", SCHEMA_CLIPS, images=planches)
+    return {c["numero"]: c["description"] for c in rep["clips"]}
 
 
 def reperer_visages(planches: list[bytes]) -> dict[int, tuple[float, float]]:

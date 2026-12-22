@@ -8,7 +8,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 2. **Aucun hashtag** dans les légendes écrites par le bot.
 3. **Jamais d'alcool** (apéro, soirées arrosées…) : il ne boit pas. Terrain de jeu : sport, salle, course, bouffe saine, quotidien.
 4. **Légende** : facultative (bouton 🚫 Sans légende sous chaque Reel, ou `/legendes` pour tous les Reels). Quand il y en a une : une seule phrase, drôle ou qui fait réagir, ton humain, français simple, **aucune abréviation** (« jpp », « tkt »). S'il écrit sa propre légende, elle est publiée telle quelle.
-5. **Texte à l'écran** : police Inter demi-gras, taille moyenne, blanc avec contour noir, jamais sur le visage, en français.
+5. **Texte à l'écran** : une phrase courte, ou deux temps (mise en place, ligne vide, chute ; 26 mots au plus) ; police Inter demi-gras, taille moyenne, blanc avec contour noir, jamais sur le visage, en français.
 6. **Son** : le son du clip est retiré, seule la musique tendance reste. Jamais de Reel muet.
 7. **✅ Publier = publication immédiate** (pas d'attente du créneau).
 8. **Tendances** : partir de ce qui marche EN CE MOMENT aux États-Unis, chez des comptes de **moins de 100 000 abonnés**, avec beaucoup de vues et d'interactions, en **une seule phrase** à l'écran. **Jamais deux fois la même chose** : il s'en est plaint le 22 décembre. Il peut aussi envoyer des captures de Reels vus dans son fil ; une phrase vue sur 3 Reels de comptes différents en 10 jours devient prioritaire.
@@ -58,6 +58,8 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 ## Où on en est (au 22 décembre 2026) — à relire avant de répondre
 
 - **Réels d'essai** : confirmés par le créateur le 7 décembre (voie `video_url`, avec musique). Ne jamais repasser par l'envoi direct.
+- **Repère de qualité** : ses Reels faits à la main font 34 000 à 62 000 vues (autodérision amoureuse en deux temps, question au public sur lui), ceux du bot 1 450 à 5 700 au 22 décembre. C'est l'écart à réduire. Les consignes d'écriture (`SYSTEME` dans `bot/llm.py`) ont été refaites ce jour-là d'après ces chiffres : comparer les vues avant / après.
+- **Clips** : `state/clips.json` décrit chaque vidéo ; Claude choisit le clip selon le texte. Seulement 19 clips : c'est la limite la plus visible.
 - **Nouvelle recherche de tendances** (22 décembre) : essayée pour de vrai sur le Mac (recherche web et phrases), **pas encore vue tourner sur GitHub**. À vérifier au prochain échange : `bilan` de `state/recherche.json`, nombre de comptes acceptés par l'API, `images_lues` dans `state/inspirations.json` (l'API donne-t-elle bien une image des Reels des autres comptes ?), `logs/erreurs.csv`.
 - L'échec de publication du 14 décembre à 7 h 22 reste inexpliqué ; les raisons sont maintenant gardées dans `logs/erreurs.csv`.
 

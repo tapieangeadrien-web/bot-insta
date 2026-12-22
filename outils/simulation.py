@@ -650,6 +650,16 @@ proposees = [p["phrase"] for p in variete.historique()]
 verifier(len(proposees) > 20 and len(set(proposees)) == len(proposees)
          and sum(p.startswith("Toujours la même entame") for p in proposees) <= 1,
          "tout ce qui est proposé est mémorisé, une même entame ne revient pas dans la semaine")
+plan = store.lire("plan", {})
+plan.pop("moteur")
+plan["reels"][-1].update(statut="propose", creneau="21:30")
+store.ecrire("plan", plan)
+messages = passage("2026-12-05 16:58")
+plan = store.lire("plan", {})
+verifier(plan.get("moteur") == planner.MOTEUR and any("je refais les Reels du jour" in m for m in messages)
+         and any("🎬" in m for m in messages), "plan fait par une ancienne version : refait et renvoyé tout seul")
+messages = passage("2026-12-05 17:28")
+verifier(not any("je refais les Reels" in m for m in messages), "une seule fois")
 app = jobs.App()
 essai = [{"phrase": x, "source_id": f"s{n}"} for n, x in enumerate(
     ["J'ai 31 ans et mal au dos", "J'ai 30 ans et je ronfle", "Mon chef écrit des mails la nuit",

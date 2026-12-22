@@ -288,6 +288,7 @@ def rafraichir(app, reel: dict, total: int) -> None:
 
 
 # ------------------------------------------------------------------ réserve des Reels jamais publiés
+MOTEUR = 2          # version de la recherche d'idées : un plan du jour fait par une ancienne version est refait tout seul
 RESERVE = ("propose", "valide", "expire")       # statuts d'un Reel qu'on peut encore reprendre
 
 
@@ -334,11 +335,17 @@ def construire(app) -> dict:
     creneaux = [c for c in sorted(cfg["creneaux"])[:cfg["reels_par_jour"]]
                 if temps.a_heure(app.maintenant, c) > marge and c not in occupes]
     if not creneaux:                       # plus rien à prévoir aujourd'hui
-        store.ecrire("plan", {"date": app.jour, "tour": tour, "reels": gardes})
+        store.ecrire("plan", {"date": app.jour, "moteur": MOTEUR, "tour": tour, "reels": gardes})
         if tour > 1:
             app.tg.message("Plus aucun créneau libre aujourd'hui : rien à refaire.")
         return app.plan()
     visages(app, app.source.lister())
+    if not app.deja_fait("recherche", app.jour):       # jamais de plan sans les tendances du jour
+        try:
+            recherche.lancer(app)
+            app.marquer("recherche", app.jour)
+        except Exception as err:
+            store.erreur("recherche avant plan", err)
     liste = idees(app, len(creneaux))
     if not liste:
         raise RuntimeError("Aucune idée assez nouvelle : je réessaie au prochain passage.")
@@ -346,7 +353,7 @@ def construire(app) -> dict:
     # mélange essais / normaux : on alterne en commençant par un essai
     ordre = [i for i in range(len(creneaux)) if i % 2 == 0] + [i for i in range(len(creneaux)) if i % 2 == 1]
     essais = set(range(len(creneaux))) if cfg.get("essais_seulement") else set(ordre[:cfg["essais_par_jour"]])
-    plan, pris = {"date": app.jour, "tour": tour, "reels": list(gardes)}, {r["clip"] for r in gardes}
+    plan, pris = {"date": app.jour, "moteur": MOTEUR, "tour": tour, "reels": list(gardes)}, {r["clip"] for r in gardes}
     prefixe = app.jour if tour == 1 else f"{app.jour}-t{tour}"     # ids neufs : les vieux boutons ne servent plus
     for i, (creneau, idee) in enumerate(zip(creneaux, liste)):
         reel = {"id": f"{prefixe}-{i + 1}", "version": 1, "creneau": creneau, "statut": "propose",
@@ -386,7 +393,7 @@ def reprendre(app, plan: dict) -> bool:
     if not creneaux:
         app.tg.message("Plus aucun créneau libre aujourd'hui : je ne peux pas reprendre les Reels d'avant.")
         return True
-    nouveau = {"date": app.jour, "tour": 1, "repris_du": plan.get("date"), "reels": []}
+    nouveau = {"date": app.jour, "moteur": MOTEUR, "tour": 1, "repris_du": plan.get("date"), "reels": []}
     for i, (creneau, r) in enumerate(zip(creneaux, anciens)):
         reel = {k: v for k, v in r.items() if k not in ("tg_message_id", "tg_file_id")}
         reel.update(id=f"{app.jour}-r{i + 1}", creneau=creneau, statut="propose", tentatives=0, media_id="",
@@ -480,7 +487,7 @@ def programmer(app, identifiant: str, republier: bool = False) -> str:
         return "Déjà programmé ou introuvable."
     plan = app.plan()
     if plan.get("date") != app.jour:
-        plan = {"date": app.jour, "tour": 1, "reels": []}
+        plan = {"date": app.jour, "moteur": MOTEUR, "tour": 1, "reels": []}
     libre = _heure_libre(app, plan)
     if not libre:
         return "Il est trop tard pour programmer un Reel aujourd'hui. Il reste en réserve : /hier demain."

@@ -60,6 +60,11 @@ def tick() -> None:
             for demande in dict.fromkeys(control.ecouter(app, app.cfg["ecoute_min"])):
                 _essayer(app, demande, COMMANDES[demande], alerte_unique=False)
             app.horloge()
+    plan = app.plan()
+    if (actif and plan.get("date") == app.jour and plan.get("moteur", 1) < planner.MOTEUR
+            and any(r["statut"] == "propose" for r in plan.get("reels", []))):
+        app.dire("🔎 Nouvelle recherche de tendances : je refais les Reels du jour encore en attente et je te les renvoie.")
+        _essayer(app, "nouveau plan du jour", planner.construire)
     if actif and apres("heure_veille") and app.maintenant.hour < 22:
         _essayer(app, "surveillance des tendances", veille.surveiller)
     if actif:

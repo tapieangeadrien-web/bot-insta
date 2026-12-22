@@ -1,5 +1,6 @@
 """Montage : variation unique du clip + phrase incrustée, export 1080x1920 H.264 / AAC (ffmpeg)."""
 import hashlib
+import os
 import random
 import re
 import shutil
@@ -174,7 +175,7 @@ def monter(source: Path, phrase: str, v: dict, sortie: Path) -> Path:
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
         filtres = video + ";[2:a]anull[a]"
     cmd += ["-filter_complex", filtres, "-map", "[v]", "-map", "[a]", "-t", str(v["duree"]),
-            "-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-crf", "20",
+            "-c:v", "libx264", "-preset", os.environ.get("BOT_PRESET", "medium"), "-profile:v", "high", "-crf", "20",
             "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-r", "30",
             "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
             "-movflags", "+faststart", str(sortie)]

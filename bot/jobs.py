@@ -3,7 +3,7 @@ import os
 import random
 import time
 
-from . import config, control, learn, llm, planner, publisher, recap, render, sources, store, temps, veille
+from . import config, control, learn, llm, planner, publisher, recap, recherche, render, sources, store, temps, veille
 from .app import App
 from .meta import MetaErreur, enregistrer_secret
 from .telegram import e
@@ -53,6 +53,7 @@ def tick() -> None:
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
     actif = app.etat["mode"] != "pause"
     if actif and apres("heure_veille"):
+        _une_fois(app, "recherche", app.jour, recherche.lancer, meme_si_echec=True)
         _une_fois(app, "veille", app.jour, veille.lancer, meme_si_echec=True)
     if actif and apres("heure_plan") and app.plan().get("date") != app.jour:
         if _plan(app) and app.etat["mode"] == "validation" and app.cfg["ecoute_min"]:
@@ -299,13 +300,12 @@ COMMANDES = {
 
 
 def _veille_bavarde(app) -> None:
-    res = veille.lancer(app)
-    if res is None:
-        app.tg.message("La liste des comptes n'est pas encore validée : /comptes puis ✅.")
-        return
-    a = res.get("analyse") or {}
-    app.tg.message(f"🔎 Veille : {res['nb_reels_48h']} Reels en 48 h, {len(res['surperformants'])} sur-performent.\n"
-                   + "\n".join(f"• {e(x)}" for x in (a.get("monte_us", [])[:3] + a.get("monte_fr", [])[:3])))
+    app.tg.message("🔎 Je cherche les tendances du moment (3 à 5 minutes)…", silencieux=True)
+    recherche.lancer(app)
+    veille.lancer(app)
+    app.marquer("recherche", app.jour)
+    app.marquer("veille", app.jour)
+    app.tg.message(recherche.resume_telegram(app) + "\n\n/refaire pour de nouveaux Reels à partir de ces tendances.")
 
 
 def ecoute(secondes: int) -> None:

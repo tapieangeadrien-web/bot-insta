@@ -1,11 +1,12 @@
 """Veille FR + US via Business Discovery (API officielle) : Reels des dernières 48 h et sur-performances."""
 import io
+import re
 from statistics import mean
 
 import requests
 from PIL import Image
 
-from . import llm, render, store, temps, tendances
+from . import llm, recherche, render, store, temps, tendances
 from .config import RACINE
 from .meta import MetaErreur
 from .telegram import e
@@ -29,7 +30,7 @@ def _reels(medias: list) -> list:
 
 
 EXPLICATION_TENDANCES = """🔎 <b>Comment je repère les tendances</b>
-Je ne suis pas une liste de gros comptes. Quand un Reel avec une phrase te fait tilt dans ton fil, fais une <b>capture d'écran</b> et envoie-la-moi ici (tu peux aussi m'écrire la phrase).
+Chaque matin, je cherche sur le web les formats américains du moment et je surveille des comptes de moins de 100 000 abonnés dont un Reel a explosé. Tu peux m'aider : quand un Reel avec une phrase te fait tilt dans ton fil, fais une <b>capture d'écran</b> et envoie-la-moi ici (tu peux aussi m'écrire la phrase).
 • Je lis la phrase et je la range avec celles qui reprennent la même idée.
 • Dès qu'un format revient sur <b>3 Reels différents</b>, c'est une tendance : je l'utilise en priorité dans les plans du jour, avec une phrase originale.
 • Si le @ du créateur est visible et que c'est un compte de taille moyenne, je l'ajoute seul à ma veille quotidienne.
@@ -71,97 +72,85 @@ def verifier_comptes(app) -> None:
 
 
 def lancer(app) -> dict | None:
-    liste = comptes()
-    if not liste.get("valides"):
-        return None
-    app.compte()
-    limite = app.maintenant - temps.timedelta(hours=48)
-    recents, sur, erreurs, legendes_fr = [], [], [], []
-    for pays in ("fr", "us"):
-        for nom in liste[pays]:
-            try:
-                bd = app.meta.decouverte(nom, app.cfg["veille_medias"])
-            except MetaErreur as err:
-                if err.jeton_invalide:
-                    raise
-                erreurs.append(nom)
-                continue
-            reels = _reels(bd["medias"])
-            vues = [r.get("view_count") or 0 for r in reels]
-            if not reels or not any(vues):
-                continue
-            moyenne, abonnes = mean(vues), bd.get("followers_count") or 1
-            for r in reels:
-                if not r.get("timestamp") or temps.depuis_iso(r["timestamp"]) < limite:
-                    continue
-                v = r.get("view_count") or 0
-                fiche = {"compte": nom, "pays": pays.upper(), "vues": v, "likes": r.get("like_count", 0),
-                         "commentaires": r.get("comments_count", 0), "vues_par_abonne": round(v / abonnes, 2),
-                         "x_moyenne": round(v / moyenne, 2) if moyenne else 0,
-                         "legende": (r.get("caption") or "")[:200], "lien": r.get("permalink", ""),
-                         "_image": r.get("thumbnail_url") or "", "_video": r.get("media_url") or ""}
-                recents.append(fiche)
-                if pays == "fr" and fiche["legende"]:
-                    legendes_fr.append(fiche["legende"])
-                if v > app.cfg["veille_facteur"] * moyenne:
-                    sur.append(fiche)
-    sur.sort(key=lambda f: f["x_moyenne"], reverse=True)
-    _lire_phrases(sur[:8])
-    tendances.depuis_veille(app, sur[:8])
-    publics = lambda fiches: [{k: v for k, v in f.items() if not k.startswith("_")} for f in fiches]
-    resultat = {"date": app.jour, "nb_reels_48h": len(recents), "surperformants": publics(sur[:15]),
-                "legendes_fr": legendes_fr[:40], "comptes_en_erreur": erreurs, "analyse": {}}
-    if recents:
-        hier = store.lire("veille", {}).get("analyse", {})
+    """Bilan du matin : les Reels de petits comptes qui ont explosé + les formats du moment."""
+    surveiller(app, lot=40)
+    reels = store.lire("inspirations", {"reels": []})["reels"]
+    formats = recherche.formats(app)
+    resultat = {"date": app.jour, "nb_reels_48h": len(reels), "surperformants": reels[:15],
+                "legendes_fr": [r["legende"] for r in reels if r["pays"] == "FR" and r.get("legende")][:40],
+                "comptes_en_erreur": [], "analyse": {}}
+    if reels or formats:
         resultat["analyse"] = llm.analyser_veille({
-            "surperformants": resultat["surperformants"],
-            "autres_reels_48h": publics(sorted(recents, key=lambda f: f["vues"], reverse=True)[:40]),
-            "analyse_de_la_veille_pour_voir_ce_qui_s_essouffle": hier})
+            "reels_de_petits_comptes_qui_ont_explose": reels[:25],
+            "formats_americains_du_moment": [{k: f[k] for k in ("nom", "modele_us", "mecanisme", "date_source")} for f in formats[:15]],
+            "analyse_d_hier_pour_voir_ce_qui_s_essouffle": store.lire("veille", {}).get("analyse", {})})
     store.ecrire("veille", resultat)
-    if len(erreurs) >= 3:
-        app.alerte("veille", "Comptes illisibles en veille : " + ", ".join("@" + n for n in erreurs))
     return resultat
 
 
-def surveiller(app) -> None:
-    """À chaque passage : nouveaux Reels qui sur-performent chez les comptes surveillés (repérés sur tes captures).
+def surveiller(app, lot: int = 20) -> None:
+    """À chaque passage, par roulement : les Reels de petits comptes qui ont fait beaucoup plus que leur audience.
 
-    Léger : quelques appels Business Discovery ; Claude n'est appelé que s'il y a un nouveau Reel à lire.
+    Critères du créateur : compte de moins de 100 000 abonnés, beaucoup de vues, beaucoup d'interactions, une seule
+    phrase à l'écran. Claude n'est appelé que s'il y a un nouveau Reel à lire.
     """
     liste = comptes()
-    noms = [(n, p) for p in ("fr", "us") for n in liste.get(p, [])]
+    noms = [(n, p) for p in ("us", "fr") for n in liste.get(p, [])]
     if not noms:
         return
     app.compte()
+    passages = app.etat.setdefault("tour_veille", {})
+    noms = sorted(noms, key=lambda x: passages.get(x[0], ""))[:lot]        # les moins récemment regardés d'abord
     vus = app.etat.setdefault("vus_veille", [])
-    limite = app.maintenant - temps.timedelta(hours=48)
-    nouveaux = []
+    limite = app.maintenant - temps.timedelta(days=10)
+    nouveaux, mentions = [], []
     for nom, pays in noms:
+        passages[nom] = app.maintenant.isoformat(timespec="minutes")
         try:
-            bd = app.meta.decouverte(nom, 8)
+            bd = app.meta.decouverte(nom, app.cfg["veille_medias"])
         except MetaErreur as err:
             if err.jeton_invalide:
                 raise
             continue
-        reels = _reels(bd["medias"])
+        abonnes, reels = bd.get("followers_count") or 0, _reels(bd["medias"])
         vues = [r.get("view_count") or 0 for r in reels]
-        if len(reels) < 3 or not any(vues):
+        if len(reels) < 3 or not any(vues) or not 0 < abonnes < app.cfg["veille_abonnes_max"]:
             continue
         moyenne = mean(vues)
         for r in reels:
             v = r.get("view_count") or 0
             if (r.get("id") in vus or not r.get("timestamp") or temps.depuis_iso(r["timestamp"]) < limite
-                    or v <= app.cfg["veille_facteur"] * moyenne):
+                    or not (v > app.cfg["veille_facteur"] * moyenne or v > 2 * abonnes)):
                 continue
-            vus.append(r["id"])
-            nouveaux.append({"compte": nom, "pays": pays.upper(), "vues": v, "x_moyenne": round(v / moyenne, 2),
+            reactions = (r.get("like_count") or 0) + (r.get("comments_count") or 0)
+            mentions += [(m, pays) for m in re.findall(r"@([A-Za-z0-9._]{3,30})", r.get("caption") or "")]
+            nouveaux.append({"compte": nom, "pays": pays.upper(), "abonnes": abonnes, "vues": v,
+                             "x_moyenne": round(v / moyenne, 2), "x_abonnes": round(v / abonnes, 2),
+                             "likes": r.get("like_count") or 0, "commentaires": r.get("comments_count") or 0,
+                             "interactions_pct": round(100 * reactions / v, 1) if v else 0, "date": app.jour,
                              "legende": (r.get("caption") or "")[:200], "lien": r.get("permalink", ""),
-                             "_image": r.get("thumbnail_url") or "", "_video": r.get("media_url") or ""})
-    app.etat["vus_veille"] = vus[-400:]
+                             "_id": r["id"], "_image": r.get("thumbnail_url") or "", "_video": r.get("media_url") or ""})
+    nouveaux.sort(key=lambda f: f["x_abonnes"] * (1 + f["interactions_pct"] / 10), reverse=True)
+    nouveaux = nouveaux[:12]                         # les autres seront relus au prochain tour
+    app.etat["vus_veille"] = (vus + [f["_id"] for f in nouveaux])[-1500:]
+    actifs = set(liste.get("us", [])) | set(liste.get("fr", []))
+    app.etat["tour_veille"] = {n: q for n, q in passages.items() if n in actifs}
     app.sauver()
-    if nouveaux:
-        _lire_phrases(nouveaux[:8])
-        tendances.depuis_veille(app, nouveaux[:8])
+    if mentions:
+        recherche.proposer(mentions)                 # comptes cités (« idée de @… ») : vérifiés demain matin
+    if not nouveaux:
+        return
+    _lire_phrases(nouveaux)
+    bons = [{k: v for k, v in f.items() if not k.startswith("_")} | {"phrase": f["phrase_ecran"]}
+            for f in nouveaux if f.get("une_phrase") and f.get("phrase_ecran")]
+    memoire = store.lire("inspirations", {"reels": []})
+    vieux = temps.jour_iso(app.maintenant - temps.timedelta(days=recherche.VIE_JOURS))
+    reels = bons + [r for r in memoire["reels"] if r["date"] >= vieux]
+    reels.sort(key=lambda f: f["x_abonnes"] * (1 + f["interactions_pct"] / 10), reverse=True)
+    store.ecrire("inspirations", {"reels": reels[:60], "dernier_lot": {
+        "quand": app.maintenant.strftime("%d/%m %H:%M"), "comptes": len(noms), "reels_retenus": len(nouveaux),
+        "images_lues": sum("une_phrase" in f for f in nouveaux), "une_phrase": len(bons)}})
+    tendances.depuis_veille(app, [f for f in nouveaux if f.get("une_phrase")])
 
 
 def _lire_phrases(fiches: list) -> None:
@@ -187,8 +176,9 @@ def _lire_phrases(fiches: list) -> None:
     if not images:
         return
     try:
-        textes = llm.lire_phrases(images)
+        lus = llm.lire_reels(images)
         for n, f in enumerate(concernes, start=1):
-            f["phrase_ecran"] = textes.get(n, "")
+            if n in lus:
+                f["phrase_ecran"], f["une_phrase"] = lus[n]["texte"].strip(), lus[n]["une_phrase"]
     except llm.LLMErreur:
         pass

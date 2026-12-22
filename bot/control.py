@@ -10,7 +10,7 @@ import random
 import re
 import time
 
-from . import learn, planner, publisher, render, store, temps, tendances, veille
+from . import learn, planner, publisher, recherche, render, store, temps, tendances, veille
 from .telegram import e
 
 AIDE = """🎬 <b>Sous chaque Reel</b>
@@ -29,7 +29,7 @@ Tu peux modifier un Reel même après l'avoir validé, jusqu'à sa publication.
 /statut — mode, plan du jour, limite de publication
 /legendes — avec ou sans légende pour tous les Reels (bascule)
 /auto — tout part sans validation · /validation — je valide chaque Reel · /pause — tout s'arrête
-/tendances — les tendances repérées · /veille — chercher maintenant
+/tendances — les tendances américaines du moment, avec leurs sources · /veille — chercher maintenant
 /ajouter nomducompte · /retirer nomducompte · /comptes — comptes surveillés
 /recap · /audit · /test
 /annuler — abandonner une modification en cours"""
@@ -713,7 +713,7 @@ def _commande(app, texte: str) -> list[str]:
     elif cmd == "/statut":
         _statut(app)
     elif cmd == "/tendances":
-        app.tg.message(tendances.resume_telegram(app))
+        app.tg.message(recherche.resume_telegram(app) + "\n\n" + tendances.resume_telegram(app))
     elif cmd == "/ajouter" and len(mots) in (2, 3):
         pays = mots[1].lower() if len(mots) == 3 and mots[1].lower() in ("fr", "us") else "fr"
         nom = mots[-1].lstrip("@").lower()

@@ -30,7 +30,9 @@ DEFAUT = {
     "modele_secours": "claude-sonnet-5-5",
     "version_api": "v27.0",
     "source_video": "clips",       # « clips » aujourd'hui, « ia » plus tard (voir bot/sources)
-    "veille_medias": 12,           # nb de publications lues par compte surveillé
+    "veille_medias": 12,
+    "veille_abonnes_min": 1000,     # comptes surveillés : ni minuscules…
+    "veille_abonnes_max": 100000,   # …ni gros comptes (demande du créateur : moins de 100 000 abonnés)           # nb de publications lues par compte surveillé
     "veille_facteur": 2.0,         # sur-performance = plus de 2x la moyenne du compte
 }
 

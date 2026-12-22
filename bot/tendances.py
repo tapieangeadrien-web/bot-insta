@@ -20,7 +20,7 @@ from .telegram import e
 
 FENETRE_JOURS = 10       # au-delà, un signal est oublié
 SEUIL = 3                # nombre de Reels différents pour parler de tendance
-ABONNES_MIN, ABONNES_MAX = 3_000, 600_000    # comptes ajoutés seuls à la veille : ni minuscules, ni stars
+ABONNES_MIN, ABONNES_MAX = 1_000, 100_000    # comptes ajoutés seuls à la veille : ni minuscules, ni stars
 
 
 def _pool(app) -> dict:

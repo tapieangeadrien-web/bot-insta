@@ -11,7 +11,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 5. **Texte à l'écran** : police Inter demi-gras, taille moyenne, blanc avec contour noir, jamais sur le visage, en français.
 6. **Son** : le son du clip est retiré, seule la musique tendance reste. Jamais de Reel muet.
 7. **✅ Publier = publication immédiate** (pas d'attente du créneau).
-8. **Tendances** : pas de liste de gros comptes. Il envoie des captures de Reels vus dans son fil ; une phrase vue sur 3 Reels de comptes différents en 10 jours devient prioritaire.
+8. **Tendances** : partir de ce qui marche EN CE MOMENT aux États-Unis, chez des comptes de **moins de 100 000 abonnés**, avec beaucoup de vues et d'interactions, en **une seule phrase** à l'écran. **Jamais deux fois la même chose** : il s'en est plaint le 22 décembre. Il peut aussi envoyer des captures de Reels vus dans son fil ; une phrase vue sur 3 Reels de comptes différents en 10 jours devient prioritaire.
 9. **API officielle de Meta uniquement** : aucun robot sur l'appli ou le site Instagram, aucun scraping. Uniquement ses propres clips.
 10. **Aucune clé ni jeton dans le chat** : tout est dans les secrets GitHub. Dépôt public : ne jamais y écrire d'e-mail perso ni de secret.
 11. **Voix d'un homme** : tout est écrit de son point de vue (accords au masculin ; en séduction, la personne en face est une femme : « la seule qui craque pour moi »). **Vocabulaire actuel de la salle** : « PR », jamais « record ».
@@ -26,7 +26,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 - **Réglages actuels** (`config.json`) : 10 Reels/jour, créneaux de 8 h à 21 h 30, `essais_seulement`, `publier_a_la_validation`.
 
 ### Modules
-`jobs.py` orchestration · `planner.py` plan, aperçus, réserve · `control.py` boutons et commandes Telegram · `publisher.py` publication · `render.py` montage ffmpeg · `tendances.py` + `veille.py` tendances · `learn.py` étude du compte, bilan · `llm.py` appels à Claude · `meta.py` API Instagram · `telegram.py` · `veilleur.py`.
+`jobs.py` orchestration · `planner.py` plan, aperçus, réserve · `control.py` boutons et commandes Telegram · `publisher.py` publication · `render.py` montage ffmpeg · `recherche.py` formats du web + petits comptes · `veille.py` Reels qui explosent · `variete.py` anti-répétition · `tendances.py` captures · `learn.py` étude du compte, bilan · `llm.py` appels à Claude · `meta.py` API Instagram · `telegram.py` · `veilleur.py`.
 
 ### Telegram
 Sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée · ✏️ Légende · 🚫 Sans légende (↩️ pour la remettre) · 💬 Phrase · 🎞 Clip · 🎵 Son · 🕐 Heure (dont « publier maintenant »).
@@ -50,12 +50,16 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Planification GitHub jamais déclenchée** sur un dépôt neuf : vérifier que les passages automatiques existent vraiment.
 - **E-mail perso dans l'historique** avant passage en public : nettoyé ; l'identité git locale est l'adresse anonyme GitHub.
 - **Modifications livrées par morceaux** (légende, puis reply, puis hier…) : le créateur a dû redemander plusieurs fois. Concevoir la fonction entière (tous les cas : Reel du jour, validé, d'hier, texte libre) avant de coder.
+- **Veille vide pendant trois semaines sans que personne le voie** : le bot inventait et étiquetait « US ». Vérifier `state/recherche.json` (`bilan`), `state/inspirations.json` (`dernier_lot`) et `state/comptes.json` avant de dire que la veille marche.
+- **La simulation écrivait dans le vrai `logs/erreurs.csv`** : tout nouveau fichier du bot doit être redirigé vers le bac à sable.
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Où on en est (au 7 décembre 2026, 8 h 50) — à relire avant de répondre
+## Où on en est (au 22 décembre 2026) — à relire avant de répondre
 
-**Les réels d'essai fonctionnent** : le créateur a confirmé le 7 décembre que le Reel publié par `video_url` le 5 décembre à 19 h 56 est bien dans ses réels d'essai, avec la musique. La confirmation est inscrite dans `config.json` (`essai_confirme: true`), ce qui lève le blocage au passage suivant et fait partir les Reels validés en attente. Le garde-fou reste dans le code : ne jamais repasser par l'envoi direct pour un essai ou une musique.
+- **Réels d'essai** : confirmés par le créateur le 7 décembre (voie `video_url`, avec musique). Ne jamais repasser par l'envoi direct.
+- **Nouvelle recherche de tendances** (22 décembre) : essayée pour de vrai sur le Mac (recherche web et phrases), **pas encore vue tourner sur GitHub**. À vérifier au prochain échange : `bilan` de `state/recherche.json`, nombre de comptes acceptés par l'API, `images_lues` dans `state/inspirations.json` (l'API donne-t-elle bien une image des Reels des autres comptes ?), `logs/erreurs.csv`.
+- L'échec de publication du 14 décembre à 7 h 22 reste inexpliqué ; les raisons sont maintenant gardées dans `logs/erreurs.csv`.
 
 **Autres points**
 - Le Reel sorti en normal le 5 décembre à 18 h 26 (« calendrier de l'Avent ») doit être supprimé par le créateur avant republication en essai (`/hier` → 🔁).

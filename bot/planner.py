@@ -1,9 +1,10 @@
 """Plan du jour : idées (phrase, son, légende), choix du clip, variation, montage, aperçus Telegram."""
 import random
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
-from . import llm, render, store, temps, tendances
+from . import llm, recherche, render, store, temps, tendances, variete
 from .config import RACINE
 from .telegram import e
 
@@ -31,17 +32,23 @@ def contexte(app) -> dict:
         sons = app.meta.sons_tendance()[:30]
     except Exception as err:  # l'absence de sons ne doit jamais bloquer le plan
         app.alerte("sons", f"Sons tendance indisponibles ({err}). Les Reels partiront avec le son d'origine.")
-    analyse = veille.get("analyse", {})
+    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme")} for f in recherche.formats(app)[:24]]
+    reels = [{"id": f"reel-{n}", **{k: r.get(k) for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct")}}
+             for n, r in enumerate(store.lire("inspirations", {"reels": []})["reels"][:24], start=1)]
+    noms_sources = {f["id"]: f"tendance US « {f['nom']} »" for f in formats}
+    noms_sources |= {r["id"]: f"Reel de @{r['compte']} ({r['vues']:,} vues)".replace(",", " ") for r in reels}
     return {
-        "veille": {"analyse": analyse, "surperformants": [
-            {k: s.get(k) for k in ("compte", "pays", "phrase_ecran", "legende", "vues", "x_moyenne")}
-            for s in veille.get("surperformants", [])[:12]]} if veille else {},
+        "formats": formats,
+        "reels": reels,
+        "noms_sources": noms_sources,
+        "proposees": [p["phrase"] for p in variete.historique()[-220:]],
+        "entames_usees": sorted(variete.entames_recentes(app)),
         "tendances": tendances.classement(app),
         "portrait": prefs.get("portrait", {}),
         "meilleures_phrases": prefs.get("meilleures_phrases", []),
         "pires_phrases": prefs.get("pires_phrases", []),
         "stats": stats,
-        "consignes": prefs["consignes"],
+        "consignes": prefs.get("consignes_v2", []),
         "refus": prefs["refus"][-40:],
         "deja": deja,
         "legendes_fr": veille.get("legendes_fr", [])[:25],
@@ -62,8 +69,8 @@ def sans_legende(reel: dict) -> None:
 
 
 def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict | None:
-    """Vérifie les règles (12 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
-    valide = lambda p: 2 <= len(p.split()) <= 12 and p.lower() not in deja
+    """Vérifie les règles (16 mots max, pas de doublon) et choisit un repli parmi les candidates si besoin."""
+    valide = lambda p: 2 <= len(p.split()) <= 16 and p.lower() not in deja
     phrase = render.nettoyer(idee.get("phrase", ""))
     if not valide(phrase):
         phrase = next((p for p in map(render.nettoyer, idee.get("candidates", [])) if valide(p)), "")
@@ -82,28 +89,57 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
     }
 
 
+def _generer(nb: int, ctx: dict) -> list[dict]:
+    """Demande les idées à Claude ; au-delà de 6, en deux moitiés simultanées qui partent de sources différentes."""
+    if nb <= 6:
+        return llm.plan_reels(nb, ctx)
+    moities = [{**ctx, "formats": ctx.get("formats", [])[k::2], "reels": ctx.get("reels", [])[k::2]} for k in (0, 1)]
+    with ThreadPoolExecutor(2) as duo:
+        taches = [duo.submit(llm.plan_reels, (nb + 1) // 2, m) for m in moities]
+        lots, erreur = [], None
+        for t in taches:
+            try:
+                lots.append(t.result())
+            except llm.LLMErreur as err:
+                erreur = err
+    if not lots:
+        raise erreur
+    return [idee for lot in lots for idee in lot]
+
+
 def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
+    """Les nb meilleures idées, jamais répétitives (parfois moins de nb : mieux vaut moins que la même chose)."""
     ctx = ctx or contexte(app)
     rng = random.Random()
     deja = {p.lower() for p in ctx["deja"]}
-    bonnes = []
-    # on en demande nettement plus que nécessaire, puis un jury garde les meilleures
-    for idee in llm.plan_reels(nb + max(2, nb // 2) if nb > 1 else 3, ctx):
-        propre = _normaliser(idee, ctx["sons"], deja, rng)
-        if propre:
-            deja.add(propre["phrase"].lower())
-            bonnes.append(propre)
-    if getattr(app, "cfg", {}).get("sans_legende"):     # réglage général : aucun Reel n'a de légende
-        for propre in bonnes:
-            sans_legende(propre)
-    if len(bonnes) > nb:
+    gardees = []
+    for _ in range(2):                                  # un second tour seulement s'il en manque
+        manque = nb - len(gardees)
+        bonnes = []
+        for idee in _generer(manque + max(5, round(manque * 0.8)), ctx):
+            propre = _normaliser(idee, ctx["sons"], deja, rng)
+            if propre:
+                propre["source_id"] = idee.get("source_id", "") if idee.get("source_id") in ctx.get("noms_sources", {}) else ""
+                if propre["source_id"]:
+                    propre["source_idee"] = ctx["noms_sources"][propre["source_id"]]
+                deja.add(propre["phrase"].lower())
+                bonnes.append(propre)
         try:
-            notes = llm.juger(bonnes, ctx)
-            classees = sorted(range(len(bonnes)), key=lambda k: -notes.get(k + 1, 0))
-            bonnes = [bonnes[k] for k in classees]
+            notes = llm.juger(bonnes, ctx) if len(bonnes) > 1 else {}
+            bonnes = [bonnes[k] for k in sorted(range(len(bonnes)), key=lambda k: -notes.get(k + 1, 0))]
         except llm.LLMErreur:
             pass                                        # sans jury : on garde l'ordre proposé
-    return bonnes[:nb]
+        choisies = variete.choisir(app, bonnes, manque)
+        variete.memoriser(app, choisies)
+        gardees += choisies
+        if len(gardees) >= nb:
+            break
+        ctx = {**ctx, "proposees": ctx.get("proposees", []) + [g["phrase"] for g in bonnes],
+               "entames_usees": sorted(variete.entames_recentes(app))}
+    if app.cfg.get("sans_legende"):                     # réglage général : aucun Reel n'a de légende
+        for propre in gardees:
+            sans_legende(propre)
+    return gardees
 
 
 # ------------------------------------------------------------------ clip + variation
@@ -194,7 +230,7 @@ def legende_apercu(reel: dict, total: int, mode: str) -> str:
         f"🎵 {e(_court(son, 70))}" + (" <i>(ajoutée par Instagram à la publication, l'aperçu est muet)</i>"
                                       if reel.get("son") else ""),
         f"🎞 {e(_court(reel['clip'], 14))} · {e(render.etiquette(reel['recette']))}",
-        f"💡 {e(reel['inspiration'])} · {e(_court(reel['structure'], 40))}",
+        f"💡 {e(_court(reel['source_idee'], 90)) if reel.get('source_id') else 'idée libre · ' + e(_court(reel['structure'], 40))}",
         f"<i>{ICONES.get(reel['statut'], reel['statut'])}</i>" + (" (part automatiquement)" if mode == "auto" and reel["statut"] == "propose" else ""),
     ]
     return "\n".join(lignes)
@@ -304,8 +340,9 @@ def construire(app) -> dict:
         return app.plan()
     visages(app, app.source.lister())
     liste = idees(app, len(creneaux))
-    if len(liste) < len(creneaux):
-        raise RuntimeError(f"Seulement {len(liste)} phrase(s) valides sur {len(creneaux)}.")
+    if not liste:
+        raise RuntimeError("Aucune idée assez nouvelle : je réessaie au prochain passage.")
+    creneaux = creneaux[:len(liste)]       # mieux vaut moins de Reels que des Reels qui se répètent
     # mélange essais / normaux : on alterne en commençant par un essai
     ordre = [i for i in range(len(creneaux)) if i % 2 == 0] + [i for i in range(len(creneaux)) if i % 2 == 1]
     essais = set(range(len(creneaux))) if cfg.get("essais_seulement") else set(ordre[:cfg["essais_par_jour"]])

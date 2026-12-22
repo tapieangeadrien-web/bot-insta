@@ -221,6 +221,18 @@ L'option existait déjà, cachée derrière ✏️ Légende : le créateur ne l'
 ### Le bot muet de 11 h à 16 h 30, et des échecs sans trace (14 décembre)
 En relisant la mémoire du bot : deux Reels en échec (7 h 22 après deux tentatives, 14 h interrompu), et aucun enregistrement pendant tout un passage du veilleur (10 h 56 → 16 h 37). Cause probable de la coupure : une récupération du dépôt restée coincée au milieu (« rebase » interrompu) ; ensuite plus rien ne s'enregistre jusqu'à la fin du passage. Reproduit sur deux copies du dépôt, corrigé : le veilleur détecte et annule une récupération coincée avant chaque enregistrement, et se rabat sur une fusion en cas de conflit. Les raisons exactes des échecs n'étaient gardées nulle part (seulement dans un message Telegram) : elles vont maintenant dans `logs/erreurs.csv` (contexte, message, codes Meta), et dans le Reel concerné (`erreur`).
 
+### « Il m'envoie tout le temps la même chose » (22 décembre)
+Vérification faite, le créateur avait raison, et la cause était grave : **la veille des tendances tournait à vide depuis le premier jour**. Zéro compte suivi, zéro Reel analysé, zéro capture reçue. Le bot étiquetait pourtant ses idées « US » ou « FR ». Sur 199 phrases proposées en trois semaines, 18 commencent par « J'ai… » et 7 par « Green flag », et tout tourne autour de la salle, des soirées annulées et du célibat.
+
+| Cause | Correction |
+|---|---|
+| La veille attendait que le créateur envoie des captures ; sans captures, elle ne faisait rien et ne le disait pas. | Chaque matin, Claude cherche sur le web (articles et rapports datés, jamais l'appli Instagram) les formats américains « une personne, une phrase ». Sans source datée, un format est jeté ; il expire au bout de 14 jours. |
+| Aucun petit compte suivi. | Comptes de moins de 100 000 abonnés trouvés sur le web, puis vérifiés un par un par l'API officielle ; les comptes cités par ceux qui marchent s'ajoutent seuls. Un Reel est retenu si ses vues dépassent 2 fois l'audience du compte ou 2 fois sa moyenne, classé par interactions, et seulement s'il tient en une phrase. |
+| Le bot ne se souvenait que des Reels **publiés**, pas des proposés. | Mémoire de tout ce qui a été proposé (reconstituée depuis l'historique). Le code refuse une même entame en 7 jours, une phrase trop proche d'une ancienne, et trop de fois le même thème par jour. S'il manque d'idées neuves, il en envoie moins. |
+| Le bilan du dimanche prescrivait « Green flag au moins 1 fois par jour » (et même des Reels normaux, contre la règle). | Anciennes consignes effacées ; le bilan ne peut plus donner de quotas ni contredire les règles du créateur. |
+
+Essai réel : 7 formats américains sourcés en 72 secondes, puis 10 phrases à partir de 7 sources différentes. Leçon : une étiquette (« US ») ne prouve rien ; montrer la source de chaque idée sous l'aperçu, et faire dire au bot quand une de ses sources est vide.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

@@ -3,6 +3,7 @@
 Aucun appel réseau, aucun secret, rien n'est publié. À lancer après toute modification du code :
     .venv/bin/python outils/simulation.py
 """
+import itertools
 import os
 import re
 import subprocess
@@ -20,11 +21,13 @@ os.environ.pop("GITHUB_ACTIONS", None)
 
 import bot.app as mod_app  # noqa: E402
 import bot.learn as learn  # noqa: E402
-from bot import config, jobs, llm, meta, planner, publisher, render, store, telegram, temps, tendances, veille  # noqa: E402
+from bot import config, jobs, llm, meta, planner, publisher, render, store, telegram, temps, tendances, variete, veille  # noqa: E402
 from bot.sources import clips as mod_clips  # noqa: E402
 
 # ------------------------------------------------------------------ bac à sable
 tmp = Path(tempfile.mkdtemp(prefix="simulation_"))
+os.environ["BOT_PRESET"] = "ultrafast"       # la qualité d'image n'est pas l'objet de ce test
+store.ERREURS = tmp / "logs" / "erreurs.csv"
 store.ETAT, store.CSV, config.FICHIER = tmp / "state", tmp / "logs" / "reels.csv", tmp / "config.json"
 planner.SORTIES, mod_clips.RACINE, learn.JOURNAL = tmp / "sorties", tmp, tmp / "JOURNAL.md"
 learn.JOURNAL.write_text("| semaine |\n")
@@ -149,7 +152,7 @@ class FauxMeta(meta.Meta):
                        "media_url": str(tmp / "clips" / "clip0.mp4"),
                        "timestamp": (ici - temps.timedelta(hours=10 + 30 * i)).strftime("%Y-%m-%dT%H:%M:%S+0000")}
                       for i in range(6)]
-            return {"business_discovery": {"username": nom, "followers_count": 50000, "media": {"data": medias}}}
+            return {"business_discovery": {"username": nom, "followers_count": 2_000_000 if nom == "grosse_star" else 50000, "media": {"data": medias}}}
         if "media_audio_type" in champs:
             return {"media_audio_type": "MUSIC"}
         if "permalink" in champs:
@@ -176,13 +179,28 @@ PHRASES = ["Moi quand le réveil sonne et que je négocie cinq minutes", "POV tu
 appels = [0]
 
 
-def faux_claude(consigne, schema=None, images=None, effort="medium"):
+NUMERO = itertools.count(1)
+
+
+def phrase_neuve(i):
+    """Phrases toutes différentes (comme le vrai Claude), avec régulièrement une phrase trop longue et une répétition."""
+    if i % 7 == 2:
+        return PHRASES[2] + " mot de trop"
+    if i % 7 == 5:
+        return "Toujours la même entame et la même blague"
+    n = next(NUMERO)
+    return f"Truc{n} bidule{n} machin{n} ce matin"
+
+
+def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
     appels[0] += 1
     k = appels[0]
     if schema is llm.SCHEMA_PLAN:
         nb = int(consigne.split("Prépare ")[1].split(" ")[0])
         return {"reels": [{
-            "candidates": [f"Candidate {k} {i} qui marche aussi très bien"] * 5, "phrase": f"{PHRASES[i % 7]} n{k}",
+            "candidates": [f"Candidate {k} {i} qui marche aussi très bien"] * 5, "phrase": phrase_neuve(i),
+            "source_id": (lambda ids: ids[i % len(ids)] if ids and i % 4 else "")(
+                re.findall(r'"id": "((?:web|reel)-[^"]+)"', consigne)),
             "structure": "moi quand", "inspiration": ["FR", "US", "STATS"][i % 3], "source": "test",
             "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅 #humour #pov",
             "hashtags": ["humour", "#relatable", "vie quotidienne"]} for i in range(nb)]}
@@ -193,6 +211,19 @@ def faux_claude(consigne, schema=None, images=None, effort="medium"):
         return {"bilan": "bilan", "consignes": ["plus de POV"], "clips_a_privilegier": ["clip1.mp4"],
                 "clips_a_reposer": ["absent.mp4"], "creneaux": ["08:10", "12:00", "14:00", "18:00", "21:00"],
                 "cadence_proposee": 6}
+    if schema is llm.SCHEMA_FORMATS:
+        assert web, "la recherche de formats doit utiliser le web"
+        base = {"modele_us": "People who ___", "exemple_us": "People who run", "mecanisme": "autodérision",
+                "date_source": "déc. 2026"}
+        return {"formats": [{**base, "nom": f"Format {x}", "une_phrase_suffit": x != "playback",
+                             "source": "https://exemple.com" if x != "sans source" else "vu quelque part"}
+                            for x in ("un", "deux", "trois", "playback", "sans source")]}
+    if schema is llm.SCHEMA_COMPTES:
+        return {"comptes": [{"nom": "@petitcompte", "pays": "us"}, {"nom": "@grosse_star", "pays": "us"},
+                            {"nom": "alixearle", "pays": "us"}]}
+    if schema is llm.SCHEMA_REELS:
+        return {"reels": [{"numero": i + 1, "texte": "POV : t'avais dit 5 minutes", "une_phrase": True}
+                          for i in range(len(images or []))]}
     if schema is llm.SCHEMA_LECTURE:
         return {"textes": [{"numero": i + 1, "texte": "POV : t'avais dit 5 minutes"} for i in range(len(images or []))]}
     if schema is llm.SCHEMA_SIGNAUX:
@@ -395,8 +426,9 @@ store.ecrire("etat", etat)
 avant = len(store.lire("tendances", {})["signaux"])
 passage("2026-12-03 15:28")
 verifier(len(store.lire("tendances", {})["signaux"]) > avant, "nouveaux Reels qui sur-performent lus et rangés")
+passage("2026-12-03 15:58"), passage("2026-12-03 16:28")          # le roulement a fait le tour de tous les comptes
 avant = len(store.lire("tendances", {})["signaux"])
-passage("2026-12-03 15:58")
+passage("2026-12-03 16:58")
 verifier(len(store.lire("tendances", {})["signaux"]) == avant, "un Reel déjà vu n'est pas relu au passage suivant")
 
 print("Jour 4 — uniquement des réels d'essai")
@@ -604,6 +636,27 @@ debut = len(ENVOIS)
 commande("/tendances")
 jobs.ecoute(8)
 verifier(any("Tendances" in t for _, t in ENVOIS[debut:]), "commande Telegram traitée pendant l'écoute en direct")
+
+print("Recherche des tendances et anti-répétition")
+r = store.lire("recherche", {})
+verifier([f["nom"] for f in r["formats"]][:3] == ["Format un", "Format deux", "Format trois"] and len(r["formats"]) == 3,
+         "formats du web : gardés s'ils ont une source et tiennent en une phrase")
+suivis = store.lire("comptes", {})
+verifier("petitcompte" in suivis["us"] and "grosse_star" not in suivis["us"] and "grosse_star" in r["ecartes"]
+         and "alixearle" in r["ecartes"], "comptes : moins de 100 000 abonnés seulement, vérifiés par l'API")
+verifier(store.lire("inspirations", {})["reels"][0]["phrase"] == "POV : t'avais dit 5 minutes",
+         "Reels de petits comptes qui ont explosé : phrase lue et mémorisée")
+proposees = [p["phrase"] for p in variete.historique()]
+verifier(len(proposees) > 20 and len(set(proposees)) == len(proposees)
+         and sum(p.startswith("Toujours la même entame") for p in proposees) <= 1,
+         "tout ce qui est proposé est mémorisé, une même entame ne revient pas dans la semaine")
+app = jobs.App()
+essai = [{"phrase": x, "source_id": f"s{n}"} for n, x in enumerate(
+    ["J'ai 31 ans et mal au dos", "J'ai 30 ans et je ronfle", "Mon chef écrit des mails la nuit",
+     "La nuit mon chef écrit encore des mails", "Le micro-ondes juge mes choix"])]
+verifier([x["phrase"] for x in variete.choisir(app, essai, 5)] ==
+         ["J'ai 31 ans et mal au dos", "Mon chef écrit des mails la nuit", "Le micro-ondes juge mes choix"],
+         "même entame, même idée redite ou même thème : écartés")
 
 print("Dimanche — bilan")
 messages = passage("2026-12-06 19:00")

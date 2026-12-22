@@ -13,6 +13,7 @@ CHAMPS_INSIGHTS = ["views", "reach", "likes", "comments", "shares", "saved",
                    "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
 CHAMPS_VEILLE = [
     "id,caption,comments_count,like_count,view_count,media_type,media_product_type,timestamp,permalink,media_url,thumbnail_url",
+    "id,caption,comments_count,like_count,view_count,media_type,media_product_type,timestamp,permalink,media_url",
     "id,caption,comments_count,like_count,view_count,media_type,media_product_type,timestamp,permalink",
     "id,comments_count,like_count,view_count",
 ]

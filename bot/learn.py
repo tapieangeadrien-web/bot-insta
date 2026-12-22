@@ -80,7 +80,7 @@ def hebdo(app) -> None:
     }
     rep = llm.hebdo(donnees)
     prefs = app.prefs
-    prefs["consignes"] = rep["consignes"][:12]
+    prefs["consignes_v2"], prefs["consignes"] = rep["consignes"][:8], []
     clips = set(app.source.lister())
     prefs["clips_plus"] = [c for c in rep["clips_a_privilegier"] if c in clips]
     prefs["clips_moins"] = [c for c in rep["clips_a_reposer"] if c in clips]

@@ -66,11 +66,10 @@
     "fragilerunner": "88 abonnés"
   },
   "bilan": {
-    "formats_trouves": 11,
-    "formats_gardes": 4,
-    "comptes_proposes": 12,
-    "comptes_verifies": 25,
-    "comptes_ajoutes": 9,
-    "comptes_suivis": 9
-  }
+    "formats_trouves": 0,
+    "formats_gardes": 0,
+    "comptes_proposes": 0
+  },
+  "quand": "2026-12-22T19:56+01:00",
+  "tour": 1
 }

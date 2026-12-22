@@ -10,9 +10,12 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
+import time
 
 from . import config
 
+_INSTALLATION = threading.Lock()      # plusieurs appels partent en même temps : un seul installe, les autres attendent
 PAQUET = "@anthropic-ai/claude-code"
 SECRET = "CLAUDE_CODE_OAUTH_TOKEN"
 EXPIRATION = None          # date ISO de fin de validité de la connexion, relevée à chaque appel
@@ -202,11 +205,22 @@ def _claude() -> str:
     if chemin:
         return chemin
     if _sur_github() and shutil.which("npm"):
-        try:
-            subprocess.run(["npm", "install", "-g", "--silent", PAQUET], check=True, capture_output=True, timeout=300)
-        except (subprocess.SubprocessError, OSError):
-            raise LLMErreur("Installation de Claude Code impossible sur GitHub.") from None
-        chemin = shutil.which("claude")
+        with _INSTALLATION:
+            chemin, raison = shutil.which("claude"), ""
+            for essai in range(3):
+                if chemin:
+                    break
+                if essai:
+                    time.sleep(5 * essai)
+                try:
+                    subprocess.run(["npm", "install", "-g", "--force", PAQUET], check=True, capture_output=True, timeout=300)
+                except subprocess.CalledProcessError as err:
+                    raison = (err.stderr or b"").decode(errors="replace")
+                except (subprocess.SubprocessError, OSError) as err:
+                    raison = str(err)
+                chemin = shutil.which("claude")
+        if not chemin:
+            raise LLMErreur("Installation de Claude Code impossible sur GitHub : " + " ".join(raison.split())[:200])
     if not chemin:
         raise LLMErreur("Claude Code est introuvable (commande « claude »).")
     return chemin

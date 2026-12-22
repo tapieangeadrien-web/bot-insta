@@ -52,6 +52,7 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Modifications livrées par morceaux** (légende, puis reply, puis hier…) : le créateur a dû redemander plusieurs fois. Concevoir la fonction entière (tous les cas : Reel du jour, validé, d'hier, texte libre) avant de coder.
 - **Veille vide pendant trois semaines sans que personne le voie** : le bot inventait et étiquetait « US ». Vérifier `state/recherche.json` (`bilan`), `state/inspirations.json` (`dernier_lot`) et `state/comptes.json` avant de dire que la veille marche.
 - **La simulation écrivait dans le vrai `logs/erreurs.csv`** : tout nouveau fichier du bot doit être redirigé vers le bac à sable.
+- **Essai réussi sur le Mac, panne sur GitHub** (22 déc.) : quatre installations de Claude Code en même temps sur une machine neuve. Tout ce qui tourne en parallèle doit supporter un départ à vide.
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 

@@ -53,7 +53,7 @@ def tick() -> None:
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
     actif = app.etat["mode"] != "pause"
     if actif and apres("heure_veille"):
-        _une_fois(app, "recherche", app.jour, recherche.lancer, meme_si_echec=True)
+        _une_fois(app, "recherche", app.jour, recherche.lancer)     # ratée : retentée au passage suivant
         _une_fois(app, "veille", app.jour, veille.lancer, meme_si_echec=True)
     if actif and apres("heure_plan") and app.plan().get("date") != app.jour:
         if _plan(app) and app.etat["mode"] == "validation" and app.cfg["ecoute_min"]:

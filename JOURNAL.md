@@ -254,6 +254,12 @@ Modèle passé à Claude Opus 5.6. Leçon : lire les résultats avant d'ajouter 
 - **Essai réel sur le Mac** : 19 formats trouvés, 13 nouveaux gardés en 86 s ; 10 textes, 9 tirés d'une tendance, chacun d'un format différent.
 - **Leçon** : un fait sur la vie du créateur se demande, il ne se déduit pas de ses anciens Reels.
 
+### Recherche tombée en panne sur GitHub (22 décembre, 19 h 57)
+- **Problème** : 0 tendance trouvée, un seul Reel proposé le soir. `logs/erreurs.csv` : « Installation de Claude Code impossible ».
+- **Cause** : la recherche lance quatre appels en même temps ; sur une machine GitHub neuve, chacun installait Claude Code, et les installations se gênaient. Reproduit sur le Mac : une sur quatre échoue. En plus, cette recherche vide était notée comme faite.
+- **Solution** : une seule installation à la fois, trois essais, raison exacte gardée ; une recherche ratée est refaite au passage suivant.
+- **Leçon** : sur le Mac, Claude était déjà installé, donc mon essai ne pouvait pas voir la panne. Tester aussi le départ sur une machine vide.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

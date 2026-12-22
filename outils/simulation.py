@@ -22,7 +22,7 @@ os.environ.pop("GITHUB_ACTIONS", None)
 
 import bot.app as mod_app  # noqa: E402
 import bot.learn as learn  # noqa: E402
-from bot import config, jobs, llm, meta, planner, publisher, render, store, telegram, temps, tendances, variete, veille  # noqa: E402
+from bot import config, jobs, llm, meta, planner, publisher, recherche, render, store, telegram, temps, tendances, variete, veille  # noqa: E402
 from bot.sources import clips as mod_clips  # noqa: E402
 
 # ------------------------------------------------------------------ bac à sable
@@ -697,6 +697,36 @@ refus = ["Toujours célibataire en 2026.", "Ce que je laisse en 2026 : mon ex.",
 verifier(not any(planner._normaliser({**base, "phrase": p}, [], set(), random.Random()) for p in refus)
          and planner._normaliser({**base, "phrase": "Ma copine a validé ma tenue. J'ai tout changé."}, [], set(), random.Random()),
          "il a une copine et ne boit pas : célibat, ex et alcool refusés par le code")
+
+print("Pannes de la recherche")
+installs, present = [], []
+vrai_which, vrai_run, vrai_sleep, vrai_env = llm.shutil.which, llm.subprocess.run, llm.time.sleep, os.environ.get("GITHUB_ACTIONS")
+def faux_npm(*a, **k):
+    installs.append(1)
+    vrai_sleep(0.05)
+    if len(installs) == 1:                       # la première tentative échoue
+        raise subprocess.CalledProcessError(190, "npm", stderr=b"ENOTEMPTY")
+    present.append(1)
+llm.shutil.which = lambda n: "/x/" + n if n == "npm" or present else None
+llm.subprocess.run, llm.time.sleep = faux_npm, lambda s: None
+os.environ["GITHUB_ACTIONS"] = "true"
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(4) as quatre:
+    chemins = list(quatre.map(lambda _: llm._claude(), range(4)))
+llm.shutil.which, llm.subprocess.run, llm.time.sleep = vrai_which, vrai_run, vrai_sleep
+os.environ.pop("GITHUB_ACTIONS") if vrai_env is None else os.environ.update(GITHUB_ACTIONS=vrai_env)
+verifier(chemins == ["/x/claude"] * 4 and len(installs) == 2, "quatre appels en même temps : une seule installation, retentée après un échec")
+avant_panne, vraie_recherche = store.lire("recherche", {}), llm.chercher_formats
+def en_panne(*a, **k):
+    raise llm.LLMErreur("panne")
+llm.chercher_formats = en_panne
+try:
+    recherche.lancer(app)
+    rate = False
+except llm.LLMErreur:
+    rate = True
+llm.chercher_formats = vraie_recherche
+verifier(rate and store.lire("recherche", {}).get("quand") == avant_panne.get("quand"), "recherche ratée : pas notée comme faite")
 
 print("Dimanche — bilan")
 messages = passage("2026-12-06 19:00")

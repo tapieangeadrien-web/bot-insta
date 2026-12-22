@@ -82,13 +82,14 @@ def lancer(app) -> dict:
         deja.add(f["nom"].lower())
         cle = re.sub(r"[^a-z0-9]+", "-", f["nom"].lower()).strip("-")[:40]
         gardes.append({**f, "id": f"web-{cle}", "vu_le": app.jour})
+    if erreurs and not trouves:                     # tout a échoué : rien n'est noté comme fait, on réessaiera
+        proposer([(c["nom"], c["pays"]) for c in noms])
+        raise erreurs[0]
     r.update(date=app.jour, quand=app.maintenant.isoformat(timespec="minutes"), tour=tour + 1, formats=(gardes + connus)[:60])
     r["bilan"] = {"formats_trouves": len(trouves), "formats_gardes": len(gardes), "comptes_proposes": len(noms)}
     store.ecrire("recherche", r)
     proposer([(c["nom"], c["pays"]) for c in noms])
     verifier(app)
-    if erreurs and not trouves and not connus:
-        raise erreurs[0]
     return lire()
 
 

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-22",
+  "formats": [
+    {
+      "nom": "Please Stop Asking Santa",
+      "modele_us": "Please stop asking Santa for an awesome ___. The elves have tried to kidnap me 3x this week.",
+      "exemple_us": "Please stop asking Santa for an awesome [your job]. The elves have tried to kidnap me 3x this week (gabarit cité par New Engen ; versions agents immobiliers, baristas, coachs de fitness signalées)",
+      "mecanisme": "Vantardise absurde : on se plaint d'être le cadeau que tout le monde réclame. La plainte cache le compliment, le détail des lutins le rend ridicule. Vidéo banale au travail ou en voiture, texte seul, musique de Noël (Kelly Clarkson, Underneath the Tree). Une blague plus ancienne sur l'homme parfait repose sur le même ressort. À publier avant le 25 décembre.",
+      "une_phrase_suffit": true,
+      "source": "https://newengen.com/insights/instagram-trends/",
+      "date_source": "Décembre 2026 (page mise à jour chaque semaine) ; tendance aussi citée par Buffer, page de décembre 2026",
+      "id": "web-please-stop-asking-santa",
+      "vu_le": "2026-12-22"
+    },
+    {
+      "nom": "Dear Santa, I'm a size…",
+      "modele_us": "Dear Santa, I'm a size ___",
+      "exemple_us": "Dear Santa, I'm a size… (complété par : front-row concert tickets, a 7-night cruise, a fully booked January)",
+      "mecanisme": "On attend une taille de vêtement, on reçoit une envie démesurée ou un aveu. La chute tient dans les derniers mots, et chacun peut répondre avec sa propre taille en commentaire. À publier avant le 25 décembre.",
+      "une_phrase_suffit": true,
+      "source": "https://startups.co.uk/news/social-media-trends-december-2026/",
+      "date_source": "Décembre 2026 (jour exact non vu) ; aussi cité par Ramdam et TIME Marketing en décembre 2026",
+      "id": "web-dear-santa-i-m-a-size",
+      "vu_le": "2026-12-22"
+    },
+    {
+      "nom": "Things I'm Leaving Behind in 2026",
+      "modele_us": "Things I'm leaving behind in 2026: ___",
+      "exemple_us": "Things we're leaving behind in 2026 (titre conseillé par New Engen, avec la question finale : What are you leaving behind?)",
+      "mecanisme": "Le bilan de fin d'année en liste courte, tapée sur un clip calme de 6 à 10 secondes. La question finale sert à faire commenter. Le format d'origine est sérieux : l'autodérision serait un apport de ta part, par exemple en ne laissant qu'une seule chose, très précise.",
+      "une_phrase_suffit": true,
+      "source": "https://newengen.com/insights/instagram-trends/",
+      "date_source": "Décembre 2026 (page mise à jour chaque semaine, présentée comme la tendance de la semaine)",
+      "id": "web-things-i-m-leaving-behind-in-2026",
+      "vu_le": "2026-12-22"
+    },
+    {
+      "nom": "I got so mad",
+      "modele_us": "I got so mad I ___",
+      "exemple_us": "Aucune phrase exacte relevée ; la source évoque une vidéo où la personne saute les mac and cheese de Thanksgiving",
+      "mecanisme": "Une colère annoncée comme énorme débouche sur un geste minuscule ou absurde. Le décalage fait rire et on l'envoie à celui qui boude de la même façon. Se prête bien à un visage impassible. Attention : apparu vers fin octobre, il a explosé en novembre, donc sans doute déjà mûr.",
+      "une_phrase_suffit": true,
+      "source": "https://socialbee.com/blog/trending-tiktok-memes/",
+      "date_source": "3 décembre 2026",
+      "id": "web-i-got-so-mad",
+      "vu_le": "2026-12-22"
+    }
+  ],
+  "a_verifier": [],
+  "ecartes": {
+    "hotoakmilk.latte": "introuvable ou pas en compte pro",
+    "theorangerunner": "presque pas de Reels",
+    "run4prs": "226096 abonnés",
+    "ultrarunningmemes": "presque pas de Reels",
+    "bigg_nerds": "944904 abonnés",
+    "30somethingaf": "402488 abonnés",
+    "clemquicourt": "839052 abonnés",
+    "mustapha.salmi__": "209424 abonnés",
+    "laflechetarnaise": "621 abonnés",
+    "b_labourde": "215377 abonnés",
+    "latrentainetmtc": "313559 abonnés",
+    "30somethingandsingle": "presque pas de Reels",
+    "livingsinglewithfriends": "757 abonnés",
+    "lifting_humor": "introuvable ou pas en compte pro",
+    "jixelys": "604 abonnés",
+    "fragilerunner": "88 abonnés"
+  },
+  "bilan": {
+    "formats_trouves": 11,
+    "formats_gardes": 4,
+    "comptes_proposes": 12,
+    "comptes_verifies": 25,
+    "comptes_ajoutes": 9,
+    "comptes_suivis": 9
+  }
+}

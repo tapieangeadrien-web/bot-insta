@@ -1,0 +1,43 @@
+{
+  "signaux": [
+    {
+      "date": "2026-12-22",
+      "source": "veille",
+      "format": "the-masculine-urge-to",
+      "phrase": "The masculine urge to be better when life is kicking you in the balls",
+      "compte": "dallasc_lifts",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "veille",
+      "format": "au-rayon-sport-avec-ta-femme",
+      "phrase": "Quand tu passes au rayon running avec ta femme",
+      "compte": "runnerblagueur",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-22",
+      "source": "veille",
+      "format": "pov-séance-dans-un-jeu-vidéo",
+      "phrase": "POV: You decided to workout at Gmod gym",
+      "compte": "dallasc_lifts",
+      "pays": "us"
+    }
+  ],
+  "formats": {
+    "the-masculine-urge-to": {
+      "nom": "The masculine urge to",
+      "modele": "The masculine urge to [réaction] when [situation difficile]"
+    },
+    "au-rayon-sport-avec-ta-femme": {
+      "nom": "Au rayon sport avec ta femme",
+      "modele": "Quand tu passes au rayon [sport ou passion] avec ta femme"
+    },
+    "pov-séance-dans-un-jeu-vidéo": {
+      "nom": "POV séance dans un jeu vidéo",
+      "modele": "POV : t'as décidé de faire ta séance à la salle de [jeu vidéo ou univers fictif]"
+    }
+  },
+  "nouvelles": []
+}

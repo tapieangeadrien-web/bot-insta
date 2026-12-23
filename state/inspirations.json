@@ -37,6 +37,25 @@
     {
       "compte": "dallasc_lifts",
       "pays": "US",
+      "abonnes": 39560,
+      "vues": 59059,
+      "x_ordinaire": 6.2,
+      "x_abonnes": 1.49,
+      "likes": 3750,
+      "commentaires": 20,
+      "interactions_pct": 6.4,
+      "date": "2026-12-23",
+      "legende": "Yurrrrrrrrr\n\n#gym #workout #funny #gmod #gaming",
+      "lien": "https://www.instagram.com/reel/DhHdsJBKVuK/",
+      "phrase_ecran": "POV: You decided to workout at Gmod gym",
+      "une_phrase": true,
+      "mecanisme": "La logique absurde d'un jeu vidéo buggé (Garry's Mod) appliquée au sérieux d'une vraie salle ; le texte annonce, l'image fait la chute.",
+      "declencheur": "Un gamer à son pote de salle, pour leur référence commune",
+      "phrase": "POV: You decided to workout at Gmod gym"
+    },
+    {
+      "compte": "dallasc_lifts",
+      "pays": "US",
       "abonnes": 39420,
       "vues": 64287,
       "x_moyenne": 2.01,
@@ -50,13 +69,32 @@
       "phrase_ecran": "POV: You decided to workout at Gmod gym",
       "une_phrase": true,
       "phrase": "POV: You decided to workout at Gmod gym"
+    },
+    {
+      "compte": "dallasc_lifts",
+      "pays": "US",
+      "abonnes": 39560,
+      "vues": 30045,
+      "x_ordinaire": 3.1,
+      "x_abonnes": 0.76,
+      "likes": 1828,
+      "commentaires": 14,
+      "interactions_pct": 6.1,
+      "date": "2026-12-23",
+      "legende": "Honestly really nice gym\n\n#reels #gym #gaming #gamer #instagram",
+      "lien": "https://www.instagram.com/reel/DhQ4iYFKWej/",
+      "phrase_ecran": "POV: You decided to workout at Gmod gym",
+      "une_phrase": true,
+      "mecanisme": "Un choix banal, aller s'entraîner, bascule dans un monde aux règles de jeu buggé ; sans la référence Gmod, plus rien.",
+      "declencheur": "Un ancien joueur de Gmod à ceux avec qui il jouait ado",
+      "phrase": "POV: You decided to workout at Gmod gym"
     }
   ],
   "dernier_lot": {
-    "quand": "23/12 05:56",
+    "quand": "23/12 10:56",
     "comptes": 17,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 0
+    "reels_retenus": 3,
+    "images_lues": 3,
+    "une_phrase": 2
   }
 }

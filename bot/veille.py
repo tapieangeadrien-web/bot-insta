@@ -88,6 +88,11 @@ def lancer(app) -> dict | None:
     return resultat
 
 
+def cle_phrase(phrase: str) -> str:
+    """Identifiant stable d'un Reel, tiré de son texte : le même d'un jour à l'autre."""
+    return re.sub(r"[^a-z0-9]+", "-", phrase.lower()).strip("-")[:50]
+
+
 def surveiller(app, lot: int = 20) -> None:
     """À chaque passage, par roulement : les Reels de petits comptes qui ont fait beaucoup plus que leur audience.
 
@@ -149,6 +154,12 @@ def surveiller(app, lot: int = 20) -> None:
     vieux = temps.jour_iso(app.maintenant - temps.timedelta(days=recherche.VIE_JOURS))
     reels = bons + [r for r in memoire["reels"] if r["date"] >= vieux]
     reels.sort(key=lambda f: f["x_abonnes"] * (1 + f["interactions_pct"] / 10), reverse=True)
+    uniques = {}
+    for f in reels:                                  # une même phrase republiée par un compte ne compte qu'une fois
+        garde = uniques.setdefault(cle_phrase(f["phrase"]), f)
+        for k in ("mecanisme", "declencheur"):
+            garde[k] = garde.get(k) or f.get(k) or ""
+    reels = list(uniques.values())
     store.ecrire("inspirations", {"reels": reels[:60], "dernier_lot": {
         "quand": app.maintenant.strftime("%d/%m %H:%M"), "comptes": len(noms), "reels_retenus": len(nouveaux),
         "images_lues": sum("une_phrase" in f for f in nouveaux), "une_phrase": len(bons)}})

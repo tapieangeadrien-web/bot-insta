@@ -271,6 +271,7 @@ Une « skill » est une fiche de méthode pour Claude. Le bot tourne seul sur Gi
 | `comedy-writing` (alex_plug_in, GitHub) | Le mot drôle en tout dernier, rien après. |
 | `sergebulaev/instagram-skills` (GitHub) | Pas d'appel à commenter ou à taguer : ces Reels seraient moins montrés. |
 
+- **Vu dès le premier passage sur GitHub** (10 h 57) : la veille a trouvé 2 nouveaux Reels à une phrase, mais la même blague republiée trois fois par un compte comptait pour trois sources, et le bot oubliait d'un jour à l'autre quels Reels il avait déjà imités. Corrigé : une phrase = une source, utilisée deux fois au plus (quatre pour un format).
 - **Écarté** : les programmateurs de publication (le bot publie déjà, en essai, par l'API officielle), les outils de récupération automatique d'Instagram (risque pour le compte), les outils payants, les styles d'humoristes connus.
 - **Leçon** : une skill utile donne une méthode précise ; la plupart répètent des généralités.
 

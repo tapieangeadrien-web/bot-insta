@@ -717,6 +717,17 @@ verifier(len(bon) == 1 and bon[0]["x_ordinaire"] == 5.0, "20 000 vues pour un co
 verifier(not essai_veille(20000, 20), "vues sans likes (sans doute achetées) : écarté")
 verifier(not essai_veille(9000, 900) and not essai_veille(4200, 300), "trop peu de vues ou journée ordinaire : écarté")
 
+sauve_i, sauve_p = store.lire("inspirations", {}), store.lire("propositions", [])
+fiche = {"compte": "a", "pays": "US", "abonnes": 9000, "vues": 90000, "interactions_pct": 5, "x_abonnes": 10, "date": app.jour}
+store.ecrire("inspirations", {"reels": [{**fiche, "phrase": "POV: Gmod gym"}, {**fiche, "phrase": "pov: GMOD gym!", "vues": 50000},
+                                        {**fiche, "phrase": "The masculine urge"}]})
+ids = [r["id"] for r in planner.contexte(app)["reels"]]
+verifier(ids == ["reel-pov-gmod-gym", "reel-the-masculine-urge"], "même phrase republiée : une seule source")
+store.ecrire("propositions", sauve_p + [{"date": app.jour, "phrase": f"x{i}", "source": "reel-pov-gmod-gym"} for i in range(2)])
+verifier([r["id"] for r in planner.contexte(app)["reels"]] == ["reel-the-masculine-urge"], "Reel déjà utilisé deux fois comme source : écarté")
+store.ecrire("inspirations", sauve_i)
+store.ecrire("propositions", sauve_p)
+
 print("Pannes de la recherche")
 installs, present = [], []
 vrai_which, vrai_run, vrai_sleep, vrai_env = llm.shutil.which, llm.subprocess.run, llm.time.sleep, os.environ.get("GITHUB_ACTIONS")

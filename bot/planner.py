@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from . import llm, recherche, render, store, temps, tendances, variete
+from . import veille as veille_reels
 from .config import RACINE
 from .telegram import e
 
@@ -47,9 +48,15 @@ def contexte(app) -> dict:
     usages = Counter(p.get("source") for p in variete.historique())
     formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme", "phase") if f.get(k)}
                for f in sorted(recherche.formats(app), key=lambda f: usages.get(f["id"], 0))[:24]]
-    reels = [{"id": f"reel-{n}", **{k: r[k] for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct",
+    uniques = {}
+    for r in store.lire("inspirations", {"reels": []})["reels"]:
+        uniques.setdefault(f"reel-{veille_reels.cle_phrase(r['phrase'])}", r)
+    # une source sert deux fois au plus (quatre pour un format), puis laisse la place : jamais la même idée chaque jour
+    neufs = [f for f in formats if usages.get(f["id"], 0) < 4]
+    formats = neufs if len(neufs) >= 6 else formats[:6]           # jamais à court : les moins utilisés restent
+    reels = [{"id": cle, **{k: r[k] for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct",
                                                       "mecanisme", "declencheur") if r.get(k)}}
-             for n, r in enumerate(store.lire("inspirations", {"reels": []})["reels"][:24], start=1)]
+             for cle, r in uniques.items() if usages.get(cle, 0) < 2][:24]
     noms_sources = {f["id"]: f"tendance US « {f['nom']} »" for f in formats}
     noms_sources |= {r["id"]: f"Reel de @{r['compte']} ({r['vues']:,} vues)".replace(",", " ") for r in reels}
     choisies, ignorees = gouts(app, lignes)

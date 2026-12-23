@@ -15,7 +15,9 @@
       "lien": "https://www.instagram.com/reel/DhJYgzrqZEj/",
       "phrase_ecran": "The masculine urge to be better when life is kicking you in the balls",
       "une_phrase": true,
-      "phrase": "The masculine urge to be better when life is kicking you in the balls"
+      "phrase": "The masculine urge to be better when life is kicking you in the balls",
+      "mecanisme": "",
+      "declencheur": ""
     },
     {
       "compte": "runnerblagueur",
@@ -32,7 +34,9 @@
       "lien": "https://www.instagram.com/reel/Dg7v2fpoJUL/",
       "phrase_ecran": "Quand tu passes au rayon running avec ta femme",
       "une_phrase": true,
-      "phrase": "Quand tu passes au rayon running avec ta femme"
+      "phrase": "Quand tu passes au rayon running avec ta femme",
+      "mecanisme": "",
+      "declencheur": ""
     },
     {
       "compte": "dallasc_lifts",
@@ -56,45 +60,28 @@
     {
       "compte": "dallasc_lifts",
       "pays": "US",
-      "abonnes": 39420,
-      "vues": 64287,
-      "x_moyenne": 2.01,
-      "x_abonnes": 1.63,
-      "likes": 3167,
-      "commentaires": 13,
-      "interactions_pct": 4.9,
-      "date": "2026-12-22",
-      "legende": "Back at it again \n\n#gaming #gmod #humor #reels #gym",
-      "lien": "https://www.instagram.com/reel/DhOy6ApKZTR/",
-      "phrase_ecran": "POV: You decided to workout at Gmod gym",
-      "une_phrase": true,
-      "phrase": "POV: You decided to workout at Gmod gym"
-    },
-    {
-      "compte": "dallasc_lifts",
-      "pays": "US",
-      "abonnes": 39560,
-      "vues": 30045,
-      "x_ordinaire": 3.1,
-      "x_abonnes": 0.76,
-      "likes": 1828,
-      "commentaires": 14,
-      "interactions_pct": 6.1,
+      "abonnes": 39614,
+      "vues": 24796,
+      "x_ordinaire": 4.0,
+      "x_abonnes": 0.63,
+      "likes": 939,
+      "commentaires": 3,
+      "interactions_pct": 3.8,
       "date": "2026-12-23",
-      "legende": "Honestly really nice gym\n\n#reels #gym #gaming #gamer #instagram",
-      "lien": "https://www.instagram.com/reel/DhQ4iYFKWej/",
-      "phrase_ecran": "POV: You decided to workout at Gmod gym",
+      "legende": "This guy fr\n\n#gym #workout #funny #humor #reels",
+      "lien": "https://www.instagram.com/reel/DhPEpDRKZ6o/",
+      "phrase_ecran": "POV: You catch someone juicing at Gmod gym",
       "une_phrase": true,
-      "mecanisme": "Un choix banal, aller s'entraîner, bascule dans un monde aux règles de jeu buggé ; sans la référence Gmod, plus rien.",
-      "declencheur": "Un ancien joueur de Gmod à ceux avec qui il jouait ado",
-      "phrase": "POV: You decided to workout at Gmod gym"
+      "mecanisme": "Double sens probable : « juicing » (se doper) laisse attendre un flagrant délit, que l'image, invisible ici, détourne en absurde.",
+      "declencheur": "Un pote de salle à son partenaire, pour l'accuser de se doper",
+      "phrase": "POV: You catch someone juicing at Gmod gym"
     }
   ],
   "dernier_lot": {
-    "quand": "23/12 10:56",
+    "quand": "23/12 20:56",
     "comptes": 17,
-    "reels_retenus": 3,
-    "images_lues": 3,
-    "une_phrase": 2
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1
   }
 }

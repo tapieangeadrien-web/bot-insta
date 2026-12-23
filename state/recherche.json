@@ -1,6 +1,83 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "formats": [
+    {
+      "nom": "In this town… except me (Huss Huss Huss)",
+      "modele_us": "In this town, everybody ___ except me",
+      "exemple_us": "In this town, everybody goes out partying except me",
+      "mecanisme": "Le ton est épique et tragique pour une situation banale : le gars se pose en seul contre tous parce qu'il reste chez lui, bosse ou s'entraîne. On l'envoie au pote qui annule tout, ou on commente « moi aussi ». Autre exemple relevé (NewEngen) : « in this town, nobody is locked in except me ». Attention : un suivi du 16 décembre (maketrendai.com) donne le son en baisse, donc garder la phrase plutôt que miser sur l'audio.",
+      "une_phrase_suffit": true,
+      "source": "https://socialbee.com/blog/trending-instagram-songs-this-week/",
+      "date_source": "Mise à jour du 10 décembre 2026",
+      "id": "web-in-this-town-except-me-huss-huss-huss",
+      "vu_le": "2026-12-23"
+    },
+    {
+      "nom": "L'étude que je viens d'inventer",
+      "modele_us": "People who ___ are ___, according to a study I just made up",
+      "exemple_us": "People who buy candles every week are happier, funnier, and more intelligent",
+      "mecanisme": "Une fausse autorité scientifique sert à justifier un défaut ou une petite habitude, puis l'aveu « que je viens d'inventer » fait la chute. On l'envoie à la personne qui a exactement ce défaut, comme preuve de mauvaise foi. Aucun son imposé. Une seule source trouvée pour ce format.",
+      "une_phrase_suffit": true,
+      "source": "https://newengen.com/insights/instagram-trends/",
+      "date_source": "Décembre 2026, page mise à jour chaque semaine (repérée environ 4 jours avant le 23 décembre)",
+      "id": "web-l-tude-que-je-viens-d-inventer",
+      "vu_le": "2026-12-23"
+    },
+    {
+      "nom": "What do you want for Christmas? / Me:",
+      "modele_us": "What do you want for Christmas? / Me: ___",
+      "exemple_us": "What do you want for Christmas? Me: (seul l'intitulé du format est cité par la source, la réponse n'a pas pu être relevée)",
+      "mecanisme": "Question que tout le monde entend en décembre, réponse à côté de la plaque ou trop honnête. À partir de 30 ans, le décalage vient facilement d'une envie d'adulte très terre à terre. Fait commenter, car chacun peut donner sa propre réponse. Périmé juste après Noël ; la source le présente plutôt comme un format pour les marques.",
+      "une_phrase_suffit": true,
+      "source": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01",
+      "date_source": "Semaine du 1er au 7 décembre 2026",
+      "id": "web-what-do-you-want-for-christmas-me",
+      "vu_le": "2026-12-23"
+    },
+    {
+      "nom": "Dans cette ville, tout le monde… sauf moi",
+      "modele_us": "In this town, everybody ___ except me",
+      "exemple_us": "in this town, everybody goes out partying except me",
+      "mecanisme": "On traite un effort banal comme une mission héroïque et solitaire : l'ego est démesuré, la situation minuscule. Les sportifs l'utilisent sur leur dernière série. Variantes relevées : « everybody sleeps in except me », « everybody takes the escalator except me », et le retournement « including me ». Le mème vient d'une vidéo TikTok du 13 novembre 2026 avec un souffle « huss huss huss », mais la phrase est aussi utilisée en simple texte à l'écran. Attention : tendance signalée en déclin au 13 décembre 2026. Éviter la version « fête », trop proche des soirées.",
+      "une_phrase_suffit": true,
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "date_source": "Décembre 2026 ; déclin signalé au 13 décembre 2026 par virlo.ai",
+      "id": "web-dans-cette-ville-tout-le-monde-sauf-moi",
+      "vu_le": "2026-12-23"
+    },
+    {
+      "nom": "While they're out partying btw",
+      "modele_us": "while they're out partying btw (l'image montre ___)",
+      "exemple_us": "while they're out partying btw",
+      "mecanisme": "On se filme très sérieux en train de faire une tâche banale ou répétitive, comme si c'était un sacrifice héroïque pendant que les autres s'amusent. Le décalage entre le ton grind et l'activité dérisoire fait rire, et on l'envoie au pote qui se prend trop au sérieux. À transposer sans soirée arrosée. Attention : format en fin de vie. Une page Virlo le classe archivé au 14 décembre, une autre encore au pic.",
+      "une_phrase_suffit": true,
+      "source": "https://virlo.ai/trends/while-theyre-out-partying-btw",
+      "date_source": "Page mise à jour le 14 décembre 2026 (tendance repérée dès le 11 octobre 2026)",
+      "id": "web-while-they-re-out-partying-btw",
+      "vu_le": "2026-12-23"
+    },
+    {
+      "nom": "How dudes act after…",
+      "modele_us": "How dudes act after ___",
+      "exemple_us": "How dudes act after putting on a skull cap",
+      "mecanisme": "Un détail minuscule suffit à changer la personnalité d'un mec : il se prend soudain pour quelqu'un d'autre. C'est de l'ego masculin moqué de l'intérieur, qu'une copine envoie à son mec ou qu'on envoie à un pote. L'attitude muette à l'écran fait la chute. Réserve : seul le titre de la page a été vu, le mécanisme et le fait qu'une phrase suffise sont déduits de ce titre.",
+      "une_phrase_suffit": true,
+      "source": "https://virlo.ai/trends/how-dudes-act-after-putting-on-a-skull",
+      "date_source": "Page Virlo datée de décembre 2026 (jour exact non vérifié)",
+      "id": "web-how-dudes-act-after",
+      "vu_le": "2026-12-23"
+    },
+    {
+      "nom": "Text zoom (petit texte, grande émotion)",
+      "modele_us": "___ (une phrase écrite en tout petit, sur laquelle on zoome)",
+      "exemple_us": "Aucune phrase d'exemple trouvée ; la source résume le format par : Small text, big feelings.",
+      "mecanisme": "Le texte minuscule oblige à s'approcher et à lire jusqu'au bout, puis livre un aveu ou une phrase dans laquelle on se reconnaît. Il convient bien à un aveu de mauvaise foi sur le couple. C'est surtout une mise en forme : la phrase reste libre.",
+      "une_phrase_suffit": true,
+      "source": "https://later.com/blog/tiktok-trends/",
+      "date_source": "27 novembre 2026, donc légèrement au-delà des 3 semaines, mais présent dans la sélection de décembre 2026",
+      "id": "web-text-zoom-petit-texte-grande-motion",
+      "vu_le": "2026-12-23"
+    },
     {
       "nom": "Please Stop Asking Santa",
       "modele_us": "Please stop asking Santa for an awesome ___. The elves have tried to kidnap me 3x this week.",
@@ -63,13 +140,25 @@
     "livingsinglewithfriends": "757 abonnés",
     "lifting_humor": "introuvable ou pas en compte pro",
     "jixelys": "604 abonnés",
-    "fragilerunner": "88 abonnés"
+    "fragilerunner": "88 abonnés",
+    "thedad.father": "907086 abonnés",
+    "parent.dad": "presque pas de Reels",
+    "consultingcomedy": "669382 abonnés",
+    "yourbestrunningfriend": "presque pas de Reels",
+    "runningsucks101": "presque pas de Reels",
+    "fit.comedy": "introuvable ou pas en compte pro",
+    "relatable.raquelle": "introuvable ou pas en compte pro",
+    "couplehumour": "introuvable ou pas en compte pro",
+    "humour.muscu": "introuvable ou pas en compte pro"
   },
   "bilan": {
-    "formats_trouves": 0,
-    "formats_gardes": 0,
-    "comptes_proposes": 0
+    "formats_trouves": 18,
+    "formats_gardes": 7,
+    "comptes_proposes": 21,
+    "comptes_verifies": 19,
+    "comptes_ajoutes": 10,
+    "comptes_suivis": 19
   },
-  "quand": "2026-12-22T19:56+01:00",
-  "tour": 1
+  "quand": "2026-12-23T05:56+01:00",
+  "tour": 2
 }

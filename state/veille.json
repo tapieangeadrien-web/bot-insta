@@ -1,8 +1,126 @@
 {
-  "date": "2026-12-22",
-  "nb_reels_48h": 0,
-  "surperformants": [],
-  "legendes_fr": [],
+  "date": "2026-12-23",
+  "nb_reels_48h": 3,
+  "surperformants": [
+    {
+      "compte": "dallasc_lifts",
+      "pays": "US",
+      "abonnes": 39420,
+      "vues": 154037,
+      "x_moyenne": 4.82,
+      "x_abonnes": 3.91,
+      "likes": 10779,
+      "commentaires": 41,
+      "interactions_pct": 7.0,
+      "date": "2026-12-22",
+      "legende": "Striving for something more \n\n#motivation #funny #men #gym #real",
+      "lien": "https://www.instagram.com/reel/DhJYgzrqZEj/",
+      "phrase_ecran": "The masculine urge to be better when life is kicking you in the balls",
+      "une_phrase": true,
+      "phrase": "The masculine urge to be better when life is kicking you in the balls"
+    },
+    {
+      "compte": "runnerblagueur",
+      "pays": "FR",
+      "abonnes": 73808,
+      "vues": 234288,
+      "x_moyenne": 2.21,
+      "x_abonnes": 3.17,
+      "likes": 6620,
+      "commentaires": 52,
+      "interactions_pct": 2.8,
+      "date": "2026-12-22",
+      "legende": "Comment faire comprendre à sa femme de façon subtile ? Aucune chaussures n’a été acheté durant ce tournage… malheureusement \n.\n#courseapied #running #courir #couple",
+      "lien": "https://www.instagram.com/reel/Dg7v2fpoJUL/",
+      "phrase_ecran": "Quand tu passes au rayon running avec ta femme",
+      "une_phrase": true,
+      "phrase": "Quand tu passes au rayon running avec ta femme"
+    },
+    {
+      "compte": "dallasc_lifts",
+      "pays": "US",
+      "abonnes": 39420,
+      "vues": 64287,
+      "x_moyenne": 2.01,
+      "x_abonnes": 1.63,
+      "likes": 3167,
+      "commentaires": 13,
+      "interactions_pct": 4.9,
+      "date": "2026-12-22",
+      "legende": "Back at it again \n\n#gaming #gmod #humor #reels #gym",
+      "lien": "https://www.instagram.com/reel/DhOy6ApKZTR/",
+      "phrase_ecran": "POV: You decided to workout at Gmod gym",
+      "une_phrase": true,
+      "phrase": "POV: You decided to workout at Gmod gym"
+    }
+  ],
+  "legendes_fr": [
+    "Comment faire comprendre à sa femme de façon subtile ? Aucune chaussures n’a été acheté durant ce tournage… malheureusement \n.\n#courseapied #running #courir #couple"
+  ],
   "comptes_en_erreur": [],
-  "analyse": {}
+  "analyse": {
+    "monte_us": [
+      "« The masculine urge to… » : une pulsion masculine présentée comme universelle, en une seule phrase. C'est le signal le plus net des 48 h : 154 037 vues pour 39 420 abonnés, 4,82x la moyenne de dallasc_lifts.",
+      "« POV: You decided to… » suivi d'un lieu décalé : 64 287 vues, 2,01x la moyenne. Le résultat tient beaucoup à la référence de jeu vidéo, donc signal plus faible pour le texte seul.",
+      "« …according to a study I just made up » : fausse autorité scientifique, l'aveu fait la chute. Repéré en décembre, une seule source, pas de chiffres de vues.",
+      "« How dudes act after ___ » : un détail minuscule change la personnalité d'un mec. Mécanisme déduit du titre de la page, à tester sans certitude.",
+      "La vantardise déguisée en plainte (« Please stop asking Santa… ») : se plaindre d'être le cadeau que tout le monde réclame. Périmé après le 25 décembre.",
+      "Le bilan « Things I'm leaving behind in 2026 » : liste courte sur clip calme, porteur jusqu'aux premiers jours de janvier."
+    ],
+    "monte_fr": [
+      "« Quand tu [situation banale] avec ta femme » : le sport sert de décor, le couple fait la blague. 234 288 vues, 2,21x la moyenne de runnerblagueur. C'est le seul Reel français des données, donc un indice et pas une tendance prouvée.",
+      "La phrase à l'écran qui pose seulement la situation, le jeu muet et la légende faisant la chute (même Reel). Les interactions restent modestes (2,8 %, contre 7,0 % pour « The masculine urge »)."
+    ],
+    "essouffle": [
+      "« In this town, everybody… except me » : son en baisse et déclin signalé au 13 décembre. Garder au mieux la phrase, sans l'audio.",
+      "« While they're out partying btw » : en fin de vie, classé archivé au 14 décembre par une page, encore au pic par une autre. Le thème de la fête colle mal au compte.",
+      "« I got so mad I… » : apparu fin octobre, explosé en novembre, sans doute déjà mûr. Le ressort colère énorme / geste minuscule reste utilisable.",
+      "Les formats de Noël (« What do you want for Christmas? », « Dear Santa, I'm a size… », « Please stop asking Santa ») : encore jouables aujourd'hui et demain, morts après le 25 décembre.",
+      "Pas d'analyse de la veille fournie : ces essoufflements viennent des dates et des sources des formats, pas d'une comparaison jour par jour."
+    ],
+    "a_adapter": [
+      {
+        "structure": "Les gens qui [petit défaut] sont [qualité énorme], selon une étude que je viens d'inventer",
+        "origine": "US",
+        "pourquoi": "Mauvaise foi pure, chute dans les derniers mots, aucun son imposé. On l'envoie à la personne qui a ce défaut. Priorité 1 : il colle à l'ego ironique du compte.",
+        "exemple_fr": "Bouder en voiture prolonge le couple, selon une étude que j'invente"
+      },
+      {
+        "structure": "Ce besoin masculin de [réflexe inutile et très précis]",
+        "origine": "US",
+        "pourquoi": "Meilleur ratio des données (4,82x). L'original est motivant : ici, on garde la forme et on la retourne vers un réflexe ridicule du quotidien, qu'une copine enverra à son mec.",
+        "exemple_fr": "Ce besoin masculin de porter toutes les courses en un seul voyage"
+      },
+      {
+        "structure": "Les mecs après avoir [exploit minuscule]",
+        "origine": "US",
+        "pourquoi": "L'attitude muette à l'écran fait la chute, exactement le dispositif du compte. Ego masculin moqué de l'intérieur, facile à envoyer à un pote ou à son mec.",
+        "exemple_fr": "Les mecs après avoir débouché l'évier sans appeler leur père"
+      },
+      {
+        "structure": "Ce que je laisse en 2026 : [une seule chose, trop précise]",
+        "origine": "US",
+        "pourquoi": "Bon calendrier entre le 26 décembre et début janvier. Réduire la liste à un seul aveu apporte l'autodérision, et chacun peut répondre avec le sien.",
+        "exemple_fr": "Ce que je laisse en 2026 : avoir raison contre ma copine"
+      },
+      {
+        "structure": "Arrêtez de me demander au Père Noël, [preuve absurde ou couple]",
+        "origine": "US",
+        "pourquoi": "Vantardise déguisée en plainte, proche de son Reel « sache que je suis magnifique ». La copine sert de chute tendre. À publier avant le 25 décembre.",
+        "exemple_fr": "Arrêtez de me commander au Père Noël, ma copine refuse l'échange"
+      },
+      {
+        "structure": "J'étais tellement énervé que j'ai [représailles minuscules]",
+        "origine": "US",
+        "pourquoi": "Format déjà mûr aux US, mais le ressort reste solide pour le couple : grosse colère, vengeance dérisoire. Visage impassible à l'écran.",
+        "exemple_fr": "Tellement énervé contre ma copine que j'ai répondu « ok » sans cœur"
+      },
+      {
+        "structure": "Quand tu [moment sport banal] avec ta copine",
+        "origine": "FR",
+        "pourquoi": "Même mécanique que le Reel de runnerblagueur (234 288 vues) : le sport en décor, le couple en sujet. Ajouter une chute dans le texte pour gagner en partages.",
+        "exemple_fr": "Quand ta copine découvre le prix de tes « petites » baskets"
+      }
+    ]
+  }
 }

@@ -1252,5 +1252,65 @@
     "phrase": "J'en voulais tellement à ma copine que j'ai boudé deux heures.\nElle a trouvé la soirée reposante.",
     "structure": "J'en voulais tellement à… que…",
     "source": "web-i-got-so-mad"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Soyez honnêtes : j'ai une tête à m'appeler comment ?",
+    "structure": "question au public : j'ai une tête à…",
+    "source": ""
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Ceux qui répondent dans leur tête et oublient d'envoyer sont plus intelligents,\nselon une étude que je viens d'inventer.",
+    "structure": "« ceux qui… sont plus…, selon une étude que je viens d'inven",
+    "source": "web-l-tude-que-je-viens-d-inventer"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Tu veux quoi pour Noël ?\nMoi : rien. Pourvu que ma copine m'ait pas cru.",
+    "structure": "tu veux quoi pour Noël ? / moi :",
+    "source": "web-what-do-you-want-for-christmas-me"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Ma copine cherche son pull en laine depuis dimanche.\nJe l'ai lavé à 60. Il fait du 6 ans.",
+    "structure": "aveu en tout petit : ma copine… / je…",
+    "source": "web-text-zoom-petit-texte-grande-motion"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Dans cette ville, tout le monde a posé sa semaine.\nSauf moi et le vigile.",
+    "structure": "dans cette ville, tout le monde… / sauf moi et…",
+    "source": "web-in-this-town-except-me-huss-huss-huss"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Les mecs après avoir purgé un seul radiateur.",
+    "structure": "« les mecs après avoir… »",
+    "source": "web-how-dudes-act-after"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Pendant qu'ils font la fête, moi je cours.\nLe point relais ferme dans six minutes.",
+    "structure": "pendant qu'ils font la fête, moi je…",
+    "source": "web-while-they-re-out-partying-btw"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "POV : l'hôtel avait promis une salle de sport.\nC'est un vélo.",
+    "structure": "POV : [lieu de sport décevant]",
+    "source": "reel-3"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Interdit d'entrée en 2027 :\nle groupe WhatsApp du week-end à Lisbonne qu'on organise depuis 2023.",
+    "structure": "« interdit d'entrée en 2027 : »",
+    "source": "web-things-i-m-leaving-behind-in-2026"
+  },
+  {
+    "date": "2026-12-23",
+    "phrase": "Dans un téléfilm de Noël, je joue quel personnage ?\nJe précise que je sais porter un sapin.",
+    "structure": "question au public sur lui + précision absurde",
+    "source": ""
   }
 ]

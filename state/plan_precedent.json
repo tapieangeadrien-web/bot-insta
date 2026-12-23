@@ -1,6 +1,49 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "reels": [
+    {
+      "id": "2026-12-22-t3-1",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "J'en voulais tellement à ma copine que j'ai boudé deux heures.\nElle a trouvé la soirée reposante.",
+      "structure": "J'en voulais tellement à… que…",
+      "inspiration": "US",
+      "source_idee": "tendance US « I got so mad »",
+      "ambiance": "faux drame",
+      "son": {
+        "audio_id": "584165385907250",
+        "titre": "Richter: On The Nature Of Daylight (Orchestra Version)",
+        "artiste": "Baltic Sea Philharmonic, Kristjan Järvi",
+        "duree_s": 440
+      },
+      "legende": "Elle m'a demandé quand je recommençais.",
+      "source_id": "web-i-got-so-mad",
+      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
+      "recette": {
+        "debut": 0.01,
+        "duree": 7.41,
+        "vitesse": 1.054,
+        "miroir": true,
+        "zoom": 1.076,
+        "cadre_x": 0.56,
+        "cadre_y": 0.55,
+        "lum": 0.002,
+        "sat": 1.037,
+        "texte_y": 0.304,
+        "visage": [
+          0.18,
+          0.6
+        ]
+      },
+      "signature": "5e82a17c30",
+      "tg_message_id": 364,
+      "tg_file_id": "BAACAgQAAxkDAAIBbGsqz1n16Di9vnO3XWnfPdKJFJOgAALFLQAC2w5YUVCsYxkomyN1PQQ",
+      "jour": "2026-12-22"
+    },
     {
       "id": "2026-12-21-1",
       "version": 1,
@@ -1629,48 +1672,6 @@
       "signature": "7466aa52f0",
       "tg_message_id": 269,
       "tg_file_id": "BAACAgQAAxkDAAIBDWsjelDEHDikSPKTAY0SchCQv9wmAAKXIwACmf4gUQfRtZbQL2S5PQQ",
-      "jour": "2026-12-17"
-    },
-    {
-      "id": "2026-12-17-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Ma vie sociale est en sèche depuis trois ans.",
-      "structure": "ma vie sociale est en [terme de salle]",
-      "inspiration": "FR",
-      "source_idee": "Métaphore vocabulaire de salle appliquée au casanier, autodérision du compte",
-      "ambiance": "autodérision épique",
-      "son": {
-        "audio_id": "1999540434295258",
-        "titre": "Eragon",
-        "artiste": "Patrick Doyle",
-        "duree_s": 252
-      },
-      "legende": "Et aucun cheat meal à l'horizon…",
-      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.86,
-        "vitesse": 0.942,
-        "miroir": true,
-        "zoom": 1.076,
-        "cadre_x": 0.61,
-        "cadre_y": 0.5,
-        "lum": 0.013,
-        "sat": 0.988,
-        "texte_y": 0.303,
-        "visage": [
-          0.29,
-          0.61
-        ]
-      },
-      "signature": "df4c2f64f7",
-      "tg_message_id": 270,
-      "tg_file_id": "BAACAgQAAxkDAAIBDmsjelfr4EiuHG-TPgjIQ2FOofKlAAKYIwACmf4gUeyNkIYPRlNLPQQ",
       "jour": "2026-12-17"
     }
   ]

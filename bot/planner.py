@@ -45,9 +45,10 @@ def contexte(app) -> dict:
     except Exception as err:  # l'absence de sons ne doit jamais bloquer le plan
         app.alerte("sons", f"Sons tendance indisponibles ({err}). Les Reels partiront avec le son d'origine.")
     usages = Counter(p.get("source") for p in variete.historique())
-    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme")} 
+    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme", "phase") if f.get(k)}
                for f in sorted(recherche.formats(app), key=lambda f: usages.get(f["id"], 0))[:24]]
-    reels = [{"id": f"reel-{n}", **{k: r.get(k) for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct")}}
+    reels = [{"id": f"reel-{n}", **{k: r[k] for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct",
+                                                      "mecanisme", "declencheur") if r.get(k)}}
              for n, r in enumerate(store.lire("inspirations", {"reels": []})["reels"][:24], start=1)]
     noms_sources = {f["id"]: f"tendance US « {f['nom']} »" for f in formats}
     noms_sources |= {r["id"]: f"Reel de @{r['compte']} ({r['vues']:,} vues)".replace(",", " ") for r in reels}

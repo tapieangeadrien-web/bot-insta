@@ -56,12 +56,13 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Où on en est (au 22 décembre 2026) — à relire avant de répondre
+## Où on en est (au 23 décembre 2026) — à relire avant de répondre
 
 - **Réels d'essai** : confirmés par le créateur le 7 décembre (voie `video_url`, avec musique). Ne jamais repasser par l'envoi direct.
 - **Repère de qualité** : ses Reels faits à la main font 34 000 à 62 000 vues (autodérision amoureuse en deux temps, question au public sur lui), ceux du bot 1 450 à 5 700 au 22 décembre. C'est l'écart à réduire. Les consignes d'écriture (`SYSTEME` dans `bot/llm.py`) ont été refaites ce jour-là d'après ces chiffres : comparer les vues avant / après.
 - **Clips** : `state/clips.json` décrit chaque vidéo ; Claude choisit le clip selon le texte. Seulement 19 clips : c'est la limite la plus visible.
-- **Nouvelle recherche de tendances** (22 décembre) : essayée pour de vrai sur le Mac (recherche web et phrases), **pas encore vue tourner sur GitHub**. À vérifier au prochain échange : `bilan` de `state/recherche.json`, nombre de comptes acceptés par l'API, `images_lues` dans `state/inspirations.json` (l'API donne-t-elle bien une image des Reels des autres comptes ?), `logs/erreurs.csv`.
+- **Recherche de tendances** : vue tourner sur GitHub le 23 décembre à 5 h 56 (18 formats trouvés, 7 gardés, 10 comptes ajoutés, 19 suivis, images des Reels bien lues). Point faible : peu de Reels à une phrase repérés chez les petits comptes ; seuils revus le 23 décembre (médiane, 15 000 vues au moins), effet à vérifier dans `dernier_lot`.
+- **Skills** (23 décembre) : bibliothèque Claude et GitHub passées en revue, méthodes utiles reprises dans le bot (tableau dans `JOURNAL.md`). Ne pas refaire ce tri.
 - L'échec de publication du 14 décembre à 7 h 22 reste inexpliqué ; les raisons sont maintenant gardées dans `logs/erreurs.csv`.
 
 **Autres points**

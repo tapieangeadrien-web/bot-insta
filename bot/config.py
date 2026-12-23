@@ -33,7 +33,8 @@ DEFAUT = {
     "veille_medias": 12,
     "veille_abonnes_min": 1000,     # comptes surveillés : ni minuscules…
     "veille_abonnes_max": 100000,   # …ni gros comptes (demande du créateur : moins de 100 000 abonnés)           # nb de publications lues par compte surveillé
-    "veille_facteur": 2.0,         # sur-performance = plus de 2x la moyenne du compte
+    "veille_facteur": 3.0,         # sur-performance = plus de 3x un Reel ordinaire (médiane) du même compte
+    "veille_vues_min": 15000,      # en dessous, ce n'est pas un Reel qui a marché
 }
 
 

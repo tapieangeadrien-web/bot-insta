@@ -150,7 +150,7 @@ class FauxMeta(meta.Meta):
             if nom in ("swanperisse", "alixearle"):
                 raise meta.MetaErreur("introuvable", code=110)
             ici = temps.maintenant()
-            medias = [{"id": f"{nom}{i}", "caption": f"légende {nom} {i}", "like_count": 10, "comments_count": 2,
+            medias = [{"id": f"{nom}{i}", "caption": f"légende {nom} {i}", "like_count": 2000, "comments_count": 20,
                        "view_count": 90000 if i == 0 else 10000, "media_product_type": "REELS",
                        "media_url": str(tmp / "clips" / "clip0.mp4"),
                        "timestamp": (ici - temps.timedelta(hours=10 + 30 * i)).strftime("%Y-%m-%dT%H:%M:%S+0000")}
@@ -227,7 +227,8 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
         return {"comptes": [{"nom": "@petitcompte", "pays": "us"}, {"nom": "@grosse_star", "pays": "us"},
                             {"nom": "alixearle", "pays": "us"}]}
     if schema is llm.SCHEMA_REELS:
-        return {"reels": [{"numero": i + 1, "texte": "POV : t'avais dit 5 minutes", "une_phrase": True}
+        return {"reels": [{"numero": i + 1, "texte": "POV : t'avais dit 5 minutes", "une_phrase": True,
+                           "mecanisme": "promesse intenable", "declencheur": "à l'ami toujours en retard"}
                           for i in range(len(images or []))]}
     if schema is llm.SCHEMA_LECTURE:
         return {"textes": [{"numero": i + 1, "texte": "POV : t'avais dit 5 minutes"} for i in range(len(images or []))]}
@@ -697,6 +698,24 @@ refus = ["Toujours célibataire en 2026.", "Ce que je laisse en 2026 : mon ex.",
 verifier(not any(planner._normaliser({**base, "phrase": p}, [], set(), random.Random()) for p in refus)
          and planner._normaliser({**base, "phrase": "Ma copine a validé ma tenue. J'ai tout changé."}, [], set(), random.Random()),
          "il a une copine et ne boit pas : célibat, ex et alcool refusés par le code")
+
+print("Veille : Reel comparé à son propre compte")
+def essai_veille(vues, likes, abonnes=50000):
+    ici = temps.maintenant()
+    medias = [{"id": f"v{vues}{likes}{i}", "caption": "", "like_count": likes if i == 0 else 100, "comments_count": 5,
+               "view_count": vues if i == 0 else 4000, "media_product_type": "REELS", "thumbnail_url": "",
+               "timestamp": (ici - temps.timedelta(hours=9 + i)).strftime("%Y-%m-%dT%H:%M:%S+0000")} for i in range(6)]
+    vrai_app, vrai_lire, vus = app.meta.decouverte, veille._lire_phrases, []
+    app.meta.decouverte = lambda nom, n: {"followers_count": abonnes, "medias": medias}
+    veille._lire_phrases = lambda fiches: vus.extend(fiches)
+    app.etat["vus_veille"] = []
+    veille.surveiller(app, lot=1)
+    app.meta.decouverte, veille._lire_phrases = vrai_app, vrai_lire
+    return vus
+bon = essai_veille(20000, 900)
+verifier(len(bon) == 1 and bon[0]["x_ordinaire"] == 5.0, "20 000 vues pour un compte qui en fait 4 000 : retenu (5 fois son ordinaire)")
+verifier(not essai_veille(20000, 20), "vues sans likes (sans doute achetées) : écarté")
+verifier(not essai_veille(9000, 900) and not essai_veille(4200, 300), "trop peu de vues ou journée ordinaire : écarté")
 
 print("Pannes de la recherche")
 installs, present = [], []

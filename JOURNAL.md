@@ -260,6 +260,20 @@ Modèle passé à Claude Opus 5.6. Leçon : lire les résultats avant d'ajouter 
 - **Solution** : une seule installation à la fois, trois essais, raison exacte gardée ; une recherche ratée est refaite au passage suivant.
 - **Leçon** : sur le Mac, Claude était déjà installé, donc mon essai ne pouvait pas voir la panne. Tester aussi le départ sur une machine vide.
 
+### Skills de la bibliothèque Claude et de GitHub (23 décembre)
+Une « skill » est une fiche de méthode pour Claude. Le bot tourne seul sur GitHub : on ne les y installe pas, on reprend leurs bonnes idées dans ses consignes et son code. Lues sans rien exécuter ni installer.
+
+| Source | Idée reprise |
+|---|---|
+| `social-media-skills` (bibliothèque Claude, 106 skills) | Démonter un Reel qui a marché : quel élément est indispensable, qui l'envoie à qui. Écarter une tendance déjà finie. |
+| `Jakeschincariol/instagram-agent-skill` (GitHub) | Comparer un Reel à un Reel ordinaire du même compte (médiane, 3 fois plus), pas à la moyenne que le Reel lui-même gonfle. |
+| `Virlo-AI/openshortform` (GitHub) | Écarter les vues sans likes (moins de 0,5 %), sans doute achetées. |
+| `comedy-writing` (alex_plug_in, GitHub) | Le mot drôle en tout dernier, rien après. |
+| `sergebulaev/instagram-skills` (GitHub) | Pas d'appel à commenter ou à taguer : ces Reels seraient moins montrés. |
+
+- **Écarté** : les programmateurs de publication (le bot publie déjà, en essai, par l'API officielle), les outils de récupération automatique d'Instagram (risque pour le compte), les outils payants, les styles d'humoristes connus.
+- **Leçon** : une skill utile donne une méthode précise ; la plupart répètent des généralités.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

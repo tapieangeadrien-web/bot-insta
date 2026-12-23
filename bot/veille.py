@@ -1,7 +1,7 @@
 """Veille FR + US via Business Discovery (API officielle) : Reels des dernières 48 h et sur-performances."""
 import io
 import re
-from statistics import mean
+from statistics import median
 
 import requests
 from PIL import Image
@@ -117,16 +117,17 @@ def surveiller(app, lot: int = 20) -> None:
         vues = [r.get("view_count") or 0 for r in reels]
         if len(reels) < 3 or not any(vues) or not 0 < abonnes < app.cfg["veille_abonnes_max"]:
             continue
-        moyenne = mean(vues)
         for r in reels:
-            v = r.get("view_count") or 0
+            v, likes = r.get("view_count") or 0, r.get("like_count") or 0
+            ordinaire = max(1, median([x.get("view_count") or 0 for x in reels if x is not r]))
             if (r.get("id") in vus or not r.get("timestamp") or temps.depuis_iso(r["timestamp"]) < limite
-                    or not (v > app.cfg["veille_facteur"] * moyenne or v > 2 * abonnes)):
+                    or v < app.cfg["veille_vues_min"] or 0 < likes < 0.005 * v          # trop peu vu, ou vues achetées
+                    or not (v > app.cfg["veille_facteur"] * ordinaire or v > 2 * abonnes)):
                 continue
             reactions = (r.get("like_count") or 0) + (r.get("comments_count") or 0)
             mentions += [(m, pays) for m in re.findall(r"@([A-Za-z0-9._]{3,30})", r.get("caption") or "")]
             nouveaux.append({"compte": nom, "pays": pays.upper(), "abonnes": abonnes, "vues": v,
-                             "x_moyenne": round(v / moyenne, 2), "x_abonnes": round(v / abonnes, 2),
+                             "x_ordinaire": round(v / ordinaire, 1), "x_abonnes": round(v / abonnes, 2),
                              "likes": r.get("like_count") or 0, "commentaires": r.get("comments_count") or 0,
                              "interactions_pct": round(100 * reactions / v, 1) if v else 0, "date": app.jour,
                              "legende": (r.get("caption") or "")[:200], "lien": r.get("permalink", ""),
@@ -181,5 +182,6 @@ def _lire_phrases(fiches: list) -> None:
         for n, f in enumerate(concernes, start=1):
             if n in lus:
                 f["phrase_ecran"], f["une_phrase"] = lus[n]["texte"].strip(), lus[n]["une_phrase"]
+                f["mecanisme"], f["declencheur"] = lus[n].get("mecanisme", ""), lus[n].get("declencheur", "")
     except llm.LLMErreur:
         pass

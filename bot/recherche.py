@@ -77,7 +77,7 @@ def lancer(app) -> dict:
     deja = {f["nom"].lower() for f in connus}
     gardes = []
     for f in trouves:
-        if not f["une_phrase_suffit"] or not f["source"].startswith("http") or f["nom"].lower() in deja:
+        if not f["une_phrase_suffit"] or f.get("phase") == "finie" or not f["source"].startswith("http") or f["nom"].lower() in deja:
             continue
         deja.add(f["nom"].lower())
         cle = re.sub(r"[^a-z0-9]+", "-", f["nom"].lower()).strip("-")[:40]

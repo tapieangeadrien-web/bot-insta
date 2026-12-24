@@ -95,6 +95,46 @@
       "phrase": "Me coming back from the sport I do “for my health”",
       "compte": "parttimejitsu",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "on-termine-lannée-comme-ça",
+      "phrase": "Let’s end this year",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "cest-ton-signe-pour",
+      "phrase": "Your sign to go drunk bowling😭",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "il-y-a-un-dicton",
+      "phrase": "एक saying hai",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "questions-de-famille-à-noël",
+      "phrase": "Gay guys home for Christmas answering the question “are you seeing anyone new?” like “no but my boyfriend’s husband is”",
+      "compte": "imjustinrandall",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "dernier-plot-twist-de-lannée",
+      "phrase": "how that one last plot twist the universe saved for the end of the year sounds:",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -129,6 +169,26 @@
     "le-sport-pour-ma-santé": {
       "nom": "Le sport pour ma santé",
       "modele": "Moi quand je rentre [abîmé] du sport que je fais « pour ma santé »"
+    },
+    "on-termine-lannée-comme-ça": {
+      "nom": "On termine l'année comme ça",
+      "modele": "Allez, on termine cette année [manière de finir l'année]"
+    },
+    "cest-ton-signe-pour": {
+      "nom": "C'est ton signe pour",
+      "modele": "C'est ton signe pour aller [activité un peu absurde]"
+    },
+    "il-y-a-un-dicton": {
+      "nom": "Il y a un dicton",
+      "modele": "Il y a un dicton qui dit : [faux proverbe ou chute]"
+    },
+    "questions-de-famille-à-noël": {
+      "nom": "Questions de famille à Noël",
+      "modele": "[Type de personne] de retour en famille à Noël quand on lui demande « [question indiscrète] » : « [réponse trop honnête] »"
+    },
+    "dernier-plot-twist-de-lannée": {
+      "nom": "Dernier plot twist de l'année",
+      "modele": "Le bruit que fait le dernier plot twist que l'univers t'a gardé pour [fin de période] :"
     }
   },
   "nouvelles": []

@@ -1312,5 +1312,65 @@
     "phrase": "Dans un téléfilm de Noël, je joue quel personnage ?\nJe précise que je sais porter un sapin.",
     "structure": "question au public sur lui + précision absurde",
     "source": ""
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "L'instinct masculin de demander vous êtes passés par où\nà des gens qui sont déjà arrivés.",
+    "structure": "L'instinct masculin de…",
+    "source": "reel-the-masculine-urge-to-be-better-when-life-is-kicki"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "J'ai dit à ma copine que la poêle devait tremper.\nC'était dimanche.",
+    "structure": "aveu de mauvaise foi en deux temps",
+    "source": "web-text-zoom-petit-texte-grande-motion"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Tu me confies quoi pour le week-end :\nton chien, ta carte bleue ou ta mère ?",
+    "structure": "question directe à trois choix sur lui",
+    "source": ""
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Vous me trouvez sous le sapin.\nVous gardez, ou direct sur Vinted ?",
+    "structure": "question directe sur lui, avec un choix",
+    "source": "web-what-do-you-want-for-christmas-me"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "J'ai passé l'aspirateur.\nJe reste dans le salon jusqu'à ce qu'elle le remarque.",
+    "structure": "petit exploit domestique / attente ridicule",
+    "source": "web-com-die-domestique-en-une-ligne"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Cette envie masculine de préparer un marathon\nparce qu'il a fait beau une fois.",
+    "structure": "Cette envie masculine de… / raison ridicule",
+    "source": "reel-the-masculine-urge-to-be-better-when-life-is-kicki"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Tu montes en covoiturage et c'est moi qui conduis.\nTa première inquiétude ?",
+    "structure": "mise en situation, puis question sur lui",
+    "source": ""
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Bosser entre Noël et le Nouvel An :\nj'ai mis mon message d'absence et je suis au bureau.",
+    "structure": "Bosser pendant [période] :",
+    "source": "reel-working-the-week-of-christmas"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Je laisse l'ancien moi en 2026.\nLe 1er janvier tombe un vendredi, donc plutôt lundi.",
+    "structure": "grande déclaration / report immédiat",
+    "source": "web-leaving-my-old-self-in-2026"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Je me trouve pas terrible sur cette vidéo.",
+    "structure": "faux complexe, vraie frime",
+    "source": "web-i-don-t-think-i-look-great-in-this-photo"
   }
 ]

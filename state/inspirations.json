@@ -287,10 +287,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "24/12 17:56",
+    "quand": "24/12 18:26",
     "comptes": 20,
     "reels_retenus": 12,
-    "images_lues": 12,
-    "une_phrase": 5
+    "images_lues": 0,
+    "une_phrase": 0
   }
 }

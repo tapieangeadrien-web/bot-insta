@@ -336,92 +336,7 @@
       "vu_le": "2026-12-22"
     }
   ],
-  "a_verifier": [
-    [
-      "mguillaumet",
-      "fr"
-    ],
-    [
-      "unseensamy",
-      "fr"
-    ],
-    [
-      "pichetmel",
-      "fr"
-    ],
-    [
-      "un.cycliste.approximatif",
-      "fr"
-    ],
-    [
-      "rich_inshape46",
-      "fr"
-    ],
-    [
-      "phigomisgo",
-      "fr"
-    ],
-    [
-      "soulier.off",
-      "fr"
-    ],
-    [
-      "marykartel",
-      "fr"
-    ],
-    [
-      "elsaamrtnz",
-      "fr"
-    ],
-    [
-      "valentineb_off",
-      "fr"
-    ],
-    [
-      "vinyaubry",
-      "fr"
-    ],
-    [
-      "juliensthoughts",
-      "fr"
-    ],
-    [
-      "thoomas.barre",
-      "fr"
-    ],
-    [
-      "jules.bhg",
-      "fr"
-    ],
-    [
-      "veuurg",
-      "fr"
-    ],
-    [
-      "clara_the_b_rat",
-      "fr"
-    ],
-    [
-      "jadley_b",
-      "fr"
-    ],
-    [
-      "maiwen_mahe",
-      "fr"
-    ],
-    [
-      "unapprentietsonpatron",
-      "fr"
-    ],
-    [
-      "simplement_carla",
-      "fr"
-    ],
-    [
-      "mamzelle_galy",
-      "fr"
-    ]
-  ],
+  "a_verifier": [],
   "ecartes": {
     "hotoakmilk.latte": "introuvable ou pas en compte pro",
     "theorangerunner": "presque pas de Reels",
@@ -497,7 +412,12 @@
     "rositaliftss": "introuvable ou pas en compte pro",
     "sparklyglitterymj": "introuvable ou pas en compte pro",
     "wongtonsoupy": "introuvable ou pas en compte pro",
-    "flexiglasse": "presque pas de Reels"
+    "flexiglasse": "presque pas de Reels",
+    "rich_inshape46": "introuvable ou pas en compte pro",
+    "elsaamrtnz": "introuvable ou pas en compte pro",
+    "jules.bhg": "presque pas de Reels",
+    "veuurg": "introuvable ou pas en compte pro",
+    "maiwen_mahe": "introuvable ou pas en compte pro"
   },
   "bilan": {
     "formats_trouves": 29,
@@ -509,10 +429,10 @@
       "déjà connue": 4
     },
     "comptes_proposes": 178,
-    "comptes_verifies": 125,
-    "comptes_ajoutes": 81,
-    "comptes_a_verifier": 21,
-    "comptes_suivis": 109
+    "comptes_verifies": 146,
+    "comptes_ajoutes": 97,
+    "comptes_a_verifier": 0,
+    "comptes_suivis": 125
   },
   "quand": "2026-12-24T17:26+01:00",
   "tour": 5,

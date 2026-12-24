@@ -1,21 +1,772 @@
 {
-  "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4": "Au restaurant, t-shirt beige sans manches, il fixe son bol, se frotte la barbe, puis regarde caméra, lèvres pincées : dubitatif, résigné, l'air de encaisser.",
-  "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4": "Café au néon violet, t-shirt crème sans manches, sandwich en main, il se recoiffe puis fixe la caméra, petit sourire en coin : charmeur, sûr de lui.",
-  "176572A1-E587-412D-866E-8B9428398FCD.mp4": "Fast-food rouge et blanc, casquette à l'envers, chemise marron, devant son burger, il mâche en regardant ailleurs : méfiant, distrait, l'air de celui qui évite le sujet.",
-  "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4": "Assis au café néon violet, débardeur crème et short noir, main dans les cheveux, sandwich et smoothie, yeux baissés : las, pensif, dépassé, il mange ses soucis.",
-  "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4": "Boutique asiatique, casquette beige, t-shirt vert menthe, il croque une gaufre fourrée puis fait un shaka, sourire en coin : content de lui, décontracté, complice.",
-  "2720FF0F-4686-476A-B6B7-06E174703F75.mp4": "Devant un mur gris et des plantes, t-shirt blanc, il boit une eau au citron vert, yeux au ciel, se recoiffe : blasé, ailleurs, faussement détaché.",
-  "27924169-3D1A-41F0-9C30-6E2BF4CC21E1.mp4": "Terrain de padel bleu, casquette à l'envers, t-shirt blanc, short kaki, il attend la balle, puis marche en souriant : concentré, puis relâché, beau joueur.",
-  "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4": "Chemin de campagne, casquette à l'envers, tenue noire, il enfile une polaire violette, sourcils froncés, yeux baissés : sérieux, un peu grognon, prêt à partir.",
-  "51A06469-E79F-4451-889B-219CD1094A72.mp4": "Devant un mur de barils japonais, sac à dos, casquette à l'envers, débardeur gris : il regarde ailleurs, de profil, sérieux, pensif, touriste mystérieux qui s'ignore filmé.",
-  "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4": "Au café, tee-shirt blanc sans manches, bras croisés devant un cappuccino : il regarde de côté, puis fixe la caméra, yeux écarquillés, air pris au dépourvu.",
-  "80EB0946-0B73-4399-B4C2-5F7DAE1F4D8B.mp4": "Sur un vélo de salle, débardeur clair, short kaki : tête baissée, il enlève puis remet sa casquette, concentré, un peu las, dans ses pensées.",
-  "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4": "Sur une piste d'athlétisme ensoleillée, casquette à l'envers : il retire sa polaire verte, dévoile un tee-shirt bleu, yeux plissés, calme, sûr de lui, prêt à s'y mettre.",
-  "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4": "Sur un chemin arboré, polaire violette, casquette grise à l'envers : mains sur la tête, sourcils froncés, il semble dépassé, perplexe, puis sort du cadre.",
-  "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4": "Attablé sous des ombrelles rouges, chemise sombre, casquette à l'envers : il boit dans un gobelet, puis sourit face caméra, charmeur, malicieux, content de lui.",
-  "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4": "En terrasse d'hôtel tropical, chemise bleu clair : il mange avec les doigts, absorbé, puis regarde la caméra, yeux plissés, demi-sourire en coin, décontracté, légèrement moqueur.",
-  "DB81494B-71A1-4298-9FB5-0B78F5DDD172.mp4": "Torse nu en short noir, il sort d'une salle en courant puis longe des fleurs : transpirant, mâchoire serrée, regard déterminé, concentré, très héros de film.",
-  "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4": "Salle de sport, débardeur sombre, filmé en contre-plongée : il lève les yeux au plafond, se recoiffe, puis fixe la caméra, sourire en coin, sûr de lui, charmeur.",
-  "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4": "Café au carrelage vert, tee-shirt blanc : il boit son café, regard fuyant par-dessus la tasse, puis grimace, yeux mi-clos, l'air gêné de celui qui évite le sujet.",
-  "IMG_5205.mp4": "Pièce claire avec bonnet de Noël derrière, bonnet noir, tee-shirt vert : il vide son verre, regarde de côté, puis grand sourire malicieux, mains croisées, faussement innocent."
+  "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4": {
+    "tetes": [
+      [
+        0.57,
+        0.156,
+        0.604
+      ],
+      [
+        1.71,
+        0.098,
+        0.571
+      ],
+      [
+        2.85,
+        0.101,
+        0.484
+      ],
+      [
+        3.98,
+        0.092,
+        0.52
+      ],
+      [
+        5.12,
+        0.078,
+        0.491
+      ],
+      [
+        6.26,
+        0.09,
+        0.548
+      ],
+      [
+        7.4,
+        0.112,
+        0.575
+      ]
+    ],
+    "ecrit": "",
+    "texte": "Attablé dans un café, tee-shirt beige sans manches, il boit une tasse, puis fixe la caméra, main au menton, moue dubitative, faussement sérieux, sûr de lui."
+  },
+  "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4": {
+    "tetes": [
+      [
+        0.59,
+        0.237,
+        0.621
+      ],
+      [
+        1.77,
+        0.235,
+        0.572
+      ],
+      [
+        2.96,
+        0.221,
+        0.565
+      ],
+      [
+        4.14,
+        0.228,
+        0.556
+      ]
+    ],
+    "ecrit": "Pick Up",
+    "texte": "Au café, tee-shirt beige sans manches, sandwich en main, il se recoiffe, mâche puis sourit en coin face caméra, charmeur, sûr de lui, faussement modeste."
+  },
+  "176572A1-E587-412D-866E-8B9428398FCD.mp4": {
+    "tetes": [
+      [
+        0.6,
+        0.177,
+        0.424
+      ],
+      [
+        1.79,
+        0.27,
+        0.563
+      ],
+      [
+        2.98,
+        0.214,
+        0.436
+      ],
+      [
+        4.18,
+        0.243,
+        0.477
+      ],
+      [
+        5.37,
+        0.225,
+        0.445
+      ]
+    ],
+    "ecrit": "No Frills Patties From America",
+    "texte": "Attablé dans un fast-food, chemise kaki et casquette à l'envers, il mange frites et burger, regarde ailleurs, main sur la tête, l'air blasé, pensif, vaguement coupable."
+  },
+  "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4": {
+    "tetes": [
+      [
+        0.52,
+        0.287,
+        0.47
+      ],
+      [
+        1.56,
+        0.281,
+        0.482
+      ],
+      [
+        2.61,
+        0.242,
+        0.483
+      ],
+      [
+        3.65,
+        0.247,
+        0.502
+      ]
+    ],
+    "ecrit": "App Pick Up",
+    "texte": "Assis dans un café, débardeur beige et short noir, il mange un wrap et boit un shake, yeux baissés, main dans les cheveux, blasé, pensif."
+  },
+  "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4": {
+    "tetes": [
+      [
+        0.51,
+        0.208,
+        0.455
+      ],
+      [
+        1.53,
+        0.204,
+        0.461
+      ],
+      [
+        2.55,
+        0.212,
+        0.46
+      ],
+      [
+        3.58,
+        0.226,
+        0.456
+      ],
+      [
+        4.6,
+        0.217,
+        0.449
+      ],
+      [
+        5.62,
+        0.216,
+        0.441
+      ]
+    ],
+    "ecrit": "R & K Utilities T.C.Y Lighting Services",
+    "texte": "Dans une échoppe japonaise, casquette beige et tee-shirt vert d'eau, il croque un taiyaki, puis mâche avec une moue approbatrice, sourire en coin, faussement connaisseur, content de lui."
+  },
+  "2720FF0F-4686-476A-B6B7-06E174703F75.mp4": {
+    "tetes": [
+      [
+        0.51,
+        0.268,
+        0.584
+      ],
+      [
+        1.54,
+        0.247,
+        0.598
+      ],
+      [
+        2.57,
+        0.247,
+        0.598
+      ],
+      [
+        3.6,
+        0.247,
+        0.592
+      ],
+      [
+        4.63,
+        0.247,
+        0.578
+      ],
+      [
+        5.66,
+        0.24,
+        0.613
+      ],
+      [
+        6.69,
+        0.256,
+        0.653
+      ]
+    ],
+    "ecrit": "",
+    "texte": "Assis devant un mur végétal, tee-shirt crème, il boit une eau au citron vert, regard fuyant vers le haut, faussement innocent, puis se recoiffe, gêné."
+  },
+  "27924169-3D1A-41F0-9C30-6E2BF4CC21E1.mp4": {
+    "tetes": [
+      [
+        0.55,
+        0.449,
+        0.509
+      ],
+      [
+        1.64,
+        0.458,
+        0.514
+      ],
+      [
+        2.74,
+        0.455,
+        0.506
+      ],
+      [
+        3.83,
+        0.467,
+        0.524
+      ],
+      [
+        4.93,
+        0.426,
+        0.481
+      ],
+      [
+        6.03,
+        0.427,
+        0.487
+      ],
+      [
+        7.12,
+        0.418,
+        0.482
+      ]
+    ],
+    "ecrit": "WEST COAST",
+    "texte": "Terrain de padel couvert, tee-shirt blanc, short kaki, casquette à l'envers : il défend très concentré, puis relâche et marche, sourire en coin, décontracté, content de lui."
+  },
+  "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4": {
+    "tetes": [
+      [
+        0.57,
+        0.274,
+        0.438
+      ],
+      [
+        1.71,
+        0.3,
+        0.461
+      ],
+      [
+        2.85,
+        0.308,
+        0.47
+      ],
+      [
+        3.99,
+        0.301,
+        0.467
+      ],
+      [
+        5.13,
+        0.321,
+        0.497
+      ],
+      [
+        6.26,
+        0.322,
+        0.501
+      ],
+      [
+        7.4,
+        0.284,
+        0.483
+      ],
+      [
+        8.54,
+        0.313,
+        0.516
+      ],
+      [
+        9.68,
+        0.224,
+        0.432
+      ],
+      [
+        10.82,
+        0.091,
+        0.4
+      ],
+      [
+        11.96
+      ]
+    ],
+    "ecrit": "",
+    "texte": "Sur un chemin de campagne, casquette à l'envers, il enfile une polaire violette, sourcils froncés, puis quitte le cadre, l'air blasé, agacé, sûr de lui."
+  },
+  "51A06469-E79F-4451-889B-219CD1094A72.mp4": {
+    "tetes": [
+      [
+        0.53,
+        0.165,
+        0.365
+      ],
+      [
+        1.59,
+        0.171,
+        0.363
+      ],
+      [
+        2.65,
+        0.169,
+        0.37
+      ],
+      [
+        3.71,
+        0.169,
+        0.365
+      ],
+      [
+        4.76,
+        0.177,
+        0.373
+      ],
+      [
+        5.82,
+        0.176,
+        0.382
+      ],
+      [
+        6.88,
+        0.181,
+        0.406
+      ],
+      [
+        7.94,
+        0.163,
+        0.407
+      ]
+    ],
+    "ecrit": "Utilities T.C.Y Services (casquette)",
+    "texte": "Au Japon, devant des fûts de saké, casquette à l'envers, débardeur, sac à dos : il marche, regarde ailleurs, sérieux, l'air un peu perdu, faussement détaché."
+  },
+  "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4": {
+    "tetes": [
+      [
+        0.54,
+        0.199,
+        0.452
+      ],
+      [
+        1.61,
+        0.168,
+        0.443
+      ],
+      [
+        2.69,
+        0.134,
+        0.465
+      ],
+      [
+        3.76,
+        0.151,
+        0.452
+      ]
+    ],
+    "ecrit": "",
+    "texte": "Attablé au café, tee-shirt blanc sans manches, bras croisés devant son cappuccino, il regarde ailleurs puis lève les yeux, l'air distrait, faussement innocent, un peu gêné."
+  },
+  "80EB0946-0B73-4399-B4C2-5F7DAE1F4D8B.mp4": {
+    "tetes": [
+      [
+        0.57,
+        0.146,
+        0.361
+      ],
+      [
+        1.72,
+        0.127,
+        0.328
+      ],
+      [
+        2.87,
+        0.116,
+        0.309
+      ],
+      [
+        4.01,
+        0.126,
+        0.334
+      ],
+      [
+        5.16,
+        0.112,
+        0.329
+      ],
+      [
+        6.31,
+        0.112,
+        0.348
+      ],
+      [
+        7.46,
+        0.129,
+        0.321
+      ]
+    ],
+    "ecrit": "Concept 2",
+    "texte": "Salle de sport lumineuse, sur un vélo, débardeur blanc et short kaki : il pédale, enlève puis remet sa casquette, essoufflé, regard baissé, l'air épuisé et dépassé."
+  },
+  "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4": {
+    "tetes": [
+      [
+        0.57,
+        0.414,
+        0.586
+      ],
+      [
+        1.7,
+        0.381,
+        0.538
+      ],
+      [
+        2.83,
+        0.371,
+        0.529
+      ],
+      [
+        3.96,
+        0.383,
+        0.546
+      ],
+      [
+        5.1,
+        0.383,
+        0.538
+      ],
+      [
+        6.23,
+        0.378,
+        0.535
+      ],
+      [
+        7.36,
+        0.383,
+        0.552
+      ]
+    ],
+    "ecrit": "KASTA Winter Clash, TYCE",
+    "texte": "Sur une piste d'athlétisme ensoleillée, casquette à l'envers, il retire sa polaire verte, dévoile son tee-shirt, regarde au loin, yeux plissés, sûr de lui, nonchalant."
+  },
+  "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4": {
+    "tetes": [
+      [
+        0.55,
+        0.13,
+        0.465
+      ],
+      [
+        1.64,
+        0.136,
+        0.432
+      ],
+      [
+        2.74,
+        0.098,
+        0.492
+      ],
+      [
+        3.84,
+        0.196,
+        0.515
+      ],
+      [
+        4.93,
+        0.218,
+        0.522
+      ],
+      [
+        6.03,
+        0.244,
+        0.563
+      ],
+      [
+        7.13,
+        0.167,
+        0.553
+      ],
+      [
+        8.22
+      ]
+    ],
+    "ecrit": "patagonia",
+    "texte": "Chemin arboré, polaire violette : il ferme sa veste, remet sa casquette à l'envers, sourcils froncés, regard plissé, puis sort du cadre, sûr de lui, un peu blasé."
+  },
+  "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4": {
+    "tetes": [
+      [
+        0.51,
+        0.072,
+        0.458
+      ],
+      [
+        1.54,
+        0.058,
+        0.436
+      ],
+      [
+        2.57,
+        0.071,
+        0.455
+      ],
+      [
+        3.6,
+        0.052,
+        0.419
+      ],
+      [
+        4.63,
+        0.04,
+        0.436
+      ],
+      [
+        5.66,
+        0.048,
+        0.453
+      ],
+      [
+        6.69,
+        0.048,
+        0.455
+      ]
+    ],
+    "ecrit": "伊藤園",
+    "texte": "Attablé sous des ombrelles japonaises rouges, chemise sombre, casquette à l'envers, il boit un thé vert, lève son gobelet, puis sourit en coin, charmeur, content de lui."
+  },
+  "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4": {
+    "tetes": [
+      [
+        0.52,
+        0.287,
+        0.51
+      ],
+      [
+        1.56,
+        0.299,
+        0.516
+      ],
+      [
+        2.6,
+        0.295,
+        0.515
+      ],
+      [
+        3.64,
+        0.297,
+        0.514
+      ],
+      [
+        4.68,
+        0.301,
+        0.516
+      ],
+      [
+        5.73,
+        0.302,
+        0.517
+      ],
+      [
+        6.77,
+        0.28,
+        0.524
+      ],
+      [
+        7.81,
+        0.247,
+        0.519
+      ],
+      [
+        8.85,
+        0.22,
+        0.537
+      ]
+    ],
+    "ecrit": "",
+    "texte": "Terrasse d'hôtel tropical, chemise bleu clair : il mange un petit pain, regard au loin, sérieux et pensif, puis fixe la caméra, sourire en coin complice."
+  },
+  "DB81494B-71A1-4298-9FB5-0B78F5DDD172.mp4": {
+    "tetes": [
+      [
+        0.54,
+        0.336,
+        0.401
+      ],
+      [
+        1.61,
+        0.275,
+        0.371
+      ],
+      [
+        2.69,
+        0.264,
+        0.381
+      ],
+      [
+        3.77,
+        0.275,
+        0.412
+      ],
+      [
+        4.84,
+        0.235,
+        0.406
+      ],
+      [
+        5.92,
+        0.2,
+        0.41
+      ],
+      [
+        6.99,
+        0.167,
+        0.463
+      ]
+    ],
+    "ecrit": "CENTR",
+    "texte": "Torse nu en short, il sort en courant d'une salle ouverte et longe des bougainvilliers, en sueur, mâchoire serrée, regard baissé, concentré, essoufflé mais déterminé."
+  },
+  "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4": {
+    "tetes": [
+      [
+        0.51,
+        0.317,
+        0.536
+      ],
+      [
+        1.52,
+        0.313,
+        0.553
+      ],
+      [
+        2.53,
+        0.279,
+        0.589
+      ],
+      [
+        3.54,
+        0.289,
+        0.583
+      ],
+      [
+        4.55,
+        0.284,
+        0.564
+      ],
+      [
+        5.56,
+        0.298,
+        0.576
+      ]
+    ],
+    "ecrit": "Under Armour",
+    "texte": "Dans une salle de sport, en débardeur sombre, il se recoiffe face caméra comme devant un miroir, petit sourire en coin, fier et sûr de lui."
+  },
+  "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4": {
+    "tetes": [
+      [
+        0.51,
+        0.047,
+        0.428
+      ],
+      [
+        1.52,
+        0.069,
+        0.449
+      ],
+      [
+        2.54,
+        0.099,
+        0.425
+      ],
+      [
+        3.56,
+        0.106,
+        0.44
+      ],
+      [
+        4.58,
+        0.102,
+        0.473
+      ],
+      [
+        5.59,
+        0.075,
+        0.441
+      ]
+    ],
+    "ecrit": "ELLES (tee-shirt, fin du mot coupée)",
+    "texte": "Café aux carreaux verts, tee-shirt blanc : il sourit à sa tasse, boit en regardant de côté, puis détourne les yeux, faussement innocent, un peu gêné."
+  },
+  "IMG_5205.mp4": {
+    "tetes": [
+      [
+        1.0,
+        0.217,
+        0.481
+      ],
+      [
+        3.01,
+        0.244,
+        0.471
+      ],
+      [
+        5.02,
+        0.255,
+        0.485
+      ],
+      [
+        7.03,
+        0.236,
+        0.487
+      ],
+      [
+        9.04,
+        0.0,
+        0.455
+      ],
+      [
+        11.05,
+        0.167,
+        0.493
+      ],
+      [
+        13.05,
+        0.149,
+        0.486
+      ],
+      [
+        15.06,
+        0.048,
+        0.582
+      ],
+      [
+        17.07,
+        0.071,
+        0.538
+      ],
+      [
+        19.08,
+        0.079,
+        0.567
+      ],
+      [
+        21.09,
+        0.0,
+        0.632
+      ],
+      [
+        23.1,
+        0.0,
+        0.672
+      ]
+    ],
+    "ecrit": "The North Face ; Des Pics",
+    "texte": "Attablé dans une salle claire, bonnet noir et tee-shirt vert, il finit son verre, blasé, regarde ailleurs, puis fixe la caméra, sourire charmeur, faussement innocent."
+  }
 }

@@ -1372,5 +1372,41 @@
     "phrase": "Je me trouve pas terrible sur cette vidéo.",
     "structure": "faux complexe, vraie frime",
     "source": "web-i-don-t-think-i-look-great-in-this-photo"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Où est passé tout ton argent ?\nJ'ai économisé 3,99 de livraison.",
+    "structure": "« Où est passé tout ton argent ? » + aveu",
+    "source": "web-where-did-all-your-money-go"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Dans cette famille, tout le monde débarrasse sauf moi.\nC'est fou, le dessert me donne toujours envie de pipi.",
+    "structure": "« Dans [groupe], tout le monde… sauf moi » + aveu de lâcheté",
+    "source": "web-in-this-town-except-me-huss-huss-huss"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Définition de l'aura :\nse tromper de rue et regarder son téléphone avant de faire demi-tour.",
+    "structure": "« Définition de l'aura : » + micro-honte",
+    "source": "web-define-aura"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Je fais la une du journal local.\nÀ ton avis, j'ai fait quoi ?",
+    "structure": "situation inventée + question au public sur lui",
+    "source": "perso-quelle-est-ta-premi-re-impression-quand-tu-me-vois"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "À vue d'œil,\nje suis à découvert à partir du combien du mois ?",
+    "structure": "« À vue d'œil, je… combien ? » (devinette sur lui)",
+    "source": "perso-apparemment-on-a-le-physique-de-notre-m-tier-j-ai-"
+  },
+  {
+    "date": "2026-12-24",
+    "phrase": "Travailler un 24 décembre :\non est deux en réunion, et l'autre s'est trompé de lien.",
+    "structure": "« Travailler [période de fin d'année] : » + scène absurde",
+    "source": "reel-every-corporate-employee-from-now-until-the-end-of"
   }
 ]

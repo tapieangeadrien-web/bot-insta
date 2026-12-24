@@ -2,6 +2,30 @@
   "date": "2026-12-24",
   "formats": [
     {
+      "nom": "Where did all your money go?",
+      "modele_us": "Where did all your money go? / ___",
+      "exemple_us": "Where did all your money go?",
+      "mecanisme": "Petite honte de décembre que tout le monde partage : on demande où est passé l'argent, et la réponse avoue une dépense absurde ou trop précise. On l'envoie à la personne avec qui on a dépensé, ou on commente avec sa propre bêtise. Réserve : l'extrait consulté donne la question et parle d'une « confession shopping », mais pas le détail du tournage. La réponse écrite en deuxième temps et la faisabilité sans parler sont ma déduction. La phase est aussi estimée.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "source": "https://newengen.com/insights/instagram-trends/",
+      "date_source": "Décembre 2026, page mise à jour le 18 décembre 2026",
+      "id": "web-where-did-all-your-money-go",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Define aura",
+      "modele_us": "Define aura: ___",
+      "exemple_us": "Define aura (texte fixe du format ; la page n'a pas livré de texte complet avec son sujet)",
+      "mecanisme": "On pose une définition solennelle, puis on montre une personne ou une scène censée incarner la puissance. À l'origine, c'est du premier degré (sport, personnages). Piste d'adaptation, non observée dans la source : mettre après les deux-points un micro-exploit de couple ridicule, joué avec un sérieux total. On l'envoie à celui qui se croit pareil.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "source": "https://virlo.ai/trends/define-aura",
+      "date_source": "23 décembre 2026 (55 créateurs sur 7 jours contre 28 la semaine d'avant, classé « fresh »)",
+      "id": "web-define-aura",
+      "vu_le": "2026-12-24"
+    },
+    {
       "nom": "Like I don't have… (j'y vais quand même)",
       "modele_us": "Me on my way to ___ like I don't have ___",
       "exemple_us": "Me on my way to [the thing] like I don't have [a salon to run / 40 orders to pack]",
@@ -206,13 +230,13 @@
     "romain.lebis": "introuvable ou pas en compte pro"
   },
   "bilan": {
-    "formats_trouves": 18,
-    "formats_gardes": 4,
-    "comptes_proposes": 14,
-    "comptes_verifies": 12,
-    "comptes_ajoutes": 6,
-    "comptes_suivis": 25
+    "formats_trouves": 19,
+    "formats_gardes": 2,
+    "comptes_proposes": 8,
+    "comptes_verifies": 3,
+    "comptes_ajoutes": 3,
+    "comptes_suivis": 28
   },
-  "quand": "2026-12-24T05:56+01:00",
-  "tour": 3
+  "quand": "2026-12-24T13:26+01:00",
+  "tour": 4
 }

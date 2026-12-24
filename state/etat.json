@@ -187,31 +187,34 @@
   "a_faire": [],
   "attente": null,
   "tour_veille": {
-    "dallasc_lifts": "2026-12-24T12:56+01:00",
-    "kippingitrealcrossfit": "2026-12-24T12:56+01:00",
+    "dallasc_lifts": "2026-12-24T13:26+01:00",
+    "kippingitrealcrossfit": "2026-12-24T13:26+01:00",
     "howyoustillsingle": "2026-12-22T20:56+01:00",
     "thirtysomethingsingle": "2026-12-22T20:56+01:00",
-    "iribloom22": "2026-12-24T12:56+01:00",
-    "liftandlaughfitness": "2026-12-24T12:56+01:00",
-    "banter.and.bliss": "2026-12-24T12:56+01:00",
-    "the.good.husband.chronicles": "2026-12-24T12:56+01:00",
+    "iribloom22": "2026-12-24T13:26+01:00",
+    "liftandlaughfitness": "2026-12-24T13:26+01:00",
+    "banter.and.bliss": "2026-12-24T13:26+01:00",
+    "the.good.husband.chronicles": "2026-12-24T13:26+01:00",
     "runnerblagueur": "2026-12-24T12:56+01:00",
-    "puckwoodtofunny": "2026-12-24T12:56+01:00",
-    "daringlydad": "2026-12-24T12:56+01:00",
-    "mimibannon": "2026-12-24T12:56+01:00",
-    "norman_ozi": "2026-12-24T12:56+01:00",
-    "corporate_life_diaries": "2026-12-24T12:56+01:00",
-    "smittyspeaks_": "2026-12-24T12:56+01:00",
-    "katepallardy": "2026-12-24T12:56+01:00",
-    "funny.gym": "2026-12-24T12:56+01:00",
+    "puckwoodtofunny": "2026-12-24T13:26+01:00",
+    "daringlydad": "2026-12-24T13:26+01:00",
+    "mimibannon": "2026-12-24T13:26+01:00",
+    "norman_ozi": "2026-12-24T13:26+01:00",
+    "corporate_life_diaries": "2026-12-24T13:26+01:00",
+    "smittyspeaks_": "2026-12-24T13:26+01:00",
+    "katepallardy": "2026-12-24T13:26+01:00",
+    "funny.gym": "2026-12-24T13:26+01:00",
     "mid.30s": "2026-12-24T12:56+01:00",
     "nina_coach_sportif": "2026-12-24T12:56+01:00",
     "dmicheleeee": "2026-12-24T12:56+01:00",
     "callmebyyourcarl": "2026-12-24T12:56+01:00",
-    "thomandmariah": "2026-12-24T12:26+01:00",
-    "dailydoseoftheperezes": "2026-12-24T12:26+01:00",
-    "comedyfitness": "2026-12-24T12:26+01:00",
-    "notyouraveragecoward": "2026-12-24T12:56+01:00"
+    "thomandmariah": "2026-12-24T13:26+01:00",
+    "dailydoseoftheperezes": "2026-12-24T13:26+01:00",
+    "comedyfitness": "2026-12-24T13:26+01:00",
+    "notyouraveragecoward": "2026-12-24T12:56+01:00",
+    "siggyruns_": "2026-12-24T13:26+01:00",
+    "basementreels": "2026-12-24T13:26+01:00",
+    "lightlyseasonedmike": "2026-12-24T13:26+01:00"
   },
   "vus_veille": [
     "18459123763126618",
@@ -234,6 +237,23 @@
     "18122174804140593",
     "18122514196800925",
     "18111030074371333",
-    "17947981503395549"
-  ]
+    "17947981503395549",
+    "18353903407262263"
+  ],
+  "menu": "04173f52b6",
+  "tableau": {
+    "date": "2026-12-24",
+    "titre": "Nouveau tour : 6 Reels",
+    "ids": [
+      "2026-12-24-t2-1",
+      "2026-12-24-t2-2",
+      "2026-12-24-t2-3",
+      "2026-12-24-t2-4",
+      "2026-12-24-t2-5",
+      "2026-12-24-t2-6"
+    ],
+    "choisis": [],
+    "message_id": 398,
+    "empreinte": "66c76591377e"
+  }
 }

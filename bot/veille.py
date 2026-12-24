@@ -167,20 +167,30 @@ def surveiller(app, lot: int = 20) -> None:
 
 
 def _lire_phrases(fiches: list) -> None:
-    """Lit la phrase incrustée des Reels qui sur-performent, à partir de leur image de couverture."""
-    dossier, images, concernes = RACINE / "sorties", [], []
+    """Lit la phrase incrustée des Reels qui sur-performent : sur la couverture, sinon dans la vidéo elle-même."""
+    _lire(fiches, lambda i, f: _couverture(f) if f["_image"] else _extrait(i, f))
+    # beaucoup de couvertures n'ont pas le texte : on regarde alors une image de la vidéo, quand Meta la donne
+    _lire([f for f in fiches if f["_image"] and f["_video"] and not f.get("phrase_ecran")], _extrait)
+
+
+def _couverture(f: dict) -> bytes:
+    tampon = io.BytesIO()
+    Image.open(io.BytesIO(requests.get(f["_image"], timeout=30).content)).convert("RGB").save(tampon, "JPEG", quality=80)
+    return tampon.getvalue()
+
+
+def _extrait(i: int, f: dict) -> bytes | None:
+    dossier = RACINE / "sorties"
     dossier.mkdir(exist_ok=True)
+    cap = render.capture(f["_video"], dossier / f"veille_{i}.jpg", 1.5) if f["_video"] else None
+    return cap.read_bytes() if cap else None
+
+
+def _lire(fiches: list, image) -> None:
+    images, concernes = [], []
     for i, f in enumerate(fiches):
-        octets = None
         try:
-            if f["_image"]:
-                brut = requests.get(f["_image"], timeout=30).content
-                tampon = io.BytesIO()
-                Image.open(io.BytesIO(brut)).convert("RGB").save(tampon, "JPEG", quality=80)
-                octets = tampon.getvalue()
-            elif f["_video"]:
-                cap = render.capture(f["_video"], dossier / f"veille_{i}.jpg")
-                octets = cap.read_bytes() if cap else None
+            octets = image(i, f)
         except Exception:
             octets = None
         if octets:
@@ -190,9 +200,9 @@ def _lire_phrases(fiches: list) -> None:
         return
     try:
         lus = llm.lire_reels(images)
-        for n, f in enumerate(concernes, start=1):
-            if n in lus:
-                f["phrase_ecran"], f["une_phrase"] = lus[n]["texte"].strip(), lus[n]["une_phrase"]
-                f["mecanisme"], f["declencheur"] = lus[n].get("mecanisme", ""), lus[n].get("declencheur", "")
     except llm.LLMErreur:
-        pass
+        return
+    for n, f in enumerate(concernes, start=1):
+        if n in lus:
+            f["phrase_ecran"], f["une_phrase"] = lus[n]["texte"].strip(), lus[n]["une_phrase"]
+            f["mecanisme"], f["declencheur"] = lus[n].get("mecanisme", ""), lus[n].get("declencheur", "")

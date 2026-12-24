@@ -54,7 +54,7 @@ def tick() -> None:
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
     actif = app.etat["mode"] != "pause"
     if actif and apres("heure_veille"):
-        _une_fois(app, "recherche", app.jour, recherche.lancer)     # ratée : retentée au passage suivant
+        _une_fois(app, "recherche", recherche.periode(app), recherche.lancer)     # ratée : retentée au passage suivant
         _une_fois(app, "veille", app.jour, veille.lancer, meme_si_echec=True)
     a_construire = app.plan().get("date") != app.jour or app.plan().get("partiel")     # partiel : seulement ses ajouts à lui
     if actif and apres("heure_plan") and a_construire:
@@ -68,6 +68,7 @@ def tick() -> None:
         app.dire("✨ J'ai été amélioré : je refais les Reels du jour encore en attente et je te les renvoie.", silencieux=True)
         _essayer(app, "nouveau plan du jour", planner.construire)
     if actif and apres("heure_veille") and app.maintenant.hour < 22:
+        _essayer(app, "vérification des petits comptes", recherche.verifier)      # un lot par passage, tant qu'il en reste
         _essayer(app, "surveillance des tendances", veille.surveiller)
     if actif:
         _essayer(app, "publication", publisher.publier_dus)
@@ -307,10 +308,10 @@ COMMANDES = {
 
 
 def _veille_bavarde(app) -> None:
-    app.tg.message("🔎 Je cherche les tendances du moment (3 à 5 minutes)…", silencieux=True)
+    app.tg.message("🔎 Je cherche les phrases du moment (4 à 6 minutes)…", silencieux=True)
     recherche.lancer(app)
     veille.lancer(app)
-    app.marquer("recherche", app.jour)
+    app.marquer("recherche", recherche.periode(app))
     app.marquer("veille", app.jour)
     app.tg.message(recherche.resume_telegram(app) + "\n\n/refaire pour de nouveaux Reels à partir de ces tendances.")
 

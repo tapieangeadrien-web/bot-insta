@@ -76,14 +76,16 @@ def contexte(app) -> dict:
     except Exception as err:  # l'absence de sons ne doit jamais bloquer le plan
         app.alerte("sons", f"Sons tendance indisponibles ({err}). Les Reels partiront avec le son d'origine.")
     usages = Counter(p.get("source") for p in variete.historique())
-    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "mecanisme", "phase") if f.get(k)}
-               for f in sorted(recherche.formats(app), key=lambda f: usages.get(f["id"], 0))[:24]]
+    trouves = sorted(recherche.formats(app), key=lambda f: usages.get(f["id"], 0))
+    # une phrase jamais servie passe d'abord ; on ne revient à une ancienne que s'il n'en reste pas assez de neuves
+    lots = [[f for f in trouves if usages.get(f["id"], 0) < fois] for fois in (1, 2, 4)]
+    choix = next((lot for lot in lots if len(lot) >= 12), lots[-1] if len(lots[-1]) >= 6 else trouves[:6])
+    choix = [f for f in choix if f.get("phase") != "intemporelle"][:20] + [f for f in choix if f.get("phase") == "intemporelle"][:6]
+    formats = [{k: f[k] for k in ("id", "nom", "modele_us", "exemple_us", "autres_exemples", "mecanisme", "phase", "preuve")
+                if f.get(k)} for f in choix]
     uniques = {}
     for r in store.lire("inspirations", {"reels": []})["reels"]:
         uniques.setdefault(f"reel-{veille_reels.cle_phrase(r['phrase'])}", r)
-    # une source sert deux fois au plus (quatre pour un format), puis laisse la place : jamais la même idée chaque jour
-    neufs = [f for f in formats if usages.get(f["id"], 0) < 4]
-    formats = neufs if len(neufs) >= 6 else formats[:6]           # jamais à court : les moins utilisés restent
     reels = [{"id": cle, **{k: r[k] for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct",
                                                       "mecanisme", "declencheur") if r.get(k)}}
              for cle, r in uniques.items() if usages.get(cle, 0) < 2][:24]
@@ -91,6 +93,14 @@ def contexte(app) -> dict:
     noms_sources |= {r["id"]: f"Reel de @{r['compte']} ({r['vues']:,} vues)".replace(",", " ") for r in reels}
     siens = succes(app, lignes)
     noms_sources |= {r["id"]: f"ton Reel à {r['vues']:,} vues".replace(",", " ") for r in siens}
+    # la phrase d'origine, montrée sous l'aperçu : le créateur voit d'où vient chaque Reel et peut aller vérifier
+    espace = lambda n: f"{int(n or 0):,}".replace(",", " ")
+    origines = {f["id"]: {"genre": "A cartonné" if f.get("phase") == "intemporelle" else "Tendance du moment",
+                          "texte": f["exemple_us"], "chiffres": recherche.chiffres(f), "lien": recherche.lien(f)} for f in choix}
+    origines |= {cle: {"genre": f"Reel de @{r['compte']}", "texte": r["phrase"], "lien": r.get("lien", ""),
+                       "chiffres": f"{espace(r['vues'])} vues, {espace(r.get('abonnes'))} abonnés"} for cle, r in uniques.items()}
+    origines |= {r["id"]: {"genre": "Ton Reel", "texte": r["phrase"], "chiffres": f"{espace(r['vues'])} vues", "lien": ""}
+                 for r in siens}
     choisies, ignorees = gouts(app, lignes)
     vus = {c: f["texte"] for c, f in videotheque.fiches(app).items() if f.get("texte")}
     return {
@@ -102,6 +112,7 @@ def contexte(app) -> dict:
         "reels": reels,
         "siens": siens,
         "noms_sources": noms_sources,
+        "origines": origines,
         "corrections": prefs["corrections"][-15:],
         "proposees": [p["phrase"] for p in variete.historique()[-220:]],
         "entames_usees": sorted(variete.entames_recentes(app)),
@@ -167,7 +178,7 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
     son = par_id.get(str(idee.get("audio_id", ""))) or (rng.choice(sons) if sons else None)
     return {
         "phrase": phrase, "structure": idee.get("structure", "")[:60], "inspiration": idee.get("inspiration", "STATS"),
-        "source_idee": idee.get("source", "")[:120], "ambiance": idee.get("ambiance", "")[:40],
+        "source_idee": idee.get("source", "")[:120], "modele": None, "ambiance": idee.get("ambiance", "")[:40],
         "son": son, "legende": legende, "clips_voulus": [c for c in idee.get("clips", []) if isinstance(c, str)][:6],
     }
 
@@ -205,6 +216,7 @@ def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
                 propre["source_id"] = idee.get("source_id", "") if idee.get("source_id") in ctx.get("noms_sources", {}) else ""
                 if propre["source_id"]:
                     propre["source_idee"] = ctx["noms_sources"][propre["source_id"]]
+                    propre["modele"] = ctx.get("origines", {}).get(propre["source_id"])
                 deja.add(propre["phrase"].lower())
                 bonnes.append(propre)
         try:
@@ -398,16 +410,34 @@ def etat_affiche(reel: dict, mode: str) -> str:
     return ICONES.get(reel["statut"], reel["statut"])
 
 
+def _provenance(reel: dict, avec_lien: bool, longueur: int) -> str:
+    """D'où vient l'idée : la phrase d'origine, ses chiffres et un lien pour aller voir."""
+    m = reel.get("modele")
+    if not m:
+        return f"💡 {e(_court(reel['source_idee'], 90))}" if reel.get("source_id") or reel.get("perso") else "💡 idée libre"
+    chiffres = f" <i>({e(_court(m['chiffres'], 55))})</i>" if m.get("chiffres") else ""
+    voir = f' · <a href="{e(m["lien"])}">voir</a>' if avec_lien and m.get("lien") else ""
+    return f"💡 {e(_court(m['genre'], 40))} : « {e(_court(m['texte'], min(90, longueur)))} »{chiffres}{voir}"
+
+
 def legende_apercu(reel: dict, mode: str) -> str:
-    """Texte sous l'aperçu. Toujours sous 1 000 caractères (limite Telegram : 1 024)."""
+    """Texte sous l'aperçu. Toujours sous 1 000 caractères, balises comprises (Telegram refuse une balise coupée)."""
+    for avec_lien, longueur in ((True, 300), (False, 300), (False, 150), (False, 60), (False, 30)):
+        texte = _legende_apercu(reel, mode, avec_lien, longueur)
+        if len(texte) <= 1000:
+            break
+    return texte
+
+
+def _legende_apercu(reel: dict, mode: str, avec_lien: bool, longueur: int) -> str:
     son = f"{reel['son']['titre']} — {reel['son']['artiste']}" if reel.get("son") else ""
     return "\n".join([
         f"🎬 <b>{titre(reel)}{' ⭐' if reel.get('etoile') else ''}</b> · {'🧪 réel d’essai' if reel['essai'] else '📣 Reel normal'}",
-        f"💬 <b>« {e(_court(reel['phrase'], 220))} »</b>",
+        f"💬 <b>« {e(_court(reel['phrase'], min(220, longueur + 100)))} »</b>",
         ("📝 <i>aucune légende</i>" if reel.get("sans_legende") else
-         f"📝 {e(_court(reel['legende'], 300))}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else "")),
+         f"📝 {e(_court(reel['legende'], longueur))}" + (" <i>(ta légende)</i>" if reel.get("legende_perso") else "")),
         f"🎵 {e(_court(son, 70))} <i>(ajoutée à la publication, l'aperçu est muet)</i>" if son else "🎵 <i>sans musique</i>",
-        f"💡 {e(_court(reel['source_idee'], 90))}" if reel.get("source_id") or reel.get("perso") else "💡 idée libre",
+        _provenance(reel, avec_lien, longueur),
         f"<i>{etat_affiche(reel, mode)}</i>"])
 
 
@@ -568,7 +598,7 @@ def construire(app) -> dict:
     if not recherche.fraiche(app):                     # chaque nouveau tour repart de tendances toutes fraîches
         try:
             recherche.lancer(app)
-            app.marquer("recherche", app.jour)
+            app.marquer("recherche", recherche.periode(app))
         except Exception as err:
             store.erreur("recherche avant plan", err)
     liste = idees(app, len(creneaux))
@@ -823,7 +853,8 @@ def suite(app, phrase: str) -> dict | None:
     nouvelles = idees(app, 1, ctx)
     if not nouvelles:
         return None
-    return ajouter(app, {**nouvelles[0], "titre": "La suite", "source_idee": f"suite de « {_court(phrase, 60)} »"})
+    return ajouter(app, {**nouvelles[0], "titre": "La suite", "modele": None,
+                         "source_idee": f"suite de « {_court(phrase, 60)} »"})
 
 
 def regenerer(app, plan: dict, reel: dict, impose: dict | None = None) -> None:

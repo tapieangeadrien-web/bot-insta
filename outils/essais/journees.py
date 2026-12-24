@@ -379,8 +379,8 @@ verifier(any("Tendances" in t for _, t in ENVOIS[debut:]), "commande Telegram tr
 
 print("Recherche des tendances et anti-répétition")
 r = store.lire("recherche", {})
-verifier([f["nom"] for f in r["formats"]][:3] == ["Format un", "Format deux", "Format trois"] and len(r["formats"]) == 3,
-         "formats du web : gardés s'ils ont une source et tiennent en une phrase")
+verifier([f["nom"] for f in r["formats"]] == [f"Format {x}" for x in ("un", "deux", "trois", "ancien", "sans date")],
+         "formats du web : gardés s'ils ont une source, leur phrase exacte, et tiennent en une phrase")
 suivis = store.lire("comptes", {})
 verifier("petitcompte" in suivis["us"] and "grosse_star" not in suivis["us"] and "grosse_star" in r["ecartes"]
          and "alixearle" in r["ecartes"], "comptes : moins de 100 000 abonnés seulement, vérifiés par l'API")

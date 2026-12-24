@@ -295,6 +295,24 @@ Point de départ : sur 229 Reels proposés, 16 publiés, et plus un seul geste s
 - **Écarté** : mesurer le visage avec un logiciel spécialisé (téléchargement en plus, panne possible) ; Claude le fait déjà bien. Refaire les 19 clips depuis les originaux : gain de couleur presque invisible pour 100 Mo de plus.
 - **Leçon** : regarder le résultat final avec les yeux du public. Tous les tests passaient depuis trois semaines, et les couleurs étaient fausses. Et quand quelqu'un ne se sert plus d'un outil, compter ses gestes avant d'ajouter des fonctions.
 
+### « Il va bien chercher des phrases trending ? » (24 décembre, après-midi)
+La question revenait. Oui, le bot cherchait ; mais il cherchait mal, et rien ne le montrait.
+
+- **Mesure** : à 13 h 26, 19 tendances trouvées, 2 gardées, aucune phrase chez les petits comptes. En rejouant la recherche : 20 tendances, mais 2 ou 3 seulement avec leur phrase exacte. Le reste était des descriptions (« aucun exemple dans l'extrait consulté »).
+- **Cause** : Claude avait le droit de chercher sur le web, pas d'ouvrir les pages. Il ne voyait que les extraits du moteur de recherche.
+- **Solution** :
+  - il ouvre les pages, sauf Instagram, Threads et Facebook (règle du créateur) ;
+  - chaque matin, il lit d'abord un classement mis à jour en continu, qui compte les créateurs reprenant chaque phrase ;
+  - une tendance sans sa phrase exacte, dépassée, ou déjà connue sous un autre nom est refusée, et la raison est notée ;
+  - une phrase sans date récente passe en « valeur sûre », limitée à une idée sur cinq ;
+  - une phrase jamais servie passe avant celles déjà utilisées ;
+  - recherche de petits comptes doublée tant qu'on en suit moins de 80, vérification 25 par 25 à chaque passage, plus une centaine de comptes trouvés ce jour-là ;
+  - si la couverture d'un Reel n'affiche pas le texte, le bot regarde une image de la vidéo.
+- **Ce que le créateur voit** : sous chaque vidéo, la phrase d'origine, ses vues et un lien « voir » ; dans le tableau, combien de Reels viennent d'une tendance et l'heure de la recherche.
+- **Résultat de l'essai réel** : 17 phrases gardées sur 29, et 8 Reels sur 10 écrits à partir d'une tendance identifiée.
+- **Piège évité** : une page affichait « 24 décembre » dans son code, mais son relevé datait du 20 novembre. Il faut lire la date écrite à côté des chiffres.
+- **Leçon** : quand quelqu'un repose la même question, il ne demande pas une fonction de plus. Il dit qu'il ne voit pas le travail, ou que le résultat ne le prouve pas. Mesurer d'abord, puis rendre la preuve visible.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

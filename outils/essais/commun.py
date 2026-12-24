@@ -86,6 +86,8 @@ regler(ecoute_min=0)
 # comptes de test pour la veille (le vrai bot démarre sans liste : elle se remplit avec les captures)
 veille.CANDIDATS = {"fr": ["lenasituations", "paulmirabel", "swanperisse"], "us": ["loewhaley", "alixearle"]}
 tendances._telecharger = lambda app, file_id: b"capture"
+TOUS_LES_COMPTES = recherche.DEPART                          # la vraie liste de départ (essayée dans recherches.py)
+recherche.DEPART = {pays: noms[:5] for pays, noms in recherche.DEPART.items()}
 
 # ------------------------------------------------------------------ faux Telegram
 ENVOIS, DETAILS, FILE, compteur = [], [], [], [100]
@@ -283,11 +285,18 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
         return {"plans": [{"quoi": f"plan {n}", "pour": "autodérision"} for n in range(1, 8)]}
     if schema is llm.SCHEMA_FORMATS:
         assert web, "la recherche de formats doit utiliser le web"
-        base = {"modele_us": "People who ___", "exemple_us": "People who run", "mecanisme": "autodérision",
-                "date_source": "déc. 2026"}
-        return {"formats": [{**base, "nom": f"Format {x}", "une_phrase_suffit": x != "playback",
-                             "source": "https://exemple.com" if x != "sans source" else "vu quelque part"}
-                            for x in ("un", "deux", "trois", "playback", "sans source")]}
+        ici = temps.maintenant()
+        base = {"mecanisme": "autodérision", "date_source": "déc. 2026", "phase": "monte", "exacte": True, "autres_exemples": [],
+                "preuve": "2 millions de vues", "comptes": [], "vue_le": temps.jour_iso(ici - temps.timedelta(days=3))}
+        def fmt(nom, **plus):
+            return {**base, "nom": f"Format {nom}", "modele_us": f"People {nom} who ___", "exemple_us": f"People {nom} who run",
+                    "une_phrase_suffit": True, "source": "https://exemple.com/tendances", **plus}
+        return {"formats": [
+            fmt("un", comptes=["@cite_en_exemple"]), fmt("deux"), fmt("trois"), fmt("playback", une_phrase_suffit=False),
+            fmt("sans source", source="vu quelque part"), fmt("vague", exacte=False), fmt("usé", phase="finie"),
+            fmt("expliqué", exemple_us="Aucun exemple textuel dans l'extrait consulté"),
+            fmt("bis", modele_us="People un ___ who"),                                   # la même que « un », sous un autre nom
+            fmt("ancien", vue_le=temps.jour_iso(ici - temps.timedelta(days=60))), fmt("sans date", vue_le="")]}
     if schema is llm.SCHEMA_COMPTES:
         return {"comptes": [{"nom": "@petitcompte", "pays": "us"}, {"nom": "@grosse_star", "pays": "us"},
                             {"nom": "alixearle", "pays": "us"}]}
@@ -316,6 +325,7 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
     return "Texte d'analyse."
 
 
+vrai_demander = llm.demander
 llm.demander = faux_claude
 
 

@@ -8,7 +8,7 @@ Pilote automatique (« /pilote ») : chaque jour, le bot publie seul ses meilleu
 """
 import hashlib
 
-from . import store, temps
+from . import recherche, store, temps
 from .telegram import e
 
 ECART = 90          # minutes entre deux Reels étalés (sortis tous ensemble, ils se volent des vues)
@@ -75,7 +75,12 @@ def _contenu(app, plan: dict) -> tuple[str, list]:
     prevus = [r for r in plan["reels"] if r["statut"] == "valide"]
     ailleurs = [r for r in prevus if r["id"] not in t["ids"]]        # validés avant ce tableau (tour précédent, réserve)
     coches = [r for _, r in attente if r["id"] in t["choisis"]]
-    lignes = [f"☀️ <b>{e(t['titre'])}</b> <i>(les vidéos sont plus haut)</i>", ""]
+    lignes = [f"☀️ <b>{e(t['titre'])}</b> <i>(les vidéos sont plus haut)</i>"]
+    inspires = sum(str(r.get("source_id", "")).startswith(("web-", "reel-")) for _, r in reels)
+    if inspires:                                    # il voit chaque matin que la recherche a vraiment eu lieu
+        lignes.append(f"🔎 <i>{inspires} sur {len(reels)} partent d'une phrase qui cartonne ailleurs"
+                      f"{recherche.heure(app)} : elle est écrite sous la vidéo.</i>")
+    lignes.append("")
     for _, r in reels:
         etat = {"publie": "🚀 publié · ", "valide": f"✅ à {r['creneau']} · ", "en_cours": "🚀 en cours · ",
                 "propose": "☑️ " if r in coches else "⭐ " if r.get("etoile") else ""}.get(r["statut"], "❌ ")

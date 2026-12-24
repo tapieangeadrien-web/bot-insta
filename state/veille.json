@@ -1,7 +1,26 @@
 {
-  "date": "2026-12-23",
-  "nb_reels_48h": 3,
+  "date": "2026-12-24",
+  "nb_reels_48h": 7,
   "surperformants": [
+    {
+      "compte": "callmebyyourcarl",
+      "pays": "US",
+      "abonnes": 50697,
+      "vues": 2170373,
+      "x_ordinaire": 28.6,
+      "x_abonnes": 42.81,
+      "likes": 167609,
+      "commentaires": 552,
+      "interactions_pct": 7.7,
+      "date": "2026-12-24",
+      "legende": "Growing up is rad! #corporatehumor #officelife #microsoft #corporate",
+      "lien": "https://www.instagram.com/reel/DhRDcldu4wd/",
+      "phrase_ecran": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight",
+      "une_phrase": true,
+      "mecanisme": "Une urgence minuscule et ridicule (la viande qui périme ce soir) devient l'ultimatum qui achève quelqu'un déjà vidé.",
+      "declencheur": "À sa moitié ou un collègue, le soir, devant le frigo",
+      "phrase": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight"
+    },
     {
       "compte": "dallasc_lifts",
       "pays": "US",
@@ -17,7 +36,9 @@
       "lien": "https://www.instagram.com/reel/DhJYgzrqZEj/",
       "phrase_ecran": "The masculine urge to be better when life is kicking you in the balls",
       "une_phrase": true,
-      "phrase": "The masculine urge to be better when life is kicking you in the balls"
+      "phrase": "The masculine urge to be better when life is kicking you in the balls",
+      "mecanisme": "",
+      "declencheur": ""
     },
     {
       "compte": "runnerblagueur",
@@ -34,24 +55,85 @@
       "lien": "https://www.instagram.com/reel/Dg7v2fpoJUL/",
       "phrase_ecran": "Quand tu passes au rayon running avec ta femme",
       "une_phrase": true,
-      "phrase": "Quand tu passes au rayon running avec ta femme"
+      "phrase": "Quand tu passes au rayon running avec ta femme",
+      "mecanisme": "",
+      "declencheur": ""
+    },
+    {
+      "compte": "callmebyyourcarl",
+      "pays": "US",
+      "abonnes": 50697,
+      "vues": 106515,
+      "x_ordinaire": 1.4,
+      "x_abonnes": 2.1,
+      "likes": 2243,
+      "commentaires": 52,
+      "interactions_pct": 2.2,
+      "date": "2026-12-24",
+      "legende": "Are you working? I hope you’re not working #relatable #holidays #comedy #corporatehumor #corporatelife",
+      "lien": "https://www.instagram.com/reel/DhQX4nQufp2/",
+      "phrase_ecran": "Working the week of Christmas:",
+      "une_phrase": true,
+      "mecanisme": "Le texte annonce du travail, l'image montre tout sauf du travail : l'aveu tranquille d'une petite triche partagée.",
+      "declencheur": "À un collègue en télétravail qui emballe aussi ses cadeaux",
+      "phrase": "Working the week of Christmas:"
     },
     {
       "compte": "dallasc_lifts",
       "pays": "US",
-      "abonnes": 39420,
-      "vues": 64287,
-      "x_moyenne": 2.01,
-      "x_abonnes": 1.63,
-      "likes": 3167,
-      "commentaires": 13,
-      "interactions_pct": 4.9,
-      "date": "2026-12-22",
-      "legende": "Back at it again \n\n#gaming #gmod #humor #reels #gym",
-      "lien": "https://www.instagram.com/reel/DhOy6ApKZTR/",
+      "abonnes": 39560,
+      "vues": 59059,
+      "x_ordinaire": 6.2,
+      "x_abonnes": 1.49,
+      "likes": 3750,
+      "commentaires": 20,
+      "interactions_pct": 6.4,
+      "date": "2026-12-23",
+      "legende": "Yurrrrrrrrr\n\n#gym #workout #funny #gmod #gaming",
+      "lien": "https://www.instagram.com/reel/DhHdsJBKVuK/",
       "phrase_ecran": "POV: You decided to workout at Gmod gym",
       "une_phrase": true,
+      "mecanisme": "La logique absurde d'un jeu vidéo buggé (Garry's Mod) appliquée au sérieux d'une vraie salle ; le texte annonce, l'image fait la chute.",
+      "declencheur": "Un gamer à son pote de salle, pour leur référence commune",
       "phrase": "POV: You decided to workout at Gmod gym"
+    },
+    {
+      "compte": "dallasc_lifts",
+      "pays": "US",
+      "abonnes": 39614,
+      "vues": 24796,
+      "x_ordinaire": 4.0,
+      "x_abonnes": 0.63,
+      "likes": 939,
+      "commentaires": 3,
+      "interactions_pct": 3.8,
+      "date": "2026-12-23",
+      "legende": "This guy fr\n\n#gym #workout #funny #humor #reels",
+      "lien": "https://www.instagram.com/reel/DhPEpDRKZ6o/",
+      "phrase_ecran": "POV: You catch someone juicing at Gmod gym",
+      "une_phrase": true,
+      "mecanisme": "Double sens probable : « juicing » (se doper) laisse attendre un flagrant délit, que l'image, invisible ici, détourne en absurde.",
+      "declencheur": "Un pote de salle à son partenaire, pour l'accuser de se doper",
+      "phrase": "POV: You catch someone juicing at Gmod gym"
+    },
+    {
+      "compte": "notyouraveragecoward",
+      "pays": "US",
+      "abonnes": 47436,
+      "vues": 21166,
+      "x_ordinaire": 8.7,
+      "x_abonnes": 0.45,
+      "likes": 195,
+      "commentaires": 4,
+      "interactions_pct": 0.9,
+      "date": "2026-12-24",
+      "legende": "Maximum effort \n\n#corporatehumor #relatable",
+      "lien": "https://www.instagram.com/reel/DhQ0udWRwhQ/",
+      "phrase_ecran": "Every corporate employee from now until the end of the year",
+      "une_phrase": true,
+      "mecanisme": "Une démission mentale présentée comme règle générale : l'image du corps écroulé, ordinateur fermé, absout tout le monde.",
+      "declencheur": "À ses collègues, pour avouer qu'on ne fait plus rien",
+      "phrase": "Every corporate employee from now until the end of the year"
     }
   ],
   "legendes_fr": [
@@ -60,66 +142,71 @@
   "comptes_en_erreur": [],
   "analyse": {
     "monte_us": [
-      "« The masculine urge to… » : une pulsion masculine présentée comme universelle, en une seule phrase. C'est le signal le plus net des 48 h : 154 037 vues pour 39 420 abonnés, 4,82x la moyenne de dallasc_lifts.",
-      "« POV: You decided to… » suivi d'un lieu décalé : 64 287 vues, 2,01x la moyenne. Le résultat tient beaucoup à la référence de jeu vidéo, donc signal plus faible pour le texte seul.",
-      "« …according to a study I just made up » : fausse autorité scientifique, l'aveu fait la chute. Repéré en décembre, une seule source, pas de chiffres de vues.",
-      "« How dudes act after ___ » : un détail minuscule change la personnalité d'un mec. Mécanisme déduit du titre de la page, à tester sans certitude.",
-      "La vantardise déguisée en plainte (« Please stop asking Santa… ») : se plaindre d'être le cadeau que tout le monde réclame. Périmé après le 25 décembre.",
-      "Le bilan « Things I'm leaving behind in 2026 » : liste courte sur clip calme, porteur jusqu'aux premiers jours de janvier."
+      "« When [grosse épreuve] and now you have to [corvée ridicule et urgente] » : signal n°1, de très loin. 2 170 373 vues pour 50 697 abonnés, 28,6x l'ordinaire de callmebyyourcarl, 7,7 % d'interactions. La force vient du détail trop précis (la viande qui périme ce soir), pas du thème du bureau.",
+      "L'aveu de flemme de fin d'année, où le texte annonce du sérieux et l'image montre l'inverse : « Every corporate employee from now until the end of the year » fait 8,7x l'ordinaire du compte. À nuancer : 21 166 vues et 0,9 % d'interactions. « Working the week of Christmas: » atteint 106 515 vues, mais seulement 1,4x.",
+      "« The masculine urge to… » : toujours solide avec 154 037 vues, 4,82x la moyenne et 7,0 % d'interactions. C'est le même Reel qu'hier, donc une confirmation et pas une nouvelle poussée.",
+      "« POV: You [action] at Gmod gym » : décliné en série par dallasc_lifts (59 059 vues à 6,2x, puis 24 796 à 4,0x). La référence de jeu vidéo fait le travail : retenir l'idée de série, pas la phrase.",
+      "Repérés dans les panoramas de décembre, sans chiffres de vues : la fausse étude (« according to a study I just made up »), le faux complexe qui cache de la frime (« I don't think I look great in this photo ») et la comédie domestique en une ligne."
     ],
     "monte_fr": [
-      "« Quand tu [situation banale] avec ta femme » : le sport sert de décor, le couple fait la blague. 234 288 vues, 2,21x la moyenne de runnerblagueur. C'est le seul Reel français des données, donc un indice et pas une tendance prouvée.",
-      "La phrase à l'écran qui pose seulement la situation, le jeu muet et la légende faisant la chute (même Reel). Les interactions restent modestes (2,8 %, contre 7,0 % pour « The masculine urge »)."
+      "« Quand tu [moment sport banal] avec ta femme » : le sport en décor, le couple en sujet. 234 288 vues et 2,21x la moyenne de runnerblagueur. C'est le seul Reel français des données, déjà présent hier : un indice, pas une tendance prouvée.",
+      "La phrase qui pose seulement la situation, puis le jeu muet et la légende qui font la chute (même Reel). Les interactions restent faibles, 2,8 % contre 7,7 % pour le meilleur Reel US : mettre la chute dans le texte peut donner plus envie de l'envoyer."
     ],
     "essouffle": [
-      "« In this town, everybody… except me » : son en baisse et déclin signalé au 13 décembre. Garder au mieux la phrase, sans l'audio.",
-      "« While they're out partying btw » : en fin de vie, classé archivé au 14 décembre par une page, encore au pic par une autre. Le thème de la fête colle mal au compte.",
-      "« I got so mad I… » : apparu fin octobre, explosé en novembre, sans doute déjà mûr. Le ressort colère énorme / geste minuscule reste utilisable.",
-      "Les formats de Noël (« What do you want for Christmas? », « Dear Santa, I'm a size… », « Please stop asking Santa ») : encore jouables aujourd'hui et demain, morts après le 25 décembre.",
-      "Pas d'analyse de la veille fournie : ces essoufflements viennent des dates et des sources des formats, pas d'une comparaison jour par jour."
+      "Les formats de Noël (« What do you want for Christmas? », « Dear Santa, I'm a size… », « Please stop asking Santa… ») : dernier jour utile aujourd'hui, ne plus en écrire de nouveaux.",
+      "« In this town, everybody… except me » : déclin signalé dès le 13 décembre et son en baisse le 16. Aucun Reel des 48 h ne l'utilise.",
+      "« While they're out partying btw » : classé archivé au 14 décembre par une page, encore au pic par une autre. Le thème de la fête ne va pas au compte.",
+      "« I got so mad I… » : explosé en novembre, sans doute déjà mûr, et absent des Reels des 48 h. Passe derrière les autres priorités.",
+      "Le « POV: » de salle pour initiés : il marche chez dallasc_lifts grâce à son public de joueurs, mais les blagues de salle pures plafonnent à 2 000 vues sur ce compte."
     ],
     "a_adapter": [
       {
-        "structure": "Les gens qui [petit défaut] sont [qualité énorme], selon une étude que je viens d'inventer",
+        "structure": "[Grosse épreuve de la journée], et il reste [corvée minuscule et très précise]",
         "origine": "US",
-        "pourquoi": "Mauvaise foi pure, chute dans les derniers mots, aucun son imposé. On l'envoie à la personne qui a ce défaut. Priorité 1 : il colle à l'ego ironique du compte.",
-        "exemple_fr": "Bouder en voiture prolonge le couple, selon une étude que j'invente"
+        "pourquoi": "Priorité 1 : 28,6x l'ordinaire du compte et 2,17 millions de vues. Le jeu de mots anglais sur « cooked » ne se traduit pas, mais le mécanisme passe : déjà à terre, achevé par un détail domestique. On l'envoie à sa moitié le soir même. Visage vide face caméra.",
+        "exemple_fr": "Le boulot m'a achevé, et il reste la housse de couette"
+      },
+      {
+        "structure": "Les gens qui [petit défaut] [qualité énorme], selon une étude que j'invente",
+        "origine": "US",
+        "pourquoi": "Mauvaise foi pure, l'aveu tombe à la fin et aucun son n'est imposé. On l'envoie à la personne qui a ce défaut. Pas de chiffres de vues et une seule source : à tester tôt, sans certitude.",
+        "exemple_fr": "Les gens en retard embrassent mieux, selon une étude que j'invente"
       },
       {
         "structure": "Ce besoin masculin de [réflexe inutile et très précis]",
         "origine": "US",
-        "pourquoi": "Meilleur ratio des données (4,82x). L'original est motivant : ici, on garde la forme et on la retourne vers un réflexe ridicule du quotidien, qu'une copine enverra à son mec.",
-        "exemple_fr": "Ce besoin masculin de porter toutes les courses en un seul voyage"
+        "pourquoi": "4,82x la moyenne et 7,0 % d'interactions. L'original est motivant : on garde la forme et on la retourne vers une manie de couple que la copine enverra à son mec.",
+        "exemple_fr": "Ce besoin masculin de refaire le lave-vaisselle derrière sa copine"
+      },
+      {
+        "structure": "[Fausse gêne sur une photo], [raison qui est en fait un compliment]",
+        "origine": "US",
+        "pourquoi": "Même ego pince-sans-rire que son Reel « sache que je suis magnifique ». Un recadrage serré puis un dézoom suffisent. Fait commenter pour chambrer ou complimenter, et ne dépend pas des fêtes.",
+        "exemple_fr": "J'hésite à poster celle-ci, on voit trop que je suis beau"
+      },
+      {
+        "structure": "Mon [qualité professionnelle] jusqu'au [date de reprise]",
+        "origine": "US",
+        "pourquoi": "8,7x l'ordinaire du compte d'origine, mais peu d'interactions : passer de « tous les employés » à « moi » rend l'aveu plus personnel. L'image fait la chute, par exemple allongé par terre, ordinateur fermé. À publier entre Noël et le jour de l'An.",
+        "exemple_fr": "Mon implication au travail jusqu'au 4 janvier"
       },
       {
         "structure": "Les mecs après avoir [exploit minuscule]",
         "origine": "US",
-        "pourquoi": "L'attitude muette à l'écran fait la chute, exactement le dispositif du compte. Ego masculin moqué de l'intérieur, facile à envoyer à un pote ou à son mec.",
-        "exemple_fr": "Les mecs après avoir débouché l'évier sans appeler leur père"
+        "pourquoi": "L'attitude muette à l'écran fait la chute, exactement le dispositif du compte. Ego masculin moqué de l'intérieur, facile à envoyer à un pote. Mécanisme déduit du seul titre de la source, donc à tester.",
+        "exemple_fr": "Les mecs après avoir appelé le boucher par son prénom"
       },
       {
-        "structure": "Ce que je laisse en 2026 : [une seule chose, trop précise]",
+        "structure": "Je laisse [grande déclaration] en 2026, sauf [détail minuscule et honteux]",
         "origine": "US",
-        "pourquoi": "Bon calendrier entre le 26 décembre et début janvier. Réduire la liste à un seul aveu apporte l'autodérision, et chacun peut répondre avec le sien.",
-        "exemple_fr": "Ce que je laisse en 2026 : avoir raison contre ma copine"
+        "pourquoi": "Bon calendrier du 26 au 31 décembre. Le ton solennel s'écroule sur un seul objet, et chacun peut répondre avec ce qu'il refuse de lâcher.",
+        "exemple_fr": "Je laisse tout derrière moi en 2026, sauf le jogging troué"
       },
       {
-        "structure": "Arrêtez de me demander au Père Noël, [preuve absurde ou couple]",
-        "origine": "US",
-        "pourquoi": "Vantardise déguisée en plainte, proche de son Reel « sache que je suis magnifique ». La copine sert de chute tendre. À publier avant le 25 décembre.",
-        "exemple_fr": "Arrêtez de me commander au Père Noël, ma copine refuse l'échange"
-      },
-      {
-        "structure": "J'étais tellement énervé que j'ai [représailles minuscules]",
-        "origine": "US",
-        "pourquoi": "Format déjà mûr aux US, mais le ressort reste solide pour le couple : grosse colère, vengeance dérisoire. Visage impassible à l'écran.",
-        "exemple_fr": "Tellement énervé contre ma copine que j'ai répondu « ok » sans cœur"
-      },
-      {
-        "structure": "Quand tu [moment sport banal] avec ta copine",
+        "structure": "Quand ta copine [phrase ou geste anodin pendant le sport] et que [petite humiliation]",
         "origine": "FR",
-        "pourquoi": "Même mécanique que le Reel de runnerblagueur (234 288 vues) : le sport en décor, le couple en sujet. Ajouter une chute dans le texte pour gagner en partages.",
-        "exemple_fr": "Quand ta copine découvre le prix de tes « petites » baskets"
+        "pourquoi": "Même mécanique que le Reel de runnerblagueur (234 288 vues) : sport en décor, couple en sujet. La chute est ajoutée dans le texte et c'est lui qui prend, pas elle. On l'envoie à sa copine sportive.",
+        "exemple_fr": "Quand ta copine dit on court tranquille et qu'elle accélère"
       }
     ]
   }

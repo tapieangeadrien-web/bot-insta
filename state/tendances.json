@@ -47,6 +47,30 @@
       "phrase": "POV: You catch someone juicing at Gmod gym",
       "compte": "dallasc_lifts",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "rincé-du-boulot-faut-encore-cuisiner",
+      "phrase": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight",
+      "compte": "callmebyyourcarl",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "au-bureau-en-fin-dannée",
+      "phrase": "Working the week of Christmas:",
+      "compte": "callmebyyourcarl",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "au-bureau-en-fin-dannée",
+      "phrase": "Every corporate employee from now until the end of the year",
+      "compte": "notyouraveragecoward",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -61,6 +85,14 @@
     "pov-séance-dans-un-jeu-vidéo": {
       "nom": "POV séance dans un jeu vidéo",
       "modele": "POV : t'as décidé de faire ta séance à la salle de [jeu vidéo ou univers fictif]"
+    },
+    "rincé-du-boulot-faut-encore-cuisiner": {
+      "nom": "Rincé du boulot, faut encore cuisiner",
+      "modele": "Quand le boulot t'a cuit et que tu dois encore cuire [aliment qui périme ce soir]"
+    },
+    "au-bureau-en-fin-dannée": {
+      "nom": "Au bureau en fin d'année",
+      "modele": "[Les salariés / Travailler] pendant [période de fin d'année] :"
     }
   },
   "nouvelles": []

@@ -1,6 +1,54 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "formats": [
+    {
+      "nom": "Like I don't have… (j'y vais quand même)",
+      "modele_us": "Me on my way to ___ like I don't have ___",
+      "exemple_us": "Me on my way to [the thing] like I don't have [a salon to run / 40 orders to pack]",
+      "mecanisme": "On marche tranquillement vers un petit plaisir inutile pendant que le texte révèle tout ce qu'on fuit. Petite lâcheté d'adulte que tout le monde reconnaît : on l'envoie au pote qui procrastine pareil. La chute est la responsabilité ignorée, donc placée à la fin. Dans la source, on filme son ombre qui marche ; se filmer soi-même en train de marcher est une adaptation. L'exemple est le gabarit donné par la source, qui s'adresse aux petites entreprises : signe que le format est déjà bien repéré.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "source": "https://chatfuel.com/blog/instagram-reels-trends",
+      "date_source": "Édition du 8 au 14 décembre 2026, mise à jour le 15 décembre 2026",
+      "id": "web-like-i-don-t-have-j-y-vais-quand-m-me",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Comédie domestique en une ligne",
+      "modele_us": "___ (une seule ligne qui plante une situation de couple ou de maison que tout le monde connaît ; pas de phrase fixe donnée par la source)",
+      "exemple_us": "Aucun exemple textuel dans l'extrait consulté. La source décrit seulement : one familiar situation, one line of setup text and minimal context",
+      "mecanisme": "Une situation de la maison reconnue tout de suite, presque sans contexte : le visage muet fait la réaction et le public complète. On l'envoie à la personne avec qui on vit, sur le mode « c'est nous ». C'est la piste la plus proche du compte (vie avec sa copine), mais c'est un type de vidéo, pas une phrase à trous.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "source": "https://lightreel.ai/blogs/whats-trending-on-instagram",
+      "date_source": "Rapport hebdomadaire de décembre 2026, jour exact non visible ; repéré le 2026-12-24. Phase estimée, non donnée par la source.",
+      "id": "web-com-die-domestique-en-une-ligne",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "I don't think I look great in this photo (faux complexe, vraie frime)",
+      "modele_us": "I don't think I look great in this ___",
+      "exemple_us": "I don't think I look great in this photo",
+      "mecanisme": "L'image s'ouvre recadrée sur une fausse modestie, puis dézoome et révèle une photo très réussie. C'est drôle parce que la plainte était de la frime depuis le début : on commente pour chambrer ou complimenter. Très proche de l'ego pince-sans-rire du compte. Un seul plan et un zoom arrière suffisent. Format pas lié aux fêtes. La phase est mon estimation, la source ne la précise pas.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "source": "https://socialbee.com/blog/latest-instagram-trends/",
+      "date_source": "Panorama de décembre 2026 (page datée du 10 décembre 2026). Attribution à vérifier : la recherche citait plusieurs panoramas ensemble, sans dire lequel décrit ce format.",
+      "id": "web-i-don-t-think-i-look-great-in-this-photo",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Leaving my old self in 2026",
+      "modele_us": "Leaving ___ in 2026",
+      "exemple_us": "Leaving my old self in 2026",
+      "mecanisme": "Une grande déclaration de changement de vie, que tout le monde sait intenable. L'humour vient de l'écart entre le ton solennel et le détail minuscule qu'on abandonne, ou qu'on garde. On commente avec ce qu'on laisse soi-même derrière. C'est la version en une phrase de « Things I'm Leaving Behind in 2026 », déjà connu : à traiter comme une variante. À poster avant le 1er janvier.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "source": "https://trendrundown.com/x/new-years-eve-tiktok-trends",
+      "date_source": "22 décembre 2026, cité parmi les plus grosses tendances avant 2027",
+      "id": "web-leaving-my-old-self-in-2026",
+      "vu_le": "2026-12-24"
+    },
     {
       "nom": "In this town… except me (Huss Huss Huss)",
       "modele_us": "In this town, everybody ___ except me",
@@ -149,16 +197,22 @@
     "fit.comedy": "introuvable ou pas en compte pro",
     "relatable.raquelle": "introuvable ou pas en compte pro",
     "couplehumour": "introuvable ou pas en compte pro",
-    "humour.muscu": "introuvable ou pas en compte pro"
+    "humour.muscu": "introuvable ou pas en compte pro",
+    "saraimariee_": "633732 abonnés",
+    "niisa.oner": "introuvable ou pas en compte pro",
+    "goob_u2": "814297 abonnés",
+    "runner_du_dimanche_": "introuvable ou pas en compte pro",
+    "nicoenvrai": "1203808 abonnés",
+    "romain.lebis": "introuvable ou pas en compte pro"
   },
   "bilan": {
     "formats_trouves": 18,
-    "formats_gardes": 7,
-    "comptes_proposes": 21,
-    "comptes_verifies": 19,
-    "comptes_ajoutes": 10,
-    "comptes_suivis": 19
+    "formats_gardes": 4,
+    "comptes_proposes": 14,
+    "comptes_verifies": 12,
+    "comptes_ajoutes": 6,
+    "comptes_suivis": 25
   },
-  "quand": "2026-12-23T05:56+01:00",
-  "tour": 2
+  "quand": "2026-12-24T05:56+01:00",
+  "tour": 3
 }

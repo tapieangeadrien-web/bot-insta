@@ -1,6 +1,25 @@
 {
   "reels": [
     {
+      "compte": "callmebyyourcarl",
+      "pays": "US",
+      "abonnes": 50697,
+      "vues": 2170373,
+      "x_ordinaire": 28.6,
+      "x_abonnes": 42.81,
+      "likes": 167609,
+      "commentaires": 552,
+      "interactions_pct": 7.7,
+      "date": "2026-12-24",
+      "legende": "Growing up is rad! #corporatehumor #officelife #microsoft #corporate",
+      "lien": "https://www.instagram.com/reel/DhRDcldu4wd/",
+      "phrase_ecran": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight",
+      "une_phrase": true,
+      "mecanisme": "Une urgence minuscule et ridicule (la viande qui périme ce soir) devient l'ultimatum qui achève quelqu'un déjà vidé.",
+      "declencheur": "À sa moitié ou un collègue, le soir, devant le frigo",
+      "phrase": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39420,
@@ -39,6 +58,25 @@
       "declencheur": ""
     },
     {
+      "compte": "callmebyyourcarl",
+      "pays": "US",
+      "abonnes": 50697,
+      "vues": 106515,
+      "x_ordinaire": 1.4,
+      "x_abonnes": 2.1,
+      "likes": 2243,
+      "commentaires": 52,
+      "interactions_pct": 2.2,
+      "date": "2026-12-24",
+      "legende": "Are you working? I hope you’re not working #relatable #holidays #comedy #corporatehumor #corporatelife",
+      "lien": "https://www.instagram.com/reel/DhQX4nQufp2/",
+      "phrase_ecran": "Working the week of Christmas:",
+      "une_phrase": true,
+      "mecanisme": "Le texte annonce du travail, l'image montre tout sauf du travail : l'aveu tranquille d'une petite triche partagée.",
+      "declencheur": "À un collègue en télétravail qui emballe aussi ses cadeaux",
+      "phrase": "Working the week of Christmas:"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39560,
@@ -75,13 +113,32 @@
       "mecanisme": "Double sens probable : « juicing » (se doper) laisse attendre un flagrant délit, que l'image, invisible ici, détourne en absurde.",
       "declencheur": "Un pote de salle à son partenaire, pour l'accuser de se doper",
       "phrase": "POV: You catch someone juicing at Gmod gym"
+    },
+    {
+      "compte": "notyouraveragecoward",
+      "pays": "US",
+      "abonnes": 47436,
+      "vues": 21166,
+      "x_ordinaire": 8.7,
+      "x_abonnes": 0.45,
+      "likes": 195,
+      "commentaires": 4,
+      "interactions_pct": 0.9,
+      "date": "2026-12-24",
+      "legende": "Maximum effort \n\n#corporatehumor #relatable",
+      "lien": "https://www.instagram.com/reel/DhQ0udWRwhQ/",
+      "phrase_ecran": "Every corporate employee from now until the end of the year",
+      "une_phrase": true,
+      "mecanisme": "Une démission mentale présentée comme règle générale : l'image du corps écroulé, ordinateur fermé, absout tout le monde.",
+      "declencheur": "À ses collègues, pour avouer qu'on ne fait plus rien",
+      "phrase": "Every corporate employee from now until the end of the year"
     }
   ],
   "dernier_lot": {
-    "quand": "23/12 20:56",
-    "comptes": 17,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 1
+    "quand": "24/12 05:56",
+    "comptes": 23,
+    "reels_retenus": 8,
+    "images_lues": 8,
+    "une_phrase": 3
   }
 }

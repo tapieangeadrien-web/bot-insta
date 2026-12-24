@@ -15,9 +15,8 @@ ETAT_DEFAUT = {
     "signatures": [],          # variations déjà publiées (aucune publication identique)
     "capacites": {},           # ce que l'API accepte réellement (appris au fil de l'eau)
     "suivi": [],               # abonnés et vues semaine par semaine
-    "visages": {},             # clip -> [haut, bas] du visage (fraction de la hauteur) ; [] si aucun visage
 }
-PREFS_DEFAUT = {"refus": [], "consignes": [], "clips_plus": [], "clips_moins": []}
+PREFS_DEFAUT = {"refus": [], "consignes": [], "corrections": [], "clips_plus": [], "clips_moins": []}
 
 
 class App:

@@ -11,7 +11,7 @@ from .telegram import e
 DROITS = ["instagram_basic", "instagram_content_publish", "instagram_manage_insights", "pages_show_list",
           "pages_read_engagement"]
 BIENVENUE = """👋 <b>Ton bot Instagram est en ligne.</b>
-Chaque jour : veille FR/US → 7 h aperçus des Reels du jour → publication aux créneaux → 9 h récap.
+Chaque matin vers 7 h : tes Reels du jour, puis un tableau pour choisir ceux que tu publies.
 Tu es en <b>mode validation</b> : rien ne part sans ton ✅.
 /aide pour toutes les commandes."""
 
@@ -48,6 +48,7 @@ def tick() -> None:
 
     if app.cfg.get("essai_confirme"):
         publisher.confirmer_essai(app)
+    _essayer(app, "menu Telegram", control.installer_menu)
 
     apres = lambda cle: app.bientot >= temps.a_heure(app.maintenant, app.cfg[cle])
     _une_fois(app, "jeton", app.jour, surveiller_jeton)
@@ -55,7 +56,8 @@ def tick() -> None:
     if actif and apres("heure_veille"):
         _une_fois(app, "recherche", app.jour, recherche.lancer)     # ratée : retentée au passage suivant
         _une_fois(app, "veille", app.jour, veille.lancer, meme_si_echec=True)
-    if actif and apres("heure_plan") and app.plan().get("date") != app.jour:
+    a_construire = app.plan().get("date") != app.jour or app.plan().get("partiel")     # partiel : seulement ses ajouts à lui
+    if actif and apres("heure_plan") and a_construire:
         if _plan(app) and app.etat["mode"] == "validation" and app.cfg["ecoute_min"]:
             for demande in dict.fromkeys(control.ecouter(app, app.cfg["ecoute_min"])):
                 _essayer(app, demande, COMMANDES[demande], alerte_unique=False)
@@ -63,7 +65,7 @@ def tick() -> None:
     plan = app.plan()
     if (actif and plan.get("date") == app.jour and plan.get("moteur", 1) < planner.MOTEUR
             and any(r["statut"] == "propose" for r in plan.get("reels", []))):
-        app.dire("🔎 Nouvelle recherche de tendances : je refais les Reels du jour encore en attente et je te les renvoie.")
+        app.dire("✨ J'ai été amélioré : je refais les Reels du jour encore en attente et je te les renvoie.", silencieux=True)
         _essayer(app, "nouveau plan du jour", planner.construire)
     if actif and apres("heure_veille") and app.maintenant.hour < 22:
         _essayer(app, "surveillance des tendances", veille.surveiller)
@@ -255,7 +257,7 @@ def test(app) -> None:
             planner.habiller(app, reel, set())
             chemin = planner.fabriquer(app, reel)
             reel["tg_message_id"], reel["tg_file_id"] = app.tg.video(
-                chemin, "🧪 <b>REEL DE TEST — rien n'est publié</b>\n" + planner.legende_apercu(reel, 1, "validation"))
+                chemin, "🧪 <b>REEL DE TEST — rien n'est publié</b>\n" + planner.legende_apercu(reel, "validation"))
             return f"{chemin.stat().st_size / 1e6:.1f} Mo, aperçu envoyé"
         montage_ok = etape("Montage 1080x1920 + aperçu Telegram", montage)
 

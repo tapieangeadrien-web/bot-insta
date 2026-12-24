@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from . import config
 
@@ -73,7 +74,9 @@ SCHEMA_PLAN = {
             "effet": {"type": "string", "enum": ["envoyer", "commenter", "sourire"],
                       "description": "ce que le lecteur fait après : l'envoyer à quelqu'un, répondre en commentaire, ou juste sourire"},
             "clips": {"type": "array", "items": {"type": "string"},
-                      "description": "3 id de clips de la liste, du meilleur au moins bon : celui dont l'attitude rend le texte plus drôle"},
+                      "description": "5 id de clips de la liste, du meilleur au moins bon : celui dont l'attitude rend le texte plus drôle. "
+                                     "Si le texte nomme un objet, un lieu ou un geste précis (café, voiture, salle…), "
+                                     "seulement des clips où on le voit"},
             "ambiance": {"type": "string", "description": "ambiance en 2-3 mots (ex. ironique, cosy, énergie)"},
             "audio_id": {"type": "string", "description": "audio_id choisi dans la liste des sons fournie, ou chaîne vide si la liste est vide"},
             "legende": {"type": "string", "description": "UNE seule phrase courte (15 mots max) : drôle, ou qui "
@@ -133,21 +136,6 @@ SCHEMA_LECTURE = {
         "properties": {"numero": {"type": "integer"}, "texte": {"type": "string"}},
         "required": ["numero", "texte"], "additionalProperties": False}}},
     "required": ["textes"],
-    "additionalProperties": False,
-}
-
-
-SCHEMA_VISAGES = {
-    "type": "object",
-    "properties": {"visages": {"type": "array", "items": {
-        "type": "object",
-        "properties": {
-            "numero": {"type": "integer"},
-            "haut": {"type": "integer", "description": "haut du front, en % de la hauteur de l'image (0 = bord haut) ; -1 si aucun visage"},
-            "bas": {"type": "integer", "description": "bas du menton, en % de la hauteur de l'image ; -1 si aucun visage"},
-        },
-        "required": ["numero", "haut", "bas"], "additionalProperties": False}}},
-    "required": ["visages"],
     "additionalProperties": False,
 }
 
@@ -316,18 +304,24 @@ def _bloc(titre: str, donnees) -> str:
 
 def plan_reels(nb: int, contexte: dict) -> list[dict]:
     consigne = (
-        f"Prépare {nb} Reels pour aujourd'hui. Le créateur se plaint que tu proposes toujours la même chose : la "
+        f"Prépare {nb} Reels pour aujourd'hui, {contexte.get('date', '')}. Ils sont montrés à des INCONNUS qui ne suivent "
+        "pas le compte et décident en une seconde. Le créateur se plaint que tu proposes toujours la même chose : la "
         "priorité absolue est la NOUVEAUTÉ, en partant de ce qui marche en ce moment ailleurs, pas de ses anciens Reels.\n"
         "- Au moins 3 idées sur 4 partent d'un élément des listes SOURCES ci-dessous (formats américains du moment, Reels "
         "de petits comptes qui ont explosé) : reprends le mécanisme de la blague et la forme de la phrase, adapte-les à la "
         "vie d'un Français, et recopie son id dans source_id. Le modèle doit rester reconnaissable : c'est lui qui fait la "
         "tendance. Varie les sources (deux idées au plus par source).\n"
+        "- Une idée au plus part de ses propres succès (SOURCES 3) : même mécanisme, sujet et mots entièrement nouveaux.\n"
+        "- Le moment (jour de la semaine, fête, météo) peut inspirer une ou deux idées, jamais une date déjà passée ; les "
+        "autres doivent rester valables dans un mois.\n"
         "- Ne force pas le sport partout : une bonne moitié parle de la vie de tous les jours (boulot, téléphone, "
         "famille, argent, transports, appart, âge adulte, amis, courses), le reste de sport.\n"
         "- Sur l'ensemble : au moins un tiers que l'on enverrait à quelqu'un, et une ou deux questions directes au public "
         "auxquelles on a envie de répondre. Mélange phrases courtes et textes en deux temps.\n"
         "- Choisis le clip pour chaque texte : l'attitude, le lieu ou l'action doit renforcer la blague (décalage ou "
-        "évidence), sans que le texte décrive l'image.\n"
+        "évidence), sans que le texte décrive l'image. Un texte qui parle de ce qu'il fait à l'instant (« moi qui reprends "
+        "un café ») n'a de sens que sur un clip où on le voit faire. Varie les premiers choix : chaque clip ne sert qu'une "
+        "fois par jour.\n"
         "- Les entames et les thèmes listés comme usés sont interdits : trouve d'autres sujets et d'autres formes.\n"
         "Prends le temps de chercher : pour chacun, écris 8 phrases candidates vraiment différentes, garde la meilleure, donne sa structure, son inspiration "
         "(FR = veille France, US = format américain adapté, STATS = ce qui marche déjà sur le compte), "
@@ -344,6 +338,8 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         + _bloc("SOURCES 1 : formats américains du moment (une personne, une phrase)", contexte.get("formats"))
         + _bloc("SOURCES 2 : Reels à une phrase de comptes de moins de 100 000 abonnés qui ont fait beaucoup de vues",
                 contexte.get("reels"))
+        + _bloc("SOURCES 3 : ses propres Reels qui ont le mieux marché (reprends le ressort, jamais le sujet)",
+                contexte.get("siens"))
         + _bloc("ENTAMES USÉES (interdites cette semaine)", contexte.get("entames_usees"))
         + _bloc("DÉJÀ PROPOSÉ ces dernières semaines : ni ces phrases, ni les mêmes idées dites autrement",
                 contexte.get("proposees"))
@@ -355,9 +351,11 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
                 contexte.get("tendances"))
         + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
         + _bloc("CLIPS disponibles aujourd'hui (id : ce qu'on y voit)", contexte.get("clips"))
-        + _bloc("CE QU'IL A CHOISI de publier parmi tes propositions, avec les résultats : c'est son goût, vise ça",
-                contexte.get("choisies"))
-        + _bloc("CE QU'IL A IGNORÉ : il a vu ces propositions et n'en a pas voulu. Comprends pourquoi et fais autrement",
+        + _bloc("SES CORRECTIONS : ce que tu avais écrit, puis ce qu'il a mis à la place. C'est la meilleure leçon sur sa "
+                "voix : écris directement comme « apres »", contexte.get("corrections"))
+        + _bloc("CE QU'IL A PUBLIÉ parmi tes anciennes propositions, avec les résultats. Son choix était limité à ce que tu "
+                "proposais : retiens ce qui a fait des vues et des partages, pas le reste", contexte.get("choisies"))
+        + _bloc("CE QU'IL A LAISSÉ DE CÔTÉ les jours où il a choisi : comprends pourquoi et fais autrement",
                 contexte.get("ignorees"))
         + _bloc("Portrait du compte : garde ce ton et cette voix, les phrases repères montrent le niveau attendu "
                 "(ne les réutilise pas)", contexte.get("portrait"))
@@ -379,34 +377,92 @@ SCHEMA_JURY = {
     "type": "object",
     "properties": {"notes": {"type": "array", "items": {
         "type": "object",
-        "properties": {"numero": {"type": "integer"}, "note": {"type": "integer", "description": "sur 10"},
-                       "pourquoi": {"type": "string", "description": "en 10 mots"}},
-        "required": ["numero", "note", "pourquoi"], "additionalProperties": False}}},
+        "properties": {"numero": {"type": "integer"},
+                       "pourquoi": {"type": "string", "description": "en 8 mots"},
+                       "note": {"type": "integer", "description": "sur 100"},
+                       "deja_vu": {"type": "boolean", "description": "vrai si l'idée figure déjà dans la liste « déjà proposés »"}},
+        "required": ["numero", "pourquoi", "note", "deja_vu"], "additionalProperties": False}}},
     "required": ["notes"],
     "additionalProperties": False,
 }
 
 
+PUBLIC = ("Compte français d'humour lifestyle et sport, tenu par un homme de 31 ans, 13 000 abonnés ; vidéo de 5 à 9 secondes, "
+          "il ne parle pas, un texte à l'écran, une musique. Le Reel est montré à des INCONNUS qui ne suivent pas le compte. ")
+JURYS = (       # deux questions différentes, choisies parce que leurs notes suivent les vraies vues et les vrais partages
+    "Un seul de ces textes fera plus de 50 000 vues, trois autres plus de 10 000, beaucoup plafonneront à 2 000. Classe-les : "
+    "donne à chacun une note sur 100 qui reflète le nombre de vues que tu prédis, sans ex æquo, en utilisant toute l'échelle. "
+    "Demande-toi d'abord lesquels toucheraient quelqu'un qui ne fait PAS de sport et ne connaît pas le compte.",
+    "Classe ces textes selon la proportion d'inconnus qui l'ENVERRAIENT à quelqu'un ou qui répondraient en commentaire. Pour "
+    "chacun, nomme dans ta tête la personne précise à qui on l'envoie ; si tu n'en trouves pas, il est en bas. Ce qui ne parle "
+    "qu'aux sportifs est en bas. Donne une note sur 100, sans ex æquo, en utilisant toute l'échelle.")
+
+
 def juger(idees: list[dict], contexte: dict) -> dict[int, int]:
-    """Jury : note chaque idée sur 10. Renvoie {numéro: note}."""
-    rep = demander(
-        "Tu es un jury exigeant de trois personnes qui scrollent Instagram : un étudiant de 20 ans, une trentenaire "
-        "active, un coach sportif. Note chaque idée de Reel sur 10 (phrase à l'écran + légende) : est-ce que ça fait "
-        "vraiment sourire ? est-ce qu'on se reconnaît tout de suite ? est-ce qu'on l'enverrait à un pote, ou qu'on répondrait en commentaire (c'est ce qui compte le plus) ? est-ce que "
-        "ça colle à ce compte (humour sport et lifestyle, jamais d'alcool) et à son ton ? est-ce que ça surfe sur une "
-        "tendance ? Pénalise fort les clichés vus mille fois, les blagues forcées et ce qui sonne écrit par une IA. "
-        "Pénalise encore plus fort une idée qui ressemble à une phrase déjà proposée (liste fournie) : 3 au maximum. "
-        "Sois sévère : un 8 doit être rare."
-        + _bloc("Idées (numérotées)", [{"numero": n, "phrase": i["phrase"], "legende": i.get("legende", "")}
-                                      for n, i in enumerate(idees, start=1)])
-        + _bloc("Portrait du compte", contexte.get("portrait"))
-        + _bloc("Phrases du créateur qui ont le plus marché", contexte.get("meilleures_phrases"))
-        + _bloc("Propositions qu'il a choisies", contexte.get("choisies"))
-        + _bloc("Propositions qu'il a ignorées", contexte.get("ignorees"))
-        + _bloc("Tendances du moment", contexte.get("formats"))
-        + _bloc("Déjà proposé", (contexte.get("proposees") or [])[-120:]),
-        SCHEMA_JURY, effort="high")
-    return {n["numero"]: n["note"] for n in rep["notes"]}
+    """Note chaque idée sur 100 : moyenne de deux jurys (vues prédites, envie de l'envoyer). Renvoie {numéro: note}.
+
+    Vérifié le 24 décembre sur 27 Reels aux vues connues : ces deux questions classent bien mieux que l'ancien jury
+    « sur 10 » (corrélation avec les partages : 0,6 contre 0). Une idée déjà proposée sous une autre forme est pénalisée.
+    """
+    textes = [{"numero": n, "phrase": i["phrase"]} for n, i in enumerate(idees, start=1)]
+    deja = _bloc("Déjà proposés ces dernières semaines : mets « deja_vu » à vrai si un texte à noter redit la même idée",
+                 (contexte.get("proposees") or [])[-120:])
+
+    def jury(question):
+        rep = demander(PUBLIC + question + _bloc("Textes à noter (numérotés)", textes) + deja, SCHEMA_JURY, effort="high")
+        return {n["numero"]: n["note"] - (50 if n["deja_vu"] else 0) for n in rep["notes"]}
+
+    with ThreadPoolExecutor(2) as duo:
+        lots, erreur = [], None
+        for tache in [duo.submit(jury, question) for question in JURYS]:
+            try:
+                lots.append(tache.result())
+            except LLMErreur as err:
+                erreur = err
+    if not lots:
+        raise erreur
+    return {n: max(0, round(sum(lot.get(n, 0) for lot in lots) / len(lots))) for n in range(1, len(idees) + 1)}
+
+
+SCHEMA_HABILLAGE = {
+    "type": "object",
+    "properties": {k: SCHEMA_PLAN["properties"]["reels"]["items"]["properties"][k] for k in ("clips", "audio_id", "legende")},
+    "required": ["clips", "audio_id", "legende"],
+    "additionalProperties": False,
+}
+
+
+def habiller_phrase(phrase: str, contexte: dict) -> dict:
+    """Le créateur a écrit sa propre phrase : choisit la vidéo, la musique et une légende qui vont avec."""
+    return demander(
+        "Le créateur a écrit lui-même la phrase à l'écran d'un Reel. Elle est publiée telle quelle, n'y touche pas. Choisis les "
+        "5 clips dont l'attitude la rend plus drôle, la musique qui colle à l'ambiance, et écris une légende : une seule phrase "
+        "courte, humaine, sans hashtag ni abréviation, qui prolonge la blague ou donne envie de répondre."
+        + _bloc("Sa phrase", phrase) + _bloc("CLIPS disponibles (id : ce qu'on y voit)", contexte.get("clips"))
+        + _bloc("Sons tendance disponibles (audio_id, titre, artiste)", contexte.get("sons")), SCHEMA_HABILLAGE)
+
+
+SCHEMA_TOURNAGE = {
+    "type": "object",
+    "properties": {"plans": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "quoi": {"type": "string", "description": "le plan à filmer, 18 mots au plus : le lieu, ce qu'il fait, l'expression"},
+            "pour": {"type": "string", "description": "à quel genre de blague ça servira, 8 mots au plus"}},
+        "required": ["quoi", "pour"], "additionalProperties": False}}},
+    "required": ["plans"],
+    "additionalProperties": False,
+}
+
+
+def plans_a_filmer(clips: dict, phrases: list[str]) -> list[dict]:
+    """Ce qui manque à sa vidéothèque : cinq plans faciles à filmer seul avec un téléphone."""
+    return demander(
+        "Voici les vidéos dont dispose le créateur, et ses derniers textes. Dis-lui les 5 plans qui lui manquent le plus : des "
+        "lieux, des tenues et surtout des EXPRESSIONS qu'il n'a pas encore. Chaque plan se filme seul en une minute, téléphone "
+        "posé à la verticale, 8 à 10 secondes, sans parler, avec de la place libre sous le menton pour le texte. Rien qui montre "
+        "de l'alcool. Choisis des moments de sa vraie vie (maison, courses, voiture, canapé, cuisine, bureau, salle)."
+        + _bloc("Ses vidéos", clips) + _bloc("Ses derniers textes", phrases), SCHEMA_TOURNAGE)["plans"][:5]
 
 
 def lire_phrases(images: list[bytes]) -> dict[int, str]:
@@ -501,41 +557,39 @@ def lire_reels(images: list[bytes]) -> dict[int, dict]:
     return {r["numero"]: r for r in rep["reels"]}
 
 
-SCHEMA_CLIPS = {
+SCHEMA_FICHE = {
     "type": "object",
-    "properties": {"clips": {"type": "array", "items": {
-        "type": "object",
-        "properties": {"numero": {"type": "integer"},
-                       "description": {"type": "string", "description": "15 à 25 mots : lieu, tenue, ce qu'il fait, son "
-                                       "expression et l'attitude qu'elle dégage (blasé, fier, gêné, concentré…)"}},
-        "required": ["numero", "description"], "additionalProperties": False}}},
-    "required": ["clips"],
+    "properties": {
+        "images": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "numero": {"type": "integer"},
+                "haut": {"type": "integer", "description": "sommet de la tête, cheveux ou casquette compris, en millièmes de la "
+                         "hauteur de l'image (0 = bord haut) ; -1 si aucun visage n'est visible"},
+                "bas": {"type": "integer", "description": "point le plus bas du menton ou de la barbe, en millièmes de la "
+                        "hauteur ; -1 si aucun visage n'est visible"}},
+            "required": ["numero", "haut", "bas"], "additionalProperties": False}},
+        "ecrit": {"type": "string", "description": "texte ou logo lisible dans le décor ou sur les vêtements (enseigne, "
+                  "affiche, casquette, tee-shirt), recopié en 6 mots au plus ; vide si aucun"},
+        "description": {"type": "string", "description": "15 à 25 mots : lieu, tenue, ce qu'il fait, son expression et "
+                        "l'attitude qu'elle dégage (blasé, fier, gêné, concentré…)"},
+    },
+    "required": ["images", "ecrit", "description"],
     "additionalProperties": False,
 }
 
 
-def decrire_clips(planches: list[bytes]) -> dict[int, str]:
-    """Décrit chaque clip (3 instants côte à côte) : sert à choisir la vidéo qui va avec le texte."""
-    rep = demander(f"Voici {len(planches)} planches numérotées de 1 à {len(planches)} dans l'ordre. Chacune montre trois "
-                   "instants (début, milieu, fin) d'une vidéo du créateur. Décris chaque vidéo pour quelqu'un qui doit "
-                   "choisir laquelle va avec une blague : surtout l'expression et l'attitude.", SCHEMA_CLIPS, images=planches)
-    return {c["numero"]: c["description"] for c in rep["clips"]}
-
-
-def reperer_visages(planches: list[bytes]) -> dict[int, tuple[float, float]]:
-    """Zone verticale du visage sur chaque planche (3 instants d'un clip côte à côte), en fraction de la hauteur."""
+def fiche_clip(images: list[bytes]) -> dict:
+    """Regarde un clip image par image : où est la tête, y a-t-il du texte lisible, à quoi ressemble la scène."""
     rep = demander(
-        f"Voici {len(planches)} planches, numérotées de 1 à {len(planches)} dans l'ordre. Chaque planche montre trois "
-        "instants d'une même vidéo verticale, côte à côte. Pour chaque planche, donne la zone verticale qui contient "
-        "le visage de la personne principale sur les trois instants réunis : « haut » = le point le plus haut du front, "
-        "« bas » = le point le plus bas du menton, en pourcentage de la hauteur de l'image (0 = tout en haut, "
-        "100 = tout en bas). Si aucun visage n'est visible, ou s'il est minuscule (personne filmée de loin), "
-        "mets -1 aux deux.", SCHEMA_VISAGES, images=planches)
-    zones = {}
-    for v in rep["visages"]:
-        if 0 <= v["haut"] < v["bas"] <= 100:
-            zones[v["numero"]] = (v["haut"] / 100, v["bas"] / 100)
-    return zones
+        f"Voici {len(images)} images d'une même vidéo du créateur, numérotées de 1 à {len(images)} dans l'ordre. Pour chaque "
+        "image, donne la hauteur exacte de la TÊTE de la personne principale : le sommet (cheveux ou casquette compris) et le "
+        "bas du menton, en millièmes de la hauteur (0 = bord haut, 1000 = bord bas). Mesure chaque image séparément : la tête "
+        "bouge. Recopie le texte lisible dans le décor ou sur les vêtements. Puis décris la vidéo pour quelqu'un qui doit "
+        "choisir laquelle va avec une blague : surtout l'expression et l'attitude.", SCHEMA_FICHE, images=images, effort="low")
+    tetes = {i["numero"]: (i["haut"] / 1000, i["bas"] / 1000) for i in rep["images"] if 0 <= i["haut"] < i["bas"] <= 1000}
+    return {"tetes": [tetes.get(n) for n in range(1, len(images) + 1)], "ecrit": rep["ecrit"].strip(),
+            "texte": rep["description"].strip()}
 
 
 def portrait(images: list[bytes], fiches: list[dict], tous: list[dict] | None = None) -> dict:

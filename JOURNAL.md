@@ -275,6 +275,26 @@ Une « skill » est une fiche de méthode pour Claude. Le bot tourne seul sur Gi
 - **Écarté** : les programmateurs de publication (le bot publie déjà, en essai, par l'API officielle), les outils de récupération automatique d'Instagram (risque pour le compte), les outils payants, les styles d'humoristes connus.
 - **Leçon** : une skill utile donne une méthode précise ; la plupart répètent des généralités.
 
+### « Améliore tout » : la relecture du 24 décembre
+Point de départ : sur 229 Reels proposés, 16 publiés, et plus un seul geste sur Telegram depuis le 18 décembre. Dix aperçus à ouvrir et à valider un par un chaque matin, c'est trop de travail. Et en regardant les Reels image par image, deux défauts que personne n'avait signalés.
+
+| Constat, mesuré | Changement |
+|---|---|
+| **Couleurs grises.** Ses vidéos d'iPhone sont en HDR ; le bot les mettait dans un fichier ordinaire sans convertir les couleurs. Selon l'écran : peau pâle, image terne. | Table de couleurs relevée sur le rendu d'Apple lui-même (écart avec Apple : 36 avant, 4 après). Le Reel sort avec les couleurs qu'il voit sur son iPhone. |
+| **Texte sur le visage dans un montage sur deux**, enseignes écrites à l'envers dans un sur trois. Le bot mesurait le visage une seule fois par clip, sur une seule image. | Une fiche par clip : position de la tête du début à la fin, mots visibles dans le décor. Sur 60 montages : 0 texte sur le visage, 0 enseigne à l'envers. |
+| **Une vidéo sans rapport avec le texte** (« Moi qui reprends un café » sur un terrain de padel) : les premiers textes servis prenaient les vidéos des suivants. | Claude donne cinq choix par texte, et le bot cherche la répartition qui contente les dix. À l'essai suivant : dix sur dix. |
+| **Le jury notait au hasard** : comparé aux vraies vues de 27 textes, ses notes n'avaient aucun rapport avec le succès. | Deux jurys (« je l'envoie à qui ? » et « est-ce que je m'arrête ? »), notes sur 100. Lien avec les partages réels : 0,45. Petit échantillon, à revérifier. |
+| **Dix décisions par matin.** | Un seul message qui sonne : le tableau du jour. On touche les numéros, puis 🚀 Tout de suite ou ⏱ Étaler. 🤖 Choisis pour moi prend les 3 mieux notés. |
+| Ajouter une vidéo demandait le Mac, un dossier et GitHub Desktop. | Il envoie la vidéo sur Telegram : elle devient un clip. Avec une phrase en légende : un Reel prêt. En réponse à un aperçu : ce Reel l'utilise. |
+| Une phrase à lui devait remplacer celle d'un autre Reel. | Il écrit une phrase : le bot en fait un Reel avec la vidéo et la musique qui vont avec. |
+| Le bot n'apprenait rien quand il corrigeait un texte. | Chaque phrase réécrite devient une leçon (avant / après) pour les suivantes. |
+| Un Reel qui marchait passait inaperçu. | Alerte à 24 h quand un Reel dépasse nettement l'ordinaire, avec un bouton pour préparer la suite. |
+
+- **Pilote automatique** (`/pilote`) : le bot publie seul ses 3, 5 ou 10 préférés, bien espacés. **Éteint d'office** : publier sans son accord, c'est à lui de le décider.
+- **Vidéos et dépôt public** : ses vidéos sont rangées dans un dépôt que tout le monde peut voir. Le bot le lui dit et attend son oui avant la première.
+- **Écarté** : mesurer le visage avec un logiciel spécialisé (téléchargement en plus, panne possible) ; Claude le fait déjà bien. Refaire les 19 clips depuis les originaux : gain de couleur presque invisible pour 100 Mo de plus.
+- **Leçon** : regarder le résultat final avec les yeux du public. Tous les tests passaient depuis trois semaines, et les couleurs étaient fausses. Et quand quelqu'un ne se sert plus d'un outil, compter ses gestes avant d'ajouter des fonctions.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

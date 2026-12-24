@@ -85,6 +85,8 @@ def choisir(app, idees: list[dict], nb: int) -> list[dict]:
             continue
         if source and sources.get(source, 0) >= 2:
             continue
+        if source.startswith("perso-") and sum(n for s, n in sources.items() if s.startswith("perso-")) >= 2:
+            continue                                # deux idées par jour au plus tirées de ses anciens succès
         if not source and nb > 1 and libres >= max(1, round(nb * 0.3)):     # 70 % au moins sur une vraie tendance
             continue
         gardees.append(idee)

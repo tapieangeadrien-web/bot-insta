@@ -100,6 +100,19 @@ class Telegram:
         chemin = self._appel("getFile", {"file_id": file_id})["file_path"]
         return f"{self.base_fichier}/{chemin}"
 
+    def telecharger(self, file_id: str) -> bytes:
+        """Contenu d'un fichier envoyé par le créateur (photo, vidéo de 20 Mo au plus)."""
+        try:
+            rep = requests.get(self.url_fichier(file_id), timeout=180)
+            rep.raise_for_status()
+            return rep.content
+        except requests.RequestException as err:         # le message d'erreur contiendrait l'adresse, donc le jeton
+            raise TelegramErreur(f"Fichier impossible à récupérer sur Telegram : {type(err).__name__}") from None
+
+    def menu(self, commandes: list[tuple[str, str]]) -> None:
+        """Le bouton « Menu » de la conversation : la liste des commandes utiles."""
+        self._appel("setMyCommands", {"commands": json.dumps([{"command": c, "description": d} for c, d in commandes])})
+
     def moi(self) -> dict:
         return self._appel("getMe")
 

@@ -16,7 +16,7 @@ def publier_dus(app) -> None:
     plan = app.plan()
     if plan.get("date") != app.jour or app.etat["mode"] == "pause":
         return
-    total, tolerance = len(plan["reels"]), temps.timedelta(minutes=app.cfg["tolerance_min"])
+    tolerance = temps.timedelta(minutes=app.cfg["tolerance_min"])
     for reel in plan["reels"]:
         heure = temps.a_heure(app.maintenant, reel["creneau"])
         if reel["statut"] == "en_cours":            # passage précédent interrompu en pleine publication
@@ -37,11 +37,12 @@ def publier_dus(app) -> None:
                     app.dire(f"⏭ Créneau {reel['creneau']} sauté : le bot n'a pas pu tourner à temps "
                              f"(plus de {app.cfg['tolerance_min']} min de retard).")
             elif pret:
+                reel.setdefault("choix", "lui" if reel["statut"] == "valide" else "auto")
                 publier(app, plan, reel)
             else:
                 continue
         store.ecrire("plan", plan)
-        planner.rafraichir(app, reel, total)
+        planner.rafraichir(app, reel)
 
 
 def _deja_sorti(app, reel: dict) -> str:
@@ -301,7 +302,7 @@ def _succes(app, plan: dict, reel: dict, media_id: str, notes: list, essai_reel:
         "son": f"{son['titre']} — {son['artiste']}" if son else "son d'origine", "son_id": son["audio_id"] if son else "",
         "essai": "oui" if essai_reel else "non", "media_id": media_id, "lien": lien,
         "publie_le": app.maintenant.isoformat(timespec="minutes"),
-        "passe_public": "inconnu" if essai_reel else "n/a",
+        "passe_public": "inconnu" if essai_reel else "n/a", "choix": reel.get("choix", "lui"),
     })
     store.ecrire("plan", plan)
     store.synchroniser(f"bot : Reel publié ({reel['creneau']})")

@@ -22,6 +22,16 @@ def jour_iso(d: datetime) -> str:
     return d.strftime("%Y-%m-%d")
 
 
+JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+        "décembre")
+
+
+def jour_fr(d: datetime) -> str:
+    """« jeudi 24 décembre 2026 » (écrit à la main : GitHub n'a pas le français)."""
+    return f"{JOURS[d.weekday()]} {d.day} {MOIS[d.month - 1]} {d.year}"
+
+
 def depuis_iso(texte: str) -> datetime:
     """Lit une date ISO (celles de Meta finissent par +0000) et la ramène à Paris."""
     texte = texte.replace("Z", "+00:00")
@@ -40,4 +50,4 @@ def arrondi_30(hhmm: str) -> str:
     return f"{total // 60:02d}:{total % 60:02d}"
 
 
-__all__ = ["PARIS", "maintenant", "a_heure", "jour_iso", "depuis_iso", "arrondi_30", "timedelta"]
+__all__ = ["PARIS", "maintenant", "a_heure", "jour_iso", "jour_fr", "depuis_iso", "arrondi_30", "timedelta"]

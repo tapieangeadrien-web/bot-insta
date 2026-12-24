@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import re
 import subprocess
 
 from .config import RACINE
@@ -15,7 +16,7 @@ COLONNES = (
      "essai", "media_id", "lien", "publie_le"]
     + [f"h24_{c}" for c in RELEVES]
     + [f"h72_{c}" for c in RELEVES]
-    + ["passe_public"]
+    + ["passe_public", "choix"]      # choix : lui, pilote (le bot a choisi à sa place) ou auto
 )
 
 
@@ -68,7 +69,9 @@ def erreur(contexte: str, message) -> None:
             with ERREURS.open(encoding="utf-8") as f:
                 lignes = list(_csv.reader(f))[1:]
         quand = datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M")
-        lignes.append([quand, contexte[:80], " ".join(str(message).split())[:400]])
+        # le dépôt est public : jamais de jeton dans ce journal, même s'il traîne dans un message d'erreur
+        propre = re.sub(r"\d{6,}:[\w-]{30,}|(?:access_token|token|key)=[^&\s]+|EAA\w{30,}|sk-ant-[\w-]+", "•••", str(message))
+        lignes.append([quand, contexte[:80], " ".join(propre.split())[:400]])
         with ERREURS.open("w", encoding="utf-8", newline="") as f:
             w = _csv.writer(f)
             w.writerow(["quand", "contexte", "message"])
@@ -90,6 +93,7 @@ def synchroniser(message: str) -> None:
     git = lambda *args: subprocess.run(["git", *args], cwd=RACINE, capture_output=True, timeout=120).returncode
     try:
         git("add", "-A", "state", "logs")
+        git("add", "-A", "clips")        # vidéos envoyées par Telegram (à part : le dossier peut ne pas exister)
         if git("diff", "--cached", "--quiet") == 0:
             return
         git("commit", "-q", "-m", message)

@@ -11,7 +11,6 @@ Les comptes de taille moyenne repérés sur les captures sont ajoutés seuls à 
 """
 import io
 
-import requests
 from PIL import Image
 
 from . import llm, store, temps
@@ -100,8 +99,8 @@ def reagir(app) -> None:
         texte = (f"🔥 <b>Nouvelle tendance</b> : {e(fmt['nom'])}, vue sur {SEUIL} Reels différents.\n"
                  + "\n".join(f"• « {e(x)} »" for x in exemples))
         if libres:
-            app.tg.message(texte + f"\n\nJe prépare tout de suite un Reel dessus pour {libres[0]['creneau']} "
-                                   "(il remplace l'aperçu en attente).")
+            app.tg.message(texte + f"\n\nJe prépare tout de suite un Reel dessus : il remplace le {planner.titre(libres[0])}, "
+                                   "encore en attente.")
             planner.regenerer(app, plan, libres[0], impose=tendance)
         else:
             app.tg.message(texte + "\n\nPas de créneau libre aujourd'hui : elle passe en priorité dans le prochain "
@@ -125,7 +124,7 @@ def depuis_veille(app, fiches: list[dict]) -> None:
 
 
 def _telecharger(app, file_id: str) -> bytes:
-    brut = requests.get(app.tg.url_fichier(file_id), timeout=60).content
+    brut = app.tg.telecharger(file_id)
     tampon = io.BytesIO()
     image = Image.open(io.BytesIO(brut)).convert("RGB")
     image.thumbnail((1080, 1920))

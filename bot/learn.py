@@ -1,8 +1,8 @@
 """Boucle d'apprentissage : relevés 24 h / 72 h, analyse du dimanche, audit mensuel."""
 from collections import defaultdict
-from statistics import mean
+from statistics import mean, median
 
-from . import llm, render, store, temps, veille
+from . import llm, render, store, temps, veille, videotheque
 from .config import RACINE
 from .meta import MetaErreur
 from .telegram import e
@@ -11,8 +11,25 @@ JOURNAL = RACINE / "JOURNAL.md"
 
 
 # ------------------------------------------------------------------ relevés 24 h / 72 h
+SUCCES_FACTEUR, SUCCES_VUES = 1.8, 3000     # un Reel qui fait presque le double de l'ordinaire, et assez de vues
+
+
+def _annoncer_succes(app, lignes: list, reussis: list) -> None:
+    """Un Reel dépasse nettement l'ordinaire du bot à 24 h : on le dit, et on propose une suite dans le même esprit."""
+    vues = lambda l: store.nombre(l.get("h24_vues"))
+    for l in reussis:
+        autres = [vues(x) for x in lignes if x is not l and vues(x) > 0]
+        if len(autres) < 5 or vues(l) < max(SUCCES_VUES, SUCCES_FACTEUR * median(autres)):
+            continue
+        total, fois = f"{int(vues(l)):,}".replace(",", " "), f"{vues(l) / median(autres):.1f}".replace(".", ",")
+        app.dire(f"🔥 <b>Un Reel marche fort</b> : {total} vues en 24 h, {fois} fois plus que d'habitude.\n"
+                 f"« {e(l['phrase'])} »" + (f"\n{e(l['lien'])}" if l.get("lien") else "")
+                 + "\nC'est le moment d'en faire une suite, tant qu'il tourne.",
+                 boutons=[[("🎬 Prépare-moi la suite", f"su:{l['media_id']}")]])
+
+
 def releves(app) -> None:
-    lignes, modifie = store.csv_lire(), False
+    lignes, modifie, reussis = store.csv_lire(), False, []
     for l in lignes:
         if not l.get("media_id") or not l.get("publie_le"):
             continue
@@ -33,8 +50,11 @@ def releves(app) -> None:
             for c in store.RELEVES:
                 l[f"{prefixe}_{c}"] = mesures.get(c, "")
             modifie = True
+            if prefixe == "h24":
+                reussis.append(l)
     if modifie:
         store.csv_ecrire(lignes)
+        _annoncer_succes(app, lignes, reussis)
 
 
 # ------------------------------------------------------------------ analyse du dimanche
@@ -100,6 +120,11 @@ def hebdo(app) -> None:
     with JOURNAL.open("a", encoding="utf-8") as f:
         f.write(f"| {suivi[-1]['semaine']} | {suivi[-1]['abonnes']} | {suivi[-1]['reels']} | {vues_moy} | "
                 f"{' ; '.join(rep['consignes'][:3]).replace('|', '/')} |\n")
+    if len(clips) < 40:                                  # peu de vidéos : c'est ce qui limite le plus la variété
+        try:
+            videotheque.a_filmer(app)
+        except llm.LLMErreur as err:
+            store.erreur("idées de tournage", err)
 
 
 def _creneaux_valides(creneaux: list, nb: int) -> list:

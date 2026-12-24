@@ -83,7 +83,7 @@ jobs:
         if: always() && inputs.commande != 'nettoyer'
         run: |
           git add -A state logs
-          for f in config.json JOURNAL.md; do [ -f "$f" ] && git add "$f"; done
+          for f in config.json JOURNAL.md clips; do [ -e "$f" ] && git add -A "$f"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "bot : mémoire du $(TZ=Europe/Paris date '+%d/%m %H:%M')"
           for essai in 1 2 3; do

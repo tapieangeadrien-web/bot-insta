@@ -91,9 +91,9 @@ def memoire() -> None:
     """Enregistre la mémoire du bot dans le dépôt (même logique que l'étape finale du workflow)."""
     _debloquer()
     _git("add", "-A", "state", "logs")
-    for f in ("config.json", "JOURNAL.md"):
+    for f in ("config.json", "JOURNAL.md", "clips"):     # clips : les vidéos envoyées par Telegram
         if os.path.exists(f):
-            _git("add", f)
+            _git("add", "-A", f)
     if _git("diff", "--cached", "--quiet") == 0:
         return
     if _git("commit", "-q", "-m", f"bot : mémoire du {temps.maintenant().strftime('%d/%m %H:%M')}") != 0:

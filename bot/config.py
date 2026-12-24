@@ -13,6 +13,7 @@ DEFAUT = {
     "essais_par_jour": 3,          # combien de Reels du jour partent en « réel d'essai »
     "essai_confirme": False,            # True : le créateur a confirmé que les réels d'essai sortent bien en essai
     "sans_legende": False,              # True : les Reels partent sans légende (juste la phrase sur la vidéo)
+    "pilote": 0,                        # nombre de Reels publiés seul chaque jour (0 = éteint ; réglé par /pilote)
     "publier_a_la_validation": False,   # True : ✅ publie tout de suite, sans attendre l'heure du créneau
     "essais_seulement": False,     # True : uniquement des réels d'essai, jamais de repli en Reel normal
     "heure_veille": "06:00",

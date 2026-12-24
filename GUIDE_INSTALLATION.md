@@ -93,6 +93,8 @@ Le bot n'obéit qu'à cet identifiant : personne d'autre ne peut le piloter.
 
 ## Étape 7 — Déposer tes clips (glisser-déposer)
 
+> **Une fois le bot en route, le plus simple est Telegram** : envoie-lui ta vidéo comme à un ami (20 Mo au plus, filmée à la verticale), il en fait un clip tout seul. Ce qui suit sert surtout pour le premier lot.
+
 1. Dans le Finder, glisse tes 20 à 30 vidéos dans le dossier **`clips_bruts`**.
 2. Double-clique sur **`Préparer mes clips.command`**. Il allège chaque vidéo (1080 px, 45 s max, environ 10 Mo) et la range dans **`clips`**. Tes originaux ne bougent pas.
    (Si macOS refuse d'ouvrir le fichier : clic droit → **Ouvrir**.)

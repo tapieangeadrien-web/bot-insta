@@ -10,7 +10,7 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 4. **Légende** : facultative (bouton 🚫 Sans légende sous chaque Reel, ou `/legendes` pour tous les Reels). Quand il y en a une : une seule phrase, drôle ou qui fait réagir, ton humain, français simple, **aucune abréviation** (« jpp », « tkt »). S'il écrit sa propre légende, elle est publiée telle quelle.
 5. **Texte à l'écran** : une phrase courte, ou deux temps (mise en place, ligne vide, chute ; 26 mots au plus) ; police Inter demi-gras, taille moyenne, blanc avec contour noir, jamais sur le visage, en français.
 6. **Son** : le son du clip est retiré, seule la musique tendance reste. Jamais de Reel muet.
-7. **✅ Publier = publication immédiate** (pas d'attente du créneau).
+7. **✅ Publier = publication immédiate** (pas d'attente du créneau). Rien ne part sans son accord : le pilote automatique (`/pilote`) est éteint d'office, lui seul l'allume.
 8. **Tendances** : partir de ce qui marche EN CE MOMENT aux États-Unis, chez des comptes de **moins de 100 000 abonnés**, avec beaucoup de vues et d'interactions, en **une seule phrase** à l'écran. **Jamais deux fois la même chose** : il s'en est plaint le 22 décembre. Il peut aussi envoyer des captures de Reels vus dans son fil ; une phrase vue sur 3 Reels de comptes différents en 10 jours devient prioritaire.
 9. **API officielle de Meta uniquement** : aucun robot sur l'appli ou le site Instagram, aucun scraping. Uniquement ses propres clips.
 10. **Aucune clé ni jeton dans le chat** : tout est dans les secrets GitHub. Dépôt public : ne jamais y écrire d'e-mail perso ni de secret.
@@ -26,15 +26,16 @@ Bot qui prépare et publie des Reels Instagram pour le compte **@ange_inlife** (
 - **Réglages actuels** (`config.json`) : 10 Reels/jour, créneaux de 8 h à 21 h 30, `essais_seulement`, `publier_a_la_validation`.
 
 ### Modules
-`jobs.py` orchestration · `planner.py` plan, aperçus, réserve · `control.py` boutons et commandes Telegram · `publisher.py` publication · `render.py` montage ffmpeg · `recherche.py` formats du web + petits comptes · `veille.py` Reels qui explosent · `variete.py` anti-répétition · `tendances.py` captures · `learn.py` étude du compte, bilan · `llm.py` appels à Claude · `meta.py` API Instagram · `telegram.py` · `veilleur.py`.
+`jobs.py` orchestration · `planner.py` plan, aperçus, réserve · `control.py` boutons et commandes Telegram · `publisher.py` publication · `render.py` montage ffmpeg · `recherche.py` formats du web + petits comptes · `veille.py` Reels qui explosent · `variete.py` anti-répétition · `tendances.py` captures · `learn.py` étude du compte, bilan · `llm.py` appels à Claude · `meta.py` API Instagram · `telegram.py` · `veilleur.py` · `tableau.py` tableau du jour (choix groupé, étalement, pilote) · `videotheque.py` fiche de chaque clip, vidéos envoyées sur Telegram.
 
 ### Telegram
+Le matin : 10 aperçus en silence, puis **un seul message qui sonne, le tableau du jour** (numéros à cocher, 🚀 tout de suite ou ⏱ étalés, 🤖 Choisis pour moi, 🔄 D'autres idées). Une phrase envoyée peut devenir un Reel ; une vidéo envoyée devient un clip (ou un Reel si elle a une phrase en légende, ou la vidéo d'un Reel si c'est une réponse à son aperçu).
 Sous chaque Reel : ✅ Publier · ❌ Refuser · 🔄 Autre idée · ✏️ Légende · 🚫 Sans légende (↩️ pour la remettre) · 💬 Phrase · 🎞 Clip · 🎵 Son · 🕐 Heure (dont « publier maintenant »).
-Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `/statut` `/tendances` `/veille` `/legendes` `/auto` `/validation` `/pause` `/ajouter` `/retirer` `/comptes` `/recap` `/audit` `/test` `/annuler`.
+Commandes : `/pilote` `/clips` `/filmer` `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `/statut` `/tendances` `/veille` `/legendes` `/auto` `/validation` `/pause` `/ajouter` `/retirer` `/comptes` `/recap` `/audit` `/test` `/annuler`.
 
 ## Comment travailler ici
 
-1. **Tester avant d'annoncer** : `.venv/bin/python outils/simulation.py` doit finir par « Tout est bon ». Ajouter un test pour chaque nouveau geste.
+1. **Tester avant d'annoncer** : `.venv/bin/python outils/simulation.py` (environ une minute, scénarios de `outils/essais/` lancés ensemble ; un nom en argument n'en lance qu'un) doit finir par « Tout est bon ». Ajouter un test pour chaque nouveau geste.
 2. **Rejouer sur la vraie mémoire** : copier `state/` (ou `git show origin/main:state/…`) dans le dossier temporaire et exécuter le geste avec un faux Telegram. C'est ce qui a révélé les vrais bugs.
 3. **Enregistrer** (commit) avec l'identité anonyme déjà réglée dans le dépôt, puis **`git pull --rebase`**.
 4. **Envoyer** : Claude ne peut pas pousser (pas d'identifiants en ligne de commande). Le créateur clique **Push origin** dans GitHub Desktop. Le bot prend la nouvelle version à son passage suivant (30 min au plus).
@@ -53,14 +54,19 @@ Commandes : `/apercus` `/hier` (réserve des Reels jamais publiés) `/refaire` `
 - **Veille vide pendant trois semaines sans que personne le voie** : le bot inventait et étiquetait « US ». Vérifier `state/recherche.json` (`bilan`), `state/inspirations.json` (`dernier_lot`) et `state/comptes.json` avant de dire que la veille marche.
 - **La simulation écrivait dans le vrai `logs/erreurs.csv`** : tout nouveau fichier du bot doit être redirigé vers le bac à sable.
 - **Essai réussi sur le Mac, panne sur GitHub** (22 déc.) : quatre installations de Claude Code en même temps sur une machine neuve. Tout ce qui tourne en parallèle doit supporter un départ à vide.
+- **Couleurs grises pendant trois semaines** (24 déc.) : ses vidéos d'iPhone sont en HDR (HLG), le bot les encodait sans les convertir. Tous les tests passaient. Toujours regarder l'image finale ; la table `assets/hdr_vers_normal.cube` fait la conversion, ne pas la retirer.
+- **Texte sur le visage** : une seule mesure par clip ne suffit pas, il bouge. La fiche du clip suit la tête seconde par seconde ; ne pas revenir à une position unique.
+- **Trop de gestes demandés** : 16 publiés sur 229 proposés, plus rien du 18 au 24 décembre. Avant d'ajouter une fonction, compter ses appuis.
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Où on en est (au 23 décembre 2026) — à relire avant de répondre
+## Où on en est (au 24 décembre 2026) — à relire avant de répondre
 
 - **Réels d'essai** : confirmés par le créateur le 7 décembre (voie `video_url`, avec musique). Ne jamais repasser par l'envoi direct.
 - **Repère de qualité** : ses Reels faits à la main font 34 000 à 62 000 vues (autodérision amoureuse en deux temps, question au public sur lui), ceux du bot 1 450 à 5 700 au 22 décembre. C'est l'écart à réduire. Les consignes d'écriture (`SYSTEME` dans `bot/llm.py`) ont été refaites ce jour-là d'après ces chiffres : comparer les vues avant / après.
-- **Clips** : `state/clips.json` décrit chaque vidéo ; Claude choisit le clip selon le texte. Seulement 19 clips : c'est la limite la plus visible.
+- **Clips** : `state/clips.json` contient la fiche de chaque vidéo (description, position de la tête, mots visibles) ; Claude choisit le clip selon le texte. Seulement 19 clips : c'est la limite la plus visible. Il peut en ajouter depuis Telegram.
+- **Refonte du 24 décembre** (`planner.MOTEUR = 5`) : couleurs, texte hors du visage, tableau du jour, pilote, vidéos par Telegram, nouveau jury. Au premier passage après l'envoi, le bot refait lui-même les Reels du jour. À vérifier ensuite : `state/etat.json` (`tableau`, `dernier_geste`), `logs/erreurs.csv`, et la colonne `choix` de `logs/reels.csv` (lui / pilote / auto).
+- **Jury** : sur 27 textes aux vues connues, ses notes suivent les partages (0,45) et à peine les vues (0,1 à 0,2 pour les seuls Reels du bot). Petit échantillon : à refaire dès qu'il y a 30 publications de plus.
 - **Recherche de tendances** : vue tourner sur GitHub le 23 décembre à 5 h 56 (18 formats trouvés, 7 gardés, 10 comptes ajoutés, 19 suivis, images des Reels bien lues). Point faible : peu de Reels à une phrase repérés chez les petits comptes ; seuils revus le 23 décembre (médiane, 15 000 vues au moins), effet à vérifier dans `dernier_lot`.
 - **Skills** (23 décembre) : bibliothèque Claude et GitHub passées en revue, méthodes utiles reprises dans le bot (tableau dans `JOURNAL.md`). Ne pas refaire ce tri.
 - L'échec de publication du 14 décembre à 7 h 22 reste inexpliqué ; les raisons sont maintenant gardées dans `logs/erreurs.csv`.

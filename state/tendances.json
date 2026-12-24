@@ -71,6 +71,30 @@
       "phrase": "Every corporate employee from now until the end of the year",
       "compte": "notyouraveragecoward",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "pov-surprise-à-un-proche",
+      "phrase": "POV: you fly to Australia to surprise your sister for Christmas",
+      "compte": "izzyhillfit",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "tu-te-rappelles-ton-libre-arbitre",
+      "phrase": "You're front squatting and remember you have free will...",
+      "compte": "drodgers013",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-24",
+      "source": "veille",
+      "format": "le-sport-pour-ma-santé",
+      "phrase": "Me coming back from the sport I do “for my health”",
+      "compte": "parttimejitsu",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -93,6 +117,18 @@
     "au-bureau-en-fin-dannée": {
       "nom": "Au bureau en fin d'année",
       "modele": "[Les salariés / Travailler] pendant [période de fin d'année] :"
+    },
+    "pov-surprise-à-un-proche": {
+      "nom": "POV surprise à un proche",
+      "modele": "POV : tu fais [long trajet] pour faire la surprise à [proche] pour [occasion]"
+    },
+    "tu-te-rappelles-ton-libre-arbitre": {
+      "nom": "Tu te rappelles ton libre arbitre",
+      "modele": "T'es en plein [effort pénible] et tu te rappelles que t'as un libre arbitre..."
+    },
+    "le-sport-pour-ma-santé": {
+      "nom": "Le sport pour ma santé",
+      "modele": "Moi quand je rentre [abîmé] du sport que je fais « pour ma santé »"
     }
   },
   "nouvelles": []

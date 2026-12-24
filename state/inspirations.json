@@ -20,6 +20,25 @@
       "phrase": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight"
     },
     {
+      "compte": "izzyhillfit",
+      "pays": "US",
+      "abonnes": 84986,
+      "vues": 4233291,
+      "x_ordinaire": 55.0,
+      "x_abonnes": 49.81,
+      "likes": 85134,
+      "commentaires": 383,
+      "interactions_pct": 2.0,
+      "date": "2026-12-24",
+      "legende": "the best surprise I’ve ever pulled off & the longest 32 hours of my life 💌🇦🇺\n\nThank u joshuabragman \n\n#surprise #sister #family #christmassurprise",
+      "lien": "https://www.instagram.com/reel/DhKjmvTBZls/",
+      "phrase_ecran": "POV: you fly to Australia to surprise your sister for Christmas",
+      "une_phrase": true,
+      "mecanisme": "La réaction vraie, bouche bée, de la sœur : la phrase annonce la surprise, le visage la paie.",
+      "declencheur": "Une sœur à sa sœur loin d'elle, pour dire « bientôt nous »",
+      "phrase": "POV: you fly to Australia to surprise your sister for Christmas"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39420,
@@ -56,6 +75,44 @@
       "phrase": "Quand tu passes au rayon running avec ta femme",
       "mecanisme": "",
       "declencheur": ""
+    },
+    {
+      "compte": "drodgers013",
+      "pays": "US",
+      "abonnes": 4607,
+      "vues": 15121,
+      "x_ordinaire": 3.2,
+      "x_abonnes": 3.28,
+      "likes": 293,
+      "commentaires": 14,
+      "interactions_pct": 2.0,
+      "date": "2026-12-24",
+      "legende": "All jokes aside, when do we bench press next? \n\n#gymjokes #squats #crossfithumor #mylegshurt",
+      "lien": "https://www.instagram.com/reel/DhOwhuwRNlK/",
+      "phrase_ecran": "You're front squatting and remember you have free will...",
+      "une_phrase": true,
+      "mecanisme": "Une évidence philosophique surgit en plein effort subi : on réalise que personne ne nous oblige, donc on peut arrêter.",
+      "declencheur": "Un sportif à son partenaire de séance, pour justifier d'abandonner la série",
+      "phrase": "You're front squatting and remember you have free will..."
+    },
+    {
+      "compte": "parttimejitsu",
+      "pays": "US",
+      "abonnes": 32263,
+      "vues": 84237,
+      "x_ordinaire": 7.0,
+      "x_abonnes": 2.61,
+      "likes": 3837,
+      "commentaires": 51,
+      "interactions_pct": 4.6,
+      "date": "2026-12-24",
+      "legende": "I do jiu-jitsu to keep my body healthy and in perfect condition with absolutely no other repercussions.\n\n#jiujitsulifestyle #brazilianjiujitsu #jiujitsu",
+      "lien": "https://www.instagram.com/reel/DhI3gxhxmMa/",
+      "phrase_ecran": "Me coming back from the sport I do “for my health”",
+      "une_phrase": true,
+      "mecanisme": "La raison noble qu'on se donne, contredite par l'image : il rentre démoli du sport censé le soigner.",
+      "declencheur": "Une copine à son mec toujours blessé, pour lui dire « c'est toi »",
+      "phrase": "Me coming back from the sport I do “for my health”"
     },
     {
       "compte": "callmebyyourcarl",
@@ -135,10 +192,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "24/12 13:26",
+    "quand": "24/12 17:26",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 0
+    "reels_retenus": 5,
+    "images_lues": 5,
+    "une_phrase": 3
   }
 }

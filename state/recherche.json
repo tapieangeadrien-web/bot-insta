@@ -2,6 +2,203 @@
   "date": "2026-12-24",
   "formats": [
     {
+      "nom": "What's it like being married to a…?",
+      "modele_us": "What's it like being married to a ___? / How should I know? Ask him.",
+      "exemple_us": "What's it like being married to a...? How should I know? Ask him.",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "",
+      "mecanisme": "On croit que la question porte sur le conjoint ; la réponse révèle que la star du couple, c'est celui qui parle. Ego pince-sans-rire dans le couple, facile à envoyer à sa moitié. La page donne le modèle avec le métier laissé en blanc, pas une version remplie.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2026-12-25",
+      "source": "https://later.com/blog/instagram-reels-trends",
+      "date_source": "Relevé Later daté du 25 décembre 2026 (date écrite par la page, en avance d'un jour) ; musique : Don't Know What to Call It, Kevin Gates",
+      "id": "web-what-s-it-like-being-married-to-a",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "December really said…",
+      "modele_us": "December really said, let's see how much you can handle / ___",
+      "exemple_us": "December really said, let's see how much you can handle",
+      "exacte": true,
+      "autres_exemples": [
+        "a business to run, a million emails, and still no tree"
+      ],
+      "preuve": "1,8 million de Reels",
+      "mecanisme": "Le mois devient un personnage qui teste nos limites, puis on liste ses petites galères précises. Tout le monde se reconnaît fin décembre et l'envoie à quelqu'un d'aussi débordé.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "",
+      "source": "https://www.socialpilot.co/blog/instagram-reels-trends",
+      "date_source": "Relevé SocialPilot de décembre 2026, sans jour précis pour ce format ; stade « Peak »",
+      "id": "web-december-really-said",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "What languages do you speak?",
+      "modele_us": "What languages do you speak? / ___, C2",
+      "exemple_us": "What languages do you speak? Always right, C2",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "720 000 vues",
+      "mecanisme": "Question de CV sérieuse, réponse qui avoue un défaut avec un niveau de langue officiel. La mauvaise foi devient une compétence certifiée, et chacun répond avec la sienne en commentaire.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "vue_le": "2026-12-11",
+      "source": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-08",
+      "date_source": "Repéré le 26 novembre, repris par Later le 11 décembre et par Chatfuel la semaine du 8 au 14 décembre 2026",
+      "id": "web-what-languages-do-you-speak",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Forget Spotify Wrapped",
+      "modele_us": "forget Spotify Wrapped, I wanna see everyone's ___ Wrapped",
+      "exemple_us": "forget Spotify Wrapped, I wanna see everyone's [activity] Wrapped",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "",
+      "mecanisme": "On réclame le bilan annuel que personne ne veut montrer. Plus la catégorie est gênante, plus les gens donnent leurs chiffres en commentaire. La page donne le modèle avec la partie à remplir, pas la version exacte de la créatrice.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "vue_le": "2026-12-15",
+      "source": "https://www.ramd.am/blog/trends-instagram",
+      "date_source": "Relevé Ramdam Instagram du 15 décembre 2026",
+      "id": "web-forget-spotify-wrapped",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Gagner une dispute avec sa femme",
+      "modele_us": "POV: You finally ___ with your wife",
+      "exemple_us": "POV: You finally win an argument with your wife",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "",
+      "mecanisme": "La victoire annoncée est si improbable que tous les mecs en couple savent qu'elle ne durera pas. On l'envoie à sa copine ou on la tague. Dans l'original, un plan fixe sur un canapé, des réponses enregistrées relancent la dispute ; la phrase tient aussi seule sur un visage trop fier.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2026-12-19",
+      "source": "https://lightreel.ai/blogs/whats-trending-on-instagram",
+      "date_source": "Rapport du 19 décembre 2026, relevé du 12 au 19 décembre",
+      "id": "web-gagner-une-dispute-avec-sa-femme",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "L'enquêteur de textos (Paid Me No Mind)",
+      "modele_us": "how I ___",
+      "exemple_us": "how I analyze someone's tone",
+      "exacte": true,
+      "autres_exemples": [
+        "rereading a text for the tenth time",
+        "how I read any math word problem"
+      ],
+      "preuve": "",
+      "mecanisme": "Un sérieux d'enquêteur appliqué à une broutille : l'écart entre le visage très concentré et le sujet minuscule fait rire. Petite honte que tout le monde a, parfaite pour un « ok » ou un « comme tu veux » reçu de sa copine.",
+      "une_phrase_suffit": true,
+      "phase": "au plus haut",
+      "vue_le": "2026-12-18",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "date_source": "Page mise à jour le 18 décembre 2026 ; textes donnés comme exemples de mise en scène",
+      "id": "web-l-enqu-teur-de-textos-paid-me-no-mind",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Que des douleurs, zéro résultat",
+      "modele_us": "POV: Me with all ___ no ___",
+      "exemple_us": "POV: Me with all pain no gains",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "17,1 millions de vues, compte de 5 889 abonnés",
+      "mecanisme": "Le slogan de salle le plus connu retourné contre soi : tout l'effort, aucun bénéfice. L'échec avoué en quelques mots, qu'on envoie au pote qui s'entraîne pour rien. Filmé sur un homme qui fait des dips lestés.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "2026-11-12",
+      "source": "https://aubrium.com/blog/fitness-reel-ideas",
+      "date_source": "Article du 12 novembre 2026, plus ancien que les 3 semaines demandées",
+      "id": "web-que-des-douleurs-z-ro-r-sultat",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Au cas où personne ne te l'aurait demandé",
+      "modele_us": "Hey, in case nobody's asked you this today, ___?",
+      "exemple_us": "Hey, in case nobody's asked you this today, are you okay? Are you really fine?",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "3,5 millions de vues, compte de 46 913 abonnés",
+      "mecanisme": "Version sincère : une question directe qui touche et fait répondre en commentaire. L'ouverture tendre se prête aussi à une chute égocentrique, comme le Reel du compte « Au cas où personne ne te l'aurait dit ». Attention à ne pas le refaire à l'identique.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "2026-11-12",
+      "source": "https://aubrium.com/blog/gym-motivation-reel-ideas",
+      "date_source": "Article du 12 novembre 2026, plus ancien que les 3 semaines demandées",
+      "id": "web-au-cas-o-personne-ne-te-l-aurait-demand",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "La course, c'est bon pour ma santé mentale",
+      "modele_us": "Me: '___ is so good for my mental health.'",
+      "exemple_us": "Me: 'Running is so good for my mental health.'",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "825 977 vues, compte de 1 788 abonnés",
+      "mecanisme": "La phrase que tout sportif répète, contredite par sa tête pendant l'effort. Petite mauvaise foi que personne n'avoue. La page ne précise pas s'il y avait une suite au texte ; un visage défait sert de chute.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "2026-11-12",
+      "source": "https://aubrium.com/blog/running-reel-ideas",
+      "date_source": "Article du 12 novembre 2026, plus ancien que les 3 semaines demandées",
+      "id": "web-la-course-c-est-bon-pour-ma-sant-mentale",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Va courir, qu'ils disaient",
+      "modele_us": "Go ___, they said. ___, they said",
+      "exemple_us": "Go trail running, they said The views are amazing, they said",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "176 798 vues, compte de 3 041 abonnés",
+      "mecanisme": "On répète les promesses des autres, et la tête du gars prouve l'arnaque. Marche pour tout conseil suivi à tort, y compris ceux de sa copine. On l'envoie à celui qui nous a embarqués là-dedans.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "2026-11-12",
+      "source": "https://aubrium.com/blog/running-reel-ideas",
+      "date_source": "Article du 12 novembre 2026, plus ancien que les 3 semaines demandées",
+      "id": "web-va-courir-qu-ils-disaient",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Le PR que personne n'a vu",
+      "modele_us": "When you ___ but nobody notices",
+      "exemple_us": "When you hit a PR but nobody notices",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "308 556 vues, compte de 82 261 abonnés",
+      "mecanisme": "Petite honte universelle : on voulait un public et personne n'a regardé. L'ego vexé en silence, sur un visage déçu après la série. Se transpose hors de la salle, par exemple à une tâche ménagère faite sans témoin.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "2026-11-12",
+      "source": "https://aubrium.com/blog/bodybuilding-reel-ideas",
+      "date_source": "Article du 12 novembre 2026, plus ancien que les 3 semaines demandées",
+      "id": "web-le-pr-que-personne-n-a-vu",
+      "vu_le": "2026-12-24"
+    },
+    {
+      "nom": "Le même repas pour la 1078e fois",
+      "modele_us": "be coming from the gym just to ___ for the ___th time in a row",
+      "exemple_us": "be coming from the gym just to eat the same meal for the 1078th time in a row",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "82 176 vues, compte de 15 743 abonnés",
+      "mecanisme": "Le chiffre absurdement précis fait la blague : une vie de discipline qui se résume à une boîte de riz. Tous ceux qui préparent leurs repas s'y reconnaissent, et leur copine aussi.",
+      "une_phrase_suffit": true,
+      "phase": "intemporelle",
+      "vue_le": "2026-11-03",
+      "source": "https://aubrium.com/blog/gym-culture-reel-ideas",
+      "date_source": "Article mis à jour le 3 novembre 2026, plus ancien que les 3 semaines demandées",
+      "id": "web-le-m-me-repas-pour-la-1078e-fois",
+      "vu_le": "2026-12-24"
+    },
+    {
       "nom": "Where did all your money go?",
       "modele_us": "Where did all your money go? / ___",
       "exemple_us": "Where did all your money go?",
@@ -16,7 +213,7 @@
     {
       "nom": "Define aura",
       "modele_us": "Define aura: ___",
-      "exemple_us": "Define aura (texte fixe du format ; la page n'a pas livré de texte complet avec son sujet)",
+      "exemple_us": "Define aura",
       "mecanisme": "On pose une définition solennelle, puis on montre une personne ou une scène censée incarner la puissance. À l'origine, c'est du premier degré (sport, personnages). Piste d'adaptation, non observée dans la source : mettre après les deux-points un micro-exploit de couple ridicule, joué avec un sérieux total. On l'envoie à celui qui se croit pareil.",
       "une_phrase_suffit": true,
       "phase": "monte",
@@ -35,18 +232,6 @@
       "source": "https://chatfuel.com/blog/instagram-reels-trends",
       "date_source": "Édition du 8 au 14 décembre 2026, mise à jour le 15 décembre 2026",
       "id": "web-like-i-don-t-have-j-y-vais-quand-m-me",
-      "vu_le": "2026-12-24"
-    },
-    {
-      "nom": "Comédie domestique en une ligne",
-      "modele_us": "___ (une seule ligne qui plante une situation de couple ou de maison que tout le monde connaît ; pas de phrase fixe donnée par la source)",
-      "exemple_us": "Aucun exemple textuel dans l'extrait consulté. La source décrit seulement : one familiar situation, one line of setup text and minimal context",
-      "mecanisme": "Une situation de la maison reconnue tout de suite, presque sans contexte : le visage muet fait la réaction et le public complète. On l'envoie à la personne avec qui on vit, sur le mode « c'est nous ». C'est la piste la plus proche du compte (vie avec sa copine), mais c'est un type de vidéo, pas une phrase à trous.",
-      "une_phrase_suffit": true,
-      "phase": "monte",
-      "source": "https://lightreel.ai/blogs/whats-trending-on-instagram",
-      "date_source": "Rapport hebdomadaire de décembre 2026, jour exact non visible ; repéré le 2026-12-24. Phase estimée, non donnée par la source.",
-      "id": "web-com-die-domestique-en-une-ligne",
       "vu_le": "2026-12-24"
     },
     {
@@ -98,23 +283,12 @@
     {
       "nom": "What do you want for Christmas? / Me:",
       "modele_us": "What do you want for Christmas? / Me: ___",
-      "exemple_us": "What do you want for Christmas? Me: (seul l'intitulé du format est cité par la source, la réponse n'a pas pu être relevée)",
+      "exemple_us": "What do you want for Christmas? Me:",
       "mecanisme": "Question que tout le monde entend en décembre, réponse à côté de la plaque ou trop honnête. À partir de 30 ans, le décalage vient facilement d'une envie d'adulte très terre à terre. Fait commenter, car chacun peut donner sa propre réponse. Périmé juste après Noël ; la source le présente plutôt comme un format pour les marques.",
       "une_phrase_suffit": true,
       "source": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-01",
       "date_source": "Semaine du 1er au 7 décembre 2026",
       "id": "web-what-do-you-want-for-christmas-me",
-      "vu_le": "2026-12-23"
-    },
-    {
-      "nom": "Dans cette ville, tout le monde… sauf moi",
-      "modele_us": "In this town, everybody ___ except me",
-      "exemple_us": "in this town, everybody goes out partying except me",
-      "mecanisme": "On traite un effort banal comme une mission héroïque et solitaire : l'ego est démesuré, la situation minuscule. Les sportifs l'utilisent sur leur dernière série. Variantes relevées : « everybody sleeps in except me », « everybody takes the escalator except me », et le retournement « including me ». Le mème vient d'une vidéo TikTok du 13 novembre 2026 avec un souffle « huss huss huss », mais la phrase est aussi utilisée en simple texte à l'écran. Attention : tendance signalée en déclin au 13 décembre 2026. Éviter la version « fête », trop proche des soirées.",
-      "une_phrase_suffit": true,
-      "source": "https://newengen.com/insights/tiktok-trends/",
-      "date_source": "Décembre 2026 ; déclin signalé au 13 décembre 2026 par virlo.ai",
-      "id": "web-dans-cette-ville-tout-le-monde-sauf-moi",
       "vu_le": "2026-12-23"
     },
     {
@@ -140,20 +314,9 @@
       "vu_le": "2026-12-23"
     },
     {
-      "nom": "Text zoom (petit texte, grande émotion)",
-      "modele_us": "___ (une phrase écrite en tout petit, sur laquelle on zoome)",
-      "exemple_us": "Aucune phrase d'exemple trouvée ; la source résume le format par : Small text, big feelings.",
-      "mecanisme": "Le texte minuscule oblige à s'approcher et à lire jusqu'au bout, puis livre un aveu ou une phrase dans laquelle on se reconnaît. Il convient bien à un aveu de mauvaise foi sur le couple. C'est surtout une mise en forme : la phrase reste libre.",
-      "une_phrase_suffit": true,
-      "source": "https://later.com/blog/tiktok-trends/",
-      "date_source": "27 novembre 2026, donc légèrement au-delà des 3 semaines, mais présent dans la sélection de décembre 2026",
-      "id": "web-text-zoom-petit-texte-grande-motion",
-      "vu_le": "2026-12-23"
-    },
-    {
       "nom": "Please Stop Asking Santa",
       "modele_us": "Please stop asking Santa for an awesome ___. The elves have tried to kidnap me 3x this week.",
-      "exemple_us": "Please stop asking Santa for an awesome [your job]. The elves have tried to kidnap me 3x this week (gabarit cité par New Engen ; versions agents immobiliers, baristas, coachs de fitness signalées)",
+      "exemple_us": "Please stop asking Santa for an awesome [your job]. The elves have tried to kidnap me 3x this week",
       "mecanisme": "Vantardise absurde : on se plaint d'être le cadeau que tout le monde réclame. La plainte cache le compliment, le détail des lutins le rend ridicule. Vidéo banale au travail ou en voiture, texte seul, musique de Noël (Kelly Clarkson, Underneath the Tree). Une blague plus ancienne sur l'homme parfait repose sur le même ressort. À publier avant le 25 décembre.",
       "une_phrase_suffit": true,
       "source": "https://newengen.com/insights/instagram-trends/",
@@ -164,38 +327,401 @@
     {
       "nom": "Dear Santa, I'm a size…",
       "modele_us": "Dear Santa, I'm a size ___",
-      "exemple_us": "Dear Santa, I'm a size… (complété par : front-row concert tickets, a 7-night cruise, a fully booked January)",
+      "exemple_us": "Dear Santa, I'm a size…",
       "mecanisme": "On attend une taille de vêtement, on reçoit une envie démesurée ou un aveu. La chute tient dans les derniers mots, et chacun peut répondre avec sa propre taille en commentaire. À publier avant le 25 décembre.",
       "une_phrase_suffit": true,
       "source": "https://startups.co.uk/news/social-media-trends-december-2026/",
       "date_source": "Décembre 2026 (jour exact non vu) ; aussi cité par Ramdam et TIME Marketing en décembre 2026",
       "id": "web-dear-santa-i-m-a-size",
       "vu_le": "2026-12-22"
-    },
-    {
-      "nom": "Things I'm Leaving Behind in 2026",
-      "modele_us": "Things I'm leaving behind in 2026: ___",
-      "exemple_us": "Things we're leaving behind in 2026 (titre conseillé par New Engen, avec la question finale : What are you leaving behind?)",
-      "mecanisme": "Le bilan de fin d'année en liste courte, tapée sur un clip calme de 6 à 10 secondes. La question finale sert à faire commenter. Le format d'origine est sérieux : l'autodérision serait un apport de ta part, par exemple en ne laissant qu'une seule chose, très précise.",
-      "une_phrase_suffit": true,
-      "source": "https://newengen.com/insights/instagram-trends/",
-      "date_source": "Décembre 2026 (page mise à jour chaque semaine, présentée comme la tendance de la semaine)",
-      "id": "web-things-i-m-leaving-behind-in-2026",
-      "vu_le": "2026-12-22"
-    },
-    {
-      "nom": "I got so mad",
-      "modele_us": "I got so mad I ___",
-      "exemple_us": "Aucune phrase exacte relevée ; la source évoque une vidéo où la personne saute les mac and cheese de Thanksgiving",
-      "mecanisme": "Une colère annoncée comme énorme débouche sur un geste minuscule ou absurde. Le décalage fait rire et on l'envoie à celui qui boude de la même façon. Se prête bien à un visage impassible. Attention : apparu vers fin octobre, il a explosé en novembre, donc sans doute déjà mûr.",
-      "une_phrase_suffit": true,
-      "source": "https://socialbee.com/blog/trending-tiktok-memes/",
-      "date_source": "3 décembre 2026",
-      "id": "web-i-got-so-mad",
-      "vu_le": "2026-12-22"
     }
   ],
-  "a_verifier": [],
+  "a_verifier": [
+    [
+      "pickleballbesties",
+      "us"
+    ],
+    [
+      "baz_trailrunner",
+      "fr"
+    ],
+    [
+      "miraagile",
+      "us"
+    ],
+    [
+      "ankitashaarmaa",
+      "us"
+    ],
+    [
+      "poutyinpink",
+      "us"
+    ],
+    [
+      "averykroll1",
+      "us"
+    ],
+    [
+      "saniyafarrukh",
+      "us"
+    ],
+    [
+      "elleeraee",
+      "us"
+    ],
+    [
+      "finding.jules",
+      "us"
+    ],
+    [
+      "ameliekzc",
+      "us"
+    ],
+    [
+      "jasondchen",
+      "us"
+    ],
+    [
+      "emmabfell",
+      "us"
+    ],
+    [
+      "brock.swole",
+      "us"
+    ],
+    [
+      "formerfatguyfitness",
+      "us"
+    ],
+    [
+      "annieraefit",
+      "us"
+    ],
+    [
+      "kwametok",
+      "us"
+    ],
+    [
+      "maybehalfalive",
+      "us"
+    ],
+    [
+      "thehybridraccoon",
+      "us"
+    ],
+    [
+      "atxhills",
+      "us"
+    ],
+    [
+      "heymeganpotter",
+      "us"
+    ],
+    [
+      "lukis_and_co",
+      "us"
+    ],
+    [
+      "thatcargoshortlife",
+      "us"
+    ],
+    [
+      "melissa_beeler_",
+      "us"
+    ],
+    [
+      "dorancomedy",
+      "us"
+    ],
+    [
+      "allisonhlewis",
+      "us"
+    ],
+    [
+      "itscouplecomedy",
+      "us"
+    ],
+    [
+      "stubbsygetfit",
+      "us"
+    ],
+    [
+      "andyslife247",
+      "us"
+    ],
+    [
+      "marriedtoyou_",
+      "us"
+    ],
+    [
+      "mckenna_westt",
+      "us"
+    ],
+    [
+      "tesschupinsky",
+      "us"
+    ],
+    [
+      "magicmilemike",
+      "us"
+    ],
+    [
+      "jessklinger_",
+      "us"
+    ],
+    [
+      "cyresy_10",
+      "us"
+    ],
+    [
+      "thatdudejq_",
+      "us"
+    ],
+    [
+      "maddy_runs",
+      "us"
+    ],
+    [
+      "all_run_and_games",
+      "us"
+    ],
+    [
+      "josh_jogs",
+      "us"
+    ],
+    [
+      "gabbyhentemann",
+      "us"
+    ],
+    [
+      "runfastah",
+      "us"
+    ],
+    [
+      "madeleineringbom",
+      "us"
+    ],
+    [
+      "twoblokesrunning",
+      "us"
+    ],
+    [
+      "pineapple.marathon.runner",
+      "us"
+    ],
+    [
+      "3am.kebab",
+      "us"
+    ],
+    [
+      "coach__gt",
+      "us"
+    ],
+    [
+      "mrbandon",
+      "us"
+    ],
+    [
+      "xfittbn",
+      "us"
+    ],
+    [
+      "tomiversal",
+      "us"
+    ],
+    [
+      "justinehuang_",
+      "us"
+    ],
+    [
+      "thatstheguyfromtiktok",
+      "us"
+    ],
+    [
+      "corporatebestielaughs",
+      "us"
+    ],
+    [
+      "christylynncomedy",
+      "us"
+    ],
+    [
+      "ajit.thatitguy",
+      "us"
+    ],
+    [
+      "silb0017",
+      "us"
+    ],
+    [
+      "masonpyper",
+      "us"
+    ],
+    [
+      "amber.maarie",
+      "us"
+    ],
+    [
+      "ok.mrduong",
+      "us"
+    ],
+    [
+      "leslierobcomedy",
+      "us"
+    ],
+    [
+      "kcmackfunny",
+      "us"
+    ],
+    [
+      "skyemacdonaldd",
+      "us"
+    ],
+    [
+      "devinmcgovern",
+      "us"
+    ],
+    [
+      "yuliyapugach",
+      "us"
+    ],
+    [
+      "thepositivechance",
+      "us"
+    ],
+    [
+      "adamcomedian",
+      "us"
+    ],
+    [
+      "dean_gonzal3z",
+      "us"
+    ],
+    [
+      "kylamariecharles",
+      "us"
+    ],
+    [
+      "janellemarieandrews",
+      "us"
+    ],
+    [
+      "noellerhodescomedy",
+      "us"
+    ],
+    [
+      "funnyhowmarriageworks",
+      "us"
+    ],
+    [
+      "ladylinecook",
+      "us"
+    ],
+    [
+      "rositaliftss",
+      "us"
+    ],
+    [
+      "sparklyglitterymj",
+      "us"
+    ],
+    [
+      "wongtonsoupy",
+      "us"
+    ],
+    [
+      "michou_bidoo",
+      "fr"
+    ],
+    [
+      "flexiglasse",
+      "fr"
+    ],
+    [
+      "mguillaumet",
+      "fr"
+    ],
+    [
+      "unseensamy",
+      "fr"
+    ],
+    [
+      "pichetmel",
+      "fr"
+    ],
+    [
+      "un.cycliste.approximatif",
+      "fr"
+    ],
+    [
+      "rich_inshape46",
+      "fr"
+    ],
+    [
+      "phigomisgo",
+      "fr"
+    ],
+    [
+      "soulier.off",
+      "fr"
+    ],
+    [
+      "marykartel",
+      "fr"
+    ],
+    [
+      "elsaamrtnz",
+      "fr"
+    ],
+    [
+      "valentineb_off",
+      "fr"
+    ],
+    [
+      "vinyaubry",
+      "fr"
+    ],
+    [
+      "juliensthoughts",
+      "fr"
+    ],
+    [
+      "thoomas.barre",
+      "fr"
+    ],
+    [
+      "jules.bhg",
+      "fr"
+    ],
+    [
+      "veuurg",
+      "fr"
+    ],
+    [
+      "clara_the_b_rat",
+      "fr"
+    ],
+    [
+      "jadley_b",
+      "fr"
+    ],
+    [
+      "maiwen_mahe",
+      "fr"
+    ],
+    [
+      "unapprentietsonpatron",
+      "fr"
+    ],
+    [
+      "simplement_carla",
+      "fr"
+    ],
+    [
+      "mamzelle_galy",
+      "fr"
+    ]
+  ],
   "ecartes": {
     "hotoakmilk.latte": "introuvable ou pas en compte pro",
     "theorangerunner": "presque pas de Reels",
@@ -227,16 +753,36 @@
     "goob_u2": "814297 abonnés",
     "runner_du_dimanche_": "introuvable ou pas en compte pro",
     "nicoenvrai": "1203808 abonnés",
-    "romain.lebis": "introuvable ou pas en compte pro"
+    "romain.lebis": "introuvable ou pas en compte pro",
+    "lordmykhail": "introuvable ou pas en compte pro",
+    "thatgothgirllifts": "presque pas de Reels",
+    "thefitnessidol": "introuvable ou pas en compte pro",
+    "u.blend.it.2": "introuvable ou pas en compte pro",
+    "fun.fitcouple": "introuvable ou pas en compte pro",
+    "30somethingprobs": "presque pas de Reels",
+    "theycallmeahri": "presque pas de Reels",
+    "millionairejoe718": "132757 abonnés",
+    "lizabanks11": "118913 abonnés",
+    "georgewangjr": "223690 abonnés",
+    "thedumbrunner": "presque pas de Reels",
+    "la_triathlete": "112026 abonnés"
   },
   "bilan": {
-    "formats_trouves": 19,
-    "formats_gardes": 2,
-    "comptes_proposes": 8,
-    "comptes_verifies": 3,
-    "comptes_ajoutes": 3,
-    "comptes_suivis": 28
+    "formats_trouves": 29,
+    "formats_gardes": 12,
+    "ecartes": {
+      "sans phrase exacte": 5,
+      "demande un playback ou un montage": 6,
+      "dépassée": 2,
+      "déjà connue": 4
+    },
+    "comptes_proposes": 178,
+    "comptes_verifies": 50,
+    "comptes_ajoutes": 38,
+    "comptes_a_verifier": 96,
+    "comptes_suivis": 66
   },
-  "quand": "2026-12-24T13:26+01:00",
-  "tour": 4
+  "quand": "2026-12-24T17:26+01:00",
+  "tour": 5,
+  "version": 2
 }

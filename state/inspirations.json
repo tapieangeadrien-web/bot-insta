@@ -705,11 +705,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "25/12 21:26",
+    "quand": "25/12 21:56",
     "comptes": 20,
-    "reels_retenus": 4,
-    "images_lues": 4,
-    "une_phrase": 3,
+    "reels_retenus": 6,
+    "images_lues": 6,
+    "une_phrase": 0,
     "a_relire": 0
   }
 }

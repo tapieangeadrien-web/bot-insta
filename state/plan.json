@@ -179,10 +179,10 @@
       "id": "2026-12-25-8",
       "version": 1,
       "creneau": "12:07",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 2,
-      "media_id": "",
+      "media_id": "18213220831322627",
       "phrase": "Dites-moi que c'est pas si grave.\nJ'ai liké une photo de ma belle-mère. De 2014.",
       "structure": "« Dites-moi que c'est pas si grave. / [aveu] »",
       "inspiration": "US",
@@ -228,7 +228,9 @@
         "id": "18667086172043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXoknUSCGQ/"
     },
     {
       "id": "2026-12-25-4",

@@ -65,7 +65,8 @@
       "2026-12-15"
     ],
     "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4": [
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-25"
     ]
   },
   "signatures": [
@@ -86,7 +87,8 @@
     "3fbc97cead",
     "c8ed2998fe",
     "a1b5a74529",
-    "680c91fc20"
+    "680c91fc20",
+    "c436b450df"
   ],
   "capacites": {
     "options_en_direct": false,

@@ -41,6 +41,20 @@
       "structure": "constat d'échec, mais au moins…",
       "son": "White Silence",
       "motif": "pas drôle"
+    },
+    {
+      "date": "2026-12-25",
+      "phrase": "Moi au goûter,\ncomme si j'avais pas juré à midi de ne plus jamais manger.",
+      "structure": "moi qui… comme si j'avais pas…",
+      "son": "Rockin' Around The Christmas Tree",
+      "motif": ""
+    },
+    {
+      "date": "2026-12-25",
+      "phrase": "Tous les salariés de France le vendredi à 14 h :\nje regarde ça lundi à la première heure.",
+      "structure": "« Tous les salariés de France [moment] : / [excuse] »",
+      "son": "Ain't in LA",
+      "motif": ""
     }
   ],
   "consignes": [
@@ -57,6 +71,7 @@
     "Inspiration : US (2 622 vues) un peu devant STATS (2 417). La FR ne compte qu'un Reel, donc on ne peut pas conclure : en faire 2 par jour pour pouvoir la comparer.",
     "Tout a été publié en essai : publier 3 Reels par jour en mode normal pour avoir un point de comparaison."
   ],
+  "corrections": [],
   "clips_plus": [
     "2720FF0F-4686-476A-B6B7-06E174703F75.mp4",
     "176572A1-E587-412D-866E-8B9428398FCD.mp4",

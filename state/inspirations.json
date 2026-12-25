@@ -324,6 +324,25 @@
       "phrase": "POV: You decided to workout at Gmod gym"
     },
     {
+      "compte": "coach__gt",
+      "pays": "US",
+      "abonnes": 67577,
+      "vues": 135271,
+      "x_ordinaire": 1.1,
+      "x_abonnes": 2.0,
+      "likes": 2046,
+      "commentaires": 18,
+      "interactions_pct": 1.5,
+      "date": "2026-12-25",
+      "legende": "I will quickly swipe away the RX as soon as I guilt trip them into confessing what they did. Murder of the standards deserves such punishment",
+      "lien": "https://www.instagram.com/reel/DhLf1m3hn6z/",
+      "phrase_ecran": "Coaches knowing what really went down",
+      "une_phrase": true,
+      "mecanisme": "Le témoin sait que le score est gonflé, mais il le note sans rien dire : son regard dénonce le tricheur.",
+      "declencheur": "Un crossfitteur l'envoie au pote qui oublie toujours de compter ses reps.",
+      "phrase": "Coaches knowing what really went down"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39614,
@@ -363,10 +382,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "25/12 07:09",
+    "quand": "25/12 16:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 1
+    "une_phrase": 0
   }
 }

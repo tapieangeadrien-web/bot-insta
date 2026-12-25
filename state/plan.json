@@ -4,56 +4,6 @@
   "tour": 1,
   "reels": [
     {
-      "id": "2026-12-25-1",
-      "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Derrière chaque femme magnifique,\nil y a deux pieds glacés et un homme qui a rien demandé.",
-      "structure": "derrière chaque femme magnifique, il y a…",
-      "inspiration": "US",
-      "source_idee": "Reel de @vladaberrin (121 058 vues)",
-      "modele": {
-        "genre": "Reel de @vladaberrin",
-        "texte": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues",
-        "lien": "https://www.instagram.com/reel/DhD9YXlhYIe/",
-        "chiffres": "121 058 vues, 16 242 abonnés"
-      },
-      "ambiance": "solennel, tendre",
-      "son": {
-        "audio_id": "721305401580917",
-        "titre": "L'Hiver",
-        "artiste": "Armand Amar, Sarah Nemtanu",
-        "duree_s": 81
-      },
-      "legende": "Elle dit que c'est de l'amour, moi j'appelle ça du chauffage.",
-      "source_id": "reel-behind-every-beautiful-woman-is-either-lactose-int",
-      "note": 91,
-      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
-      "recette": {
-        "debut": 1.56,
-        "duree": 6.43,
-        "vitesse": 0.932,
-        "miroir": true,
-        "zoom": 1.098,
-        "cadre_x": 0.34,
-        "cadre_y": 0.87,
-        "lum": 0.001,
-        "sat": 1.014,
-        "texte_y": 0.284,
-        "visage": [
-          0.255,
-          0.524
-        ]
-      },
-      "signature": "a1b5a74529",
-      "etoile": true,
-      "tg_message_id": 401,
-      "tg_file_id": "BAACAgQAAxkDAAIBkWsuBlO4FRnqwR4tY-3lPEp9rBAbAAIWIwACQrZxUYdvZSiePNeOPQQ"
-    },
-    {
       "id": "2026-12-25-2",
       "version": 1,
       "creneau": "09:30",
@@ -78,7 +28,7 @@
         "artiste": "NoCleverName",
         "duree_s": 193
       },
-      "legende": "Elle marche depuis 2014, mais seulement quand je suis là.",
+      "legende": "",
       "source_id": "reel-pov-you-fly-to-australia-to-surprise-your-sister-f",
       "note": 83,
       "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
@@ -101,16 +51,80 @@
       "signature": "f579d97f68",
       "etoile": true,
       "tg_message_id": 402,
-      "tg_file_id": "BAACAgQAAxkDAAIBkmsuBlko3ZzCdhoXQc2W3fbvM9WwAAIXIwACQrZxUY97JJvHMEE9PQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBkmsuBlko3ZzCdhoXQc2W3fbvM9WwAAIXIwACQrZxUY97JJvHMEE9PQQ",
+      "legende_bot": "Elle marche depuis 2014, mais seulement quand je suis là.",
+      "sans_legende": true,
+      "legende_perso": false
+    },
+    {
+      "id": "2026-12-25-1",
+      "version": 1,
+      "creneau": "12:05",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18043099601654860",
+      "phrase": "Derrière chaque femme magnifique,\nil y a deux pieds glacés et un homme qui a rien demandé.",
+      "structure": "derrière chaque femme magnifique, il y a…",
+      "inspiration": "US",
+      "source_idee": "Reel de @vladaberrin (121 058 vues)",
+      "modele": {
+        "genre": "Reel de @vladaberrin",
+        "texte": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues",
+        "lien": "https://www.instagram.com/reel/DhD9YXlhYIe/",
+        "chiffres": "121 058 vues, 16 242 abonnés"
+      },
+      "ambiance": "solennel, tendre",
+      "son": {
+        "audio_id": "721305401580917",
+        "titre": "L'Hiver",
+        "artiste": "Armand Amar, Sarah Nemtanu",
+        "duree_s": 81
+      },
+      "legende": "",
+      "source_id": "reel-behind-every-beautiful-woman-is-either-lactose-int",
+      "note": 91,
+      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+      "recette": {
+        "debut": 1.56,
+        "duree": 6.43,
+        "vitesse": 0.932,
+        "miroir": true,
+        "zoom": 1.098,
+        "cadre_x": 0.34,
+        "cadre_y": 0.87,
+        "lum": 0.001,
+        "sat": 1.014,
+        "texte_y": 0.284,
+        "visage": [
+          0.255,
+          0.524
+        ]
+      },
+      "signature": "a1b5a74529",
+      "etoile": true,
+      "tg_message_id": 401,
+      "tg_file_id": "BAACAgQAAxkDAAIBkWsuBlO4FRnqwR4tY-3lPEp9rBAbAAIWIwACQrZxUYdvZSiePNeOPQQ",
+      "legende_bot": "Elle dit que c'est de l'amour, moi j'appelle ça du chauffage.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667085533043218",
+        "essai": true,
+        "son": true
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXoXoIB5uk/"
     },
     {
       "id": "2026-12-25-3",
       "version": 1,
-      "creneau": "11:00",
-      "statut": "propose",
+      "creneau": "12:06",
+      "statut": "publie",
       "essai": true,
-      "tentatives": 0,
-      "media_id": "",
+      "tentatives": 1,
+      "media_id": "18123026938806196",
       "phrase": "Comment j'écoute les règles d'un jeu de société\navant de dire vas-y, on verra en jouant.",
       "structure": "« Comment j'écoute… / avant de… »",
       "inspiration": "US",
@@ -151,13 +165,135 @@
       "signature": "680c91fc20",
       "etoile": true,
       "tg_message_id": 403,
-      "tg_file_id": "BAACAgQAAxkDAAIBk2suBnBaUqJrPDPLELpBSuYv3M4OAAIYIwACQrZxURQy1thjgG91PQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBk2suBnBaUqJrPDPLELpBSuYv3M4OAAIYIwACQrZxURQy1thjgG91PQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667085923043218",
+        "essai": true,
+        "son": true
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXodD-M9aS/"
+    },
+    {
+      "id": "2026-12-25-8",
+      "version": 1,
+      "creneau": "12:07",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 2,
+      "media_id": "18213220831322627",
+      "phrase": "Dites-moi que c'est pas si grave.\nJ'ai liké une photo de ma belle-mère. De 2014.",
+      "structure": "« Dites-moi que c'est pas si grave. / [aveu] »",
+      "inspiration": "US",
+      "source_idee": "tendance US « Tell me it isn't that bad »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "Tell me it isn't that bad",
+        "chiffres": "4,5 millions de vues",
+        "lien": "https://ppl.studio/viral-formats/tell-me-it-isnt-that-bad-fail-shot"
+      },
+      "ambiance": "petite honte dramatique",
+      "son": {
+        "audio_id": "1504185981592554",
+        "titre": "The End Of The World (From “Avengers: Doomsday”)",
+        "artiste": "SIENNA SPIRO",
+        "duree_s": 171
+      },
+      "legende": "J'ai retiré le like, donc maintenant c'est encore plus louche.",
+      "source_id": "web-tell-me-it-isn-t-that-bad",
+      "note": 61,
+      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
+      "recette": {
+        "debut": 0.02,
+        "duree": 6.39,
+        "vitesse": 0.923,
+        "miroir": false,
+        "zoom": 1.086,
+        "cadre_x": 0.36,
+        "cadre_y": 0.42,
+        "lum": 0.014,
+        "sat": 1.037,
+        "texte_y": 0.419,
+        "visage": [
+          0.047,
+          0.473
+        ]
+      },
+      "signature": "c436b450df",
+      "tg_message_id": 408,
+      "tg_file_id": "BAACAgQAAxkDAAIBmGsuBqXzYIp2XwsinOcPeURwxGfuAAIdIwACQrZxUT3BkyFxX-WzPQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667086172043218",
+        "essai": true,
+        "son": true
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXoknUSCGQ/"
+    },
+    {
+      "id": "2026-12-25-10",
+      "version": 1,
+      "creneau": "12:08",
+      "statut": "publie",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "18150342613513128",
+      "phrase": "Ça fait quoi d'être en couple avec un canon ?\nAucune idée, demandez à ma copine.",
+      "structure": "« Ça fait quoi d'être en couple avec… ? / Demandez-lui »",
+      "inspiration": "US",
+      "source_idee": "tendance US « What's it like being married to a…? »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "What's it like being married to a...? How should I know? Ask him.",
+        "chiffres": "relevé du 25/12",
+        "lien": "https://later.com/blog/instagram-reels-trends"
+      },
+      "ambiance": "ego pince-sans-rire",
+      "son": {
+        "audio_id": "776908169339128",
+        "titre": "Trap Queen",
+        "artiste": "Fetty Wap",
+        "duree_s": 222
+      },
+      "legende": "Elle a demandé un temps de réflexion avant de répondre 😋",
+      "source_id": "web-what-s-it-like-being-married-to-a",
+      "note": 56,
+      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.39,
+        "vitesse": 0.927,
+        "miroir": false,
+        "zoom": 1.085,
+        "cadre_x": 0.68,
+        "cadre_y": 0.85,
+        "lum": -0.008,
+        "sat": 0.981,
+        "texte_y": 0.387,
+        "visage": [
+          0.279,
+          0.589
+        ]
+      },
+      "signature": "e7c2e0b545",
+      "tg_message_id": 410,
+      "tg_file_id": "BAACAgQAAxkDAAIBmmsuBr3qSw2LVPWbxBwXn-BubNssAAIfIwACQrZxUbzpL5nCpFXlPQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667086319043218",
+        "essai": true,
+        "son": true
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXoqn1gNVo/"
     },
     {
       "id": "2026-12-25-4",
       "version": 1,
       "creneau": "12:30",
-      "statut": "propose",
+      "statut": "refuse",
       "essai": true,
       "tentatives": 0,
       "media_id": "",
@@ -206,7 +342,7 @@
       "id": "2026-12-25-5",
       "version": 1,
       "creneau": "14:00",
-      "statut": "propose",
+      "statut": "refuse",
       "essai": true,
       "tentatives": 0,
       "media_id": "",
@@ -276,7 +412,7 @@
         "artiste": "Comme Un Coeur",
         "duree_s": 232
       },
-      "legende": "Au bout de trois fois, je souris et je dis oui.",
+      "legende": "",
       "source_id": "reel-when-ppl-think-my-whimsy-and-lighthearted-nature-i",
       "note": 70,
       "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
@@ -298,7 +434,10 @@
       },
       "signature": "27f6d40f83",
       "tg_message_id": 406,
-      "tg_file_id": "BAACAgQAAxkDAAIBlmsuBo6ua5dhqGGFg38rgkPVm0psAAIbIwACQrZxUbJ0PojvaziuPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBlmsuBo6ua5dhqGGFg38rgkPVm0psAAIbIwACQrZxUbJ0PojvaziuPQQ",
+      "legende_bot": "Au bout de trois fois, je souris et je dis oui.",
+      "sans_legende": true,
+      "legende_perso": false
     },
     {
       "id": "2026-12-25-7",
@@ -325,7 +464,7 @@
         "artiste": "Baltic Sea Philharmonic, Kristjan Järvi",
         "duree_s": 440
       },
-      "legende": "Tu sens plus tes jambes, je le sais.",
+      "legende": "",
       "source_id": "reel-your-sign-to-go-drunk-bowling",
       "note": 69,
       "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
@@ -347,56 +486,10 @@
       },
       "signature": "13b9c39fd2",
       "tg_message_id": 407,
-      "tg_file_id": "BAACAgQAAxkDAAIBl2suBqDoOga1RuWuulQ6deXTZSVKAAIcIwACQrZxUWThVVEAAdXl2j0E"
-    },
-    {
-      "id": "2026-12-25-8",
-      "version": 1,
-      "creneau": "18:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Dites-moi que c'est pas si grave.\nJ'ai liké une photo de ma belle-mère. De 2014.",
-      "structure": "« Dites-moi que c'est pas si grave. / [aveu] »",
-      "inspiration": "US",
-      "source_idee": "tendance US « Tell me it isn't that bad »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "Tell me it isn't that bad",
-        "chiffres": "4,5 millions de vues",
-        "lien": "https://ppl.studio/viral-formats/tell-me-it-isnt-that-bad-fail-shot"
-      },
-      "ambiance": "petite honte dramatique",
-      "son": {
-        "audio_id": "1504185981592554",
-        "titre": "The End Of The World (From “Avengers: Doomsday”)",
-        "artiste": "SIENNA SPIRO",
-        "duree_s": 171
-      },
-      "legende": "J'ai retiré le like, donc maintenant c'est encore plus louche.",
-      "source_id": "web-tell-me-it-isn-t-that-bad",
-      "note": 61,
-      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
-      "recette": {
-        "debut": 0.02,
-        "duree": 6.39,
-        "vitesse": 0.923,
-        "miroir": false,
-        "zoom": 1.086,
-        "cadre_x": 0.36,
-        "cadre_y": 0.42,
-        "lum": 0.014,
-        "sat": 1.037,
-        "texte_y": 0.419,
-        "visage": [
-          0.047,
-          0.473
-        ]
-      },
-      "signature": "c436b450df",
-      "tg_message_id": 408,
-      "tg_file_id": "BAACAgQAAxkDAAIBmGsuBqXzYIp2XwsinOcPeURwxGfuAAIdIwACQrZxUT3BkyFxX-WzPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBl2suBqDoOga1RuWuulQ6deXTZSVKAAIcIwACQrZxUWThVVEAAdXl2j0E",
+      "legende_bot": "Tu sens plus tes jambes, je le sais.",
+      "sans_legende": true,
+      "legende_perso": false
     },
     {
       "id": "2026-12-25-9",
@@ -423,7 +516,7 @@
         "artiste": "Auni",
         "duree_s": 212
       },
-      "legende": "Quatre ans qu'on se dit salut, il est trop tard.",
+      "legende": "",
       "source_id": "web-ton-v-u-pour-2027",
       "note": 57,
       "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
@@ -445,56 +538,10 @@
       },
       "signature": "3f4befbe74",
       "tg_message_id": 409,
-      "tg_file_id": "BAACAgQAAxkDAAIBmWsuBrkkhdpQw8ooaoz1BkVVMUJiAAIeIwACQrZxUb4wHccxrv40PQQ"
-    },
-    {
-      "id": "2026-12-25-10",
-      "version": 1,
-      "creneau": "21:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Ça fait quoi d'être en couple avec un canon ?\nAucune idée, demandez à ma copine.",
-      "structure": "« Ça fait quoi d'être en couple avec… ? / Demandez-lui »",
-      "inspiration": "US",
-      "source_idee": "tendance US « What's it like being married to a…? »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "What's it like being married to a...? How should I know? Ask him.",
-        "chiffres": "relevé du 25/12",
-        "lien": "https://later.com/blog/instagram-reels-trends"
-      },
-      "ambiance": "ego pince-sans-rire",
-      "son": {
-        "audio_id": "776908169339128",
-        "titre": "Trap Queen",
-        "artiste": "Fetty Wap",
-        "duree_s": 222
-      },
-      "legende": "Elle a demandé un temps de réflexion avant de répondre 😋",
-      "source_id": "web-what-s-it-like-being-married-to-a",
-      "note": 56,
-      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 6.39,
-        "vitesse": 0.927,
-        "miroir": false,
-        "zoom": 1.085,
-        "cadre_x": 0.68,
-        "cadre_y": 0.85,
-        "lum": -0.008,
-        "sat": 0.981,
-        "texte_y": 0.387,
-        "visage": [
-          0.279,
-          0.589
-        ]
-      },
-      "signature": "e7c2e0b545",
-      "tg_message_id": 410,
-      "tg_file_id": "BAACAgQAAxkDAAIBmmsuBr3qSw2LVPWbxBwXn-BubNssAAIfIwACQrZxUbzpL5nCpFXlPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBmWsuBrkkhdpQw8ooaoz1BkVVMUJiAAIeIwACQrZxUb4wHccxrv40PQQ",
+      "legende_bot": "Quatre ans qu'on se dit salut, il est trop tard.",
+      "sans_legende": true,
+      "legende_perso": false
     }
   ]
 }

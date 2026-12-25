@@ -172,6 +172,44 @@
       "declencheur": ""
     },
     {
+      "compte": "jadley_b",
+      "pays": "FR",
+      "abonnes": 20870,
+      "vues": 107190,
+      "x_ordinaire": 3.7,
+      "x_abonnes": 5.14,
+      "likes": 787,
+      "commentaires": 63,
+      "interactions_pct": 0.8,
+      "date": "2026-12-25",
+      "legende": "Et pas de chats … 🐈",
+      "lien": "https://www.instagram.com/reel/DhTQiJ7vX-e/",
+      "phrase_ecran": "QUAND TU VAS CHEZ DES GENS QUI N'ONT PAS D'ENFANTS / WHEN YOU GO TO PEOPLE'S HOUSES WHO DON'T HAVE KIDS",
+      "une_phrase": true,
+      "mecanisme": "Renversement : un intérieur banal devient un spectacle sidérant, et cette stupeur avoue le chaos de chez soi.",
+      "declencheur": "Une mère à une amie mère, pour rire de leur salon.",
+      "phrase": "QUAND TU VAS CHEZ DES GENS QUI N'ONT PAS D'ENFANTS / WHEN YOU GO TO PEOPLE'S HOUSES WHO DON'T HAVE KIDS"
+    },
+    {
+      "compte": "runnerblagueur",
+      "pays": "FR",
+      "abonnes": 73814,
+      "vues": 263410,
+      "x_ordinaire": 5.3,
+      "x_abonnes": 3.57,
+      "likes": 4811,
+      "commentaires": 76,
+      "interactions_pct": 1.9,
+      "date": "2026-12-25",
+      "legende": "Depuis le temps que j’en demandais un tout neuf ! 😅\nJoyeuses fêtes à toutes et à tous ;) 🎄🎁\n.\n#courseapied #noel #courir #coureur #cadeau",
+      "lien": "https://www.instagram.com/reel/DhF-C-ThPMz/",
+      "phrase_ecran": "Elle m'offre le cadeau dont tous les runners rêvent 😍 / Noël (sous-titre)",
+      "une_phrase": true,
+      "mecanisme": "Promesse énorme face à un paquet encore fermé et un visage blasé : on attend la déception.",
+      "declencheur": "Un runner à sa copine, pour orienter ou redouter son cadeau.",
+      "phrase": "Elle m'offre le cadeau dont tous les runners rêvent 😍 / Noël (sous-titre)"
+    },
+    {
       "compte": "runnerblagueur",
       "pays": "FR",
       "abonnes": 73808,
@@ -325,11 +363,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "25/12 18:57",
+    "quand": "25/12 19:26",
     "comptes": 20,
-    "reels_retenus": 5,
-    "images_lues": 5,
-    "une_phrase": 0,
+    "reels_retenus": 4,
+    "images_lues": 4,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

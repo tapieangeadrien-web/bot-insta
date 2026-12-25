@@ -199,6 +199,22 @@
       "phrase": "POV: You decided to workout at Gmod gym",
       "compte": "dallasc_lifts",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "chez-des-gens-sans-enfants",
+      "phrase": "QUAND TU VAS CHEZ DES GENS QUI N'ONT PAS D'ENFANTS / WHEN YOU GO TO PEOPLE'S HOUSES WHO DON'T HAVE KIDS",
+      "compte": "jadley_b",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "le-cadeau-dont-tous-rêvent",
+      "phrase": "Elle m'offre le cadeau dont tous les runners rêvent 😍 / Noël (sous-titre)",
+      "compte": "runnerblagueur",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -273,6 +289,14 @@
     "celui-qui-sait-la-vérité": {
       "nom": "Celui qui sait la vérité",
       "modele": "[Personne dans la confidence] qui sait ce qui s'est vraiment passé"
+    },
+    "chez-des-gens-sans-enfants": {
+      "nom": "Chez des gens sans enfants",
+      "modele": "Quand tu vas chez des gens qui n'ont pas [ce qui bouleverse ton quotidien]"
+    },
+    "le-cadeau-dont-tous-rêvent": {
+      "nom": "Le cadeau dont tous rêvent",
+      "modele": "Elle m'offre le cadeau dont tous les [passionnés d'un sport] rêvent"
     }
   },
   "nouvelles": []

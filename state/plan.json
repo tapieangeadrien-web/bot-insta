@@ -233,6 +233,61 @@
       "lien": "https://www.instagram.com/reel/DhXoknUSCGQ/"
     },
     {
+      "id": "2026-12-25-10",
+      "version": 1,
+      "creneau": "12:08",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "",
+      "phrase": "Ça fait quoi d'être en couple avec un canon ?\nAucune idée, demandez à ma copine.",
+      "structure": "« Ça fait quoi d'être en couple avec… ? / Demandez-lui »",
+      "inspiration": "US",
+      "source_idee": "tendance US « What's it like being married to a…? »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "What's it like being married to a...? How should I know? Ask him.",
+        "chiffres": "relevé du 25/12",
+        "lien": "https://later.com/blog/instagram-reels-trends"
+      },
+      "ambiance": "ego pince-sans-rire",
+      "son": {
+        "audio_id": "776908169339128",
+        "titre": "Trap Queen",
+        "artiste": "Fetty Wap",
+        "duree_s": 222
+      },
+      "legende": "Elle a demandé un temps de réflexion avant de répondre 😋",
+      "source_id": "web-what-s-it-like-being-married-to-a",
+      "note": 56,
+      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.39,
+        "vitesse": 0.927,
+        "miroir": false,
+        "zoom": 1.085,
+        "cadre_x": 0.68,
+        "cadre_y": 0.85,
+        "lum": -0.008,
+        "sat": 0.981,
+        "texte_y": 0.387,
+        "visage": [
+          0.279,
+          0.589
+        ]
+      },
+      "signature": "e7c2e0b545",
+      "tg_message_id": 410,
+      "tg_file_id": "BAACAgQAAxkDAAIBmmsuBr3qSw2LVPWbxBwXn-BubNssAAIfIwACQrZxUbzpL5nCpFXlPQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667086319043218",
+        "essai": true,
+        "son": true
+      }
+    },
+    {
       "id": "2026-12-25-4",
       "version": 1,
       "creneau": "12:30",
@@ -459,7 +514,7 @@
         "artiste": "Auni",
         "duree_s": 212
       },
-      "legende": "Quatre ans qu'on se dit salut, il est trop tard.",
+      "legende": "",
       "source_id": "web-ton-v-u-pour-2027",
       "note": 57,
       "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
@@ -481,56 +536,10 @@
       },
       "signature": "3f4befbe74",
       "tg_message_id": 409,
-      "tg_file_id": "BAACAgQAAxkDAAIBmWsuBrkkhdpQw8ooaoz1BkVVMUJiAAIeIwACQrZxUb4wHccxrv40PQQ"
-    },
-    {
-      "id": "2026-12-25-10",
-      "version": 1,
-      "creneau": "21:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Ça fait quoi d'être en couple avec un canon ?\nAucune idée, demandez à ma copine.",
-      "structure": "« Ça fait quoi d'être en couple avec… ? / Demandez-lui »",
-      "inspiration": "US",
-      "source_idee": "tendance US « What's it like being married to a…? »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "What's it like being married to a...? How should I know? Ask him.",
-        "chiffres": "relevé du 25/12",
-        "lien": "https://later.com/blog/instagram-reels-trends"
-      },
-      "ambiance": "ego pince-sans-rire",
-      "son": {
-        "audio_id": "776908169339128",
-        "titre": "Trap Queen",
-        "artiste": "Fetty Wap",
-        "duree_s": 222
-      },
-      "legende": "Elle a demandé un temps de réflexion avant de répondre 😋",
-      "source_id": "web-what-s-it-like-being-married-to-a",
-      "note": 56,
-      "clip": "E93F885F-D3B0-4A18-B9BE-9C0955E3C1AE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 6.39,
-        "vitesse": 0.927,
-        "miroir": false,
-        "zoom": 1.085,
-        "cadre_x": 0.68,
-        "cadre_y": 0.85,
-        "lum": -0.008,
-        "sat": 0.981,
-        "texte_y": 0.387,
-        "visage": [
-          0.279,
-          0.589
-        ]
-      },
-      "signature": "e7c2e0b545",
-      "tg_message_id": 410,
-      "tg_file_id": "BAACAgQAAxkDAAIBmmsuBr3qSw2LVPWbxBwXn-BubNssAAIfIwACQrZxUbzpL5nCpFXlPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBmWsuBrkkhdpQw8ooaoz1BkVVMUJiAAIeIwACQrZxUb4wHccxrv40PQQ",
+      "legende_bot": "Quatre ans qu'on se dit salut, il est trop tard.",
+      "sans_legende": true,
+      "legende_perso": false
     }
   ]
 }

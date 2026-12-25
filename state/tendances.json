@@ -335,6 +335,30 @@
       "phrase": "POV: How to not buy toys right before Christmas",
       "compte": "devinmcgovern",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "déteste-la-dispute-adore-la-réconciliati",
+      "phrase": "POV: you hate arguing but you love making up 🍆👀",
+      "compte": "thomandmariah",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "cet-objet-cest-toi",
+      "phrase": "This broom is u 🫵 working in hospitality throughout the Holidays 🤣",
+      "compte": "ladylinecook",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "être-en-couple-avec-un-passionné",
+      "phrase": "Having a chef partner is wild. My husband never knows if I'm not going near the stove for a week, bringing home cold old pizza from work, or if he's getting bee",
+      "compte": "ladylinecook",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -469,6 +493,18 @@
     "comment-éviter-dacheter-avant-noël": {
       "nom": "Comment éviter d'acheter avant Noël",
       "modele": "POV : comment ne pas acheter [achat tentant] juste avant [Noël ou occasion]"
+    },
+    "déteste-la-dispute-adore-la-réconciliati": {
+      "nom": "Déteste la dispute, adore la réconciliation",
+      "modele": "POV : tu détestes [moment pénible du couple] mais t'adores [ce qui vient juste après]"
+    },
+    "cet-objet-cest-toi": {
+      "nom": "Cet objet, c'est toi",
+      "modele": "Ce [objet malmené], c'est toi pendant [période ou situation épuisante]"
+    },
+    "être-en-couple-avec-un-passionné": {
+      "nom": "Être en couple avec un passionné",
+      "modele": "Être en couple avec [métier ou passion], c'est ne jamais savoir si t'auras [version minable] ou [version grandiose] un mardi"
     }
   },
   "nouvelles": []

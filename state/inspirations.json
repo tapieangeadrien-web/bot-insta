@@ -267,6 +267,25 @@
       "phrase": "QUAND TU VAS CHEZ DES GENS QUI N'ONT PAS D'ENFANTS / WHEN YOU GO TO PEOPLE'S HOUSES WHO DON'T HAVE KIDS"
     },
     {
+      "compte": "thomandmariah",
+      "pays": "US",
+      "abonnes": 58616,
+      "vues": 242650,
+      "x_ordinaire": 3.6,
+      "x_abonnes": 4.14,
+      "likes": 6014,
+      "commentaires": 170,
+      "interactions_pct": 2.5,
+      "date": "2026-12-25",
+      "legende": "Some call it toxic. I call it a blessing in disguise 🤣🤣🤣 jkjkjkjk #thomandmariah #love #marriage",
+      "lien": "https://www.instagram.com/reel/DhBNESLxFS6/",
+      "phrase_ecran": "POV: you hate arguing but you love making up 🍆👀",
+      "une_phrase": true,
+      "mecanisme": "Aveu contradictoire : la dispute qu'on déteste devient presque souhaitable, car la réconciliation sous-entendue sert de récompense.",
+      "declencheur": "Une femme à son mec après une dispute, pour se réconcilier",
+      "phrase": "POV: you hate arguing but you love making up 🍆👀"
+    },
+    {
       "compte": "coach__gt",
       "pays": "US",
       "abonnes": 67581,
@@ -476,6 +495,44 @@
       "phrase": "Coaches knowing what really went down"
     },
     {
+      "compte": "ladylinecook",
+      "pays": "US",
+      "abonnes": 99974,
+      "vues": 159040,
+      "x_ordinaire": 4.9,
+      "x_abonnes": 1.59,
+      "likes": 6608,
+      "commentaires": 47,
+      "interactions_pct": 4.2,
+      "date": "2026-12-25",
+      "legende": "It’s only the 22nd and I’m already tired 🤣😅",
+      "lien": "https://www.instagram.com/reel/DhRDpKhN2na/",
+      "phrase_ecran": "This broom is u 🫵 working in hospitality throughout the Holidays 🤣",
+      "une_phrase": true,
+      "mecanisme": "Désigner le spectateur par un objet ridicule et malmené : son épuisement devient visible sans être expliqué.",
+      "declencheur": "Un serveur à ses collègues, pour rire de leurs fêtes au boulot.",
+      "phrase": "This broom is u 🫵 working in hospitality throughout the Holidays 🤣"
+    },
+    {
+      "compte": "ladylinecook",
+      "pays": "US",
+      "abonnes": 99974,
+      "vues": 143624,
+      "x_ordinaire": 4.4,
+      "x_abonnes": 1.44,
+      "likes": 5882,
+      "commentaires": 110,
+      "interactions_pct": 4.2,
+      "date": "2026-12-25",
+      "legende": "And usually he just stops by my work for free 🤣🤣",
+      "lien": "https://www.instagram.com/reel/DhTQdGpBDhe/",
+      "phrase_ecran": "Having a chef partner is wild. My husband never knows if I'm not going near the stove for a week, bringing home cold old pizza from work, or if he's getting beef wellington on a random tuesday 🤣",
+      "une_phrase": true,
+      "mecanisme": "Le grand écart imprévisible : l'experte offre chez elle soit le pire, soit un luxe absurde un mardi quelconque.",
+      "declencheur": "Une cheffe à son conjoint, qui subit cette loterie chaque soir.",
+      "phrase": "Having a chef partner is wild. My husband never knows if I'm not going near the stove for a week, bringing home cold old pizza from work, or if he's getting beef wellington on a random tuesday 🤣"
+    },
+    {
       "compte": "simplement_carla",
       "pays": "FR",
       "abonnes": 13145,
@@ -648,11 +705,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "25/12 20:56",
+    "quand": "25/12 21:26",
     "comptes": 20,
-    "reels_retenus": 14,
-    "images_lues": 14,
-    "une_phrase": 7,
+    "reels_retenus": 4,
+    "images_lues": 4,
+    "une_phrase": 3,
     "a_relire": 0
   }
 }

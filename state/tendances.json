@@ -231,6 +231,54 @@
       "phrase": "If you ever think about leaving me...",
       "compte": "stephsquaredtv",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "lerreur-à-ne-pas-répéter",
+      "phrase": "🗣️ What mistake will you Not repeat in 2027 !😌",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "dernier-plot-twist-de-lannée",
+      "phrase": "how that one last plot twist the universe saved for the end of the year sounds:",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "concours-carte-cadeau-à-gagner",
+      "phrase": "50 € de carte cadeau à gagner !",
+      "compte": "simplement_carla",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "vous-nêtes-pas-prêts",
+      "phrase": "Je crois que vous êtes pas prêt !",
+      "compte": "simplement_carla",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "quand-le-café-davantséance-agit",
+      "phrase": "POV: Runners the minute the Pre-run coffee hits",
+      "compte": "maddy_runs",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "rappel-si-tu-sautes-une-séance",
+      "phrase": "Reminder, if you skip one run You will lose all your fitness and no one will ever love you",
+      "compte": "maddy_runs",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -321,6 +369,22 @@
     "si-tu-penses-à-me-quitter": {
       "nom": "Si tu penses à me quitter",
       "modele": "Si un jour tu penses à me quitter... [menace absurde ou preuve que je suis irremplaçable]"
+    },
+    "concours-carte-cadeau-à-gagner": {
+      "nom": "Concours carte cadeau à gagner",
+      "modele": "[Montant ou lot] à gagner !"
+    },
+    "vous-nêtes-pas-prêts": {
+      "nom": "Vous n'êtes pas prêts",
+      "modele": "Je crois que vous êtes pas prêts [pour ce qui arrive] !"
+    },
+    "quand-le-café-davantséance-agit": {
+      "nom": "Quand le café d'avant-séance agit",
+      "modele": "POV : [les sportifs] à la minute où [le café d'avant-séance] fait effet"
+    },
+    "rappel-si-tu-sautes-une-séance": {
+      "nom": "Rappel : si tu sautes une séance",
+      "modele": "Petit rappel : si tu sautes [une seule séance], [conséquence sportive exagérée] et [catastrophe personnelle absurde]"
     }
   },
   "nouvelles": []

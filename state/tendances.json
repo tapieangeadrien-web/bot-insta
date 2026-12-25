@@ -279,6 +279,62 @@
       "phrase": "Reminder, if you skip one run You will lose all your fitness and no one will ever love you",
       "compte": "maddy_runs",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "juste-après-le-repas-de-noël",
+      "phrase": "How I feel exactly 0.5 seconds after finishing my Christmas dinner",
+      "compte": "3am.kebab",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "la-bonne-résolution-vite-trahie",
+      "phrase": "“We need to cook more and save money”",
+      "compte": "runfastah",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "même-découverte-lieu-qui-change-tout",
+      "phrase": "Finding poop on the floor / In a weightlifting gym",
+      "compte": "coach__gt",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "tes-potes-sen-fichent-ton-coach-non",
+      "phrase": "When your friends don't care if your PB is pretty but your coach does",
+      "compte": "coach__gt",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "rappelé-en-service-après-des-années",
+      "phrase": "CALLED BACK TO SERVICE AFTER 22 YEARS",
+      "compte": "xfittbn",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "quand-tapprends-que-cest-pour-toi",
+      "phrase": "Finding out you are coaching the 12 days of Christmas WOD",
+      "compte": "coach__gt",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "comment-éviter-dacheter-avant-noël",
+      "phrase": "POV: How to not buy toys right before Christmas",
+      "compte": "devinmcgovern",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -385,6 +441,34 @@
     "rappel-si-tu-sautes-une-séance": {
       "nom": "Rappel : si tu sautes une séance",
       "modele": "Petit rappel : si tu sautes [une seule séance], [conséquence sportive exagérée] et [catastrophe personnelle absurde]"
+    },
+    "juste-après-le-repas-de-noël": {
+      "nom": "Juste après le repas de Noël",
+      "modele": "Comment je me sens exactement 0,5 seconde après [repas de fête ou excès]"
+    },
+    "la-bonne-résolution-vite-trahie": {
+      "nom": "La bonne résolution vite trahie",
+      "modele": "« Faut qu'on [bonne résolution du quotidien] » [image qui montre le contraire]"
+    },
+    "même-découverte-lieu-qui-change-tout": {
+      "nom": "Même découverte, lieu qui change tout",
+      "modele": "Trouver [chose gênante] par terre / Dans [lieu où ça s'explique]"
+    },
+    "tes-potes-sen-fichent-ton-coach-non": {
+      "nom": "Tes potes s'en fichent, ton coach non",
+      "modele": "Quand tes potes s'en fichent que [ta performance] soit [propre] mais pas ton coach"
+    },
+    "rappelé-en-service-après-des-années": {
+      "nom": "Rappelé en service après des années",
+      "modele": "Rappelé en service après [nombre] ans"
+    },
+    "quand-tapprends-que-cest-pour-toi": {
+      "nom": "Quand t'apprends que c'est pour toi",
+      "modele": "Quand t'apprends que c'est toi qui dois gérer [corvée ou séance redoutée]"
+    },
+    "comment-éviter-dacheter-avant-noël": {
+      "nom": "Comment éviter d'acheter avant Noël",
+      "modele": "POV : comment ne pas acheter [achat tentant] juste avant [Noël ou occasion]"
     }
   },
   "nouvelles": []

@@ -167,6 +167,14 @@
       "phrase": "🗣️ What mistake will you Not repeat in 2027 !😌",
       "compte": "ankitashaarmaa",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "celui-qui-sait-la-vérité",
+      "phrase": "Coaches knowing what really went down",
+      "compte": "coach__gt",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -237,6 +245,10 @@
     "lerreur-à-ne-pas-répéter": {
       "nom": "L'erreur à ne pas répéter",
       "modele": "Quelle erreur tu ne referas pas en [nouvelle année] ?"
+    },
+    "celui-qui-sait-la-vérité": {
+      "nom": "Celui qui sait la vérité",
+      "modele": "[Personne dans la confidence] qui sait ce qui s'est vraiment passé"
     }
   },
   "nouvelles": []

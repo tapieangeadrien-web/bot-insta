@@ -115,6 +115,25 @@
       "phrase": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues"
     },
     {
+      "compte": "ankitashaarmaa",
+      "pays": "US",
+      "abonnes": 1983,
+      "vues": 18516,
+      "x_ordinaire": 0.6,
+      "x_abonnes": 9.34,
+      "likes": 503,
+      "commentaires": 15,
+      "interactions_pct": 2.8,
+      "date": "2026-12-25",
+      "legende": "🤷‍♀️🙌\n\n#fyp #trending #instagood #reelsinstagram #viral",
+      "lien": "https://www.instagram.com/reel/DhVt8dEN9Rs/",
+      "phrase_ecran": "🗣️ What mistake will you Not repeat in 2027 !😌",
+      "une_phrase": true,
+      "mecanisme": "Question directe qui fait avouer publiquement une erreur de l'année, sous couvert de bonne résolution : la réponse fait le contenu.",
+      "declencheur": "Une amie à sa pote, pour lui rappeler son erreur de l'année",
+      "phrase": "🗣️ What mistake will you Not repeat in 2027 !😌"
+    },
+    {
       "compte": "imjustinrandall",
       "pays": "US",
       "abonnes": 25217,
@@ -344,10 +363,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "25/12 06:26",
+    "quand": "25/12 07:09",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0
+    "une_phrase": 1
   }
 }

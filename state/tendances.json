@@ -159,6 +159,14 @@
       "phrase": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and trauma",
       "compte": "vladaberrin",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "lerreur-à-ne-pas-répéter",
+      "phrase": "🗣️ What mistake will you Not repeat in 2027 !😌",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -225,6 +233,10 @@
     "on-me-croit-naïf-en-vrai": {
       "nom": "On me croit naïf, en vrai",
       "modele": "Quand les gens pensent que [trait léger] vient de [explication naïve] alors que ça vient de [vraie raison bien plus sombre]"
+    },
+    "lerreur-à-ne-pas-répéter": {
+      "nom": "L'erreur à ne pas répéter",
+      "modele": "Quelle erreur tu ne referas pas en [nouvelle année] ?"
     }
   },
   "nouvelles": []

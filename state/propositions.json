@@ -1408,5 +1408,65 @@
     "phrase": "Travailler un 24 décembre :\non est deux en réunion, et l'autre s'est trompé de lien.",
     "structure": "« Travailler [période de fin d'année] : » + scène absurde",
     "source": "reel-every-corporate-employee-from-now-until-the-end-of"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Derrière chaque femme magnifique,\nil y a deux pieds glacés et un homme qui a rien demandé.",
+    "structure": "derrière chaque femme magnifique, il y a…",
+    "source": "reel-behind-every-beautiful-woman-is-either-lactose-int"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "POV : tu fais 500 km pour faire la surprise à ta mère.\nElle t'emmène direct voir l'imprimante.",
+    "structure": "POV : grande surprise / accueil très terre à terre",
+    "source": "reel-pov-you-fly-to-australia-to-surprise-your-sister-f"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Comment j'écoute les règles d'un jeu de société\navant de dire vas-y, on verra en jouant.",
+    "structure": "« Comment j'écoute… / avant de… »",
+    "source": "web-l-enqu-teur-de-textos-paid-me-no-mind"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Moi au goûter,\ncomme si j'avais pas juré à midi de ne plus jamais manger.",
+    "structure": "moi qui… comme si j'avais pas…",
+    "source": "web-like-i-don-t-have-j-y-vais-quand-m-me"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Tous les salariés de France le vendredi à 14 h :\nje regarde ça lundi à la première heure.",
+    "structure": "« Tous les salariés de France [moment] : / [excuse] »",
+    "source": "reel-every-corporate-employee-from-now-until-the-end-of"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Quand les gens me trouvent calme et mystérieux,\nalors que j'ai juste pas entendu la question.",
+    "structure": "quand les gens me trouvent…, alors que…",
+    "source": "reel-when-ppl-think-my-whimsy-and-lighthearted-nature-i"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "C'est le signe que tu attendais\npour sortir des toilettes.",
+    "structure": "« C'est le signe que tu attendais / pour… »",
+    "source": "reel-your-sign-to-go-drunk-bowling"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Dites-moi que c'est pas si grave.\nJ'ai liké une photo de ma belle-mère. De 2014.",
+    "structure": "« Dites-moi que c'est pas si grave. / [aveu] »",
+    "source": "web-tell-me-it-isn-t-that-bad"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Ton vœu pour 2027 ?\nMoi, oser redemander son prénom à mon voisin.",
+    "structure": "ton vœu pour… ? / moi, [petite honte]",
+    "source": "web-ton-v-u-pour-2027"
+  },
+  {
+    "date": "2026-12-25",
+    "phrase": "Ça fait quoi d'être en couple avec un canon ?\nAucune idée, demandez à ma copine.",
+    "structure": "« Ça fait quoi d'être en couple avec… ? / Demandez-lui »",
+    "source": "web-what-s-it-like-being-married-to-a"
   }
 ]

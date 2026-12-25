@@ -215,6 +215,22 @@
       "phrase": "Elle m'offre le cadeau dont tous les runners rêvent 😍 / Noël (sous-titre)",
       "compte": "runnerblagueur",
       "pays": "fr"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "juste-une-petite-sortie-tranquille",
+      "phrase": "When I tell myself, “I’ll just go for a nice little Christmas Eve run.”",
+      "compte": "michael_on_the_run",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "si-tu-penses-à-me-quitter",
+      "phrase": "If you ever think about leaving me...",
+      "compte": "stephsquaredtv",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -297,6 +313,14 @@
     "le-cadeau-dont-tous-rêvent": {
       "nom": "Le cadeau dont tous rêvent",
       "modele": "Elle m'offre le cadeau dont tous les [passionnés d'un sport] rêvent"
+    },
+    "juste-une-petite-sortie-tranquille": {
+      "nom": "Juste une petite sortie tranquille",
+      "modele": "Quand je me dis « je vais juste faire [petite séance tranquille] » [jour de fête]"
+    },
+    "si-tu-penses-à-me-quitter": {
+      "nom": "Si tu penses à me quitter",
+      "modele": "Si un jour tu penses à me quitter... [menace absurde ou preuve que je suis irremplaçable]"
     }
   },
   "nouvelles": []

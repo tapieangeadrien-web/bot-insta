@@ -324,6 +324,25 @@
       "phrase": "Coaches knowing what really went down"
     },
     {
+      "compte": "michael_on_the_run",
+      "pays": "US",
+      "abonnes": 49024,
+      "vues": 29492,
+      "x_ordinaire": 7.2,
+      "x_abonnes": 0.6,
+      "likes": 1328,
+      "commentaires": 55,
+      "interactions_pct": 4.7,
+      "date": "2026-12-25",
+      "legende": "💀 happens to the best of us lol 💀",
+      "lien": "https://www.instagram.com/reel/DhSGfSHRkcf/",
+      "phrase_ecran": "When I tell myself, “I’ll just go for a nice little Christmas Eve run.”",
+      "une_phrase": true,
+      "mecanisme": "Le mensonge à soi-même : on se promet un petit footing tranquille, l'image montre Rocky parti pour une épopée.",
+      "declencheur": "À son pote de running, incapable de faire un footing tranquille",
+      "phrase": "When I tell myself, “I’ll just go for a nice little Christmas Eve run.”"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39614,
@@ -341,6 +360,25 @@
       "mecanisme": "Double sens probable : « juicing » (se doper) laisse attendre un flagrant délit, que l'image, invisible ici, détourne en absurde.",
       "declencheur": "Un pote de salle à son partenaire, pour l'accuser de se doper",
       "phrase": "POV: You catch someone juicing at Gmod gym"
+    },
+    {
+      "compte": "stephsquaredtv",
+      "pays": "US",
+      "abonnes": 84825,
+      "vues": 54418,
+      "x_ordinaire": 3.9,
+      "x_abonnes": 0.64,
+      "likes": 1547,
+      "commentaires": 18,
+      "interactions_pct": 2.9,
+      "date": "2026-12-25",
+      "legende": "I just wanted you to know your options",
+      "lien": "https://www.instagram.com/reel/DhGKcBjss5G/",
+      "phrase_ecran": "If you ever think about leaving me...",
+      "une_phrase": true,
+      "mecanisme": "La phrase laissée en suspens : elle sonne comme une menace, l'image tendre du couple en pyjamas assortis la contredit.",
+      "declencheur": "À sa copine, pour lui dire qu'elle est coincée avec lui",
+      "phrase": "If you ever think about leaving me..."
     },
     {
       "compte": "notyouraveragecoward",
@@ -363,10 +401,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "25/12 19:26",
+    "quand": "25/12 19:56",
     "comptes": 20,
-    "reels_retenus": 4,
-    "images_lues": 4,
+    "reels_retenus": 9,
+    "images_lues": 9,
     "une_phrase": 2,
     "a_relire": 0
   }

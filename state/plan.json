@@ -4,56 +4,6 @@
   "tour": 1,
   "reels": [
     {
-      "id": "2026-12-25-1",
-      "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Derrière chaque femme magnifique,\nil y a deux pieds glacés et un homme qui a rien demandé.",
-      "structure": "derrière chaque femme magnifique, il y a…",
-      "inspiration": "US",
-      "source_idee": "Reel de @vladaberrin (121 058 vues)",
-      "modele": {
-        "genre": "Reel de @vladaberrin",
-        "texte": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues",
-        "lien": "https://www.instagram.com/reel/DhD9YXlhYIe/",
-        "chiffres": "121 058 vues, 16 242 abonnés"
-      },
-      "ambiance": "solennel, tendre",
-      "son": {
-        "audio_id": "721305401580917",
-        "titre": "L'Hiver",
-        "artiste": "Armand Amar, Sarah Nemtanu",
-        "duree_s": 81
-      },
-      "legende": "Elle dit que c'est de l'amour, moi j'appelle ça du chauffage.",
-      "source_id": "reel-behind-every-beautiful-woman-is-either-lactose-int",
-      "note": 91,
-      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
-      "recette": {
-        "debut": 1.56,
-        "duree": 6.43,
-        "vitesse": 0.932,
-        "miroir": true,
-        "zoom": 1.098,
-        "cadre_x": 0.34,
-        "cadre_y": 0.87,
-        "lum": 0.001,
-        "sat": 1.014,
-        "texte_y": 0.284,
-        "visage": [
-          0.255,
-          0.524
-        ]
-      },
-      "signature": "a1b5a74529",
-      "etoile": true,
-      "tg_message_id": 401,
-      "tg_file_id": "BAACAgQAAxkDAAIBkWsuBlO4FRnqwR4tY-3lPEp9rBAbAAIWIwACQrZxUYdvZSiePNeOPQQ"
-    },
-    {
       "id": "2026-12-25-2",
       "version": 1,
       "creneau": "09:30",
@@ -152,6 +102,65 @@
       "etoile": true,
       "tg_message_id": 403,
       "tg_file_id": "BAACAgQAAxkDAAIBk2suBnBaUqJrPDPLELpBSuYv3M4OAAIYIwACQrZxURQy1thjgG91PQQ"
+    },
+    {
+      "id": "2026-12-25-1",
+      "version": 1,
+      "creneau": "12:05",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "",
+      "phrase": "Derrière chaque femme magnifique,\nil y a deux pieds glacés et un homme qui a rien demandé.",
+      "structure": "derrière chaque femme magnifique, il y a…",
+      "inspiration": "US",
+      "source_idee": "Reel de @vladaberrin (121 058 vues)",
+      "modele": {
+        "genre": "Reel de @vladaberrin",
+        "texte": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues",
+        "lien": "https://www.instagram.com/reel/DhD9YXlhYIe/",
+        "chiffres": "121 058 vues, 16 242 abonnés"
+      },
+      "ambiance": "solennel, tendre",
+      "son": {
+        "audio_id": "721305401580917",
+        "titre": "L'Hiver",
+        "artiste": "Armand Amar, Sarah Nemtanu",
+        "duree_s": 81
+      },
+      "legende": "",
+      "source_id": "reel-behind-every-beautiful-woman-is-either-lactose-int",
+      "note": 91,
+      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+      "recette": {
+        "debut": 1.56,
+        "duree": 6.43,
+        "vitesse": 0.932,
+        "miroir": true,
+        "zoom": 1.098,
+        "cadre_x": 0.34,
+        "cadre_y": 0.87,
+        "lum": 0.001,
+        "sat": 1.014,
+        "texte_y": 0.284,
+        "visage": [
+          0.255,
+          0.524
+        ]
+      },
+      "signature": "a1b5a74529",
+      "etoile": true,
+      "tg_message_id": 401,
+      "tg_file_id": "BAACAgQAAxkDAAIBkWsuBlO4FRnqwR4tY-3lPEp9rBAbAAIWIwACQrZxUYdvZSiePNeOPQQ",
+      "legende_bot": "Elle dit que c'est de l'amour, moi j'appelle ça du chauffage.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667085533043218",
+        "essai": true,
+        "son": true
+      }
     },
     {
       "id": "2026-12-25-4",

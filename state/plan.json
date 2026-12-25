@@ -176,10 +176,65 @@
       "lien": "https://www.instagram.com/reel/DhXodD-M9aS/"
     },
     {
+      "id": "2026-12-25-8",
+      "version": 1,
+      "creneau": "12:07",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 2,
+      "media_id": "",
+      "phrase": "Dites-moi que c'est pas si grave.\nJ'ai liké une photo de ma belle-mère. De 2014.",
+      "structure": "« Dites-moi que c'est pas si grave. / [aveu] »",
+      "inspiration": "US",
+      "source_idee": "tendance US « Tell me it isn't that bad »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "Tell me it isn't that bad",
+        "chiffres": "4,5 millions de vues",
+        "lien": "https://ppl.studio/viral-formats/tell-me-it-isnt-that-bad-fail-shot"
+      },
+      "ambiance": "petite honte dramatique",
+      "son": {
+        "audio_id": "1504185981592554",
+        "titre": "The End Of The World (From “Avengers: Doomsday”)",
+        "artiste": "SIENNA SPIRO",
+        "duree_s": 171
+      },
+      "legende": "J'ai retiré le like, donc maintenant c'est encore plus louche.",
+      "source_id": "web-tell-me-it-isn-t-that-bad",
+      "note": 61,
+      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
+      "recette": {
+        "debut": 0.02,
+        "duree": 6.39,
+        "vitesse": 0.923,
+        "miroir": false,
+        "zoom": 1.086,
+        "cadre_x": 0.36,
+        "cadre_y": 0.42,
+        "lum": 0.014,
+        "sat": 1.037,
+        "texte_y": 0.419,
+        "visage": [
+          0.047,
+          0.473
+        ]
+      },
+      "signature": "c436b450df",
+      "tg_message_id": 408,
+      "tg_file_id": "BAACAgQAAxkDAAIBmGsuBqXzYIp2XwsinOcPeURwxGfuAAIdIwACQrZxUT3BkyFxX-WzPQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667086172043218",
+        "essai": true,
+        "son": true
+      }
+    },
+    {
       "id": "2026-12-25-4",
       "version": 1,
       "creneau": "12:30",
-      "statut": "propose",
+      "statut": "refuse",
       "essai": true,
       "tentatives": 0,
       "media_id": "",
@@ -228,7 +283,7 @@
       "id": "2026-12-25-5",
       "version": 1,
       "creneau": "14:00",
-      "statut": "propose",
+      "statut": "refuse",
       "essai": true,
       "tentatives": 0,
       "media_id": "",
@@ -298,7 +353,7 @@
         "artiste": "Comme Un Coeur",
         "duree_s": 232
       },
-      "legende": "Au bout de trois fois, je souris et je dis oui.",
+      "legende": "",
       "source_id": "reel-when-ppl-think-my-whimsy-and-lighthearted-nature-i",
       "note": 70,
       "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
@@ -320,7 +375,10 @@
       },
       "signature": "27f6d40f83",
       "tg_message_id": 406,
-      "tg_file_id": "BAACAgQAAxkDAAIBlmsuBo6ua5dhqGGFg38rgkPVm0psAAIbIwACQrZxUbJ0PojvaziuPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBlmsuBo6ua5dhqGGFg38rgkPVm0psAAIbIwACQrZxUbJ0PojvaziuPQQ",
+      "legende_bot": "Au bout de trois fois, je souris et je dis oui.",
+      "sans_legende": true,
+      "legende_perso": false
     },
     {
       "id": "2026-12-25-7",
@@ -347,7 +405,7 @@
         "artiste": "Baltic Sea Philharmonic, Kristjan Järvi",
         "duree_s": 440
       },
-      "legende": "Tu sens plus tes jambes, je le sais.",
+      "legende": "",
       "source_id": "reel-your-sign-to-go-drunk-bowling",
       "note": 69,
       "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
@@ -369,56 +427,10 @@
       },
       "signature": "13b9c39fd2",
       "tg_message_id": 407,
-      "tg_file_id": "BAACAgQAAxkDAAIBl2suBqDoOga1RuWuulQ6deXTZSVKAAIcIwACQrZxUWThVVEAAdXl2j0E"
-    },
-    {
-      "id": "2026-12-25-8",
-      "version": 1,
-      "creneau": "18:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Dites-moi que c'est pas si grave.\nJ'ai liké une photo de ma belle-mère. De 2014.",
-      "structure": "« Dites-moi que c'est pas si grave. / [aveu] »",
-      "inspiration": "US",
-      "source_idee": "tendance US « Tell me it isn't that bad »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "Tell me it isn't that bad",
-        "chiffres": "4,5 millions de vues",
-        "lien": "https://ppl.studio/viral-formats/tell-me-it-isnt-that-bad-fail-shot"
-      },
-      "ambiance": "petite honte dramatique",
-      "son": {
-        "audio_id": "1504185981592554",
-        "titre": "The End Of The World (From “Avengers: Doomsday”)",
-        "artiste": "SIENNA SPIRO",
-        "duree_s": 171
-      },
-      "legende": "J'ai retiré le like, donc maintenant c'est encore plus louche.",
-      "source_id": "web-tell-me-it-isn-t-that-bad",
-      "note": 61,
-      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
-      "recette": {
-        "debut": 0.02,
-        "duree": 6.39,
-        "vitesse": 0.923,
-        "miroir": false,
-        "zoom": 1.086,
-        "cadre_x": 0.36,
-        "cadre_y": 0.42,
-        "lum": 0.014,
-        "sat": 1.037,
-        "texte_y": 0.419,
-        "visage": [
-          0.047,
-          0.473
-        ]
-      },
-      "signature": "c436b450df",
-      "tg_message_id": 408,
-      "tg_file_id": "BAACAgQAAxkDAAIBmGsuBqXzYIp2XwsinOcPeURwxGfuAAIdIwACQrZxUT3BkyFxX-WzPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBl2suBqDoOga1RuWuulQ6deXTZSVKAAIcIwACQrZxUWThVVEAAdXl2j0E",
+      "legende_bot": "Tu sens plus tes jambes, je le sais.",
+      "sans_legende": true,
+      "legende_perso": false
     },
     {
       "id": "2026-12-25-9",

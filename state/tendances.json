@@ -135,6 +135,30 @@
       "phrase": "how that one last plot twist the universe saved for the end of the year sounds:",
       "compte": "ankitashaarmaa",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "derrière-chaque-belle-femme",
+      "phrase": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues",
+      "compte": "vladaberrin",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "cher-père-noël-je-voudrais",
+      "phrase": "dear santa, a nervous system that can tolerate existing",
+      "compte": "vladaberrin",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-25",
+      "source": "veille",
+      "format": "on-me-croit-naïf-en-vrai",
+      "phrase": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and trauma",
+      "compte": "vladaberrin",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -189,6 +213,18 @@
     "dernier-plot-twist-de-lannée": {
       "nom": "Dernier plot twist de l'année",
       "modele": "Le bruit que fait le dernier plot twist que l'univers t'a gardé pour [fin de période] :"
+    },
+    "derrière-chaque-belle-femme": {
+      "nom": "Derrière chaque belle femme",
+      "modele": "Derrière chaque [personne admirable], il y a [petits soucis de santé peu glamour]"
+    },
+    "cher-père-noël-je-voudrais": {
+      "nom": "Cher Père Noël, je voudrais",
+      "modele": "Cher Père Noël, [capacité de base qui me manque pour vivre normalement]"
+    },
+    "on-me-croit-naïf-en-vrai": {
+      "nom": "On me croit naïf, en vrai",
+      "modele": "Quand les gens pensent que [trait léger] vient de [explication naïve] alors que ça vient de [vraie raison bien plus sombre]"
     }
   },
   "nouvelles": []

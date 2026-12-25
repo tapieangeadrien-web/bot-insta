@@ -96,6 +96,25 @@
       "phrase": "एक saying hai"
     },
     {
+      "compte": "vladaberrin",
+      "pays": "US",
+      "abonnes": 16242,
+      "vues": 121058,
+      "x_ordinaire": 17.1,
+      "x_abonnes": 7.45,
+      "likes": 12507,
+      "commentaires": 35,
+      "interactions_pct": 10.4,
+      "date": "2026-12-25",
+      "legende": "🙏🏻",
+      "lien": "https://www.instagram.com/reel/DhD9YXlhYIe/",
+      "phrase_ecran": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues",
+      "une_phrase": true,
+      "mecanisme": "Un proverbe solennel et flatteur débouche sur des petits bobos peu glamour : avoir le défaut prouve qu'on est belle.",
+      "declencheur": "Une fille à sa copine intolérante au lactose : c'est toi, donc t'es belle",
+      "phrase": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues"
+    },
+    {
       "compte": "imjustinrandall",
       "pays": "US",
       "abonnes": 25217,
@@ -132,6 +151,25 @@
       "mecanisme": "La phrase s'arrête sur deux-points : c'est le son qui donne la chute, chacun y projette son propre rebondissement.",
       "declencheur": "Une fille à sa meilleure amie, qui attend un dernier rebondissement",
       "phrase": "how that one last plot twist the universe saved for the end of the year sounds:"
+    },
+    {
+      "compte": "vladaberrin",
+      "pays": "US",
+      "abonnes": 16242,
+      "vues": 75179,
+      "x_ordinaire": 10.6,
+      "x_abonnes": 4.63,
+      "likes": 8301,
+      "commentaires": 10,
+      "interactions_pct": 11.1,
+      "date": "2026-12-25",
+      "legende": "🙏🏻🙏🏻🙏🏻",
+      "lien": "https://www.instagram.com/reel/DhThCXWBP8m/",
+      "phrase_ecran": "dear santa, a nervous system that can tolerate existing",
+      "une_phrase": true,
+      "mecanisme": "Une lettre d'enfant au père Noël réclame, au lieu d'un cadeau, le minimum vital que tout adulte devrait déjà avoir.",
+      "declencheur": "Une anxieuse à son amie aussi à bout, pour dire : pareil",
+      "phrase": "dear santa, a nervous system that can tolerate existing"
     },
     {
       "compte": "dallasc_lifts",
@@ -229,6 +267,25 @@
       "phrase": "Working the week of Christmas:"
     },
     {
+      "compte": "vladaberrin",
+      "pays": "US",
+      "abonnes": 16242,
+      "vues": 26168,
+      "x_ordinaire": 3.7,
+      "x_abonnes": 1.61,
+      "likes": 1552,
+      "commentaires": 2,
+      "interactions_pct": 5.9,
+      "date": "2026-12-25",
+      "legende": ".",
+      "lien": "https://www.instagram.com/reel/DhOGBGlBkcu/",
+      "phrase_ecran": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and traumatic experiences",
+      "une_phrase": true,
+      "mecanisme": "Le malentendu renversé : la légèreté qu'on prend pour de la naïveté est en fait la preuve qu'on a tout encaissé.",
+      "declencheur": "Une fille à l'amie toujours joyeuse dont elle connaît les galères",
+      "phrase": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and traumatic experiences"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39560,
@@ -287,10 +344,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "24/12 21:26",
+    "quand": "25/12 05:56",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 0,
-    "une_phrase": 0
+    "reels_retenus": 3,
+    "images_lues": 3,
+    "une_phrase": 3
   }
 }

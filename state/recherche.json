@@ -1,6 +1,38 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "formats": [
+    {
+      "nom": "Tell me it isn't that bad",
+      "modele_us": "Tell me it isn't that bad",
+      "exemple_us": "Tell me it isn't that bad",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "4,5 millions de vues",
+      "mecanisme": "On supplie le public de mentir devant un ratage évident. Tout le monde commente pour rassurer ou pour enfoncer. Dans l'original, un plan fixe de 7 secondes montre un sapin de Noël tout maigre, sans personne à l'image ni voix. Pour l'adapter, il faut que le ratage se voie à côté du créateur ou sur lui.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2026-12-06",
+      "source": "https://ppl.studio/viral-formats/tell-me-it-isnt-that-bad-fail-shot",
+      "date_source": "Exemple viral du 6 décembre 2026, page actualisée le 24 décembre 2026",
+      "id": "web-tell-me-it-isn-t-that-bad",
+      "vu_le": "2026-12-25"
+    },
+    {
+      "nom": "Ton vœu pour 2027 ?",
+      "modele_us": "what's your wish for 2027?",
+      "exemple_us": "what's your wish for 2027?",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "1,4 million de vues ; 195 publications",
+      "mecanisme": "Question directe au public, à laquelle tout le monde a une réponse en cette fin d'année : on commente son vœu, sérieux ou idiot. Peu drôle telle quelle, il faut lui ajouter une chute de mauvaise foi.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2026-12-24",
+      "source": "https://virlo.ai/trends/whats-your-wish-for-2027",
+      "date_source": "Relevé Virlo du 24 décembre 2026",
+      "id": "web-ton-v-u-pour-2027",
+      "vu_le": "2026-12-25"
+    },
     {
       "nom": "What's it like being married to a…?",
       "modele_us": "What's it like being married to a ___? / How should I know? Ask him.",
@@ -417,24 +449,37 @@
     "elsaamrtnz": "introuvable ou pas en compte pro",
     "jules.bhg": "presque pas de Reels",
     "veuurg": "introuvable ou pas en compte pro",
-    "maiwen_mahe": "introuvable ou pas en compte pro"
+    "maiwen_mahe": "introuvable ou pas en compte pro",
+    "the.corporatemullet": "112750 abonnés",
+    "xanderkerber": "257497 abonnés",
+    "lennymarcusnyc": "presque pas de Reels",
+    "cyclopathcomedy": "presque pas de Reels",
+    "gravel_tryhard": "presque pas de Reels",
+    "djgolfdude": "introuvable ou pas en compte pro",
+    "darkchocolate974": "introuvable ou pas en compte pro",
+    "manuel51661": "introuvable ou pas en compte pro",
+    "kyfrm2": "introuvable ou pas en compte pro",
+    "mroggow2216": "introuvable ou pas en compte pro",
+    "xsb3l": "introuvable ou pas en compte pro",
+    "carolinelovesjosh": "introuvable ou pas en compte pro",
+    "brentandmo": "introuvable ou pas en compte pro",
+    "mikaylanogueira": "introuvable ou pas en compte pro"
   },
   "bilan": {
-    "formats_trouves": 29,
-    "formats_gardes": 12,
+    "formats_trouves": 26,
+    "formats_gardes": 2,
     "ecartes": {
-      "sans phrase exacte": 5,
-      "demande un playback ou un montage": 6,
-      "dépassée": 2,
-      "déjà connue": 4
+      "demande un playback ou un montage": 11,
+      "sans phrase exacte": 6,
+      "dépassée": 7
     },
-    "comptes_proposes": 178,
-    "comptes_verifies": 146,
-    "comptes_ajoutes": 97,
+    "comptes_proposes": 51,
+    "comptes_verifies": 42,
+    "comptes_ajoutes": 28,
     "comptes_a_verifier": 0,
-    "comptes_suivis": 125
+    "comptes_suivis": 141
   },
-  "quand": "2026-12-24T17:26+01:00",
-  "tour": 5,
+  "quand": "2026-12-25T05:56+01:00",
+  "tour": 6,
   "version": 2
 }

@@ -121,10 +121,10 @@
       "id": "2026-12-25-3",
       "version": 1,
       "creneau": "12:06",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 1,
-      "media_id": "",
+      "media_id": "18123026938806196",
       "phrase": "Comment j'écoute les règles d'un jeu de société\navant de dire vas-y, on verra en jouant.",
       "structure": "« Comment j'écoute… / avant de… »",
       "inspiration": "US",
@@ -171,7 +171,9 @@
         "id": "18667085923043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXodD-M9aS/"
     },
     {
       "id": "2026-12-25-4",

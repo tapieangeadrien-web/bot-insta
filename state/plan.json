@@ -28,7 +28,7 @@
         "artiste": "NoCleverName",
         "duree_s": 193
       },
-      "legende": "Elle marche depuis 2014, mais seulement quand je suis là.",
+      "legende": "",
       "source_id": "reel-pov-you-fly-to-australia-to-surprise-your-sister-f",
       "note": 83,
       "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
@@ -51,57 +51,10 @@
       "signature": "f579d97f68",
       "etoile": true,
       "tg_message_id": 402,
-      "tg_file_id": "BAACAgQAAxkDAAIBkmsuBlko3ZzCdhoXQc2W3fbvM9WwAAIXIwACQrZxUY97JJvHMEE9PQQ"
-    },
-    {
-      "id": "2026-12-25-3",
-      "version": 1,
-      "creneau": "11:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Comment j'écoute les règles d'un jeu de société\navant de dire vas-y, on verra en jouant.",
-      "structure": "« Comment j'écoute… / avant de… »",
-      "inspiration": "US",
-      "source_idee": "tendance US « L'enquêteur de textos (Paid Me No Mind) »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "how I analyze someone's tone",
-        "chiffres": "relevé du 18/12",
-        "lien": "https://newengen.com/insights/tiktok-trends/"
-      },
-      "ambiance": "faux sérieux",
-      "son": {
-        "audio_id": "963038759730365",
-        "titre": "Eyes Without a Face (Instrumental)",
-        "artiste": "Comme Un Coeur",
-        "duree_s": 232
-      },
-      "legende": "Et au bout de dix minutes, j'accuse tout le monde de tricher.",
-      "source_id": "web-l-enqu-teur-de-textos-paid-me-no-mind",
-      "note": 76,
-      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
-      "recette": {
-        "debut": 1.26,
-        "duree": 6.17,
-        "vitesse": 1.061,
-        "miroir": false,
-        "zoom": 1.053,
-        "cadre_x": 0.47,
-        "cadre_y": 0.84,
-        "lum": 0.009,
-        "sat": 1.018,
-        "texte_y": 0.278,
-        "visage": [
-          0.078,
-          0.584
-        ]
-      },
-      "signature": "680c91fc20",
-      "etoile": true,
-      "tg_message_id": 403,
-      "tg_file_id": "BAACAgQAAxkDAAIBk2suBnBaUqJrPDPLELpBSuYv3M4OAAIYIwACQrZxURQy1thjgG91PQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBkmsuBlko3ZzCdhoXQc2W3fbvM9WwAAIXIwACQrZxUY97JJvHMEE9PQQ",
+      "legende_bot": "Elle marche depuis 2014, mais seulement quand je suis là.",
+      "sans_legende": true,
+      "legende_perso": false
     },
     {
       "id": "2026-12-25-1",
@@ -163,6 +116,62 @@
       },
       "essai_effectif": true,
       "lien": "https://www.instagram.com/reel/DhXoXoIB5uk/"
+    },
+    {
+      "id": "2026-12-25-3",
+      "version": 1,
+      "creneau": "12:06",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "",
+      "phrase": "Comment j'écoute les règles d'un jeu de société\navant de dire vas-y, on verra en jouant.",
+      "structure": "« Comment j'écoute… / avant de… »",
+      "inspiration": "US",
+      "source_idee": "tendance US « L'enquêteur de textos (Paid Me No Mind) »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "how I analyze someone's tone",
+        "chiffres": "relevé du 18/12",
+        "lien": "https://newengen.com/insights/tiktok-trends/"
+      },
+      "ambiance": "faux sérieux",
+      "son": {
+        "audio_id": "963038759730365",
+        "titre": "Eyes Without a Face (Instrumental)",
+        "artiste": "Comme Un Coeur",
+        "duree_s": 232
+      },
+      "legende": "Et au bout de dix minutes, j'accuse tout le monde de tricher.",
+      "source_id": "web-l-enqu-teur-de-textos-paid-me-no-mind",
+      "note": 76,
+      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
+      "recette": {
+        "debut": 1.26,
+        "duree": 6.17,
+        "vitesse": 1.061,
+        "miroir": false,
+        "zoom": 1.053,
+        "cadre_x": 0.47,
+        "cadre_y": 0.84,
+        "lum": 0.009,
+        "sat": 1.018,
+        "texte_y": 0.278,
+        "visage": [
+          0.078,
+          0.584
+        ]
+      },
+      "signature": "680c91fc20",
+      "etoile": true,
+      "tg_message_id": 403,
+      "tg_file_id": "BAACAgQAAxkDAAIBk2suBnBaUqJrPDPLELpBSuYv3M4OAAIYIwACQrZxURQy1thjgG91PQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667085923043218",
+        "essai": true,
+        "son": true
+      }
     },
     {
       "id": "2026-12-25-4",

@@ -236,10 +236,10 @@
       "id": "2026-12-25-10",
       "version": 1,
       "creneau": "12:08",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 1,
-      "media_id": "",
+      "media_id": "18150342613513128",
       "phrase": "Ça fait quoi d'être en couple avec un canon ?\nAucune idée, demandez à ma copine.",
       "structure": "« Ça fait quoi d'être en couple avec… ? / Demandez-lui »",
       "inspiration": "US",
@@ -285,7 +285,9 @@
         "id": "18667086319043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXoqn1gNVo/"
     },
     {
       "id": "2026-12-25-4",

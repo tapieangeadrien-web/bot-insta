@@ -7,7 +7,7 @@
   "fait": {
     "jeton": "2026-12-25",
     "veille": "2026-12-25",
-    "recap": "2026-12-24",
+    "recap": "2026-12-25",
     "audit": "2026-S51",
     "plan_essais_2026-12-01": 2,
     "hebdo": "2026-S51",
@@ -187,13 +187,13 @@
   "a_faire": [],
   "attente": null,
   "tour_veille": {
-    "runnerblagueur": "2026-12-25T05:56+01:00",
+    "runnerblagueur": "2026-12-25T08:56+01:00",
     "corporate_life_diaries": "2026-12-25T07:56+01:00",
     "smittyspeaks_": "2026-12-25T07:56+01:00",
     "katepallardy": "2026-12-25T07:56+01:00",
     "funny.gym": "2026-12-25T07:56+01:00",
     "mid.30s": "2026-12-25T07:37+01:00",
-    "nina_coach_sportif": "2026-12-25T05:56+01:00",
+    "nina_coach_sportif": "2026-12-25T08:56+01:00",
     "dmicheleeee": "2026-12-25T07:37+01:00",
     "callmebyyourcarl": "2026-12-25T07:37+01:00",
     "thomandmariah": "2026-12-25T07:56+01:00",
@@ -297,8 +297,8 @@
     "thoomas.barre": "2026-12-25T07:56+01:00",
     "clara_the_b_rat": "2026-12-25T07:56+01:00",
     "jadley_b": "2026-12-25T07:56+01:00",
-    "unapprentietsonpatron": "2026-12-25T05:56+01:00",
-    "simplement_carla": "2026-12-25T05:56+01:00",
+    "unapprentietsonpatron": "2026-12-25T08:56+01:00",
+    "simplement_carla": "2026-12-25T08:56+01:00",
     "mamzelle_galy": "2026-12-25T05:56+01:00",
     "shadcomedy": "2026-12-25T08:26+01:00",
     "tacosandjokes": "2026-12-25T08:26+01:00",
@@ -312,22 +312,22 @@
     "jonathancomedy": "2026-12-25T08:26+01:00",
     "nowayneinhell": "2026-12-25T08:26+01:00",
     "yoskoooo": "2026-12-25T08:26+01:00",
-    "ryankeefecomedy": "2026-12-25T05:56+01:00",
-    "josh.simensky": "2026-12-25T05:56+01:00",
-    "ryan.triathlon": "2026-12-25T05:56+01:00",
-    "runschimarun": "2026-12-25T05:56+01:00",
-    "run_rhandi_run": "2026-12-25T05:56+01:00",
-    "mikeobery": "2026-12-25T05:56+01:00",
-    "iwanrunner": "2026-12-25T05:56+01:00",
-    "midlife_runner": "2026-12-25T05:56+01:00",
-    "tommylaughrun": "2026-12-25T05:56+01:00",
-    "mileswithem44": "2026-12-25T05:56+01:00",
-    "scottythomas.golf": "2026-12-25T05:56+01:00",
-    "lydiaragonesi": "2026-12-25T05:56+01:00",
-    "vladaberrin": "2026-12-25T05:56+01:00",
-    "solcoffeeri": "2026-12-25T05:56+01:00",
-    "eubank.bella": "2026-12-25T05:56+01:00",
-    "themidwesti": "2026-12-25T05:56+01:00"
+    "ryankeefecomedy": "2026-12-25T08:56+01:00",
+    "josh.simensky": "2026-12-25T08:56+01:00",
+    "ryan.triathlon": "2026-12-25T08:56+01:00",
+    "runschimarun": "2026-12-25T08:56+01:00",
+    "run_rhandi_run": "2026-12-25T08:56+01:00",
+    "mikeobery": "2026-12-25T08:56+01:00",
+    "iwanrunner": "2026-12-25T08:56+01:00",
+    "midlife_runner": "2026-12-25T08:56+01:00",
+    "tommylaughrun": "2026-12-25T08:56+01:00",
+    "mileswithem44": "2026-12-25T08:56+01:00",
+    "scottythomas.golf": "2026-12-25T08:56+01:00",
+    "lydiaragonesi": "2026-12-25T08:56+01:00",
+    "vladaberrin": "2026-12-25T08:56+01:00",
+    "solcoffeeri": "2026-12-25T08:56+01:00",
+    "eubank.bella": "2026-12-25T08:56+01:00",
+    "themidwesti": "2026-12-25T08:56+01:00"
   },
   "vus_veille": [
     "18459123763126618",
@@ -426,7 +426,7 @@
   "menu": "04173f52b6",
   "tableau": {
     "date": "2026-12-25",
-    "titre": "Tes 10 Reels du jour",
+    "titre": "10 Reels attendent ton choix",
     "ids": [
       "2026-12-25-1",
       "2026-12-25-2",
@@ -440,7 +440,7 @@
       "2026-12-25-10"
     ],
     "choisis": [],
-    "message_id": 411,
-    "empreinte": "23d3fef6b3ae"
+    "message_id": 413,
+    "empreinte": "f3856a991960"
   }
 }

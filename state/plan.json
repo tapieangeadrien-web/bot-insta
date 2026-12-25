@@ -107,10 +107,10 @@
       "id": "2026-12-25-1",
       "version": 1,
       "creneau": "12:05",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 1,
-      "media_id": "",
+      "media_id": "18043099601654860",
       "phrase": "Derrière chaque femme magnifique,\nil y a deux pieds glacés et un homme qui a rien demandé.",
       "structure": "derrière chaque femme magnifique, il y a…",
       "inspiration": "US",
@@ -160,7 +160,9 @@
         "id": "18667085533043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhXoXoIB5uk/"
     },
     {
       "id": "2026-12-25-4",

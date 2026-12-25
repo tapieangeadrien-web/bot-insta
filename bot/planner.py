@@ -86,9 +86,12 @@ def contexte(app) -> dict:
     uniques = {}
     for r in store.lire("inspirations", {"reels": []})["reels"]:
         uniques.setdefault(f"reel-{veille_reels.cle_phrase(r['phrase'])}", r)
-    reels = [{"id": cle, **{k: r[k] for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct",
-                                                      "mecanisme", "declencheur") if r.get(k)}}
-             for cle, r in uniques.items() if usages.get(cle, 0) < 2][:24]
+    # mêmes règles pour les Reels de petits comptes : les phrases neuves d'abord, et deux par compte au plus
+    neufs = sorted((cle for cle, r in uniques.items() if usages.get(cle, 0) < 2 and veille_reels.valable(r)),
+                   key=lambda cle: usages.get(cle, 0))
+    reels = [{"id": f"reel-{veille_reels.cle_phrase(r['phrase'])}",
+              **{k: r[k] for k in ("phrase", "pays", "compte", "abonnes", "vues", "interactions_pct", "mecanisme", "declencheur")
+                 if r.get(k)}} for r in veille_reels.varier([uniques[cle] for cle in neufs])[:24]]
     noms_sources = {f["id"]: f"tendance US « {f['nom']} »" for f in formats}
     noms_sources |= {r["id"]: f"Reel de @{r['compte']} ({r['vues']:,} vues)".replace(",", " ") for r in reels}
     siens = succes(app, lignes)
@@ -175,11 +178,13 @@ def _normaliser(idee: dict, sons: list, deja: set, rng: random.Random) -> dict |
     if coupe:
         legende = coupe.group(1)
     par_id = {s["audio_id"]: s for s in sons}
-    son = par_id.get(str(idee.get("audio_id", ""))) or (rng.choice(sons) if sons else None)
+    voulus = [par_id[a] for a in dict.fromkeys(map(str, idee.get("sons") or [])) if a in par_id]
+    musiques = voulus + rng.sample([s for s in sons if s not in voulus], len(sons) - len(voulus))
     return {
         "phrase": phrase, "structure": idee.get("structure", "")[:60], "inspiration": idee.get("inspiration", "STATS"),
         "source_idee": idee.get("source", "")[:120], "modele": None, "ambiance": idee.get("ambiance", "")[:40],
-        "son": son, "legende": legende, "clips_voulus": [c for c in idee.get("clips", []) if isinstance(c, str)][:6],
+        "son": musiques[0] if musiques else None, "sons_voulus": musiques, "legende": legende,
+        "clips_voulus": [c for c in idee.get("clips", []) if isinstance(c, str)][:6],
     }
 
 
@@ -224,8 +229,8 @@ def idees(app, nb: int, ctx: dict | None = None) -> list[dict]:
             for numero_idee, idee in enumerate(bonnes, start=1):
                 idee["note"] = notes.get(numero_idee, 0)
             bonnes.sort(key=lambda idee: -idee["note"])
-        except llm.LLMErreur:
-            pass                                        # sans jury : on garde l'ordre proposé
+        except llm.LLMErreur as err:                    # sans jury : on garde l'ordre proposé
+            store.erreur("jury des phrases", err)
         choisies = variete.choisir(app, bonnes, manque)
         variete.memoriser(app, choisies)
         gardees += choisies
@@ -268,6 +273,17 @@ def choisir_clip(app, rng: random.Random, pris: set) -> str:
     reserve = frais or sorted(libres, key=repos, reverse=True)[:max(1, len(libres) // 2)]
     poids = [2.0 if c in prefs["clips_plus"] else 0.5 if c in prefs["clips_moins"] else 1.0 for c in reserve]
     return rng.choices(reserve, poids)[0]
+
+
+def musiques_prises(reels: list) -> set[str]:
+    """Les musiques des Reels du jour (un Reel refusé ou raté rend la sienne)."""
+    return {r["son"]["audio_id"] for r in reels if r.get("son") and r["statut"] in ("propose", "valide", "en_cours", "publie")}
+
+
+def musique_unique(reel: dict, autres: list) -> None:
+    """Deux Reels du même jour n'ont jamais la même musique : la préférée encore libre, sinon une autre tendance."""
+    prises = musiques_prises(autres)
+    reel["son"] = next((s for s in reel.pop("sons_voulus", []) if s["audio_id"] not in prises), reel.get("son"))
 
 
 def legende_unique(reel: dict, autres: list) -> None:
@@ -618,6 +634,7 @@ def construire(app) -> dict:
             reel["clips_voulus"] = [clips[i], *(c for c in reel.get("clips_voulus", []) if c != clips[i])]
         habiller(app, reel, pris | {c for k, c in clips.items() if k > i})      # ceux des textes suivants leur sont gardés
         legende_unique(reel, plan["reels"])
+        musique_unique(reel, plan["reels"])
         pris.add(reel["clip"])
         plan["reels"].append(reel)
     nouveaux = plan["reels"][len(gardes):]
@@ -823,6 +840,7 @@ def ajouter(app, idee: dict, clip: str | None = None) -> dict:
     reel["clips_voulus"] = sorted(reel.get("clips_voulus", []), key=lambda c: c in en_attente)
     habiller(app, reel, {r["clip"] for r in plan["reels"] if r["statut"] in ("valide", "en_cours", "publie")}, impose=clip)
     legende_unique(reel, plan["reels"])
+    musique_unique(reel, plan["reels"])
     envoyer_apercu(app, reel)
     plan["reels"] = sorted(plan["reels"] + [reel], key=lambda r: r["creneau"])
     store.ecrire("plan", plan)
@@ -834,8 +852,9 @@ def depuis_phrase(app, phrase: str, clip: str | None = None) -> dict:
     phrase, ctx = render.nettoyer(phrase), contexte(app)
     try:
         habillage = llm.habiller_phrase(phrase, ctx)
-    except llm.LLMErreur:
-        habillage = {}                                   # Claude indisponible : vidéo et musique au hasard, sans légende
+    except llm.LLMErreur as err:                         # Claude indisponible : vidéo et musique au hasard, sans légende
+        store.erreur("habillage de sa phrase", err)
+        habillage = {}
     idee = _normaliser({"phrase": "Phrase du créateur", **habillage}, ctx["sons"], set(), random.Random())
     idee.update(phrase=phrase, structure="phrase du créateur", inspiration="PERSO", source_idee="ta phrase", titre="Ton Reel")
     if not idee["legende"]:
@@ -880,6 +899,7 @@ def regenerer(app, plan: dict, reel: dict, impose: dict | None = None) -> None:
     reel["version"] = reel.get("version", 1) + 1
     reel["statut"] = "propose"
     legende_unique(reel, [r for r in plan["reels"] if r is not reel])
+    musique_unique(reel, [r for r in plan["reels"] if r is not reel])
     habiller(app, reel, {r["clip"] for r in plan["reels"] if r is not reel})
     if ancien_message:
         try:

@@ -85,36 +85,41 @@ def tick() -> None:
 
 # ------------------------------------------------------------------ garde-fous
 def _essayer(app, nom: str, fonction, alerte_unique: bool = True) -> bool:
+    app.claude_absent = False
     try:
         fonction(app)
         return True
     except Exception as err:
-        store.erreur(nom, f"{type(err).__name__}: {err}")
+        app.claude_absent = getattr(err, "passagere", False)
+        store.erreur(nom, err if isinstance(err, llm.LLMErreur) else f"{type(err).__name__}: {err}")
         if isinstance(err, MetaErreur) and err.jeton_invalide:
             app.alerte("jeton", "Le jeton Meta n'est plus valide. Refais l'étape « jeton » du guide puis mets à jour "
                                 "le secret META_ACCESS_TOKEN.")
         elif alerte_unique:
-            app.alerte(nom, f"« {nom} » a échoué : {err}")
+            app.alerte(nom, f"« {nom} » a échoué : {err}" + (" Je réessaie tout seul toutes les 30 minutes." if app.claude_absent else ""))
         else:
-            app.dire(f"⚠️ « {e(nom)} » a échoué : {e(err)}")
+            app.dire(f"⚠️ « {e(nom)} » a échoué : {e(err)}" + (" Redemande-le-moi un peu plus tard." if app.claude_absent else ""))
         return False
 
 
 def _une_fois(app, nom: str, periode: str, fonction, meme_si_echec: bool = False) -> None:
+    """« meme_si_echec » : pas de deuxième essai après un échec, sauf si c'est Claude qui était absent."""
     if app.deja_fait(nom, periode):
         return
-    if _essayer(app, nom, fonction) or meme_si_echec:
+    if _essayer(app, nom, fonction) or meme_si_echec and not app.claude_absent:
         app.marquer(nom, periode)
 
 
 def _plan(app) -> bool:
-    """Construit le plan du jour ; 3 essais au maximum dans la journée."""
+    """Construit le plan du jour ; 3 essais au maximum dans la journée, sans compter ceux où Claude était absent."""
     cle = f"plan_essais_{app.jour}"
     essais = app.etat["fait"].get(cle, 0)
     if essais >= 3:
         return False
     if _essayer(app, "plan du jour", planner.construire):
         return True
+    if app.claude_absent:                                # limite de l'abonnement, panne : on réessaie à chaque passage
+        return False
     app.etat["fait"] = {k: v for k, v in app.etat["fait"].items() if not k.startswith("plan_essais_")}
     app.etat["fait"][cle] = essais + 1
     app.sauver()

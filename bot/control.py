@@ -84,7 +84,8 @@ def traiter(app, attente: int = 0) -> list[str]:
                 _message(app, message)
         except Exception as err:
             store.erreur("action Telegram", err)
-            app.tg.message(f"⚠️ Action non exécutée : {e(err)}")
+            app.tg.message(f"⚠️ Action non exécutée : {e(err)}"
+                           + (" Refais ce geste un peu plus tard." if getattr(err, "passagere", False) else ""))
     try:
         videotheque.traiter_file(app)     # vidéos reçues à l'instant (un album arrive en plusieurs messages)
     except Exception as err:
@@ -266,6 +267,8 @@ def _menu_son(app, identifiant: str) -> None:
     if not sons:
         app.tg.message("Aucun autre son tendance disponible pour l'instant.")
         return
+    prises = planner.musiques_prises([r for r in plan["reels"] if r is not reel])
+    sons = [s for s in sons if s["audio_id"] not in prises] or sons
     choix = random.sample(sons, min(6, len(sons)))
     app.etat["sons_menu"] = {"reel": identifiant, "sons": choix}
     app.sauver()
@@ -835,7 +838,9 @@ def _commande(app, texte: str) -> list[str]:
         liste, nom = veille.comptes(), mots[1].lstrip("@").lower()
         for pays in ("fr", "us"):
             liste[pays] = [c for c in liste[pays] if c != nom]
+        liste["siens"] = [c for c in liste.get("siens", []) if c != nom]
         store.ecrire("comptes", liste)
+        recherche.oublier(nom)
         app.tg.message(f"➖ @{e(nom)} retiré.")
     elif cmd == "/apercus":
         return ["apercus"]

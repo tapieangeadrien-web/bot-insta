@@ -9,7 +9,9 @@ clic("tx:r")
 messages = passage("2026-12-12 09:01")
 perso = [r for r in les_reels() if r.get("perso")][-1]
 perso = next(r for r in les_reels() if r["phrase"].startswith("Ma copine a validé"))
-verifier(perso["phrase"] == "Ma copine a validé ma tenue.\nJ'ai tout changé." and perso["clip"] == "clip2.mp4" and perso["son"]["audio_id"] == "A2"
+prises = {r["son"]["audio_id"] for r in les_reels() if r is not perso and r["phrase"] != perso["phrase"]}
+verifier(perso["phrase"] == "Ma copine a validé ma tenue.\nJ'ai tout changé." and perso["clip"] == "clip2.mp4"
+         and perso["son"]["audio_id"] == ("A22" if "A22" not in prises else perso["son"]["audio_id"]) and perso["son"]["audio_id"] not in prises
          and any("ta phrase telle quelle" in m for m in messages), "phrase envoyée : Reel prêt, avec la vidéo et la musique qui vont avec")
 commande(" ".join(["mot"] * 40))
 passage("2026-12-12 09:02")

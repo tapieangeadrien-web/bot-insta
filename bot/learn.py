@@ -75,7 +75,8 @@ def hebdo(app) -> None:
     profil = app.meta.profil()
     semaine = [l for l in lignes if l["date"] >= temps.jour_iso(app.maintenant - temps.timedelta(days=7))]
     vues_moy = round(mean(store.nombre(l["h24_vues"]) for l in semaine)) if semaine else 0
-    suivi = app.etat["suivi"]
+    # (refait plus tard si Claude était absent : la semaine ne compte qu'une fois)
+    suivi = [s for s in app.etat["suivi"] if s["semaine"] != app.maintenant.strftime("%G-S%V")]
     suivi.append({"semaine": app.maintenant.strftime("%G-S%V"), "abonnes": profil.get("followers_count", 0),
                   "reels": len(semaine), "vues_moy_24h": vues_moy})
     app.etat["suivi"] = suivi[-60:]
@@ -206,8 +207,8 @@ def audit(app) -> None:
                   f"Ton : {e(portrait['ton'])}\nTes légendes : {e(portrait['style_des_legendes'])}\n"
                   f"Style visuel : {e(portrait['style_visuel'])}\n"
                   "Les phrases et les légendes du bot suivent maintenant ce ton.")
-        except llm.LLMErreur:
-            pass
+        except llm.LLMErreur as err:
+            store.erreur("portrait du compte", err)
     texte = llm.redaction(
         "Audit du compte Instagram. Structure imposée, courte et chiffrée :\n"
         "1) Les 5 meilleurs Reels et pourquoi (type de phrase, accroche, durée, son, heure de publication).\n"
@@ -251,7 +252,8 @@ def _detailler(app, fiches: list) -> list[bytes]:
         paquet = images[debut:debut + 10]
         try:
             textes = llm.lire_phrases(paquet)
-        except llm.LLMErreur:
+        except llm.LLMErreur as err:
+            store.erreur("lecture des Reels du compte", err)
             continue
         for n, f in enumerate(concernes[debut:debut + 10], start=1):
             f["phrase_ecran"] = textes.get(n, "")

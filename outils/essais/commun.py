@@ -2,10 +2,12 @@
 
 Aucun appel réseau, aucun secret, rien n'est publié. Voir simulation.py.
 """
+import atexit
 import itertools
 import os
 import random
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,31 +30,37 @@ from bot.sources import clips as mod_clips  # noqa: E402
 
 # ------------------------------------------------------------------ bac à sable
 tmp = Path(tempfile.mkdtemp(prefix="simulation_"))
+if not os.environ.get("GARDER_ESSAIS"):      # des dizaines de fausses vidéos par scénario : effacées en sortant, même après un échec
+    atexit.register(shutil.rmtree, tmp, ignore_errors=True)
 os.environ["BOT_PRESET"] = "ultrafast"       # la qualité d'image n'est pas l'objet de ce test
 store.ERREURS = tmp / "logs" / "erreurs.csv"
 store.ETAT, store.CSV, config.FICHIER = tmp / "state", tmp / "logs" / "reels.csv", tmp / "config.json"
 planner.SORTIES = videotheque.SORTIES = tmp / "sorties"
 mod_clips.RACINE, learn.JOURNAL = tmp, tmp / "JOURNAL.md"
+veille.RACINE = learn.RACINE = tmp           # images temporaires : jamais dans un dossier partagé entre deux scénarios
 learn.JOURNAL.write_text("| semaine |\n")
 (tmp / "clips").mkdir()
-for i in range(7):
-    subprocess.run([render.ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
-                    f"testsrc2=size=640x360:rate=30:duration=14", "-f", "lavfi", "-i", "sine=frequency=440:duration=14",
-                    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                    str(tmp / "clips" / f"clip{i}.mp4")], check=True)
+subprocess.run([render.ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                "smptebars=size=640x360:rate=30:duration=14", "-f", "lavfi", "-i", "sine=frequency=440:duration=14",
+                "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                str(tmp / "clips" / "clip0.mp4")], check=True)
+for i in range(1, 7):                        # sept clips de même contenu (image fixe : montages légers, disque épargné)
+    shutil.copy(tmp / "clips" / "clip0.mp4", tmp / "clips" / f"clip{i}.mp4")
 
 
 publisher.time = types.SimpleNamespace(time=time.time, sleep=lambda s: None)      # pas d'attente entre deux tentatives
 
 # le vrai montage est vérifié en détail dans image.py ; ici, un Reel sur dix est monté pour de vrai et les autres reprennent
-# le même fichier (MONTAGES_COMPLETS=1 pour tous les monter)
+# le même fichier (MONTAGES_COMPLETS=1 pour tous les monter en entier). Après le premier, 2 secondes suffisent : même recette,
+# mêmes filtres, donc les mêmes échecs possibles, quatre fois moins de calcul
 _monter, _montages = render.monter, []
 
 
 def _montage_rapide(source, phrase, v, sortie):
     render.infos(source)                    # une vidéo absente ou illisible échoue comme en vrai
     if os.environ.get("MONTAGES_COMPLETS") or len(_montages) % 10 == 0:
-        fait = _monter(source, phrase, v, sortie)
+        entier = not _montages or os.environ.get("MONTAGES_COMPLETS")
+        fait = _monter(source, phrase, v if entier else {**v, "duree": min(v["duree"], 2)}, sortie)
         modele = tmp / f"modele{len(_montages)}.mp4"
         modele.write_bytes(fait.read_bytes())
         _montages.append(modele)
@@ -64,6 +72,38 @@ def _montage_rapide(source, phrase, v, sortie):
 
 
 render.monter = _montage_rapide
+_capture, _captures = render.capture, {}
+
+
+def _capture_rapide(source, sortie, instant=1.0):
+    """Le même instant de la même vidéo de test n'est extrait qu'une fois."""
+    fichier = Path(source)
+    if os.environ.get("MONTAGES_COMPLETS") or not fichier.exists():
+        return _capture(source, sortie, instant)
+    cle = (fichier.stat().st_size, instant)
+    if cle in _captures:
+        sortie.write_bytes(_captures[cle])
+        return sortie
+    fait = _capture(source, sortie, instant)
+    if fait:
+        _captures[cle] = fait.read_bytes()
+    return fait
+
+
+render.capture = _capture_rapide
+_infos, _infos_connues = render.infos, {}
+
+
+def _infos_rapide(source):
+    """La durée d'un même fichier n'est mesurée qu'une fois ; un fichier absent ou illisible échoue comme en vrai."""
+    fichier = Path(source)
+    cle = (str(source), fichier.stat().st_size, fichier.stat().st_mtime_ns) if fichier.exists() else None
+    if cle not in _infos_connues or cle is None:
+        _infos_connues[cle] = _infos(source)
+    return dict(_infos_connues[cle])
+
+
+render.infos = _infos_rapide
 
 
 def fabriquer_video(nom, taille="1080x1920", duree=6, options=()):
@@ -168,6 +208,7 @@ PUBLIES, SUR_INSTAGRAM = [], []
 CONTENEURS_SORTIS = set()
 LIMITE_ESSAIS = [2]         # nombre de réels d'essai acceptés par le faux Meta
 SANS_PAGE = [False]         # Instagram pas encore relié à une Page Facebook
+NB_SONS = [30]              # nombre de musiques tendance données par le faux Meta
 
 
 class FauxMeta(meta.Meta):
@@ -179,8 +220,8 @@ class FauxMeta(meta.Meta):
         if chemin == "/me/accounts":
             return {"data": [{"name": "Page", "instagram_business_account": {"id": "IG1", "username": "moncompte"}}]}
         if chemin == "/ig_audio":
-            return {"audio": [{"audio_id": "A1", "title": "Son 1", "display_artist": "Artiste", "duration_in_ms": 30000},
-                              {"audio_id": "A2", "title": "Son 2", "display_artist": "B", "duration_in_ms": 20000}]}
+            return {"audio": [{"audio_id": f"A{n}", "title": f"Son {n}", "display_artist": f"Artiste {n}", "duration_in_ms": 30000}
+                              for n in range(1, NB_SONS[0] + 1)]}
         if chemin.endswith("/content_publishing_limit"):
             return {"data": [{"quota_usage": len(PUBLIES), "config": {"quota_total": 50}}]}
         if chemin.endswith("/media") and methode == "POST":
@@ -267,11 +308,8 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
             "source_id": (lambda ids: ids[i % len(ids)] if ids and i % 4 else "")(
                 re.findall(r'"id": "((?:web|reel)-[^"]+)"', consigne)),
             "structure": "moi quand", "inspiration": ["FR", "US", "STATS"][i % 3], "source": "test",
-            "clips": [f"clip{(i + 3) % 7}.mp4"], "effet": "envoyer", "ambiance": "ironique", "audio_id": "A1" if i % 2 else "inconnu", "legende": "Dis-moi que c'est toi 😅 #humour #pov",
+            "clips": [f"clip{(i + 3) % 7}.mp4"], "effet": "envoyer", "ambiance": "ironique", "sons": ["A1", "A2", "A3"] if i % 2 else ["inconnu"], "legende": "Dis-moi que c'est toi 😅 #humour #pov",
             "hashtags": ["humour", "#relatable", "vie quotidienne"]} for i in range(nb)]}
-    if schema is llm.SCHEMA_VEILLE:
-        return {"monte_us": ["format A"], "monte_fr": ["format B"], "essouffle": ["format C"],
-                "a_adapter": [{"structure": "X", "origine": "US", "pourquoi": "y", "exemple_fr": "exemple"}]}
     if schema is llm.SCHEMA_HEBDO:
         return {"bilan": "bilan", "consignes": ["plus de POV"], "clips_a_privilegier": ["clip1.mp4"],
                 "clips_a_reposer": ["absent.mp4"], "creneaux": ["08:10", "12:00", "14:00", "18:00", "21:00"],
@@ -280,7 +318,7 @@ def faux_claude(consigne, schema=None, images=None, effort="medium", web=False):
         return {"images": [{"numero": i + 1, "haut": 200 + 5 * i, "bas": 400 + 2 * i} for i in range(len(images))],
                 "ecrit": "", "description": f"clip vu {k}, l'air blasé"}
     if schema is llm.SCHEMA_HABILLAGE:
-        return {"clips": ["clip2.mp4"], "audio_id": "A2", "legende": "Une légende qui va avec #non"}
+        return {"clips": ["clip2.mp4"], "sons": ["A22"], "legende": "Une légende qui va avec #non"}
     if schema is llm.SCHEMA_TOURNAGE:
         return {"plans": [{"quoi": f"plan {n}", "pour": "autodérision"} for n in range(1, 8)]}
     if schema is llm.SCHEMA_FORMATS:

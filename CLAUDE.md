@@ -35,7 +35,7 @@ Commandes : `/pilote` `/clips` `/filmer` `/apercus` `/hier` (réserve des Reels 
 
 ## Comment travailler ici
 
-1. **Tester avant d'annoncer** : `.venv/bin/python outils/simulation.py` (environ une minute, scénarios de `outils/essais/` lancés ensemble ; un nom en argument n'en lance qu'un) doit finir par « Tout est bon ». Ajouter un test pour chaque nouveau geste.
+1. **Tester avant d'annoncer** : `.venv/bin/python outils/simulation.py` (moins d'une minute, scénarios de `outils/essais/` lancés ensemble ; un nom en argument n'en lance qu'un ; dossiers temporaires effacés en sortant, sauf avec `GARDER_ESSAIS=1`) doit finir par « Tout est bon ». Ajouter un test pour chaque nouveau geste.
 2. **Rejouer sur la vraie mémoire** : copier `state/` (ou `git show origin/main:state/…`) dans le dossier temporaire et exécuter le geste avec un faux Telegram. C'est ce qui a révélé les vrais bugs.
 3. **Enregistrer** (commit) avec l'identité anonyme déjà réglée dans le dépôt, puis **`git pull --rebase`**.
 4. **Envoyer** : Claude ne peut pas pousser (pas d'identifiants en ligne de commande). Le créateur clique **Push origin** dans GitHub Desktop. Le bot prend la nouvelle version à son passage suivant (30 min au plus).
@@ -47,7 +47,10 @@ Commandes : `/pilote` `/clips` `/filmer` `/apercus` `/hier` (réserve des Reels 
 - **Essai et musique ignorés en envoi direct** (5 déc., un Reel est sorti en normal et muet) : Meta accepte `trial_params` et `audio_configuration` avec `upload_type=resumable` puis les ignore. Ces options passent **toujours** par `video_url`. Un test qui prouve « requête acceptée » ne prouve pas le résultat.
 - **L'API ne dit pas si un Reel est un essai** : après le premier essai, le bot demande confirmation au créateur et bloque les suivants (`capacites.essai_confirme`). Ne pas retirer ce garde-fou sans autre moyen de vérifier.
 - **Jeton Meta court** (expire en 1 à 2 h) collé à la place du jeton de 60 jours : `/test` le prolonge lui-même.
-- **Étape notée « faite » avant d'avoir réussi** (liste des comptes au démarrage) : ne marquer qu'après succès.
+- **Étape notée « faite » avant d'avoir réussi** (5 déc. : liste des comptes ; 24 déc. : 42 Reels notés « vus » sans être lus) : ne marquer qu'après succès, et ne jamais avaler un échec sans l'écrire avec `store.erreur`.
+- **Claude absent** (limite de l'abonnement, **partagée avec les sessions de travail sur le Mac**, ou panne) : ce n'est pas un échec de la tâche. `LLMErreur.passagere` le dit ; on garde le travail et on réessaie au passage suivant (`app.claude_absent`), sans compter l'essai.
+- **Liste pleine qui jette les plus anciens** (25 déc., 12 comptes perdus) : écarter d'abord ce qui n'a rien donné, jamais ce que le créateur a ajouté (`siens`).
+- **Disque du Mac rempli par les essais** (25 déc., 15 Go) : tout ce qu'un essai fabrique s'efface en sortant.
 - **Planification GitHub jamais déclenchée** sur un dépôt neuf : vérifier que les passages automatiques existent vraiment.
 - **E-mail perso dans l'historique** avant passage en public : nettoyé ; l'identité git locale est l'adresse anonyme GitHub.
 - **Modifications livrées par morceaux** (légende, puis reply, puis hier…) : le créateur a dû redemander plusieurs fois. Concevoir la fonction entière (tous les cas : Reel du jour, validé, d'hier, texte libre) avant de coder.
@@ -62,15 +65,15 @@ Commandes : `/pilote` `/clips` `/filmer` `/apercus` `/hier` (réserve des Reels 
 - **Ton des textes** : valider sur des exemples réels générés, pas sur des consignes ; ne pas « sur-travailler » (il préfère le spontané).
 - **Annoncer « ça marche » sans l'avoir vu tourner en vrai** : toujours dire ce qui est vérifié en simulation seulement et ce qui l'est en conditions réelles.
 
-## Où on en est (au 24 décembre 2026) — à relire avant de répondre
+## Où on en est (au 25 décembre 2026) — à relire avant de répondre
 
 - **Réels d'essai** : confirmés par le créateur le 7 décembre (voie `video_url`, avec musique). Ne jamais repasser par l'envoi direct.
 - **Repère de qualité** : ses Reels faits à la main font 34 000 à 62 000 vues (autodérision amoureuse en deux temps, question au public sur lui), ceux du bot 1 450 à 5 700 au 22 décembre. C'est l'écart à réduire. Les consignes d'écriture (`SYSTEME` dans `bot/llm.py`) ont été refaites ce jour-là d'après ces chiffres : comparer les vues avant / après.
 - **Clips** : `state/clips.json` contient la fiche de chaque vidéo (description, position de la tête, mots visibles) ; Claude choisit le clip selon le texte. Seulement 19 clips : c'est la limite la plus visible. Il peut en ajouter depuis Telegram.
 - **Refonte du 24 décembre** (`planner.MOTEUR = 5`) : couleurs, texte hors du visage, tableau du jour, pilote, vidéos par Telegram, nouveau jury. Vue tourner sur GitHub le 24 décembre à 13 h 27 : 19 fiches, 6 Reels refaits et le tableau envoyés en 5 minutes, aucune erreur. À vérifier ensuite : `state/etat.json` (`tableau`, `dernier_geste`), `logs/erreurs.csv`, et la colonne `choix` de `logs/reels.csv` (lui / pilote / auto).
 - **Jury** : sur 27 textes aux vues connues, ses notes suivent les partages (0,45) et à peine les vues (0,1 à 0,2 pour les seuls Reels du bot). Petit échantillon : à refaire dès qu'il y a 30 publications de plus.
-- **Recherche de tendances** (refaite le 24 décembre, `recherche.VERSION = 2`) : elle ouvre maintenant les pages. Chaque matin, le classement du jour (virlo.ai) + 2 angles tournants, et 4 recherches de petits comptes tant qu'on en suit moins de 80. Essai réel sur le Mac : 17 phrases gardées sur 29 (contre 2 sur 19 à 13 h 26 le même jour), 8 Reels sur 10 partis d'une tendance. **À vérifier sur GitHub** : `bilan` et `ecartes` dans `state/recherche.json` (si « sans phrase exacte » domine, c'est que `WebFetch` ne marche pas là-bas), `comptes_suivis` (28 le 24 décembre, 139 en attente).
-- **Petits comptes** : c'est encore la source la plus maigre (7 phrases en trois jours). Mesurer `dernier_lot.une_phrase` dans `state/inspirations.json` une fois les nouveaux comptes vérifiés.
+- **Recherche de tendances** (refaite le 24 décembre, `recherche.VERSION = 2`) : elle ouvre maintenant les pages. Chaque matin, le classement du jour (virlo.ai) + 2 angles tournants, et 4 recherches de petits comptes tant qu'on en suit moins de 80. **Vue tourner sur GitHub** : 12 phrases gardées sur 29 le 24 décembre à 17 h 26, 2 sur 26 le 25 à 5 h 56 (troisième recherche en un jour sur les mêmes pages), et les 10 Reels du 25 partent tous d'une vraie phrase. Regarder `bilan.ecartes` deux ou trois jours avant d'y toucher.
+- **Petits comptes** : 141 suivis, 19 phrases en réserve le 25 décembre au matin. Corrigé ce jour-là, **testé en simulation et sur une copie de la vraie mémoire, pas encore vu sur GitHub** : `lus_veille` remplace `vus_veille` dans `state/etat.json`, `dernier_lot.a_relire` compte les Reels en attente de Claude, une dizaine de comptes perdus doivent revenir, et le plan du lendemain ne doit avoir aucune musique en double.
 - **Skills** (23 décembre) : bibliothèque Claude et GitHub passées en revue, méthodes utiles reprises dans le bot (tableau dans `JOURNAL.md`). Ne pas refaire ce tri.
 - L'échec de publication du 14 décembre à 7 h 22 reste inexpliqué ; les raisons sont maintenant gardées dans `logs/erreurs.csv`.
 

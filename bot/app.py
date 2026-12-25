@@ -28,6 +28,7 @@ class App:
         if avec_meta:
             self.meta = Meta(config.secret("META_ACCESS_TOKEN"), self.cfg["version_api"], self.etat["ig_id"])
         self.source = sources.creer(self.cfg)
+        self.claude_absent = False       # la dernière tâche a-t-elle échoué parce que Claude ne répondait pas ?
         self.horloge()
 
     def horloge(self) -> None:

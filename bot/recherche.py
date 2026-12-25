@@ -19,7 +19,7 @@ from .telegram import e
 VERSION = 2                 # changer ce numéro relance une recherche au prochain passage
 VIE_JOURS = 14
 VERIFS_PAR_PASSAGE = 25
-COMPTES_MAX = 120
+COMPTES_MAX = 200           # par pays ; liste pleine : partent d'abord ceux qui n'ont rien donné
 COMPTES_VISES = 80          # tant qu'on en suit moins, la recherche de comptes est doublée
 ACTUEL_JOURS = 35           # au-delà, une phrase n'est plus « du moment » : elle devient « intemporelle »
 # trouvés sur le web les 22 et 24 décembre 2026 ; l'API confirme ou écarte chacun, 25 par passage
@@ -34,7 +34,8 @@ DEPART = {"us": """dallasc_lifts kippingitrealcrossfit hotoakmilk.latte theorang
                    christylynncomedy ajit.thatitguy silb0017 masonpyper amber.maarie ok.mrduong leslierobcomedy kcmackfunny
                    skyemacdonaldd devinmcgovern camillewaterscomedy yuliyapugach thedumbrunner thepositivechance adamcomedian
                    dean_gonzal3z kylamariecharles janellemarieandrews noellerhodescomedy funnyhowmarriageworks ladylinecook
-                   rositaliftss sparklyglitterymj wongtonsoupy""".split(),
+                   rositaliftss sparklyglitterymj wongtonsoupy banter.and.bliss daringlydad iribloom22 liftandlaughfitness
+                   mimibannon norman_ozi puckwoodtofunny the.good.husband.chronicles""".split(),
           "fr": """clemquicourt mustapha.salmi__ laflechetarnaise b_labourde latrentainetmtc la_triathlete michou_bidoo
                    flexiglasse mguillaumet unseensamy pichetmel un.cycliste.approximatif rich_inshape46 phigomisgo soulier.off
                    marykartel elsaamrtnz valentineb_off vinyaubry juliensthoughts thoomas.barre jules.bhg veuurg
@@ -182,8 +183,6 @@ def lancer(app) -> dict:
     if erreurs and not trouves:                     # tout a échoué : rien n'est noté comme fait, on réessaiera
         proposer(noms)
         raise erreurs[0]
-    if amelioree:
-        noms += [(n, p) for p in ("us", "fr") for n in DEPART[p]]
     r.update(date=app.jour, quand=app.maintenant.isoformat(timespec="minutes"), tour=tour + 1, version=VERSION,
              formats=(gardes + connus)[:60])
     r["bilan"] = {"formats_trouves": len(trouves), "formats_gardes": len(gardes), "ecartes": dict(ecartes),
@@ -215,9 +214,31 @@ def proposer(paires: list[tuple[str, str]]) -> None:
     store.ecrire("recherche", r)
 
 
+RETIRE = "retiré par le créateur"
+
+
+def oublier(nom: str) -> None:
+    """Un compte retiré par le créateur ne revient jamais tout seul."""
+    r = lire()
+    r["a_verifier"] = [x for x in r["a_verifier"] if x[0] != nom]
+    r["ecartes"][nom] = RETIRE
+    store.ecrire("recherche", r)
+
+
+def _faire_de_la_place(liste: dict, r: dict) -> None:
+    """Liste pleine : partent les plus anciens qui n'ont rien donné. Jamais un compte utile, ni ajouté par le créateur."""
+    utiles = set(liste.get("siens", [])) | {x["compte"] for x in store.lire("inspirations", {"reels": []})["reels"]}
+    for pays in ("fr", "us"):
+        trop = max(0, len(liste[pays]) - COMPTES_MAX)
+        partis = [n for n in liste[pays] if n not in utiles][:trop]
+        liste[pays] = [n for n in liste[pays] if n not in partis]
+        r["ecartes"].update({n: "suivi sans rien trouver" for n in partis})
+
+
 def verifier(app) -> int:
     """L'API officielle confirme la taille et l'activité de chaque compte proposé. Renvoie le nombre d'ajouts."""
     from . import veille
+    proposer([(n, p) for p in ("us", "fr") for n in DEPART[p]])      # la liste de départ n'est jamais oubliée en route
     r = lire()
     if not r["a_verifier"]:
         return 0
@@ -241,10 +262,9 @@ def verifier(app) -> int:
             liste[pays].append(nom)
             ajouts += 1
     liste["valides"] = True
-    for pays in ("fr", "us"):
-        liste[pays] = liste[pays][-COMPTES_MAX:]
+    _faire_de_la_place(liste, r)
     store.ecrire("comptes", liste)
-    r["ecartes"] = dict(list(r["ecartes"].items())[-600:])
+    r["ecartes"] = {**{n: x for n, x in r["ecartes"].items() if x == RETIRE}, **dict(list(r["ecartes"].items())[-600:])}
     r["bilan"].update(comptes_verifies=r["bilan"].get("comptes_verifies", 0) + len(lot),
                       comptes_ajoutes=r["bilan"].get("comptes_ajoutes", 0) + ajouts, comptes_a_verifier=len(r["a_verifier"]),
                       comptes_suivis=len(liste["fr"]) + len(liste["us"]))
@@ -275,7 +295,8 @@ def resume_telegram(app) -> str:
         for f in lot:
             preuve = f"<i>{e(chiffres(f)[:80])}</i> · " if chiffres(f) else ""
             lignes.append(f"« {e(f['exemple_us'][:130])} »\n{preuve}<a href=\"{e(lien(f))}\">source</a>")
-    reels = store.lire("inspirations", {"reels": []})["reels"]
+    from . import veille
+    reels = veille.varier([x for x in store.lire("inspirations", {"reels": []})["reels"] if veille.valable(x)])
     if reels:
         lignes.append("<b>Petits comptes, grosses vues</b>")
         for x in reels[:6]:

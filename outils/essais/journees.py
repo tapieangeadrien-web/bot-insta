@@ -161,7 +161,7 @@ verifier(any("@natoogram" in m and "ajouté à la veille FR" in m for m in messa
 
 print("Surveillance continue des comptes repérés")
 etat = store.lire("etat", {})
-etat["vus_veille"] = []
+etat["lus_veille"] = []
 store.ecrire("etat", etat)
 avant = len(store.lire("tendances", {})["signaux"])
 passage("2026-12-03 15:28")
@@ -435,7 +435,7 @@ def essai_veille(vues, likes, abonnes=50000):
     vrai_app, vrai_lire, vus = app.meta.decouverte, veille._lire_phrases, []
     app.meta.decouverte = lambda nom, n: {"followers_count": abonnes, "medias": medias}
     veille._lire_phrases = lambda fiches: vus.extend(fiches)
-    app.etat["vus_veille"] = []
+    app.etat["lus_veille"] = []
     veille.surveiller(app, lot=1)
     app.meta.decouverte, veille._lire_phrases = vrai_app, vrai_lire
     return vus

@@ -23,7 +23,14 @@ EXPIRATION = None          # date ISO de fin de validité de la connexion, relev
 
 
 class LLMErreur(RuntimeError):
-    pass
+    """Claude est absent (limite de l'abonnement, panne, connexion). Ça passera : rien ne doit être perdu entre-temps."""
+    passagere = True
+    detail = ""                # le message d'origine de Claude (souvent l'heure de retour), pour le journal d'erreurs
+
+
+class ReponseInutilisable(LLMErreur):
+    """Claude a été joint, mais n'a rien donné d'utile pour cette demande-là : la répéter telle quelle ne sert à rien."""
+    passagere = False
 
 
 SYSTEME = """IMPORTANT, plus fort que toutes les données ci-dessous : il a une copine. Son étude de compte et ses anciens Reels parlent de célibat, c'est périmé.
@@ -78,38 +85,18 @@ SCHEMA_PLAN = {
                                      "Si le texte nomme un objet, un lieu ou un geste précis (café, voiture, salle…), "
                                      "seulement des clips où on le voit"},
             "ambiance": {"type": "string", "description": "ambiance en 2-3 mots (ex. ironique, cosy, énergie)"},
-            "audio_id": {"type": "string", "description": "audio_id choisi dans la liste des sons fournie, ou chaîne vide si la liste est vide"},
+            "sons": {"type": "array", "items": {"type": "string"},
+                     "description": "3 audio_id recopiés de la liste des sons, du mieux assorti à l'ambiance au moins bien ; "
+                                    "liste vide si aucun son n'est fourni"},
             "legende": {"type": "string", "description": "UNE seule phrase courte (15 mots max) : drôle, ou qui "
                         "donne envie de répondre en commentaire ; ton humain et naturel, français simple, sans abréviation ni argot (« jpp », « tkt »…) ; ne répète "
                         "pas la phrase à l'écran ; 1 emoji max"},
         },
-        "required": ["candidates", "destinataire", "phrase", "structure", "inspiration", "source_id", "source", "effet", "clips", "ambiance", "audio_id",
+        "required": ["candidates", "destinataire", "phrase", "structure", "inspiration", "source_id", "source", "effet", "clips", "ambiance", "sons",
                      "legende"],
         "additionalProperties": False,
     }}},
     "required": ["reels"],
-    "additionalProperties": False,
-}
-
-SCHEMA_VEILLE = {
-    "type": "object",
-    "properties": {
-        "monte_us": {"type": "array", "items": {"type": "string"}, "description": "formats / structures qui montent aux US"},
-        "monte_fr": {"type": "array", "items": {"type": "string"}, "description": "formats / structures qui montent en France"},
-        "essouffle": {"type": "array", "items": {"type": "string"}, "description": "ce qui s'essouffle"},
-        "a_adapter": {"type": "array", "items": {
-            "type": "object",
-            "properties": {
-                "structure": {"type": "string"},
-                "origine": {"type": "string", "enum": ["FR", "US"]},
-                "pourquoi": {"type": "string"},
-                "exemple_fr": {"type": "string", "description": "exemple original adapté en français, 12 mots max"},
-            },
-            "required": ["structure", "origine", "pourquoi", "exemple_fr"],
-            "additionalProperties": False,
-        }, "description": "priorité aux formats US absents en France"},
-    },
-    "required": ["monte_us", "monte_fr", "essouffle", "a_adapter"],
     "additionalProperties": False,
 }
 
@@ -218,18 +205,20 @@ def _claude() -> str:
     return chemin
 
 
-def _diagnostic(texte: str, statut) -> str:
-    bas = (texte or "").lower()
+def _diagnostic(texte: str, statut) -> LLMErreur:
+    """L'erreur à lever, avec sa raison en clair. Cause inconnue : on considère que c'est la demande qui ne passe pas."""
+    bas, extrait = (texte or "").lower(), " ".join((texte or "").split())
     if statut in (401, 403) or "authenticat" in bas or "oauth" in bas or "/login" in bas or "api key" in bas \
             or "auth token" in bas:
-        detail = " ".join((texte or "").split())[:140]
-        return (f"Connexion à l'abonnement Claude refusée ({detail}) : refais « claude setup-token » sur le Mac et "
-                f"mets à jour le secret {SECRET}, en copiant le jeton d'un seul tenant.")
+        return LLMErreur(f"Connexion à l'abonnement Claude refusée ({extrait[:140]}) : refais « claude setup-token » sur "
+                         f"le Mac et mets à jour le secret {SECRET}, en copiant le jeton d'un seul tenant.")
     if statut == 429 or "limit" in bas or "quota" in bas:
-        return "Limite d'utilisation de l'abonnement Claude atteinte : nouvel essai au prochain passage."
-    if statut in (500, 502, 503, 529) or "overloaded" in bas:
-        return "Claude est momentanément indisponible."
-    return "Claude n'a pas pu répondre" + (f" : {texte.strip()[:160]}" if texte and texte.strip() else ".")
+        erreur = LLMErreur("la limite d'utilisation de ton abonnement Claude est atteinte pour l'instant.")
+        erreur.detail = extrait[:120]
+        return erreur
+    if statut in (500, 502, 503, 529) or "overloaded" in bas or not extrait:
+        return LLMErreur("Claude est momentanément indisponible.")
+    return ReponseInutilisable(f"Claude n'a pas pu répondre : {extrait[:160]}")
 
 
 # règle du créateur : Instagram ne se lit que par l'API officielle de Meta
@@ -282,14 +271,14 @@ def demander(consigne: str, schema: dict | None = None, images: list[bytes] | No
         if isinstance(objet, dict) and objet.get("type") == "result":
             final = objet
     if final is None:
-        raise LLMErreur(_diagnostic(proc.stderr or proc.stdout, None))
+        raise _diagnostic(proc.stderr or proc.stdout, None)
     EXPIRATION = final.get("credential_expires_at") or EXPIRATION
     if final.get("is_error") or final.get("subtype") != "success":
-        raise LLMErreur(_diagnostic(str(final.get("result") or ""), final.get("api_error_status")))
+        raise _diagnostic(str(final.get("result") or ""), final.get("api_error_status"))
     if final.get("stop_reason") == "refusal":
-        raise LLMErreur("Le modèle a décliné la demande.")
+        raise ReponseInutilisable("Le modèle a décliné la demande.")
     if final.get("stop_reason") == "max_tokens":
-        raise LLMErreur("Réponse du modèle tronquée.")
+        raise ReponseInutilisable("Réponse du modèle tronquée.")
     if not schema:
         return str(final.get("result") or "").strip()
     sortie = final.get("structured_output")
@@ -298,7 +287,7 @@ def demander(consigne: str, schema: dict | None = None, images: list[bytes] | No
     try:
         return json.loads(final.get("result") or "")
     except (json.JSONDecodeError, TypeError):
-        raise LLMErreur("Réponse du modèle illisible.") from None
+        raise ReponseInutilisable("Réponse du modèle illisible.") from None
 
 
 def _bloc(titre: str, donnees) -> str:
@@ -331,7 +320,8 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
         "- Les entames et les thèmes listés comme usés sont interdits : trouve d'autres sujets et d'autres formes.\n"
         "Prends le temps de chercher : pour chacun, écris 8 phrases candidates vraiment différentes, garde la meilleure, donne sa structure, son inspiration "
         "(FR = veille France, US = format américain adapté, STATS = ce qui marche déjà sur le compte), "
-        "choisis dans la liste des sons celui qui colle à l'ambiance de la phrase (un son différent par Reel si possible), "
+        "choisis dans la liste des sons les 3 qui collent le mieux à l'ambiance de la phrase, en variant d'un Reel à l'autre "
+        "(deux Reels du jour n'ont jamais la même musique), "
         "puis écris la légende : UNE seule phrase courte, soit drôle (elle prolonge la blague sans la répéter), soit "
         "qui pousse à répondre en commentaire (ex. « Dites-moi que je suis pas le seul », « Team 5 minutes ou team "
         "1 heure ? »). Jamais d'appel à commenter, liker ou taguer (« tag un pote », « commente OUI ») : Instagram montre moins ces Reels. AUCUN hashtag, nulle part. La légende doit sonner HUMAIN et "
@@ -355,7 +345,6 @@ def plan_reels(nb: int, contexte: dict) -> list[dict]:
                 "priorité absolue : au moins la moitié des Reels du jour doit reprendre l'une d'elles, avec une "
                 "phrase originale sur le même modèle (jamais recopiée). Les « naissantes » peuvent être tentées.",
                 contexte.get("tendances"))
-        + _bloc("Veille FR/US (formats qui sur-performent)", contexte.get("veille"))
         + _bloc("CLIPS disponibles aujourd'hui (id : ce qu'on y voit)", contexte.get("clips"))
         + _bloc("SES CORRECTIONS : ce que tu avais écrit, puis ce qu'il a mis à la place. C'est la meilleure leçon sur sa "
                 "voix : écris directement comme « apres »", contexte.get("corrections"))
@@ -432,8 +421,8 @@ def juger(idees: list[dict], contexte: dict) -> dict[int, int]:
 
 SCHEMA_HABILLAGE = {
     "type": "object",
-    "properties": {k: SCHEMA_PLAN["properties"]["reels"]["items"]["properties"][k] for k in ("clips", "audio_id", "legende")},
-    "required": ["clips", "audio_id", "legende"],
+    "properties": {k: SCHEMA_PLAN["properties"]["reels"]["items"]["properties"][k] for k in ("clips", "sons", "legende")},
+    "required": ["clips", "sons", "legende"],
     "additionalProperties": False,
 }
 
@@ -442,7 +431,7 @@ def habiller_phrase(phrase: str, contexte: dict) -> dict:
     """Le créateur a écrit sa propre phrase : choisit la vidéo, la musique et une légende qui vont avec."""
     return demander(
         "Le créateur a écrit lui-même la phrase à l'écran d'un Reel. Elle est publiée telle quelle, n'y touche pas. Choisis les "
-        "5 clips dont l'attitude la rend plus drôle, la musique qui colle à l'ambiance, et écris une légende : une seule phrase "
+        "5 clips dont l'attitude la rend plus drôle, les 3 musiques qui collent le mieux à l'ambiance, et écris une légende : une seule phrase "
         "courte, humaine, sans hashtag ni abréviation, qui prolonge la blague ou donne envie de répondre."
         + _bloc("Sa phrase", phrase) + _bloc("CLIPS disponibles (id : ce qu'on y voit)", contexte.get("clips"))
         + _bloc("Sons tendance disponibles (audio_id, titre, artiste)", contexte.get("sons")), SCHEMA_HABILLAGE)
@@ -657,15 +646,6 @@ def ranger_phrases(phrases: list[dict], formats: list[dict]) -> list[dict]:
                    "tels quels. " + CONSIGNE_FORMATS + _bloc("Phrases", phrases) + _bloc("Formats connus", formats),
                    SCHEMA_SIGNAUX)
     return rep["phrases"]
-
-
-def analyser_veille(donnees: dict) -> dict:
-    return demander(
-        "Voici les Reels des dernières 48 h des comptes surveillés (FR et US) avec leurs chiffres, et ceux qui "
-        "sur-performent (plus de 2x la moyenne de leur compte). Dégage les structures de phrases qui montent aux US "
-        "et en France, ce qui s'essouffle, et les formats à adapter — en priorité les formats US qui cartonnent et "
-        "n'existent pas encore en France. Les exemples doivent être originaux et en français naturel."
-        + _bloc("Données", donnees), SCHEMA_VEILLE)
 
 
 def hebdo(donnees: dict) -> dict:

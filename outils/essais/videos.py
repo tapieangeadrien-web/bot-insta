@@ -3,7 +3,7 @@ from commun import *  # noqa: F403
 
 dix_reels("2026-12-12")
 print("Vidéos envoyées sur Telegram")
-fabriquer_video("bonne"), fabriquer_video("autre"), fabriquer_video("longue", duree=32)
+fabriquer_video("bonne"), fabriquer_video("autre"), fabriquer_video("longue", "720x1280", 32)
 fabriquer_video("compressee", "480x848"), fabriquer_video("courte", duree=2), fabriquer_video("ronde", "384x384", 5)
 nb = lambda: len(jobs.App().source.lister())
 depart = nb()

@@ -33,8 +33,8 @@ def envoyer(app) -> None:
                 texte.append("💡 " + e(llm.redaction(
                     "En UNE phrase de 25 mots au plus : ce qui distingue le meilleur Reel d'hier du moins bon, utile pour la suite.",
                     {"meilleur": _resume(reels[0]), "pire": _resume(reels[-1])})))
-            except llm.LLMErreur:
-                pass
+            except llm.LLMErreur as err:
+                store.erreur("conseil du récap", err)
         blocs.append("\n".join(texte))
         avant = [store.nombre(l["h24_vues"]) for l in lignes
                  if l["date"] < hier and store.nombre(l.get("h24_vues")) > 0][-35:]

@@ -109,15 +109,17 @@ def reagir(app) -> None:
 
 def depuis_veille(app, fiches: list[dict]) -> None:
     """Range les phrases des Reels qui sur-performent chez les comptes surveillés."""
-    avec_phrase = [f for f in fiches if f.get("phrase_ecran")]
-    if not avec_phrase:
-        return
     pool = _pool(app)
-    textes = [{"numero": i, "phrase": f["phrase_ecran"], "compte": f["compte"], "pays": f["pays"]}
-              for i, f in enumerate(avec_phrase, start=1)]
+    # celles d'un passage où Claude était absent attendent leur tour ici : chaque phrase compte pour repérer une tendance
+    textes = pool.pop("a_ranger", []) + [{"phrase": f["phrase_ecran"], "compte": f["compte"], "pays": f["pays"]}
+                                         for f in fiches if f.get("phrase_ecran")]
+    if not textes:
+        return
     try:
-        lus = llm.ranger_phrases(textes, _formats_connus(pool))
-    except llm.LLMErreur:
+        lus = llm.ranger_phrases([{"numero": i, **t} for i, t in enumerate(textes, start=1)], _formats_connus(pool))
+    except llm.LLMErreur as err:
+        store.erreur("rangement des phrases repérées", err)
+        store.ecrire("tendances", {**pool, "a_ranger": textes[-60:] if err.passagere else []})
         return
     _ranger(app, pool, lus, "veille")
     reagir(app)
@@ -171,7 +173,9 @@ def _suivre(app, nom: str, pays: str, forcer: bool = False) -> str:
     from . import veille
     liste = veille.comptes()
     pays = "us" if pays.lower() in ("us", "en", "uk", "gb") else "fr"
+    siens = list(dict.fromkeys([*liste.get("siens", []), nom]))      # venu du créateur : jamais retiré d'office
     if nom in liste["fr"] or nom in liste["us"]:
+        store.ecrire("comptes", {**liste, "siens": siens})
         return ""
     try:
         app.compte()
@@ -185,6 +189,7 @@ def _suivre(app, nom: str, pays: str, forcer: bool = False) -> str:
         return f"(@{e(nom)} · {abonnes:,} abonnés : hors cible, non suivi)".replace(",", " ")
     liste[pays].append(nom)
     liste["valides"] = True
+    liste["siens"] = siens
     store.ecrire("comptes", liste)
     return f"👀 @{e(nom)} ({abonnes:,} abonnés) ajouté à la veille {pays.upper()}".replace(",", " ")
 

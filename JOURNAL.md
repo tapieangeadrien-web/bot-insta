@@ -313,6 +313,20 @@ La question revenait. Oui, le bot cherchait ; mais il cherchait mal, et rien ne 
 - **Piège évité** : une page affichait « 24 décembre » dans son code, mais son relevé datait du 20 novembre. Il faut lire la date écrite à côté des chiffres.
 - **Leçon** : quand quelqu'un repose la même question, il ne demande pas une fonction de plus. Il dit qu'il ne voit pas le travail, ou que le résultat ne le prouve pas. Mesurer d'abord, puis rendre la preuve visible.
 
+### La première nuit de la nouvelle recherche (25 décembre)
+Les 10 Reels du matin partaient tous d'une vraie phrase tendance. Mais la mémoire du bot, relue ligne par ligne, montrait trois pertes silencieuses.
+
+| Ce que la nuit a montré | Cause | Ce qui a changé |
+|---|---|---|
+| 42 Reels de petits comptes repérés entre 18 h 26 et 21 h 26, aucun lu. | Le bot les notait « vus » avant de les faire lire. Claude ne répondait pas (sans doute la limite de l'abonnement, partagée avec le travail fait sur le Mac), et l'échec n'était écrit nulle part. | Un Reel n'est noté « lu » qu'une fois lu. Si Claude est absent, il attend son retour. Chaque échec laisse sa raison dans `logs/erreurs.csv`. |
+| 12 comptes suivis ont disparu, dont un qui avait déjà donné trois phrases. | La liste s'arrêtait à 120 et jetait les plus anciens, bons ou pas. | 200 par pays. S'il faut faire de la place, seuls partent ceux qui n'ont rien donné, jamais ceux que le créateur a ajoutés. |
+| Deux Reels du même jour avec la même musique, chaque jour depuis le 22 décembre. | Les textes sont écrits en deux moitiés en même temps : aucune ne sait ce que l'autre a choisi. | Claude donne trois musiques par Reel, dans l'ordre ; le bot prend la première encore libre ce jour-là. |
+
+- **Trouvé en cherchant plus loin** : si Claude était absent vers 7 h, le bot abandonnait après trois essais, donc une journée sans Reels. Il réessaie maintenant à chaque passage, prévient une seule fois, et fait pareil pour le bilan du dimanche.
+- **Tri plus juste** : un Reel moins vu que l'ordinaire de son propre compte n'est pas un succès, une phrase en hindi n'est pas une tendance américaine, et un même compte ne donne que deux phrases à la fois.
+- **Essais** : 224 vérifications. En les écrivant, j'ai rempli le disque du Mac (116 dossiers temporaires, 15 Go). Ils s'effacent maintenant tout seuls.
+- **Leçon** : « fait » ne s'écrit qu'après avoir réussi. L'erreur avait déjà été commise le 5 décembre, ailleurs dans le bot : une leçon n'est retenue que si on relit tout le programme avec elle. Et une fonction neuve se juge le lendemain matin, sur ce qu'elle a vraiment produit.
+
 ## Chiffres semaine par semaine
 
 | Semaine | Abonnés | Reels publiés | Vues moyennes à 24 h | Décisions de la semaine |

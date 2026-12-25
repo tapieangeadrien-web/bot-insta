@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import threading
 
 from .config import RACINE
 
@@ -55,6 +56,7 @@ def csv_ecrire(lignes: list[dict]) -> None:
 
 
 ERREURS = RACINE / "logs" / "erreurs.csv"
+_UN_SEUL = threading.Lock()          # plusieurs lectures peuvent échouer au même instant
 
 
 def erreur(contexte: str, message) -> None:
@@ -63,19 +65,21 @@ def erreur(contexte: str, message) -> None:
     from datetime import datetime
     from zoneinfo import ZoneInfo
     try:
-        ERREURS.parent.mkdir(parents=True, exist_ok=True)
-        lignes = []
-        if ERREURS.exists():
-            with ERREURS.open(encoding="utf-8") as f:
-                lignes = list(_csv.reader(f))[1:]
         quand = datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M")
         # le dépôt est public : jamais de jeton dans ce journal, même s'il traîne dans un message d'erreur
+        message = f"{message} [{message.detail}]" if getattr(message, "detail", "") else message
         propre = re.sub(r"\d{6,}:[\w-]{30,}|(?:access_token|token|key)=[^&\s]+|EAA\w{30,}|sk-ant-[\w-]+", "•••", str(message))
-        lignes.append([quand, contexte[:80], " ".join(propre.split())[:400]])
-        with ERREURS.open("w", encoding="utf-8", newline="") as f:
-            w = _csv.writer(f)
-            w.writerow(["quand", "contexte", "message"])
-            w.writerows(lignes[-300:])
+        with _UN_SEUL:
+            ERREURS.parent.mkdir(parents=True, exist_ok=True)
+            lignes = []
+            if ERREURS.exists():
+                with ERREURS.open(encoding="utf-8") as f:
+                    lignes = list(_csv.reader(f))[1:]
+            lignes.append([quand, contexte[:80], " ".join(propre.split())[:400]])
+            with ERREURS.open("w", encoding="utf-8", newline="") as f:
+                w = _csv.writer(f)
+                w.writerow(["quand", "contexte", "message"])
+                w.writerows(lignes[-300:])
     except Exception as err:                       # le journal d'erreurs ne doit jamais faire planter le bot
         print(f"Journal d'erreurs : {err}")
 

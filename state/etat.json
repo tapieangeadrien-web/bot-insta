@@ -1,7 +1,7 @@
 {
   "mode": "validation",
   "demarre": true,
-  "tg_offset": 25535141,
+  "tg_offset": 25535143,
   "ig_id": "17841401296521766",
   "username": "ange_inlife",
   "fait": {
@@ -396,7 +396,7 @@
     ],
     "choisis": [],
     "message_id": 437,
-    "empreinte": "a09e8678c51d"
+    "empreinte": "8d9a3e3975bd"
   },
   "dernier_geste": "2026-12-26",
   "lus_veille": [

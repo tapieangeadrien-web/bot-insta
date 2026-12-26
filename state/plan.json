@@ -203,55 +203,6 @@
       "tg_file_id": "BAACAgQAAxkDAAIBrGsvV-FDt6oMG4cPeRCX1xVkH5oHAALeKQACcbl5USwTNviPogozPQQ"
     },
     {
-      "id": "2026-12-26-5",
-      "version": 1,
-      "creneau": "14:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Avec ma copine, on a décidé de dépenser moins.\nOn a fêté ça au restaurant.",
-      "structure": "« On a décidé de [résolution de couple]. / [action qui la tr",
-      "inspiration": "US",
-      "source_idee": "Reel de @runfastah (75 218 vues)",
-      "modele": {
-        "genre": "Reel de @runfastah",
-        "texte": "“We need to cook more and save money”",
-        "lien": "https://www.instagram.com/reel/DhDVfgBNZ1W/",
-        "chiffres": "75 218 vues, 15 653 abonnés"
-      },
-      "ambiance": "complice, satisfait",
-      "son": {
-        "audio_id": "2419464615093902",
-        "titre": "Bam Bam",
-        "artiste": "Sister Nancy",
-        "duree_s": 190
-      },
-      "legende": "On a partagé le dessert, c'est un début.",
-      "source_id": "reel-we-need-to-cook-more-and-save-money",
-      "note": 78,
-      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
-      "recette": {
-        "debut": 0.69,
-        "duree": 5.73,
-        "vitesse": 0.931,
-        "miroir": false,
-        "zoom": 1.004,
-        "cadre_x": 0.43,
-        "cadre_y": 0.61,
-        "lum": -0.012,
-        "sat": 1.015,
-        "texte_y": 0.281,
-        "visage": [
-          0.04,
-          0.455
-        ]
-      },
-      "signature": "9615784d30",
-      "tg_message_id": 429,
-      "tg_file_id": "BAACAgQAAxkDAAIBrWsvV-9nhsXd9ZLyHl7gl4RShrf1AALfKQACcbl5UZFtwsIz7yNXPQQ"
-    },
-    {
       "id": "2026-12-26-6",
       "version": 1,
       "creneau": "15:30",
@@ -276,7 +227,7 @@
         "artiste": "KATO, Jon",
         "duree_s": 177
       },
-      "legende": "Je sais faire une somme, et encore, je recompte derrière.",
+      "legende": "",
       "source_id": "web-une-erreur-au-boulot",
       "note": 76,
       "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
@@ -298,7 +249,10 @@
       },
       "signature": "20fa8d812a",
       "tg_message_id": 430,
-      "tg_file_id": "BAACAgQAAxkDAAIBrmsvV_GKY-0D0e3YtQlokP-WN0rKAALgKQACcbl5UdxcYiz1qwMfPQQ"
+      "tg_file_id": "BAACAgQAAxkDAAIBrmsvV_GKY-0D0e3YtQlokP-WN0rKAALgKQACcbl5UdxcYiz1qwMfPQQ",
+      "legende_bot": "Je sais faire une somme, et encore, je recompte derrière.",
+      "sans_legende": true,
+      "legende_perso": false
     },
     {
       "id": "2026-12-26-7",
@@ -457,6 +411,61 @@
       },
       "essai_effectif": true,
       "lien": "https://www.instagram.com/reel/DhbJyXJgs7t/"
+    },
+    {
+      "id": "2026-12-26-5",
+      "version": 1,
+      "creneau": "20:56",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "",
+      "phrase": "Avec ma copine, on a décidé de dépenser moins.\nOn a fêté ça au restaurant.",
+      "structure": "« On a décidé de [résolution de couple]. / [action qui la tr",
+      "inspiration": "US",
+      "source_idee": "Reel de @runfastah (75 218 vues)",
+      "modele": {
+        "genre": "Reel de @runfastah",
+        "texte": "“We need to cook more and save money”",
+        "lien": "https://www.instagram.com/reel/DhDVfgBNZ1W/",
+        "chiffres": "75 218 vues, 15 653 abonnés"
+      },
+      "ambiance": "complice, satisfait",
+      "son": {
+        "audio_id": "2419464615093902",
+        "titre": "Bam Bam",
+        "artiste": "Sister Nancy",
+        "duree_s": 190
+      },
+      "legende": "On a partagé le dessert, c'est un début.",
+      "source_id": "reel-we-need-to-cook-more-and-save-money",
+      "note": 78,
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.69,
+        "duree": 5.73,
+        "vitesse": 0.931,
+        "miroir": false,
+        "zoom": 1.004,
+        "cadre_x": 0.43,
+        "cadre_y": 0.61,
+        "lum": -0.012,
+        "sat": 1.015,
+        "texte_y": 0.281,
+        "visage": [
+          0.04,
+          0.455
+        ]
+      },
+      "signature": "9615784d30",
+      "tg_message_id": 429,
+      "tg_file_id": "BAACAgQAAxkDAAIBrWsvV-9nhsXd9ZLyHl7gl4RShrf1AALfKQACcbl5UZFtwsIz7yNXPQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667749478043218",
+        "essai": true,
+        "son": true
+      }
     },
     {
       "id": "2026-12-26-10",

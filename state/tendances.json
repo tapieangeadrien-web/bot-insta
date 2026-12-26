@@ -439,6 +439,14 @@
       "phrase": "Yin and Yang",
       "compte": "tomiversal",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "la-découverte-gênante-au-repas-de-famill",
+      "phrase": "When you’re at the family Christmas gathering and you find out that the guy you’ve been in a 6-month talking stage with is actually your second cousin 😭",
+      "compte": "sheilaajjie",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -621,6 +629,10 @@
     "le-yin-et-le-yang": {
       "nom": "Le yin et le yang",
       "modele": "Le yin et le yang [image de deux personnes ou choses opposées qui se complètent]"
+    },
+    "la-découverte-gênante-au-repas-de-famill": {
+      "nom": "La découverte gênante au repas de famille",
+      "modele": "Quand t'es au repas de [fête de famille] et que tu découvres que [personne que tu connais d'ailleurs] est en fait [ton cousin ou un membre de ta famille]"
     }
   },
   "nouvelles": []

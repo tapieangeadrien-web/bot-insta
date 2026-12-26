@@ -350,55 +350,6 @@
       "tg_file_id": "BAACAgQAAxkDAAIBr2svV_xsLW7rRoGatbiq7j6hfFFIAALhKQACcbl5UeqoEKHmLhPjPQQ"
     },
     {
-      "id": "2026-12-26-8",
-      "version": 1,
-      "creneau": "18:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "En couple, j'ai appris à reconnaître mes torts.\nJ'attends le premier.",
-      "structure": "« J'ai appris à [fausse maturité]. / [chute d'ego] »",
-      "inspiration": "STATS",
-      "source_idee": "ton Reel à 14 562 vues",
-      "modele": {
-        "genre": "Ton Reel",
-        "texte": "J'ai gagné en maturité, car j'ai compris que je devais être patient avec ma meuf.\nJe suis son premier 10/10, elle a encore aucune expérience pour gérer quelqu'un comme moi.",
-        "chiffres": "14 562 vues",
-        "lien": ""
-      },
-      "ambiance": "ego, pince-sans-rire",
-      "son": {
-        "audio_id": "675991622951253",
-        "titre": "Back In Black",
-        "artiste": "AC/DC",
-        "duree_s": 256
-      },
-      "legende": "Ma copine a une liste, je la lis quand j'ai le temps 😋",
-      "source_id": "perso-j-ai-gagn-en-maturit-car-j-ai-compris-que-je-devai",
-      "note": 69,
-      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.87,
-        "vitesse": 0.941,
-        "miroir": false,
-        "zoom": 1.076,
-        "cadre_x": 0.5,
-        "cadre_y": 0.95,
-        "lum": 0.014,
-        "sat": 1.01,
-        "texte_y": 0.373,
-        "visage": [
-          0.221,
-          0.621
-        ]
-      },
-      "signature": "08edd01c80",
-      "tg_message_id": 432,
-      "tg_file_id": "BAACAgQAAxkDAAIBsGsvV_5I2pg3_J95c0vmIbvbQvrTAALiKQACcbl5UZMX1UVZHFDtPQQ"
-    },
-    {
       "id": "2026-12-26-9",
       "version": 1,
       "creneau": "20:00",
@@ -446,6 +397,64 @@
       "signature": "5e3c714b3f",
       "tg_message_id": 433,
       "tg_file_id": "BAACAgQAAxkDAAIBsWsvWA9XHqXFC7_fwCSNpA93MXbSAALjKQACcbl5URQgUyr233HsPQQ"
+    },
+    {
+      "id": "2026-12-26-8",
+      "version": 1,
+      "creneau": "20:54",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "",
+      "phrase": "En couple, j'ai appris à reconnaître mes torts.\nJ'attends le premier.",
+      "structure": "« J'ai appris à [fausse maturité]. / [chute d'ego] »",
+      "inspiration": "STATS",
+      "source_idee": "ton Reel à 14 562 vues",
+      "modele": {
+        "genre": "Ton Reel",
+        "texte": "J'ai gagné en maturité, car j'ai compris que je devais être patient avec ma meuf.\nJe suis son premier 10/10, elle a encore aucune expérience pour gérer quelqu'un comme moi.",
+        "chiffres": "14 562 vues",
+        "lien": ""
+      },
+      "ambiance": "ego, pince-sans-rire",
+      "son": {
+        "audio_id": "675991622951253",
+        "titre": "Back In Black",
+        "artiste": "AC/DC",
+        "duree_s": 256
+      },
+      "legende": "",
+      "source_id": "perso-j-ai-gagn-en-maturit-car-j-ai-compris-que-je-devai",
+      "note": 69,
+      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 4.87,
+        "vitesse": 0.941,
+        "miroir": false,
+        "zoom": 1.076,
+        "cadre_x": 0.5,
+        "cadre_y": 0.95,
+        "lum": 0.014,
+        "sat": 1.01,
+        "texte_y": 0.373,
+        "visage": [
+          0.221,
+          0.621
+        ]
+      },
+      "signature": "08edd01c80",
+      "tg_message_id": 432,
+      "tg_file_id": "BAACAgQAAxkDAAIBsGsvV_5I2pg3_J95c0vmIbvbQvrTAALiKQACcbl5UZMX1UVZHFDtPQQ",
+      "legende_bot": "Ma copine a une liste, je la lis quand j'ai le temps 😋",
+      "sans_legende": true,
+      "legende_perso": false,
+      "choix": "lui",
+      "conteneur": {
+        "id": "18667748989043218",
+        "essai": true,
+        "son": true
+      }
     },
     {
       "id": "2026-12-26-10",

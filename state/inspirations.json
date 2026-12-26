@@ -136,6 +136,25 @@
     {
       "compte": "ankitashaarmaa",
       "pays": "US",
+      "abonnes": 1983,
+      "vues": 21706,
+      "x_ordinaire": 1.0,
+      "x_abonnes": 10.95,
+      "likes": 677,
+      "commentaires": 11,
+      "interactions_pct": 3.2,
+      "date": "2026-12-26",
+      "legende": "Annual gathering of bad influences🙂\n\n#fyp \n#trending \n#instagood \n#viral \n#trip",
+      "lien": "https://www.instagram.com/reel/DhYDI0ttO9k/",
+      "phrase_ecran": "The group chat in the Wild",
+      "une_phrase": true,
+      "mecanisme": "Présenter ses potes de la conversation de groupe comme des animaux sauvages enfin observés dans la vraie vie.",
+      "declencheur": "Un membre l'envoie à sa conversation de groupe : c'est exactement nous.",
+      "phrase": "The group chat in the Wild"
+    },
+    {
+      "compte": "ankitashaarmaa",
+      "pays": "US",
       "abonnes": 1976,
       "vues": 20750,
       "x_ordinaire": 1.6,
@@ -857,11 +876,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "26/12 05:56",
+    "quand": "26/12 06:26",
     "comptes": 20,
-    "reels_retenus": 8,
-    "images_lues": 8,
-    "une_phrase": 6,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

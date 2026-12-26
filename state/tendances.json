@@ -423,6 +423,14 @@
       "phrase": "When the server asks if I want change but the only “change” I want is for men to stop treating women so badly",
       "compte": "biggerpicturemont",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "le-groupe-whatsapp-en-vrai",
+      "phrase": "The group chat in the Wild",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -597,6 +605,10 @@
     "question-banale-réponse-à-double-sens": {
       "nom": "Question banale, réponse à double sens",
       "modele": "Quand [le serveur] me demande si je veux [mot à double sens] mais que le seul [même mot] que je veux, c'est [grande cause ou souhait démesuré]"
+    },
+    "le-groupe-whatsapp-en-vrai": {
+      "nom": "Le groupe WhatsApp en vrai",
+      "modele": "[Le groupe de discussion entre potes] lâché dans la vraie vie"
     }
   },
   "nouvelles": []

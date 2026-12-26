@@ -416,10 +416,10 @@
       "id": "2026-12-26-5",
       "version": 1,
       "creneau": "20:56",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 1,
-      "media_id": "",
+      "media_id": "17958263274313550",
       "phrase": "Avec ma copine, on a décidé de dépenser moins.\nOn a fêté ça au restaurant.",
       "structure": "« On a décidé de [résolution de couple]. / [action qui la tr",
       "inspiration": "US",
@@ -465,7 +465,9 @@
         "id": "18667749478043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhbJ3gENu6S/"
     },
     {
       "id": "2026-12-26-10",

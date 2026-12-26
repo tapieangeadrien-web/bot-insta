@@ -837,6 +837,25 @@
       "phrase": "POV: Runners the minute the Pre-run coffee hits"
     },
     {
+      "compte": "tomiversal",
+      "pays": "US",
+      "abonnes": 62644,
+      "vues": 21123,
+      "x_ordinaire": 5.8,
+      "x_abonnes": 0.34,
+      "likes": 954,
+      "commentaires": 6,
+      "interactions_pct": 4.5,
+      "date": "2026-12-26",
+      "legende": "To find true balance there must be a push for every pull 💆🏾‍♂️",
+      "lien": "https://www.instagram.com/reel/DhYSzXJBgRa/",
+      "phrase_ecran": "Yin and Yang",
+      "une_phrase": true,
+      "mecanisme": "Deux habitudes qui s'annulent, faites en même temps avec sérieux, et présentées comme un équilibre de vie plein de sagesse.",
+      "declencheur": "À un pote sportif qui fume : c'est exactement toi.",
+      "phrase": "Yin and Yang"
+    },
+    {
       "compte": "notyouraveragecoward",
       "pays": "US",
       "abonnes": 47436,
@@ -876,7 +895,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "26/12 06:26",
+    "quand": "26/12 07:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

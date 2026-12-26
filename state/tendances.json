@@ -431,6 +431,14 @@
       "phrase": "The group chat in the Wild",
       "compte": "ankitashaarmaa",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "le-yin-et-le-yang",
+      "phrase": "Yin and Yang",
+      "compte": "tomiversal",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -609,6 +617,10 @@
     "le-groupe-whatsapp-en-vrai": {
       "nom": "Le groupe WhatsApp en vrai",
       "modele": "[Le groupe de discussion entre potes] lâché dans la vraie vie"
+    },
+    "le-yin-et-le-yang": {
+      "nom": "Le yin et le yang",
+      "modele": "Le yin et le yang [image de deux personnes ou choses opposées qui se complètent]"
     }
   },
   "nouvelles": []

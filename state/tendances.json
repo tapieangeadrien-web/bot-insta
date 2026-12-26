@@ -359,6 +359,70 @@
       "phrase": "Having a chef partner is wild. My husband never knows if I'm not going near the stove for a week, bringing home cold old pizza from work, or if he's getting bee",
       "compte": "ladylinecook",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "lannonce-importante-finalement-très-bana",
+      "phrase": "POV: My man sits me down to tell me something “important” and it’s not that he’s secretly a Werewolf Alpha King it’s about where to put the recycling",
+      "compte": "andreacolemancomedy",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "tomber-sur-quelquun-pendant-les-fêtes",
+      "phrase": "Running into your ex during the holidays 😭",
+      "compte": "sheilaajjie",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "depuis-la-salle-mes-critères-ont-changé",
+      "phrase": "Started going to the gym and now I can’t date a guy unless his hands look like this",
+      "compte": "xcusemepls",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "lieu-vide-grâce-aux-faux-avis",
+      "phrase": "Me enjoying my empty gym after I wrote fake bad reviews on google",
+      "compte": "xcusemepls",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "tant-dannées-pour-ce-résultat",
+      "phrase": "“You’ve been trying to grow your glutes for years and this is all you got?”",
+      "compte": "xcusemepls",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "depuis-la-salle-mes-critères-ont-changé",
+      "phrase": "gym girled a bit too hard and now I can’t date a guy unless his hands look like this",
+      "compte": "xcusemepls",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "le-joyeux-noël-resté-en-vu",
+      "phrase": "When you tried to “Merry Christmas” your way back into her life but she genuinely left it on seen",
+      "compte": "biggerpicturemont",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "question-banale-réponse-à-double-sens",
+      "phrase": "When the server asks if I want change but the only “change” I want is for men to stop treating women so badly",
+      "compte": "biggerpicturemont",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -505,6 +569,34 @@
     "être-en-couple-avec-un-passionné": {
       "nom": "Être en couple avec un passionné",
       "modele": "Être en couple avec [métier ou passion], c'est ne jamais savoir si t'auras [version minable] ou [version grandiose] un mardi"
+    },
+    "lannonce-importante-finalement-très-bana": {
+      "nom": "L'annonce importante finalement très banale",
+      "modele": "POV : [ma moitié] me fait asseoir pour me dire un truc « important » et c'est pas [révélation fantastique], c'est [détail ménager banal]"
+    },
+    "tomber-sur-quelquun-pendant-les-fêtes": {
+      "nom": "Tomber sur quelqu'un pendant les fêtes",
+      "modele": "Tomber sur [personne qu'on voulait éviter] pendant [les fêtes ou retour au pays]"
+    },
+    "depuis-la-salle-mes-critères-ont-changé": {
+      "nom": "Depuis la salle, mes critères ont changé",
+      "modele": "Depuis que je vais à la salle, je peux plus être avec quelqu'un sauf si [détail physique de sportif]"
+    },
+    "lieu-vide-grâce-aux-faux-avis": {
+      "nom": "Lieu vide grâce aux faux avis",
+      "modele": "Moi qui profite de [lieu enfin vide] après avoir [petite manœuvre malhonnête pour faire fuir les gens]"
+    },
+    "tant-dannées-pour-ce-résultat": {
+      "nom": "Tant d'années pour ce résultat",
+      "modele": "« Ça fait des années que tu [effort sportif] et c'est tout ce que t'as ? »"
+    },
+    "le-joyeux-noël-resté-en-vu": {
+      "nom": "Le « Joyeux Noël » resté en vu",
+      "modele": "Quand t'as tenté un « [message de fête] » pour revenir dans [les bonnes grâces de quelqu'un] et qu'elle t'a laissé en vu"
+    },
+    "question-banale-réponse-à-double-sens": {
+      "nom": "Question banale, réponse à double sens",
+      "modele": "Quand [le serveur] me demande si je veux [mot à double sens] mais que le seul [même mot] que je veux, c'est [grande cause ou souhait démesuré]"
     }
   },
   "nouvelles": []

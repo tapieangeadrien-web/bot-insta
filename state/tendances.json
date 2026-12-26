@@ -447,6 +447,14 @@
       "phrase": "When you’re at the family Christmas gathering and you find out that the guy you’ve been in a 6-month talking stage with is actually your second cousin 😭",
       "compte": "sheilaajjie",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-26",
+      "source": "veille",
+      "format": "le-mot-de-travers-qui-trahit",
+      "phrase": "When bro says “compilation” instead of collection",
+      "compte": "biggerpicturemont",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -633,6 +641,10 @@
     "la-découverte-gênante-au-repas-de-famill": {
       "nom": "La découverte gênante au repas de famille",
       "modele": "Quand t'es au repas de [fête de famille] et que tu découvres que [personne que tu connais d'ailleurs] est en fait [ton cousin ou un membre de ta famille]"
+    },
+    "le-mot-de-travers-qui-trahit": {
+      "nom": "Le mot de travers qui trahit",
+      "modele": "Quand ton pote dit « [mot à côté] » au lieu de « [mot attendu] »"
     }
   },
   "nouvelles": []

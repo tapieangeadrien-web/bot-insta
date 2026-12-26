@@ -1,6 +1,219 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "reels": [
+    {
+      "id": "2026-12-25-2",
+      "version": 1,
+      "creneau": "09:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "POV : tu fais 500 km pour faire la surprise à ta mère.\nElle t'emmène direct voir l'imprimante.",
+      "structure": "POV : grande surprise / accueil très terre à terre",
+      "inspiration": "US",
+      "source_idee": "Reel de @izzyhillfit (4 233 291 vues)",
+      "modele": {
+        "genre": "Reel de @izzyhillfit",
+        "texte": "POV: you fly to Australia to surprise your sister for Christmas",
+        "lien": "https://www.instagram.com/reel/DhKjmvTBZls/",
+        "chiffres": "4 233 291 vues, 84 986 abonnés"
+      },
+      "ambiance": "famille, faux émouvant",
+      "son": {
+        "audio_id": "1857112424919601",
+        "titre": "THE POLAR EXPRESS",
+        "artiste": "NoCleverName",
+        "duree_s": 193
+      },
+      "legende": "",
+      "source_id": "reel-pov-you-fly-to-australia-to-surprise-your-sister-f",
+      "note": 83,
+      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 7.65,
+        "vitesse": 1.088,
+        "miroir": false,
+        "zoom": 1.083,
+        "cadre_x": 0.38,
+        "cadre_y": 0.92,
+        "lum": 0.012,
+        "sat": 1.005,
+        "texte_y": 0.272,
+        "visage": [
+          0.163,
+          0.407
+        ]
+      },
+      "signature": "f579d97f68",
+      "etoile": true,
+      "tg_message_id": 402,
+      "tg_file_id": "BAACAgQAAxkDAAIBkmsuBlko3ZzCdhoXQc2W3fbvM9WwAAIXIwACQrZxUY97JJvHMEE9PQQ",
+      "legende_bot": "Elle marche depuis 2014, mais seulement quand je suis là.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "jour": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-6",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Quand les gens me trouvent calme et mystérieux,\nalors que j'ai juste pas entendu la question.",
+      "structure": "quand les gens me trouvent…, alors que…",
+      "inspiration": "US",
+      "source_idee": "Reel de @vladaberrin (26 168 vues)",
+      "modele": {
+        "genre": "Reel de @vladaberrin",
+        "texte": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and traumatic experiences",
+        "lien": "https://www.instagram.com/reel/DhOGBGlBkcu/",
+        "chiffres": "26 168 vues, 16 242 abonnés"
+      },
+      "ambiance": "faux mystérieux",
+      "son": {
+        "audio_id": "963038759730365",
+        "titre": "Eyes Without a Face (Instrumental)",
+        "artiste": "Comme Un Coeur",
+        "duree_s": 232
+      },
+      "legende": "",
+      "source_id": "reel-when-ppl-think-my-whimsy-and-lighthearted-nature-i",
+      "note": 70,
+      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 4.41,
+        "vitesse": 0.941,
+        "miroir": false,
+        "zoom": 1.089,
+        "cadre_x": 0.43,
+        "cadre_y": 0.22,
+        "lum": 0.018,
+        "sat": 0.977,
+        "texte_y": 0.43,
+        "visage": [
+          0.134,
+          0.465
+        ]
+      },
+      "signature": "27f6d40f83",
+      "tg_message_id": 406,
+      "tg_file_id": "BAACAgQAAxkDAAIBlmsuBo6ua5dhqGGFg38rgkPVm0psAAIbIwACQrZxUbJ0PojvaziuPQQ",
+      "legende_bot": "Au bout de trois fois, je souris et je dis oui.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "jour": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-7",
+      "version": 1,
+      "creneau": "17:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "C'est le signe que tu attendais\npour sortir des toilettes.",
+      "structure": "« C'est le signe que tu attendais / pour… »",
+      "inspiration": "US",
+      "source_idee": "Reel de @ankitashaarmaa (95 787 vues)",
+      "modele": {
+        "genre": "Reel de @ankitashaarmaa",
+        "texte": "Your sign to go drunk bowling😭",
+        "lien": "https://www.instagram.com/reel/DhGtm6zNAcM/",
+        "chiffres": "95 787 vues, 1 970 abonnés"
+      },
+      "ambiance": "solennel absurde",
+      "son": {
+        "audio_id": "584165385907250",
+        "titre": "Richter: On The Nature Of Daylight (Orchestra Version)",
+        "artiste": "Baltic Sea Philharmonic, Kristjan Järvi",
+        "duree_s": 440
+      },
+      "legende": "",
+      "source_id": "reel-your-sign-to-go-drunk-bowling",
+      "note": 69,
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.45,
+        "duree": 5.47,
+        "vitesse": 0.946,
+        "miroir": false,
+        "zoom": 1.0,
+        "cadre_x": 0.34,
+        "cadre_y": 0.12,
+        "lum": -0.01,
+        "sat": 1.046,
+        "texte_y": 0.42,
+        "visage": [
+          0.04,
+          0.458
+        ]
+      },
+      "signature": "13b9c39fd2",
+      "tg_message_id": 407,
+      "tg_file_id": "BAACAgQAAxkDAAIBl2suBqDoOga1RuWuulQ6deXTZSVKAAIcIwACQrZxUWThVVEAAdXl2j0E",
+      "legende_bot": "Tu sens plus tes jambes, je le sais.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "jour": "2026-12-25"
+    },
+    {
+      "id": "2026-12-25-9",
+      "version": 1,
+      "creneau": "20:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Ton vœu pour 2027 ?\nMoi, oser redemander son prénom à mon voisin.",
+      "structure": "ton vœu pour… ? / moi, [petite honte]",
+      "inspiration": "US",
+      "source_idee": "tendance US « Ton vœu pour 2027 ? »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "what's your wish for 2027?",
+        "chiffres": "1,4 million de vues ; 195 publications",
+        "lien": "https://virlo.ai/trends/whats-your-wish-for-2027"
+      },
+      "ambiance": "faux solennel, rêveur",
+      "son": {
+        "audio_id": "1702545827100087",
+        "titre": "Twinkling Lights",
+        "artiste": "Auni",
+        "duree_s": 212
+      },
+      "legende": "",
+      "source_id": "web-ton-v-u-pour-2027",
+      "note": 57,
+      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
+      "recette": {
+        "debut": 0.44,
+        "duree": 5.78,
+        "vitesse": 0.948,
+        "miroir": false,
+        "zoom": 1.061,
+        "cadre_x": 0.68,
+        "cadre_y": 0.85,
+        "lum": 0.017,
+        "sat": 1.033,
+        "texte_y": 0.33,
+        "visage": [
+          0.371,
+          0.586
+        ]
+      },
+      "signature": "3f4befbe74",
+      "tg_message_id": 409,
+      "tg_file_id": "BAACAgQAAxkDAAIBmWsuBrkkhdpQw8ooaoz1BkVVMUJiAAIeIwACQrZxUb4wHccxrv40PQQ",
+      "legende_bot": "Quatre ans qu'on se dit salut, il est trop tard.",
+      "sans_legende": true,
+      "legende_perso": false,
+      "jour": "2026-12-25"
+    },
     {
       "id": "2026-12-24-t2-1",
       "version": 1,
@@ -1548,174 +1761,6 @@
       "tg_message_id": 333,
       "tg_file_id": "BAACAgQAAxkDAAIBTWsowOZqqcFzM1eI3v6fyRbPMrUxAAJ-IAAC2pZIUa5JdWXxKZCjPQQ",
       "jour": "2026-12-21"
-    },
-    {
-      "id": "2026-12-21-10",
-      "version": 1,
-      "creneau": "21:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Si personne t'a dit bravo aujourd'hui : moi j'ai fait mon PR.",
-      "structure": "compliment détourné vers soi",
-      "inspiration": "STATS",
-      "source_idee": "« Au cas où personne ne te l'aurait dit aujourd'hui, sache que je suis magnifique » (2,3 % de partages)",
-      "ambiance": "ego triomphant",
-      "son": {
-        "audio_id": "675991622951253",
-        "titre": "Back In Black",
-        "artiste": "AC/DC",
-        "duree_s": 256
-      },
-      "legende": "Je vous laisse me féliciter en commentaire.",
-      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
-      "recette": {
-        "debut": 1.68,
-        "duree": 9.1,
-        "vitesse": 1.076,
-        "miroir": true,
-        "zoom": 1.079,
-        "cadre_x": 0.41,
-        "cadre_y": 0.46,
-        "lum": 0.011,
-        "sat": 0.99,
-        "texte_y": 0.427,
-        "visage": [
-          0.37,
-          0.64
-        ]
-      },
-      "signature": "5b4eaf5c0d",
-      "tg_message_id": 334,
-      "tg_file_id": "BAACAgQAAxkDAAIBTmsowPhQ-8RzcOrhNhcyfUAG1k47AAJ_IAAC2pZIUfwxqqqIGEcyPQQ",
-      "jour": "2026-12-21"
-    },
-    {
-      "id": "2026-12-20-1",
-      "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Frérot, j'ai 30 ans, mon jour de repos dure trois jours maintenant.",
-      "structure": "Frérot, j'ai 30 ans…",
-      "inspiration": "US",
-      "source_idee": "Rotation demandée sur « J'ai 30 ans… » : angle récupération du corps qui vieillit",
-      "ambiance": "calme, autodérision",
-      "son": {
-        "audio_id": "1157167213366996",
-        "titre": "December Lights",
-        "artiste": "Peaceful Reveries",
-        "duree_s": 137
-      },
-      "legende": "Officiellement, ça s'appelle de la récupération active.",
-      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 3.81,
-        "vitesse": 1.088,
-        "miroir": true,
-        "zoom": 1.031,
-        "cadre_x": 0.6,
-        "cadre_y": 0.47,
-        "lum": -0.006,
-        "sat": 1.008,
-        "texte_y": 0.427,
-        "visage": [
-          0.2,
-          0.45
-        ]
-      },
-      "signature": "6dc1b1218e",
-      "tg_message_id": 309,
-      "tg_file_id": "BAACAgQAAxkDAAIBNWsnbqyo6w1ldGUEsJcWtwq9QBr3AALhIAAC2pZAUQxD6MVRe8nBPQQ",
-      "jour": "2026-12-20"
-    },
-    {
-      "id": "2026-12-20-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Salut, j'ai couru 10 km pour pas t'écrire. Ça a pas marché.",
-      "structure": "message absurde prêt à envoyer",
-      "inspiration": "STATS",
-      "source_idee": "Format Salut, ma montre affiche 160 bpm… (4 099 vues), mélange couple et sport",
-      "ambiance": "romantique, autodérision",
-      "son": {
-        "audio_id": "269555593582936",
-        "titre": "I'm with You",
-        "artiste": "Avril Lavigne",
-        "duree_s": 223
-      },
-      "legende": "Je vais peut-être tenter un semi-marathon.",
-      "clip": "IMG_5205.mp4",
-      "recette": {
-        "debut": 4.66,
-        "duree": 8.16,
-        "vitesse": 0.924,
-        "miroir": true,
-        "zoom": 1.008,
-        "cadre_x": 0.36,
-        "cadre_y": 0.34,
-        "lum": -0.012,
-        "sat": 1.003,
-        "texte_y": 0.296,
-        "visage": [
-          0.26,
-          0.7
-        ]
-      },
-      "signature": "6be2e034a8",
-      "tg_message_id": 310,
-      "tg_file_id": "BAACAgQAAxkDAAIBNmsnbrfO_MglhKXTRUDkW2Ulycr5AALiIAAC2pZAUaA9VYmWbVDmPQQ",
-      "jour": "2026-12-20"
-    },
-    {
-      "id": "2026-12-20-3",
-      "version": 1,
-      "creneau": "11:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Pour toi, je décale ma séance d'une demi-heure. C'est sérieux.",
-      "structure": "déclaration énorme, ton détaché",
-      "inspiration": "STATS",
-      "source_idee": "Format « tu me diras si t'es dispo » (2,7 % de partages) posé sur la salle",
-      "ambiance": "romantique, décalé",
-      "son": {
-        "audio_id": "1938805010831316",
-        "titre": "December Girl",
-        "artiste": "Phkay",
-        "duree_s": 240
-      },
-      "legende": "Je sais, c'est beaucoup.",
-      "clip": "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 8.1,
-        "vitesse": 1.064,
-        "miroir": true,
-        "zoom": 1.014,
-        "cadre_x": 0.58,
-        "cadre_y": 0.6,
-        "lum": 0.02,
-        "sat": 0.97,
-        "texte_y": 0.293,
-        "visage": [
-          0.21,
-          0.55
-        ]
-      },
-      "signature": "6518382609",
-      "tg_message_id": 311,
-      "tg_file_id": "BAACAgQAAxkDAAIBN2snbsRcFg3pD7GmdksIS4sa_gYBAALjIAAC2pZAUfWox1HdxX25PQQ",
-      "jour": "2026-12-20"
     }
   ]
 }

@@ -402,10 +402,10 @@
       "id": "2026-12-26-8",
       "version": 1,
       "creneau": "20:54",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 1,
-      "media_id": "",
+      "media_id": "18174437296489091",
       "phrase": "En couple, j'ai appris à reconnaître mes torts.\nJ'attends le premier.",
       "structure": "« J'ai appris à [fausse maturité]. / [chute d'ego] »",
       "inspiration": "STATS",
@@ -454,7 +454,9 @@
         "id": "18667748989043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhbJyXJgs7t/"
     },
     {
       "id": "2026-12-26-10",

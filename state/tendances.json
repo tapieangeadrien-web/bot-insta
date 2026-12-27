@@ -455,6 +455,70 @@
       "phrase": "When bro says “compilation” instead of collection",
       "compte": "biggerpicturemont",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "après-tant-de-temps-chez",
+      "phrase": "après 1 an et 8 mois chez L’Oréal Paris...",
+      "compte": "messmargaux",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "un-clan-contre-lautre",
+      "phrase": "15 AVANTS VS 15 TROIS QUARTS BEAUCOUP D’ÉMOTION",
+      "compte": "lucien.gasparac",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "jai-lu-assez-de-livres-pour-savoir",
+      "phrase": "Locking in because I’ve read enough books to know that my Fated Mate is definitely in this forest clearing",
+      "compte": "andreacolemancomedy",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "la-lettre-laissée-par-le-père-noël",
+      "phrase": "When you’re reading the letter “Santa” left Christmas morning",
+      "compte": "phoebeglemcke",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "ne-montre-pas-ça-à-ta-copine",
+      "phrase": "Don’t show this to your passanger princess...👸💅🩷",
+      "compte": "cloudride.us",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "tomber-sur-quelquun-pendant-les-fêtes",
+      "phrase": "When you’re 8 drinks in and you hear a voice behind you say “So you’re not gonna say Hi?”",
+      "compte": "biggerpicturemont",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "ne-montre-pas-ça-à-ta-copine",
+      "phrase": "Don’t show this to your passanger princess...👸💅🩷",
+      "compte": "cloudride.us",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "les-enfants-nont-aucun-style",
+      "phrase": "KIDS HAVE NO STYLE",
+      "compte": "thebrilliantdad",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -645,6 +709,30 @@
     "le-mot-de-travers-qui-trahit": {
       "nom": "Le mot de travers qui trahit",
       "modele": "Quand ton pote dit « [mot à côté] » au lieu de « [mot attendu] »"
+    },
+    "après-tant-de-temps-chez": {
+      "nom": "Après tant de temps chez",
+      "modele": "Après [durée précise] chez [entreprise ou lieu]..."
+    },
+    "un-clan-contre-lautre": {
+      "nom": "Un clan contre l'autre",
+      "modele": "[Nombre] [clan A] vs [nombre] [clan B du même sport], [commentaire faussement solennel]"
+    },
+    "jai-lu-assez-de-livres-pour-savoir": {
+      "nom": "J'ai lu assez de livres pour savoir",
+      "modele": "Je me concentre, parce que j'ai [lu ou vu] assez de [livres ou films] pour savoir que [cliché de fiction] m'attend forcément dans [lieu où je suis]"
+    },
+    "la-lettre-laissée-par-le-père-noël": {
+      "nom": "La lettre laissée par le Père Noël",
+      "modele": "Quand tu lis [le mot laissé par le « Père Noël »] le matin de Noël [en faisant semblant de ne pas savoir qui l'a écrit]"
+    },
+    "ne-montre-pas-ça-à-ta-copine": {
+      "nom": "Ne montre pas ça à ta copine",
+      "modele": "Ne montre surtout pas ça à [ta copine ou la personne qui va le vouloir]..."
+    },
+    "les-enfants-nont-aucun-style": {
+      "nom": "Les enfants n'ont aucun style",
+      "modele": "[Catégorie de personnes, ex. les enfants] n'ont aucun [style ou qualité] [image qui l'illustre ou le contredit]"
     }
   },
   "nouvelles": []

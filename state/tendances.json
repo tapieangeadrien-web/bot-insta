@@ -527,6 +527,22 @@
       "phrase": "POV:\nThat one family member on Christmas who won’t skip their run",
       "compte": "maddy_runs",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "tout-est-beau-je-lai-décidé",
+      "phrase": "everything is beautiful, deep and poetic because i chose to see it that way",
+      "compte": "vladaberrin",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "être-soimême-fait-fuir-les-autres",
+      "phrase": "idk i kinda love the concept that being your authentic self will scare away the people who aren't meant for you",
+      "compte": "vladaberrin",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -745,6 +761,14 @@
     "celui-qui-sentraîne-même-à-noël": {
       "nom": "Celui qui s'entraîne même à Noël",
       "modele": "POV : le seul de la famille qui refuse de sauter [sa séance] le jour de [fête de famille]"
+    },
+    "tout-est-beau-je-lai-décidé": {
+      "nom": "Tout est beau, je l'ai décidé",
+      "modele": "Tout est [qualités poétiques] parce que j'ai choisi de le voir comme ça"
+    },
+    "être-soimême-fait-fuir-les-autres": {
+      "nom": "Être soi-même fait fuir les autres",
+      "modele": "Je sais pas, j'aime bien l'idée que [être vraiment soi-même] fasse fuir [les gens qui ne sont pas faits pour toi]"
     }
   },
   "nouvelles": []

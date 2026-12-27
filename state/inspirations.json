@@ -647,6 +647,25 @@
       "phrase": "Finding out you are coaching the 12 days of Christmas WOD"
     },
     {
+      "compte": "vladaberrin",
+      "pays": "US",
+      "abonnes": 16306,
+      "vues": 22931,
+      "x_ordinaire": 4.3,
+      "x_abonnes": 1.41,
+      "likes": 2503,
+      "commentaires": 0,
+      "interactions_pct": 10.9,
+      "date": "2026-12-27",
+      "legende": ".",
+      "lien": "https://www.instagram.com/reel/DhYLYquhCcz/",
+      "phrase_ecran": "everything is beautiful, deep and poetic because i chose to see it that way",
+      "une_phrase": true,
+      "mecanisme": "Le « because i chose » : la beauté du monde devient une décision personnelle, donc un mérite qu'on s'attribue.",
+      "declencheur": "Une rêveuse à son amie qui romantise tout, pour dire « c'est nous »",
+      "phrase": "everything is beautiful, deep and poetic because i chose to see it that way"
+    },
+    {
       "compte": "callmebyyourcarl",
       "pays": "US",
       "abonnes": 50697,
@@ -778,6 +797,25 @@
       "mecanisme": "Le texte pose une rencontre redoutée ; l'image répond seule, avec une gêne mal cachée derrière des plantes.",
       "declencheur": "À l'amie rentrée chez ses parents, qui risque de croiser son ex",
       "phrase": "Running into your ex during the holidays 😭"
+    },
+    {
+      "compte": "vladaberrin",
+      "pays": "US",
+      "abonnes": 16306,
+      "vues": 16541,
+      "x_ordinaire": 3.1,
+      "x_abonnes": 1.01,
+      "likes": 1365,
+      "commentaires": 3,
+      "interactions_pct": 8.3,
+      "date": "2026-12-27",
+      "legende": "🐇🐇",
+      "lien": "https://www.instagram.com/reel/DhLDw4RRZXQ/",
+      "phrase_ecran": "idk i kinda love the concept that being your authentic self will scare away the people who aren't meant for you",
+      "une_phrase": true,
+      "mecanisme": "Le rejet retourné en tri utile : faire fuir les gens devient la preuve qu'on est soi-même.",
+      "declencheur": "Une fille à son amie qui vient d'être rejetée, pour la consoler",
+      "phrase": "idk i kinda love the concept that being your authentic self will scare away the people who aren't meant for you"
     },
     {
       "compte": "biggerpicturemont",
@@ -1085,11 +1123,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "27/12 12:26",
+    "quand": "27/12 20:26",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 0,
+    "reels_retenus": 3,
+    "images_lues": 3,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

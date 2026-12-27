@@ -970,6 +970,25 @@
       "phrase": "POV: You catch someone juicing at Gmod gym"
     },
     {
+      "compte": "maddy_runs",
+      "pays": "US",
+      "abonnes": 87190,
+      "vues": 53814,
+      "x_ordinaire": 3.2,
+      "x_abonnes": 0.62,
+      "likes": 1959,
+      "commentaires": 60,
+      "interactions_pct": 3.8,
+      "date": "2026-12-27",
+      "legende": "Yes I ran today. Judge me. \n•\n#runnerproblems #trailrunnerproblems #christmasmemes #runnersofinstagram",
+      "lien": "https://www.instagram.com/reel/DhYwPBeNZEg/",
+      "phrase_ecran": "POV:\nThat one family member on Christmas who won’t skip their run",
+      "une_phrase": true,
+      "mecanisme": "Se reconnaître dans le maniaque de la famille : une obsession personnelle maintenue le seul jour où personne ne l'exige.",
+      "declencheur": "Un coureur à sa famille ou son pote de run : c'est nous",
+      "phrase": "POV:\nThat one family member on Christmas who won’t skip their run"
+    },
+    {
       "compte": "stephsquaredtv",
       "pays": "US",
       "abonnes": 84825,
@@ -1066,11 +1085,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "27/12 05:56",
+    "quand": "27/12 07:26",
     "comptes": 20,
-    "reels_retenus": 8,
-    "images_lues": 8,
-    "une_phrase": 5,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

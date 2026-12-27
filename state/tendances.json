@@ -519,6 +519,14 @@
       "phrase": "KIDS HAVE NO STYLE",
       "compte": "thebrilliantdad",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-27",
+      "source": "veille",
+      "format": "celui-qui-sentraîne-même-à-noël",
+      "phrase": "POV:\nThat one family member on Christmas who won’t skip their run",
+      "compte": "maddy_runs",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -733,6 +741,10 @@
     "les-enfants-nont-aucun-style": {
       "nom": "Les enfants n'ont aucun style",
       "modele": "[Catégorie de personnes, ex. les enfants] n'ont aucun [style ou qualité] [image qui l'illustre ou le contredit]"
+    },
+    "celui-qui-sentraîne-même-à-noël": {
+      "nom": "Celui qui s'entraîne même à Noël",
+      "modele": "POV : le seul de la famille qui refuse de sauter [sa séance] le jour de [fête de famille]"
     }
   },
   "nouvelles": []

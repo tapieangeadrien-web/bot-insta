@@ -77,6 +77,25 @@
       "phrase": "Your sign to go drunk bowling😭"
     },
     {
+      "compte": "bridgetmarrr",
+      "pays": "US",
+      "abonnes": 50987,
+      "vues": 1566007,
+      "x_ordinaire": 5.6,
+      "x_abonnes": 30.71,
+      "likes": 187198,
+      "commentaires": 578,
+      "interactions_pct": 12.0,
+      "date": "2026-12-28",
+      "legende": "Greed they only spoke of in the bible",
+      "lien": "https://www.instagram.com/reel/DhNS6IXswaG/",
+      "phrase_ecran": "Fully have become a villain with how much I'm abusing my towel warmer",
+      "une_phrase": true,
+      "mecanisme": "L'aveu disproportionné : se déclarer méchante de film pour un minuscule confort domestique dont on abuse.",
+      "declencheur": "À la copine frileuse qui abuse du même petit luxe",
+      "phrase": "Fully have become a villain with how much I'm abusing my towel warmer"
+    },
+    {
       "compte": "izzyhillfit",
       "pays": "US",
       "abonnes": 84986,
@@ -94,6 +113,25 @@
       "mecanisme": "La réaction vraie, bouche bée, de la sœur : la phrase annonce la surprise, le visage la paie.",
       "declencheur": "Une sœur à sa sœur loin d'elle, pour dire « bientôt nous »",
       "phrase": "POV: you fly to Australia to surprise your sister for Christmas"
+    },
+    {
+      "compte": "bridgetmarrr",
+      "pays": "US",
+      "abonnes": 50987,
+      "vues": 1604625,
+      "x_ordinaire": 5.7,
+      "x_abonnes": 31.47,
+      "likes": 84388,
+      "commentaires": 349,
+      "interactions_pct": 5.3,
+      "date": "2026-12-28",
+      "legende": "Can a girl cut in",
+      "lien": "https://www.instagram.com/reel/DhF9nrGRl10/",
+      "phrase_ecran": "How I act in a group setting of just my bf's friends",
+      "une_phrase": true,
+      "mecanisme": "Le décalage entre soi et la version trop polie, gênée, qu'on joue devant les potes de l'autre.",
+      "declencheur": "À son mec ou une amie : c'est moi avec tes potes",
+      "phrase": "How I act in a group setting of just my bf's friends"
     },
     {
       "compte": "andreacolemancomedy",
@@ -647,6 +685,25 @@
       "phrase": "Finding out you are coaching the 12 days of Christmas WOD"
     },
     {
+      "compte": "gisss.ellle",
+      "pays": "US",
+      "abonnes": 55002,
+      "vues": 110288,
+      "x_ordinaire": 2.0,
+      "x_abonnes": 2.01,
+      "likes": 5562,
+      "commentaires": 36,
+      "interactions_pct": 5.1,
+      "date": "2026-12-28",
+      "legende": "and it’s never too cold for shorts #running #husshusshuss #run #runner #winterrun",
+      "lien": "https://www.instagram.com/reel/DhOD32cy2I4/",
+      "phrase_ecran": "How it feels running in the winter",
+      "une_phrase": true,
+      "mecanisme": "La phrase annonce une souffrance, le corps montre une euphorie ridicule : l'écart entre galère attendue et fierté absurde.",
+      "declencheur": "À son pote de running, pour le traîner dehors malgré le froid",
+      "phrase": "How it feels running in the winter"
+    },
+    {
       "compte": "vladaberrin",
       "pays": "US",
       "abonnes": 16306,
@@ -1123,11 +1180,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "27/12 20:26",
+    "quand": "28/12 05:56",
     "comptes": 20,
-    "reels_retenus": 3,
-    "images_lues": 3,
-    "une_phrase": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 0,
     "a_relire": 0
   }
 }

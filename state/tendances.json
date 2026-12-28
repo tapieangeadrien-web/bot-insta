@@ -543,6 +543,30 @@
       "phrase": "idk i kinda love the concept that being your authentic self will scare away the people who aren't meant for you",
       "compte": "vladaberrin",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "devenu-un-méchant-à-force-dabuser",
+      "phrase": "Fully have become a villain with how much I'm abusing my towel warmer",
+      "compte": "bridgetmarrr",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "moi-seul-avec-ses-potes",
+      "phrase": "How I act in a group setting of just my bf's friends",
+      "compte": "bridgetmarrr",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "leffet-de-courir-en-hiver",
+      "phrase": "How it feels running in the winter",
+      "compte": "gisss.ellle",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -769,6 +793,18 @@
     "être-soimême-fait-fuir-les-autres": {
       "nom": "Être soi-même fait fuir les autres",
       "modele": "Je sais pas, j'aime bien l'idée que [être vraiment soi-même] fasse fuir [les gens qui ne sont pas faits pour toi]"
+    },
+    "devenu-un-méchant-à-force-dabuser": {
+      "nom": "Devenu un méchant à force d'abuser",
+      "modele": "Je suis officiellement devenu un méchant de film vu comment j'abuse de [petit confort du quotidien]"
+    },
+    "moi-seul-avec-ses-potes": {
+      "nom": "Moi seul avec ses potes",
+      "modele": "Comment je me comporte quand je suis entouré uniquement [des amis de ma moitié]"
+    },
+    "leffet-de-courir-en-hiver": {
+      "nom": "L'effet de courir en hiver",
+      "modele": "Ce que ça fait de [faire son sport] en [saison ou météo hostile]"
     }
   },
   "nouvelles": []

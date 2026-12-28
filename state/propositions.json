@@ -1588,5 +1588,65 @@
     "phrase": "Quelle erreur tu vas refaire en 2027,\nmais avec plus d'expérience ?",
     "structure": "question directe retournée : l'erreur qu'on compte refaire",
     "source": "reel-what-mistake-will-you-not-repeat-in-2027"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Moi, très poli avec les copines de ma copine.\nElles savent tout.",
+    "structure": "« Moi avec [les proches de l'autre]. / [ce qu'ils savent] »",
+    "source": "reel-how-i-act-in-a-group-setting-of-just-my-bf-s-frien"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Cher 2027, je demande pas d'être riche.\nJuste un mois sans dépense exceptionnelle.",
+    "structure": "« Cher 2027, je demande pas [grand rêve]. / Juste [minimum v",
+    "source": "reel-dear-santa-a-nervous-system-that-can-tolerate-exis"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Team une heure d'avance VS team c'est bon, on est large.\nT'es lequel dans ton couple ?",
+    "structure": "« Team [A] VS team [B]. / T'es lequel ? »",
+    "source": "reel-15-avants-vs-15-trois-quarts-beaucoup-d-motion"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Grasse matinée chez mes parents.\n7 h 42 : mon père essaie sa nouvelle perceuse.",
+    "structure": "« [Repos promis] chez mes parents. / [heure précise] : [sabo",
+    "source": "reel-trying-to-sleep-in-at-your-parents-house"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Tout est beau, doux et poétique\nparce que j'ai choisi de pas ouvrir l'appli de ma banque.",
+    "structure": "« Tout est beau et poétique / parce que j'ai choisi de [déni",
+    "source": "reel-everything-is-beautiful-deep-and-poetic-because-i-"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Tomber sur son chef au supermarché pendant ses congés\net se passionner d'un coup pour la litière.",
+    "structure": "« Tomber sur [personne à éviter] pendant [congés] / et [fuit",
+    "source": ""
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Ne montrez surtout pas cette vidéo à ma copine.\nJ'ai dit que j'avais pas faim.",
+    "structure": "« Ne montrez pas cette vidéo à [personne]. / [petit mensonge",
+    "source": "reel-don-t-show-this-to-your-passanger-princess"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Lundi matin, je deviens ton chef.\nT'écris quoi dans le groupe sans moi ?",
+    "structure": "« Je deviens [rôle dans ta vie]. / [question sur ta réaction",
+    "source": ""
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Rappelé en service après 19 ans.\nMon neveu bloque sur les fractions.",
+    "structure": "« Rappelé en service après [X] ans. / [mission familiale min",
+    "source": "reel-called-back-to-service-after-22-years"
+  },
+  {
+    "date": "2026-12-28",
+    "phrase": "Tu devines mon signe astro ?\nIndice : ma belle-mère a fait une grimace.",
+    "structure": "« Tu devines [truc sur moi] ? / Indice : [réaction d'un proc",
+    "source": ""
   }
 ]

@@ -567,6 +567,30 @@
       "phrase": "How it feels running in the winter",
       "compte": "gisss.ellle",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "retour-au-boulot-entre-les-fêtes",
+      "phrase": "When the work week before Christmas absolutely cooked you, you’ve eaten what feels like 40K calories in 4 days, and now you’re going back to work before NYE lik",
+      "compte": "callmebyyourcarl",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "grasse-mat-chez-tes-parents",
+      "phrase": "Trying to sleep in at your parents house",
+      "compte": "callmebyyourcarl",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "pov-séance-dans-un-jeu-vidéo",
+      "phrase": "POV: You decided to workout at Gmod gym",
+      "compte": "dallasc_lifts",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -805,6 +829,14 @@
     "leffet-de-courir-en-hiver": {
       "nom": "L'effet de courir en hiver",
       "modele": "Ce que ça fait de [faire son sport] en [saison ou météo hostile]"
+    },
+    "retour-au-boulot-entre-les-fêtes": {
+      "nom": "Retour au boulot entre les fêtes",
+      "modele": "Quand [la semaine d'avant Noël] t'a achevé, que t'as mangé [quantité absurde] en [nombre] jours et que tu retournes bosser avant le Nouvel An comme si de rien n'était"
+    },
+    "grasse-mat-chez-tes-parents": {
+      "nom": "Grasse mat' chez tes parents",
+      "modele": "Essayer de [faire la grasse mat' ou se reposer] chez [tes parents]"
     }
   },
   "nouvelles": []

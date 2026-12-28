@@ -286,6 +286,25 @@
       "phrase": "POV: You decided to workout at Gmod gym"
     },
     {
+      "compte": "callmebyyourcarl",
+      "pays": "US",
+      "abonnes": 50781,
+      "vues": 444029,
+      "x_ordinaire": 5.1,
+      "x_abonnes": 8.74,
+      "likes": 10587,
+      "commentaires": 96,
+      "interactions_pct": 2.4,
+      "date": "2026-12-28",
+      "legende": "Ok perfect #corporatehumor #officelife #corporate #microsoft",
+      "lien": "https://www.instagram.com/reel/Dhdw-1WuJBL/",
+      "phrase_ecran": "When the work week before Christmas absolutely cooked you, you’ve eaten what feels like 40K calories in 4 days, and now you’re going back to work before NYE like all is normal",
+      "une_phrase": true,
+      "mecanisme": "L'accumulation d'excès absurdes, puis l'obligation de faire comme si de rien n'était, jouée par un regard vide.",
+      "declencheur": "À un collègue qui reprend entre Noël et Nouvel An, pour compatir",
+      "phrase": "When the work week before Christmas absolutely cooked you, you’ve eaten what feels like 40K calories in 4 days, and now you’re going back to work before NYE like all is normal"
+    },
+    {
       "compte": "imjustinrandall",
       "pays": "US",
       "abonnes": 25217,
@@ -761,6 +780,25 @@
       "phrase": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and traumatic experiences"
     },
     {
+      "compte": "callmebyyourcarl",
+      "pays": "US",
+      "abonnes": 50781,
+      "vues": 103346,
+      "x_ordinaire": 1.2,
+      "x_abonnes": 2.04,
+      "likes": 2312,
+      "commentaires": 112,
+      "interactions_pct": 2.3,
+      "date": "2026-12-28",
+      "legende": "So warm, so peaceful, so inviting #holidays #relatable #satire #comedy #millennial",
+      "lien": "https://www.instagram.com/reel/DhS17XhxPPx/",
+      "phrase_ecran": "Trying to sleep in at your parents house",
+      "une_phrase": true,
+      "mecanisme": "Le texte promet le repos, l'image montre le saboteur : un parent qui aspire jusqu'aux murs, corvée absurde contre ta porte.",
+      "declencheur": "À son frère ou sa sœur, parce que leur mère fait pareil",
+      "phrase": "Trying to sleep in at your parents house"
+    },
+    {
       "compte": "sheilaajjie",
       "pays": "US",
       "abonnes": 37931,
@@ -1180,11 +1218,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 05:56",
+    "quand": "28/12 06:26",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 0,
+    "reels_retenus": 3,
+    "images_lues": 3,
+    "une_phrase": 3,
     "a_relire": 0
   }
 }

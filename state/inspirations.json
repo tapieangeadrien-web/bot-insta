@@ -1027,6 +1027,25 @@
       "phrase": "Je crois que vous êtes pas prêt !"
     },
     {
+      "compte": "notyouraveragecoward",
+      "pays": "US",
+      "abonnes": 47351,
+      "vues": 46071,
+      "x_ordinaire": 14.3,
+      "x_abonnes": 0.97,
+      "likes": 729,
+      "commentaires": 40,
+      "interactions_pct": 1.7,
+      "date": "2026-12-28",
+      "legende": "You do lol",
+      "lien": "https://www.instagram.com/reel/DheCdOCRNJ5/",
+      "phrase_ecran": "Who has to work tomorrow?",
+      "une_phrase": true,
+      "mecanisme": "Question banale dont chacun connaît déjà la réponse : sa démarche résignée répond « moi » à sa place.",
+      "declencheur": "À un collègue le dimanche soir, pour partager la flemme du lendemain",
+      "phrase": "Who has to work tomorrow?"
+    },
+    {
       "compte": "devinmcgovern",
       "pays": "US",
       "abonnes": 39725,
@@ -1237,7 +1256,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 07:56",
+    "quand": "28/12 08:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

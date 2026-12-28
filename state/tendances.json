@@ -599,6 +599,14 @@
       "phrase": "Our first time in Nigeria:",
       "compte": "255.tm",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "qui-doit-bosser-demain",
+      "phrase": "Who has to work tomorrow?",
+      "compte": "notyouraveragecoward",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -849,6 +857,10 @@
     "notre-première-fois-dans-ce-lieu": {
       "nom": "Notre première fois dans ce lieu",
       "modele": "Notre première fois à [pays ou lieu inconnu] :"
+    },
+    "qui-doit-bosser-demain": {
+      "nom": "Qui doit bosser demain ?",
+      "modele": "Qui doit [corvée ou obligation] demain ?"
     }
   },
   "nouvelles": []

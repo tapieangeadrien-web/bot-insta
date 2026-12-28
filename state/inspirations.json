@@ -1294,10 +1294,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 20:26",
+    "quand": "28/12 20:56",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
     "une_phrase": 0,
     "a_relire": 0
   }

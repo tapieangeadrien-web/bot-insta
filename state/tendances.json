@@ -591,6 +591,14 @@
       "phrase": "POV: You decided to workout at Gmod gym",
       "compte": "dallasc_lifts",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "notre-première-fois-dans-ce-lieu",
+      "phrase": "Our first time in Nigeria:",
+      "compte": "255.tm",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -837,6 +845,10 @@
     "grasse-mat-chez-tes-parents": {
       "nom": "Grasse mat' chez tes parents",
       "modele": "Essayer de [faire la grasse mat' ou se reposer] chez [tes parents]"
+    },
+    "notre-première-fois-dans-ce-lieu": {
+      "nom": "Notre première fois dans ce lieu",
+      "modele": "Notre première fois à [pays ou lieu inconnu] :"
     }
   },
   "nouvelles": []

@@ -400,6 +400,25 @@
       "phrase": "“We need to cook more and save money”"
     },
     {
+      "compte": "255.tm",
+      "pays": "US",
+      "abonnes": 31035,
+      "vues": 126999,
+      "x_ordinaire": 4.9,
+      "x_abonnes": 4.09,
+      "likes": 8136,
+      "commentaires": 106,
+      "interactions_pct": 6.5,
+      "date": "2026-12-28",
+      "legende": "First time was in 2021, I was literally 18 at the time… Gotta be honest, Nigeria was stressing me out back then but I’m so glad we stuck around…💜\nFast forward 5 years, 10/10 would fly again lol\n\n#afro",
+      "lien": "https://www.instagram.com/reel/DhdlT2-Kh8Y/",
+      "phrase_ecran": "Our first time in Nigeria:",
+      "une_phrase": true,
+      "mecanisme": "Annoncés comme débutants, ils se comportent déjà en habitués blasés : le décalage entre « première fois » et leur aisance.",
+      "declencheur": "Un Nigérian à ses potes, pour montrer des étrangers déjà adoptés.",
+      "phrase": "Our first time in Nigeria:"
+    },
+    {
       "compte": "xcusemepls",
       "pays": "US",
       "abonnes": 16532,
@@ -1218,11 +1237,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 07:26",
+    "quand": "28/12 07:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

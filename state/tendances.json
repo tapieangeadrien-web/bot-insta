@@ -615,6 +615,14 @@
       "phrase": "HOW I GOT FAST",
       "compte": "herm.runs",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "des-enfants-vu-mes-interactions",
+      "phrase": "when someone asks me if i want babies in the future but this is the type of interactions i have with children",
+      "compte": "vladaberrin",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -873,6 +881,10 @@
     "comment-je-suis-devenu-fort": {
       "nom": "Comment je suis devenu fort",
       "modele": "Comment je suis devenu [qualité sportive, ex. rapide]"
+    },
+    "des-enfants-vu-mes-interactions": {
+      "nom": "Des enfants ? Vu mes interactions",
+      "modele": "Quand on me demande si je veux des enfants plus tard alors que mes interactions avec eux ressemblent à [échange gênant ou absurde avec un enfant]"
     }
   },
   "nouvelles": []

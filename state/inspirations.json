@@ -837,6 +837,25 @@
       "phrase": "When you’re at the family Christmas gathering and you find out that the guy you’ve been in a 6-month talking stage with is actually your second cousin 😭"
     },
     {
+      "compte": "vladaberrin",
+      "pays": "US",
+      "abonnes": 16305,
+      "vues": 27045,
+      "x_ordinaire": 3.4,
+      "x_abonnes": 1.66,
+      "likes": 1230,
+      "commentaires": 0,
+      "interactions_pct": 4.5,
+      "date": "2026-12-28",
+      "legende": "but i do love children after all",
+      "lien": "https://www.instagram.com/reel/DhfcEe3hu5q/",
+      "phrase_ecran": "when someone asks me if i want babies in the future but this is the type of interactions i have with children",
+      "une_phrase": true,
+      "mecanisme": "Répondre à une grande question de vie par une preuve gênante : sa propre maladresse avec les enfants, montrée sans commentaire.",
+      "declencheur": "Une fille à sa meilleure amie, aussi mal à l'aise avec les enfants",
+      "phrase": "when someone asks me if i want babies in the future but this is the type of interactions i have with children"
+    },
+    {
       "compte": "coach__gt",
       "pays": "US",
       "abonnes": 67577,
@@ -1275,11 +1294,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 17:56",
+    "quand": "28/12 18:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

@@ -1236,6 +1236,25 @@
       "phrase": "Every corporate employee from now until the end of the year"
     },
     {
+      "compte": "herm.runs",
+      "pays": "US",
+      "abonnes": 87390,
+      "vues": 41342,
+      "x_ordinaire": 3.3,
+      "x_abonnes": 0.47,
+      "likes": 0,
+      "commentaires": 46,
+      "interactions_pct": 0.1,
+      "date": "2026-12-28",
+      "legende": "The new year is approaching and uou’re going to want to get fit fast. Which is okay.. but remember, the long game pays off🫶",
+      "lien": "https://www.instagram.com/reel/DheQvMGtqiJ/",
+      "phrase_ecran": "HOW I GOT FAST",
+      "une_phrase": true,
+      "mecanisme": "Promesse sérieuse de secret de performance, aussitôt démentie par l'image : il mange un sandwich, impassible, sur un parking.",
+      "declencheur": "Un coureur à son pote de running qui mange plus qu'il ne court",
+      "phrase": "HOW I GOT FAST"
+    },
+    {
       "compte": "maddy_runs",
       "pays": "US",
       "abonnes": 87194,
@@ -1256,7 +1275,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 08:26",
+    "quand": "28/12 13:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

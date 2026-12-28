@@ -607,6 +607,14 @@
       "phrase": "Who has to work tomorrow?",
       "compte": "notyouraveragecoward",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-28",
+      "source": "veille",
+      "format": "comment-je-suis-devenu-fort",
+      "phrase": "HOW I GOT FAST",
+      "compte": "herm.runs",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -861,6 +869,10 @@
     "qui-doit-bosser-demain": {
       "nom": "Qui doit bosser demain ?",
       "modele": "Qui doit [corvée ou obligation] demain ?"
+    },
+    "comment-je-suis-devenu-fort": {
+      "nom": "Comment je suis devenu fort",
+      "modele": "Comment je suis devenu [qualité sportive, ex. rapide]"
     }
   },
   "nouvelles": []

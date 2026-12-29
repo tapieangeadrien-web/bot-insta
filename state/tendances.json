@@ -655,6 +655,14 @@
       "phrase": "Go ghost Jan 1\nCome back Apr 1 unrecognizable",
       "compte": "xcusemepls",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "le-meilleur-jeu-sur-ma-montre",
+      "phrase": "This is the best Garmin Game ever!!!!",
+      "compte": "tino.fun.run",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -933,6 +941,10 @@
     "disparaître-puis-revenir-méconnaissable": {
       "nom": "Disparaître puis revenir méconnaissable",
       "modele": "Disparaître le [date de début] / Revenir le [date de fin] [méconnaissable ou transformation]"
+    },
+    "le-meilleur-jeu-sur-ma-montre": {
+      "nom": "Le meilleur jeu sur ma montre",
+      "modele": "C'est le meilleur jeu [montre ou appli de sport] de tous les temps !"
     }
   },
   "nouvelles": []

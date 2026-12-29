@@ -1122,6 +1122,25 @@
       "phrase": "Je crois que vous êtes pas prêt !"
     },
     {
+      "compte": "tino.fun.run",
+      "pays": "FR",
+      "abonnes": 13604,
+      "vues": 15812,
+      "x_ordinaire": 4.7,
+      "x_abonnes": 1.16,
+      "likes": 118,
+      "commentaires": 0,
+      "interactions_pct": 0.7,
+      "date": "2026-12-29",
+      "legende": "No one could finish the adventure yet...\n\nDownload Zombie Shooter FPS on Garmin Connect IQ\n\n#garmin #garmingames #garminrunner",
+      "lien": "https://www.instagram.com/reel/Dhfmi5fq22F/",
+      "phrase_ecran": "This is the best Garmin Game ever!!!!",
+      "une_phrase": true,
+      "mecanisme": "Détournement d'objet : une montre de sport sérieuse sert en fait de console de jeu, découverte que personne ne soupçonnait.",
+      "declencheur": "Un coureur à son pote équipé Garmin, pour qu'il l'essaie aussi",
+      "phrase": "This is the best Garmin Game ever!!!!"
+    },
+    {
       "compte": "notyouraveragecoward",
       "pays": "US",
       "abonnes": 47351,
@@ -1370,11 +1389,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 05:56",
+    "quand": "29/12 06:26",
     "comptes": 20,
-    "reels_retenus": 5,
-    "images_lues": 5,
-    "une_phrase": 4,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

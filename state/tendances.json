@@ -679,6 +679,22 @@
       "phrase": "when the “all presents at once” person marries into the “one present at a time” family.",
       "compte": "janellemarieandrews",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "première-fois-quon-lui-fait-confiance",
+      "phrase": "first time being trusted to hold the drumstick on his own",
+      "compte": "lizlaughlovenyc",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "demander-dêtre-filmé-puis-faire-peur",
+      "phrase": "Asking people to film me then jump scaring them",
+      "compte": "dallasc_lifts",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -969,6 +985,14 @@
     "deux-traditions-familiales-qui-saffronte": {
       "nom": "Deux traditions familiales qui s'affrontent",
       "modele": "Quand quelqu'un de la team « [habitude de sa famille] » débarque dans une belle-famille team « [habitude opposée] »"
+    },
+    "première-fois-quon-lui-fait-confiance": {
+      "nom": "Première fois qu'on lui fait confiance",
+      "modele": "La première fois qu'on lui fait confiance pour [tâche minuscule] tout seul"
+    },
+    "demander-dêtre-filmé-puis-faire-peur": {
+      "nom": "Demander d'être filmé puis faire peur",
+      "modele": "Je demande à [des inconnus] de me filmer, puis je [leur fais peur par surprise]"
     }
   },
   "nouvelles": []

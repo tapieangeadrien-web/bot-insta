@@ -623,6 +623,38 @@
       "phrase": "when someone asks me if i want babies in the future but this is the type of interactions i have with children",
       "compte": "vladaberrin",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "jaurais-dû-être-plus-méchant",
+      "phrase": "i shouldve been bitchier",
+      "compte": "sauntiel",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "à-quoi-te-servent-tes-yeux",
+      "phrase": "What's the point of having eyes if you can't see that I'm the one for you",
+      "compte": "sauntiel",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "stressé-faute-dignorer-les-gens",
+      "phrase": "y'all don't ignore people enough thats why you're stressed out",
+      "compte": "sauntiel",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "disparaître-puis-revenir-méconnaissable",
+      "phrase": "Go ghost Jan 1\nCome back Apr 1 unrecognizable",
+      "compte": "xcusemepls",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -885,6 +917,22 @@
     "des-enfants-vu-mes-interactions": {
       "nom": "Des enfants ? Vu mes interactions",
       "modele": "Quand on me demande si je veux des enfants plus tard alors que mes interactions avec eux ressemblent à [échange gênant ou absurde avec un enfant]"
+    },
+    "jaurais-dû-être-plus-méchant": {
+      "nom": "J'aurais dû être plus méchant",
+      "modele": "J'aurais dû être plus [défaut assumé, ex. méchant ou chiant]"
+    },
+    "à-quoi-te-servent-tes-yeux": {
+      "nom": "À quoi te servent tes yeux",
+      "modele": "À quoi ça sert d'avoir [des yeux ou autre sens] si tu vois même pas que [je suis la bonne personne pour toi]"
+    },
+    "stressé-faute-dignorer-les-gens": {
+      "nom": "Stressé faute d'ignorer les gens",
+      "modele": "Vous [mauvaise habitude assumée, ex. ignorer les gens] pas assez, c'est pour ça que vous êtes [stressés]"
+    },
+    "disparaître-puis-revenir-méconnaissable": {
+      "nom": "Disparaître puis revenir méconnaissable",
+      "modele": "Disparaître le [date de début] / Revenir le [date de fin] [méconnaissable ou transformation]"
     }
   },
   "nouvelles": []

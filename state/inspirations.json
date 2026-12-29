@@ -191,6 +191,25 @@
       "phrase": "après 1 an et 8 mois chez L’Oréal Paris..."
     },
     {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4710,
+      "vues": 36150,
+      "x_ordinaire": 5.3,
+      "x_abonnes": 7.68,
+      "likes": 3756,
+      "commentaires": 5,
+      "interactions_pct": 10.4,
+      "date": "2026-12-29",
+      "legende": "i shouldve been bitchier and now i know better 😇\n\n#bitchierera #maincharacterenergy #unbotheredera #fauxfurseason #villainera",
+      "lien": "https://www.instagram.com/reel/Dhe5tTHhgj7/",
+      "phrase_ecran": "i shouldve been bitchier",
+      "une_phrase": true,
+      "mecanisme": "Le regret inversé : on attend des remords d'avoir été dur, il regrette d'avoir été trop gentil.",
+      "declencheur": "À la copine trop gentille qui vient de se faire avoir",
+      "phrase": "i shouldve been bitchier"
+    },
+    {
       "compte": "vladaberrin",
       "pays": "US",
       "abonnes": 16242,
@@ -400,6 +419,25 @@
       "phrase": "“We need to cook more and save money”"
     },
     {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4710,
+      "vues": 17793,
+      "x_ordinaire": 2.6,
+      "x_abonnes": 3.78,
+      "likes": 1471,
+      "commentaires": 0,
+      "interactions_pct": 8.3,
+      "date": "2026-12-29",
+      "legende": "What’s the point of having eyes if you can’t see I’m the one for you 😇🦄\n\n#deluluera #maincharacterenergy #unicornvibes #fauxfurseason #theoneforyou",
+      "lien": "https://www.instagram.com/reel/DheWeNVhyzU/",
+      "phrase_ecran": "What's the point of having eyes if you can't see that I'm the one for you",
+      "une_phrase": true,
+      "mecanisme": "La mauvaise foi : son amour ignoré devient un défaut de vue chez l'autre, jamais un refus.",
+      "declencheur": "À son crush ou sa moitié, pour se déclarer en plaisantant",
+      "phrase": "What's the point of having eyes if you can't see that I'm the one for you"
+    },
+    {
       "compte": "255.tm",
       "pays": "US",
       "abonnes": 31035,
@@ -436,6 +474,25 @@
       "mecanisme": "Le bonheur innocent affiché s'explique par un sabotage mesquin, avoué sans remords, pour un petit confort que tous veulent.",
       "declencheur": "Un habitué à son pote de salle, pour proposer le même plan",
       "phrase": "Me enjoying my empty gym after I wrote fake bad reviews on google"
+    },
+    {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4710,
+      "vues": 16591,
+      "x_ordinaire": 2.4,
+      "x_abonnes": 3.52,
+      "likes": 1496,
+      "commentaires": 0,
+      "interactions_pct": 9.0,
+      "date": "2026-12-29",
+      "legende": "y’all don’t ignore people enough that’s why you’re stressed 😮‍💨 ignore more, stress less\n\n#unbotheredera #ignoreenergy #maincharacterenergy #protectyourpeace #fauxfurseason",
+      "lien": "https://www.instagram.com/reel/Dhe6a-9Bsjn/",
+      "phrase_ecran": "y'all don't ignore people enough thats why you're stressed out",
+      "une_phrase": true,
+      "mecanisme": "Un défaut impoli, ignorer les gens, prescrit avec aplomb comme le remède évident au stress.",
+      "declencheur": "À l'ami stressé qui répond à tout le monde, pour le déculpabiliser",
+      "phrase": "y'all don't ignore people enough thats why you're stressed out"
     },
     {
       "compte": "dallasc_lifts",
@@ -894,6 +951,25 @@
       "phrase": "This broom is u 🫵 working in hospitality throughout the Holidays 🤣"
     },
     {
+      "compte": "xcusemepls",
+      "pays": "US",
+      "abonnes": 16736,
+      "vues": 34532,
+      "x_ordinaire": 1.0,
+      "x_abonnes": 2.06,
+      "likes": 0,
+      "commentaires": 2,
+      "interactions_pct": 0.0,
+      "date": "2026-12-29",
+      "legende": "The next 3 months are personal",
+      "lien": "https://www.instagram.com/reel/DhdYv-JRcJH/",
+      "phrase_ecran": "Go ghost Jan 1\nCome back Apr 1 unrecognizable",
+      "une_phrase": true,
+      "mecanisme": "Le fantasme de disparaître puis revenir méconnaissable, rendu crédible par deux dates précises et proches ; aucune blague.",
+      "declencheur": "À son partenaire de salle, pour sceller le pacte de janvier",
+      "phrase": "Go ghost Jan 1\nCome back Apr 1 unrecognizable"
+    },
+    {
       "compte": "ladylinecook",
       "pays": "US",
       "abonnes": 99974,
@@ -1294,11 +1370,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "28/12 20:56",
+    "quand": "29/12 05:56",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
-    "une_phrase": 0,
+    "reels_retenus": 5,
+    "images_lues": 5,
+    "une_phrase": 4,
     "a_relire": 0
   }
 }

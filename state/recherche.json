@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "formats": [
     {
       "nom": "2027 is coming, buddy",
@@ -792,24 +792,33 @@
     "salannwalker": "introuvable ou pas en compte pro",
     "rkempiiree": "introuvable ou pas en compte pro",
     "jessesulli": "581328 abonnés",
-    "acadia_waters": "introuvable ou pas en compte pro"
+    "acadia_waters": "introuvable ou pas en compte pro",
+    "onebadcomic": "presque pas de Reels",
+    "corporate_comedian": "presque pas de Reels",
+    "alecblenis": "106559 abonnés",
+    "champagnecruz": "593026 abonnés",
+    "jeffreybinney": "216590 abonnés",
+    "gregoryalocke": "presque pas de Reels",
+    "adamaz15": "introuvable ou pas en compte pro",
+    "nadia.khaledd": "577429 abonnés",
+    "stivencitok": "introuvable ou pas en compte pro",
+    "lego": "14259264 abonnés"
   },
   "bilan": {
-    "formats_trouves": 25,
-    "formats_gardes": 9,
+    "formats_trouves": 26,
+    "formats_gardes": 0,
     "ecartes": {
-      "sans phrase exacte": 3,
-      "dépassée": 5,
-      "demande un playback ou un montage": 7,
-      "déjà connue": 1
+      "demande un playback ou un montage": 6,
+      "sans phrase exacte": 13,
+      "dépassée": 7
     },
-    "comptes_proposes": 49,
-    "comptes_verifies": 24,
-    "comptes_ajoutes": 13,
+    "comptes_proposes": 66,
+    "comptes_verifies": 31,
+    "comptes_ajoutes": 21,
     "comptes_a_verifier": 0,
-    "comptes_suivis": 214
+    "comptes_suivis": 235
   },
-  "quand": "2026-12-28T05:56+01:00",
-  "tour": 9,
+  "quand": "2026-12-29T05:56+01:00",
+  "tour": 10,
   "version": 2
 }

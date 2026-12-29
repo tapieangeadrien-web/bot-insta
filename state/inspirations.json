@@ -1084,6 +1084,25 @@
       "phrase": "Go ghost Jan 1\nCome back Apr 1 unrecognizable"
     },
     {
+      "compte": "thebrilliantdad",
+      "pays": "US",
+      "abonnes": 98780,
+      "vues": 122458,
+      "x_ordinaire": 6.8,
+      "x_abonnes": 1.24,
+      "likes": 7916,
+      "commentaires": 64,
+      "interactions_pct": 6.5,
+      "date": "2026-12-29",
+      "legende": "But he’s my BABY! Number 5 of my top reels of 2026! Number 4 comes tomorrow!\n\n#momsofinstagram #newparents #comedy",
+      "lien": "https://www.instagram.com/reel/DhhXt05un8c/",
+      "phrase_ecran": "HE'S ALWAYS MY BABY",
+      "une_phrase": true,
+      "mecanisme": "« Baby » semble désigner l'enfant câliné, mais l'effet doré désigne le père : le vrai bébé, c'est l'adulte.",
+      "declencheur": "Une maman l'envoie à son mec : son premier bébé, c'est lui.",
+      "phrase": "HE'S ALWAYS MY BABY"
+    },
+    {
       "compte": "ladylinecook",
       "pays": "US",
       "abonnes": 99974,
@@ -1541,11 +1560,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 16:26",
+    "quand": "29/12 16:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

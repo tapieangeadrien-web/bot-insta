@@ -727,6 +727,14 @@
       "phrase": "Pov :\nT’es à fond dans ton travail puis tu te rappelles de ton salaire.",
       "compte": "unapprentietsonpatron",
       "pays": "fr"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "il-restera-toujours-mon-bébé",
+      "phrase": "HE'S ALWAYS MY BABY",
+      "compte": "thebrilliantdad",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1041,6 +1049,10 @@
     "à-fond-puis-tu-te-rappelles-ton-salaire": {
       "nom": "À fond, puis tu te rappelles ton salaire",
       "modele": "POV : t'es à fond dans [ton travail ou effort] puis tu te rappelles [ton salaire ou la maigre récompense]"
+    },
+    "il-restera-toujours-mon-bébé": {
+      "nom": "Il restera toujours mon bébé",
+      "modele": "[Proche qui a bien grandi, ex. mon fils ou mon chien] restera toujours mon bébé"
     }
   },
   "nouvelles": []

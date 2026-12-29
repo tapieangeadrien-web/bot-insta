@@ -989,6 +989,25 @@
       "phrase": "This broom is u 🫵 working in hospitality throughout the Holidays 🤣"
     },
     {
+      "compte": "pichetmel",
+      "pays": "FR",
+      "abonnes": 28454,
+      "vues": 48479,
+      "x_ordinaire": 4.7,
+      "x_abonnes": 1.7,
+      "likes": 1110,
+      "commentaires": 2,
+      "interactions_pct": 2.3,
+      "date": "2026-12-29",
+      "legende": "ON EST PROPRIÉTAIRES !!!!",
+      "lien": "https://www.instagram.com/reel/DhgYy_2PpeJ/",
+      "phrase_ecran": "À 14h tu signes chez le notaire",
+      "une_phrase": true,
+      "mecanisme": "L'heure banale posée sur un cap de vie énorme : l'acte d'adulte arrive comme un simple rendez-vous, suite laissée en suspens.",
+      "declencheur": "Un acheteur à sa copine ou un pote, parce qu'ils signent bientôt",
+      "phrase": "À 14h tu signes chez le notaire"
+    },
+    {
       "compte": "xcusemepls",
       "pays": "US",
       "abonnes": 16736,
@@ -1465,11 +1484,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 09:26",
+    "quand": "29/12 09:56",
     "comptes": 20,
-    "reels_retenus": 3,
-    "images_lues": 3,
-    "une_phrase": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

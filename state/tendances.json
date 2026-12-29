@@ -719,6 +719,14 @@
       "phrase": "I wish you health, wealth, good sex and a lot of new tattoos in 2027",
       "compte": "sauntiel",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "à-fond-puis-tu-te-rappelles-ton-salaire",
+      "phrase": "Pov :\nT’es à fond dans ton travail puis tu te rappelles de ton salaire.",
+      "compte": "unapprentietsonpatron",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -1029,6 +1037,10 @@
     "mes-vœux-pour-la-nouvelle-année": {
       "nom": "Mes vœux pour la nouvelle année",
       "modele": "Je vous souhaite [vœu classique], [vœu classique], [vœu osé] et beaucoup de [petite obsession perso] en [nouvelle année]"
+    },
+    "à-fond-puis-tu-te-rappelles-ton-salaire": {
+      "nom": "À fond, puis tu te rappelles ton salaire",
+      "modele": "POV : t'es à fond dans [ton travail ou effort] puis tu te rappelles [ton salaire ou la maigre récompense]"
     }
   },
   "nouvelles": []

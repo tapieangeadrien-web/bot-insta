@@ -761,6 +761,25 @@
       "phrase": "Elle m'offre le cadeau dont tous les runners rêvent 😍 / Noël (sous-titre)"
     },
     {
+      "compte": "xcusemepls",
+      "pays": "US",
+      "abonnes": 16767,
+      "vues": 33918,
+      "x_ordinaire": 1.4,
+      "x_abonnes": 2.02,
+      "likes": 3540,
+      "commentaires": 16,
+      "interactions_pct": 10.5,
+      "date": "2026-12-29",
+      "legende": "Lord, please heal the part of me I can’t talk about with anyone❤️‍🩹",
+      "lien": "https://www.instagram.com/reel/DhS0ofLoMJJ/",
+      "phrase_ecran": "if there is no shoulder to cry on, there's definitely a floor to kneel and pray",
+      "une_phrase": true,
+      "mecanisme": "Le manque retourné en ressource : pas d'épaule pour pleurer, mais toujours un sol pour s'agenouiller. Consolation sérieuse, sans blague.",
+      "declencheur": "Une croyante à une amie qui traverse seule un moment difficile",
+      "phrase": "if there is no shoulder to cry on, there's definitely a floor to kneel and pray"
+    },
+    {
       "compte": "runnerblagueur",
       "pays": "FR",
       "abonnes": 73808,
@@ -1617,10 +1636,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 19:17",
+    "quand": "29/12 21:56",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
     "une_phrase": 1,
     "a_relire": 0
   }

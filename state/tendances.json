@@ -759,6 +759,14 @@
       "phrase": "Trying out all of your new Christmas gear",
       "compte": "coach__gt",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "pas-dépaule-mais-un-sol",
+      "phrase": "if there is no shoulder to cry on, there's definitely a floor to kneel and pray",
+      "compte": "xcusemepls",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1089,6 +1097,10 @@
     "tester-tous-ses-cadeaux-de-noël": {
       "nom": "Tester tous ses cadeaux de Noël",
       "modele": "Quand tu testes d'un coup tout [l'équipement reçu à Noël]"
+    },
+    "pas-dépaule-mais-un-sol": {
+      "nom": "Pas d'épaule, mais un sol",
+      "modele": "S'il n'y a pas [réconfort attendu], il y a toujours [solution de repli] pour [autre façon de tenir le coup]"
     }
   },
   "nouvelles": []

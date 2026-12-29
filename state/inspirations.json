@@ -1541,11 +1541,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 15:26",
+    "quand": "29/12 16:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 1,
+    "une_phrase": 0,
     "a_relire": 0
   }
 }

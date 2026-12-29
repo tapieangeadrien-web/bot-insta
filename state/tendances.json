@@ -671,6 +671,14 @@
       "phrase": "Manifesting you ,me ,London & coffee date☕",
       "compte": "ankitashaarmaa",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "deux-traditions-familiales-qui-saffronte",
+      "phrase": "when the “all presents at once” person marries into the “one present at a time” family.",
+      "compte": "janellemarieandrews",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -957,6 +965,10 @@
     "je-manifeste-toi-moi-et": {
       "nom": "Je manifeste toi, moi et",
       "modele": "Je manifeste : toi, moi, [ville de rêve] et [petit moment à deux]"
+    },
+    "deux-traditions-familiales-qui-saffronte": {
+      "nom": "Deux traditions familiales qui s'affrontent",
+      "modele": "Quand quelqu'un de la team « [habitude de sa famille] » débarque dans une belle-famille team « [habitude opposée] »"
     }
   },
   "nouvelles": []

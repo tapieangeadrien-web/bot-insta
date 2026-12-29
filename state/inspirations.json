@@ -1405,14 +1405,33 @@
       "mecanisme": "Un faux rappel bienveillant dit au sérieux la peur irrationnelle du sportif, puis dérape jusqu'à une punition affective absurde.",
       "declencheur": "Un coureur à son pote qui culpabilise d'avoir sauté une sortie",
       "phrase": "Reminder, if you skip one run You will lose all your fitness and no one will ever love you"
+    },
+    {
+      "compte": "janellemarieandrews",
+      "pays": "US",
+      "abonnes": 81551,
+      "vues": 21339,
+      "x_ordinaire": 3.0,
+      "x_abonnes": 0.26,
+      "likes": 0,
+      "commentaires": 0,
+      "interactions_pct": 0.0,
+      "date": "2026-12-29",
+      "legende": "which family are you 🤭\n #christmas #christmashumor #marriedlife #marriagehumor",
+      "lien": "https://www.instagram.com/reel/DhhHOVXgNgC/",
+      "phrase_ecran": "when the “all presents at once” person marries into the “one present at a time” family.",
+      "une_phrase": true,
+      "mecanisme": "Deux camps nommés pour une habitude familiale jamais formulée : chacun reconnaît le sien, coincé poliment dans celui de sa belle-famille.",
+      "declencheur": "À son conjoint, pour lui dire : ta famille, c'est exactement ça.",
+      "phrase": "when the “all presents at once” person marries into the “one present at a time” family."
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 07:57",
+    "quand": "29/12 08:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

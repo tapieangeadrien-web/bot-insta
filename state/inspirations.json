@@ -286,6 +286,25 @@
       "phrase": "How I feel exactly 0.5 seconds after finishing my Christmas dinner"
     },
     {
+      "compte": "ankitashaarmaa",
+      "pays": "US",
+      "abonnes": 2025,
+      "vues": 17311,
+      "x_ordinaire": 3.4,
+      "x_abonnes": 8.55,
+      "likes": 743,
+      "commentaires": 20,
+      "interactions_pct": 4.4,
+      "date": "2026-12-29",
+      "legende": "Coffee date?\n\n#fyp \n#instagood \n#date \n#london \n#viral",
+      "lien": "https://www.instagram.com/reel/DhfkM9Qttah/",
+      "phrase_ecran": "Manifesting you ,me ,London & coffee date☕",
+      "une_phrase": true,
+      "mecanisme": "Le « you » sans nom : un souhait déjà rédigé, que chacun adresse à la personne de son choix. Pas de blague.",
+      "declencheur": "Une femme à son mec ou sa meilleure amie, pour réclamer ce voyage",
+      "phrase": "Manifesting you ,me ,London & coffee date☕"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39709,
@@ -1389,7 +1408,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 06:26",
+    "quand": "29/12 07:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

@@ -663,6 +663,14 @@
       "phrase": "This is the best Garmin Game ever!!!!",
       "compte": "tino.fun.run",
       "pays": "fr"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "je-manifeste-toi-moi-et",
+      "phrase": "Manifesting you ,me ,London & coffee date☕",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -945,6 +953,10 @@
     "le-meilleur-jeu-sur-ma-montre": {
       "nom": "Le meilleur jeu sur ma montre",
       "modele": "C'est le meilleur jeu [montre ou appli de sport] de tous les temps !"
+    },
+    "je-manifeste-toi-moi-et": {
+      "nom": "Je manifeste toi, moi et",
+      "modele": "Je manifeste : toi, moi, [ville de rêve] et [petit moment à deux]"
     }
   },
   "nouvelles": []

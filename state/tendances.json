@@ -743,6 +743,14 @@
       "phrase": "Baby, I'm a Libra. Being alone has never scared me, being surrounded by idiots does.",
       "compte": "sauntiel",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "vexé-cette-année-bloquemoi",
+      "phrase": "KOI BAAT BURI LAGI HO TOH DIL PE LEKE BLOCK KAR DENA (2027 main firse apko bura nahi lagna cahiye)",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1065,6 +1073,10 @@
     "je-suis-signe-seul-ça-va": {
       "nom": "Je suis [signe], seul ça va",
       "modele": "Bébé, je suis [signe astro]. [Chose censée faire peur] ne m'a jamais fait peur, [être entouré d'idiots ou autre agacement] si."
+    },
+    "vexé-cette-année-bloquemoi": {
+      "nom": "Vexé cette année ? Bloque-moi",
+      "modele": "Si je t'ai [vexé ou blessé] cette année, prends-le mal et [bloque-moi] (faudrait pas que ça recommence en [nouvelle année])"
     }
   },
   "nouvelles": []

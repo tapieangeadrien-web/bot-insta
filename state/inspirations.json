@@ -269,6 +269,25 @@
     {
       "compte": "ankitashaarmaa",
       "pays": "US",
+      "abonnes": 2039,
+      "vues": 22787,
+      "x_ordinaire": 4.4,
+      "x_abonnes": 11.18,
+      "likes": 565,
+      "commentaires": 3,
+      "interactions_pct": 2.5,
+      "date": "2026-12-29",
+      "legende": "🤷‍♀️🤭🫶\n\n#fyp \n#trending \n#instagood \n#reelsinstagram \n#viral",
+      "lien": "https://www.instagram.com/reel/Dhg3ypmNpyj/",
+      "phrase_ecran": "KOI BAAT BURI LAGI HO TOH DIL PE LEKE BLOCK KAR DENA (2027 main firse apko bura nahi lagna cahiye)",
+      "une_phrase": true,
+      "mecanisme": "Fausses excuses de fin d'année : au lieu de demander pardon, elle invite les vexés à la bloquer.",
+      "declencheur": "Une amie sans filtre à ses proches, pour s'excuser sans s'excuser",
+      "phrase": "KOI BAAT BURI LAGI HO TOH DIL PE LEKE BLOCK KAR DENA (2027 main firse apko bura nahi lagna cahiye)"
+    },
+    {
+      "compte": "ankitashaarmaa",
+      "pays": "US",
       "abonnes": 1976,
       "vues": 20750,
       "x_ordinaire": 1.6,
@@ -1579,7 +1598,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 17:26",
+    "quand": "29/12 18:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

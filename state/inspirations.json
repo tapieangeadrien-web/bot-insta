@@ -457,6 +457,25 @@
       "phrase": "Started going to the gym and now I can’t date a guy unless his hands look like this"
     },
     {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4749,
+      "vues": 16140,
+      "x_ordinaire": 1.6,
+      "x_abonnes": 3.4,
+      "likes": 2268,
+      "commentaires": 9,
+      "interactions_pct": 14.1,
+      "date": "2026-12-29",
+      "legende": "Baby, I’m a Libra. Being alone has never scared me, being surrounded by idiots does ♎️✨\n\n#libra #maincharacter #fauxfur #libravibes #unbothered",
+      "lien": "https://www.instagram.com/reel/Dhhc4fUBgSL/",
+      "phrase_ecran": "Baby, I'm a Libra. Being alone has never scared me, being surrounded by idiots does.",
+      "une_phrase": true,
+      "mecanisme": "Une identité toute faite sert d'excuse pour avouer fièrement son mépris des gens : la vraie peur, c'est les idiots.",
+      "declencheur": "Une Balance à sa meilleure amie, pour dire « c'est tellement nous ».",
+      "phrase": "Baby, I'm a Libra. Being alone has never scared me, being surrounded by idiots does."
+    },
+    {
       "compte": "runfastah",
       "pays": "US",
       "abonnes": 15653,
@@ -1560,7 +1579,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 16:56",
+    "quand": "29/12 17:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

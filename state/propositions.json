@@ -1648,5 +1648,65 @@
     "phrase": "Tu devines mon signe astro ?\nIndice : ma belle-mère a fait une grimace.",
     "structure": "« Tu devines [truc sur moi] ? / Indice : [réaction d'un proc",
     "source": ""
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "Votre dispute de couple la plus bête ?\nNous, le prénom d'un chien qu'on n'a pas.",
+    "structure": "question au public / sa propre réponse, pire",
+    "source": ""
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "Ma plus grande fierté ?\nMa belle-mère me confie ses tupperwares. Avec les couvercles.",
+    "structure": "Ma plus grande fierté ? / [preuve d'amour ridicule]",
+    "source": "web-my-biggest-flex"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "Quand une voix derrière toi dit : alors, on dit plus bonjour ?\nEt que t'avais changé de trottoir exprès.",
+    "structure": "« Quand une voix derrière toi dit : … / Et que… »",
+    "source": "reel-when-you-re-8-drinks-in-and-you-hear-a-voice-behin"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "Quand on me demande si je veux des enfants,\nalors qu'hier j'ai vouvoyé un bébé.",
+    "structure": "Quand on me demande [grande question], / alors que [preuve g",
+    "source": "reel-when-someone-asks-me-if-i-want-babies-in-the-futur"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "Je sais toujours pas skier.\nMais au moins, mes potes ont déjà la vidéo pour mon mariage.",
+    "structure": "« Je sais toujours pas… / Mais au moins, mes potes… »",
+    "source": "perso-au-moins-je-suis-s-r-que-ma-femme-n-est-pas-avec-m"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "La conversation de groupe à l'état sauvage.\nOnze ont répondu carrément, je mange seul.",
+    "structure": "« [Groupe] à l'état sauvage. / [constat] »",
+    "source": "reel-the-group-chat-in-the-wild"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "Elle m'a dit : assieds-toi, c'est important.\nElle est pas agent secret, c'est encore l'éponge.",
+    "structure": "annonce solennelle / révélation ménagère minuscule",
+    "source": "reel-pov-my-man-sits-me-down-to-tell-me-something-impor"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "J'aurais dû être plus désagréable.\nOn m'a encore choisi pour un déménagement.",
+    "structure": "J'aurais dû être plus [défaut]. / [conséquence de ma gentill",
+    "source": "reel-i-shouldve-been-bitchier"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "En plein footing, se rappeler qu'on est majeur\net qu'on a le droit de rentrer.",
+    "structure": "En plein [effort], se rappeler qu'on est [libre]",
+    "source": "reel-you-re-front-squatting-and-remember-you-have-free-"
+  },
+  {
+    "date": "2026-12-29",
+    "phrase": "On finit l'année comme on l'a commencée :\nsans savoir quel jour on est.",
+    "structure": "On finit l'année comme on l'a commencée : / [constat minable",
+    "source": "reel-let-s-end-this-year"
   }
 ]

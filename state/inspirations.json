@@ -894,6 +894,25 @@
       "phrase": "Finding out you are coaching the 12 days of Christmas WOD"
     },
     {
+      "compte": "coach__gt",
+      "pays": "US",
+      "abonnes": 67684,
+      "vues": 167399,
+      "x_ordinaire": 1.0,
+      "x_abonnes": 2.47,
+      "likes": 5003,
+      "commentaires": 26,
+      "interactions_pct": 3.0,
+      "date": "2026-12-29",
+      "legende": "Nice to have new gear but wouldn’t mind having some new skills that make the new gear more useful. Might put a word in with frog grips that they need to sell the ability to do bar muscle ups with thei",
+      "lien": "https://www.instagram.com/reel/DhdhbE3BB95/",
+      "phrase_ecran": "Trying out all of your new Christmas gear",
+      "une_phrase": true,
+      "mecanisme": "L'enthousiasme forcé du gamin qui porte tous ses cadeaux d'un coup : trop d'équipement, fierté ridicule assumée.",
+      "declencheur": "Un sportif à son pote de salle, suréquipé depuis Noël",
+      "phrase": "Trying out all of your new Christmas gear"
+    },
+    {
       "compte": "unapprentietsonpatron",
       "pays": "FR",
       "abonnes": 6213,
@@ -1598,10 +1617,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 18:56",
+    "quand": "29/12 19:17",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
     "une_phrase": 1,
     "a_relire": 0
   }

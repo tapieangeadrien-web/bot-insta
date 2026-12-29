@@ -381,6 +381,25 @@
       "phrase": "Gay guys home for Christmas answering the question “are you seeing anyone new?” like “no but my boyfriend’s husband is”"
     },
     {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4728,
+      "vues": 39425,
+      "x_ordinaire": 4.2,
+      "x_abonnes": 8.34,
+      "likes": 0,
+      "commentaires": 1122,
+      "interactions_pct": 2.8,
+      "date": "2026-12-29",
+      "legende": "so the challenge is to find a Libra born on the same day as you let’s go ♎️✨ libra twin where you at?\n\n#libra #libraseason #zodiacchallenge #fauxfur #nycnights",
+      "lien": "https://www.instagram.com/reel/Dhe-Kh7hxZx/",
+      "phrase_ecran": "so the challenge is to find a Libra born on the same day as you let's go",
+      "une_phrase": true,
+      "mecanisme": "Un défi d'identité ultra précis : chacun donne sa date de naissance en commentaire pour chercher son jumeau.",
+      "declencheur": "Une Balance l'envoie à une autre Balance, pour comparer leurs dates.",
+      "phrase": "so the challenge is to find a Libra born on the same day as you let's go"
+    },
+    {
       "compte": "vladaberrin",
       "pays": "US",
       "abonnes": 16242,
@@ -531,6 +550,25 @@
       "mecanisme": "Un défaut impoli, ignorer les gens, prescrit avec aplomb comme le remède évident au stress.",
       "declencheur": "À l'ami stressé qui répond à tout le monde, pour le déculpabiliser",
       "phrase": "y'all don't ignore people enough thats why you're stressed out"
+    },
+    {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4728,
+      "vues": 17080,
+      "x_ordinaire": 1.8,
+      "x_abonnes": 3.61,
+      "likes": 1441,
+      "commentaires": 3,
+      "interactions_pct": 8.5,
+      "date": "2026-12-29",
+      "legende": "I wish you health, wealth, good sex and a lot of new tattoos in 2027 🥂✨ manifesting for us all\n\n#2027wishes #fauxfur #timessquare #nycnights #maincharacter",
+      "lien": "https://www.instagram.com/reel/DhgT0IKhvkc/",
+      "phrase_ecran": "I wish you health, wealth, good sex and a lot of new tattoos in 2027",
+      "une_phrase": true,
+      "mecanisme": "Le vœu de bonne année convenu qui déraille : après santé et richesse, des souhaits crus et de niche.",
+      "declencheur": "Un tatoué l'envoie à son pote tatoué, en guise de bonne année.",
+      "phrase": "I wish you health, wealth, good sex and a lot of new tattoos in 2027"
     },
     {
       "compte": "dallasc_lifts",
@@ -1484,11 +1522,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "29/12 09:56",
+    "quand": "29/12 11:56",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

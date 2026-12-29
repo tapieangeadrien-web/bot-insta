@@ -703,6 +703,22 @@
       "phrase": "À 14h tu signes chez le notaire",
       "compte": "pichetmel",
       "pays": "fr"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "trouve-ton-jumeau-danniversaire",
+      "phrase": "so the challenge is to find a Libra born on the same day as you let's go",
+      "compte": "sauntiel",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-29",
+      "source": "veille",
+      "format": "mes-vœux-pour-la-nouvelle-année",
+      "phrase": "I wish you health, wealth, good sex and a lot of new tattoos in 2027",
+      "compte": "sauntiel",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1005,6 +1021,14 @@
     "à-telle-heure-rendezvous-dadulte": {
       "nom": "À telle heure, rendez-vous d'adulte",
       "modele": "À [heure précise] tu [grande étape de la vie d'adulte] [image qui montre ce que tu fais juste avant ou après]"
+    },
+    "trouve-ton-jumeau-danniversaire": {
+      "nom": "Trouve ton jumeau d'anniversaire",
+      "modele": "Le défi : trouver un [signe astro] né le même jour que toi, c'est parti"
+    },
+    "mes-vœux-pour-la-nouvelle-année": {
+      "nom": "Mes vœux pour la nouvelle année",
+      "modele": "Je vous souhaite [vœu classique], [vœu classique], [vœu osé] et beaucoup de [petite obsession perso] en [nouvelle année]"
     }
   },
   "nouvelles": []

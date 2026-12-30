@@ -1654,6 +1654,25 @@
       "phrase": "If you ever think about leaving me..."
     },
     {
+      "compte": "stephsquaredtv",
+      "pays": "US",
+      "abonnes": 84805,
+      "vues": 37032,
+      "x_ordinaire": 3.3,
+      "x_abonnes": 0.44,
+      "likes": 929,
+      "commentaires": 13,
+      "interactions_pct": 2.5,
+      "date": "2026-12-30",
+      "legende": "Since day 1. \n\nSteph and I literally have been together since our first date. We didn’t stop hanging out with each other ever since then.",
+      "lien": "https://www.instagram.com/reel/DhQkrZBsMhh/",
+      "phrase_ecran": "Couples who've been together since their very first hangout need to be studied.\n\nYou're telling me you hung out once and just never stopped choosing each other?",
+      "une_phrase": true,
+      "mecanisme": "Fausse incrédulité : traiter un bonheur banal comme une anomalie à étudier, ce qui devient un compliment pour les couples concernés.",
+      "declencheur": "Une personne en couple à son partenaire, pour dire « c'est nous ».",
+      "phrase": "Couples who've been together since their very first hangout need to be studied.\n\nYou're telling me you hung out once and just never stopped choosing each other?"
+    },
+    {
       "compte": "maddy_runs",
       "pays": "US",
       "abonnes": 87194,
@@ -1769,11 +1788,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 05:56",
-    "comptes": 40,
-    "reels_retenus": 11,
-    "images_lues": 11,
-    "une_phrase": 7,
+    "quand": "30/12 06:26",
+    "comptes": 20,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

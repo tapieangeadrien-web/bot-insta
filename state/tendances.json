@@ -823,6 +823,14 @@
       "phrase": "Me replying to every email I've ignored since November now I know they're all on annual leave until January",
       "compte": "mike.on.work",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "ces-couples-méritent-une-étude-scientifi",
+      "phrase": "Couples who've been together since their very first hangout need to be studied.\n\nYou're telling me you hung out once and just never stopped choosing each other?",
+      "compte": "stephsquaredtv",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1177,6 +1185,10 @@
     "répondre-quand-ils-sont-en-congés": {
       "nom": "Répondre quand ils sont en congés",
       "modele": "Moi qui réponds enfin à [messages ignorés depuis des semaines] maintenant que je sais qu'ils sont tous [absents jusqu'à telle date]"
+    },
+    "ces-couples-méritent-une-étude-scientifi": {
+      "nom": "Ces couples méritent une étude scientifique",
+      "modele": "Les couples qui [particularité rare de leur histoire] devraient être étudiés. / Tu me dis que vous avez [début tout simple] et que vous avez jamais [arrêté] ?"
     }
   },
   "nouvelles": []

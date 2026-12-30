@@ -1236,6 +1236,25 @@
       "phrase": "When you’re at the family Christmas gathering and you find out that the guy you’ve been in a 6-month talking stage with is actually your second cousin 😭"
     },
     {
+      "compte": "dallasc_lifts",
+      "pays": "US",
+      "abonnes": 39830,
+      "vues": 75333,
+      "x_ordinaire": 9.6,
+      "x_abonnes": 1.89,
+      "likes": 2222,
+      "commentaires": 9,
+      "interactions_pct": 3.0,
+      "date": "2026-12-30",
+      "legende": "Left for dead for life \n\n#funny #instagram #fitness #fitness #gym",
+      "lien": "https://www.instagram.com/reel/DhjyiU4KSDS/",
+      "phrase_ecran": "Asking people to film me then jump scaring them",
+      "une_phrase": true,
+      "mecanisme": "La victime filme elle-même sa propre frayeur : le service rendu devient un piège, et sa réaction sincère est captée.",
+      "declencheur": "Un pote l'envoie à son pote de salle : on le fait.",
+      "phrase": "Asking people to film me then jump scaring them"
+    },
+    {
       "compte": "vladaberrin",
       "pays": "US",
       "abonnes": 16305,
@@ -1424,25 +1443,6 @@
       "mecanisme": "Le message poli démasqué comme une manœuvre de retour, puis puni par un simple vu.",
       "declencheur": "Un mec au pote qui a écrit à son ex à Noël",
       "phrase": "When you tried to “Merry Christmas” your way back into her life but she genuinely left it on seen"
-    },
-    {
-      "compte": "dallasc_lifts",
-      "pays": "US",
-      "abonnes": 39833,
-      "vues": 47485,
-      "x_ordinaire": 4.9,
-      "x_abonnes": 1.19,
-      "likes": 1834,
-      "commentaires": 21,
-      "interactions_pct": 3.9,
-      "date": "2026-12-29",
-      "legende": "I think I got him pretty good \n\n#funny #instagram #instagood #bodybuilding #anime",
-      "lien": "https://www.instagram.com/reel/Dhf6OXDqnYR/",
-      "phrase_ecran": "Asking people to film me then jump scaring them",
-      "une_phrase": true,
-      "mecanisme": "Le piège est annoncé d'avance : on attend la peur de celui qui filme, seul à ne rien savoir.",
-      "declencheur": "Un pote à son pote : on le fait à qui ?",
-      "phrase": "Asking people to film me then jump scaring them"
     },
     {
       "compte": "andreacolemancomedy",
@@ -1864,11 +1864,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 12:26",
+    "quand": "30/12 13:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

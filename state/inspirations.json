@@ -419,6 +419,25 @@
       "phrase": "Manifesting you ,me ,London & coffee date☕"
     },
     {
+      "compte": "3am.kebab",
+      "pays": "US",
+      "abonnes": 2379,
+      "vues": 15021,
+      "x_ordinaire": 10.0,
+      "x_abonnes": 6.31,
+      "likes": 1380,
+      "commentaires": 7,
+      "interactions_pct": 9.2,
+      "date": "2026-12-30",
+      "legende": "Marination o’clock",
+      "lien": "https://www.instagram.com/reel/DhijIr3x5lP/",
+      "phrase_ecran": "How life feels\nDec 30th\ndevised to comfort those too",
+      "une_phrase": true,
+      "mecanisme": "Une date ultra précise nomme le flottement que tout le monde vit ce jour-là sans jamais le dire.",
+      "declencheur": "À un pote en vacances, aussi perdu que toi entre les fêtes",
+      "phrase": "How life feels\nDec 30th\ndevised to comfort those too"
+    },
+    {
       "compte": "dallasc_lifts",
       "pays": "US",
       "abonnes": 39709,
@@ -1921,7 +1940,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 15:26",
+    "quand": "30/12 18:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

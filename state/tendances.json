@@ -895,6 +895,14 @@
       "phrase": "kill the old you\nmake sure that mf doesn’t walk into 2027 with you",
       "compte": "xcusemepls",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "la-vie-un-30-décembre",
+      "phrase": "How life feels\nDec 30th\ndevised to comfort those too",
+      "compte": "3am.kebab",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1277,6 +1285,10 @@
     "lancien-toi-reste-en-2026": {
       "nom": "L'ancien toi reste en 2026",
       "modele": "Débarrasse-toi de [l'ancienne version de toi] / Vérifie bien que [ce boulet] ne passe pas en [nouvelle année] avec toi"
+    },
+    "la-vie-un-30-décembre": {
+      "nom": "La vie un 30 décembre",
+      "modele": "L'effet que fait la vie le [date de flottement, ex. 30 décembre] [image qui montre l'état dans lequel on est]"
     }
   },
   "nouvelles": []

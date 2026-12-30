@@ -887,6 +887,14 @@
       "phrase": "Come to Sydney for Christmas Day they said",
       "compte": "izzyhillfit",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "lancien-toi-reste-en-2026",
+      "phrase": "kill the old you\nmake sure that mf doesn’t walk into 2027 with you",
+      "compte": "xcusemepls",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1265,6 +1273,10 @@
     "viens-ce-sera-bien-ils-disaient": {
       "nom": "Viens, ce sera bien, ils disaient",
       "modele": "« Viens à [lieu de rêve] pour [occasion] », ils disaient [image qui montre la déception]"
+    },
+    "lancien-toi-reste-en-2026": {
+      "nom": "L'ancien toi reste en 2026",
+      "modele": "Débarrasse-toi de [l'ancienne version de toi] / Vérifie bien que [ce boulet] ne passe pas en [nouvelle année] avec toi"
     }
   },
   "nouvelles": []

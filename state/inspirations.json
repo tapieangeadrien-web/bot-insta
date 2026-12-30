@@ -1940,11 +1940,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 18:26",
+    "quand": "30/12 19:56",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
+    "une_phrase": 0,
     "a_relire": 0
   }
 }

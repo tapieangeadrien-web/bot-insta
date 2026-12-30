@@ -1708,5 +1708,65 @@
     "phrase": "On finit l'année comme on l'a commencée :\nsans savoir quel jour on est.",
     "structure": "On finit l'année comme on l'a commencée : / [constat minable",
     "source": "reel-let-s-end-this-year"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Si je t'ai vexé en 2026, je te demande sincèrement\nde faire un effort en 2027.",
+    "structure": "« Si je t'ai [tort], je te demande sincèrement / de [faire t",
+    "source": "reel-koi-baat-buri-lagi-ho-toh-dil-pe-leke-block-kar-de"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Pourquoi t'as pas posé de congés ?\nJe vais pas rien faire gratuitement.",
+    "structure": "« [Question d'un proche] ? / [réponse de mauvaise foi] »",
+    "source": ""
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "2027 arrive, mon grand.\nBosse dur, reste loyal, et regarde plus les épisodes sans elle.",
+    "structure": "« 2027 arrive, mon grand. / [faux conseil de grand frère] »",
+    "source": "web-2027-is-coming-buddy"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "J'étais à fond pour cette boîte.\nPuis j'ai vu la prime : un mug.",
+    "structure": "« J'étais à fond pour [cause]. / Puis [rappel minable] »",
+    "source": "reel-pov-t-es-fond-dans-ton-travail-puis-tu-te-rappelle"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Prière de ne pas emmerder l'emmerdeur\nquand l'emmerdeur n'emmerde personne.",
+    "structure": "« Prière de ne pas [verbe] le [même mot] / quand le [même mo",
+    "source": "web-ne-d-rangez-pas-le-d-rangeur"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Je suis le contraire de l'IA.\nJ'ai mis une heure à écrire un mail et j'ai oublié la pièce jointe.",
+    "structure": "« Je suis le contraire de l'IA. / [aveu de lenteur] »",
+    "source": "web-le-contraire-de-l-ia"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Un homme simple, qui vit sa vie loin des réseaux.\nMa copine en est à la onzième prise.",
+    "structure": "« Un homme qui vit sa vie loin des réseaux. / [preuve du con",
+    "source": "web-il-vit-sa-vie-il-ne-poste-rien"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "À quoi je crois ressembler\nquand je trottine sur un passage piéton.",
+    "structure": "« À quoi je crois ressembler / quand [geste minuscule] »",
+    "source": "web-quoi-je-crois-ressembler-quand-je-cours"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Je bosse de 9 h à 18 h\nen attendant que ce sourire paie le loyer.",
+    "structure": "« Je bosse de 9 h à 18 h / en attendant que [talent ridicule",
+    "source": "web-je-bosse-de-9-5-en-attendant-mieux"
+  },
+  {
+    "date": "2026-12-30",
+    "phrase": "Seul au bureau toute la journée.\nTa première bêtise ?",
+    "structure": "« [Situation rêvée]. / Ta première [bêtise] ? »",
+    "source": ""
   }
 ]

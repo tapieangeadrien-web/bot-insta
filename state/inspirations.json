@@ -913,6 +913,25 @@
       "phrase": "if there is no shoulder to cry on, there's definitely a floor to kneel and pray"
     },
     {
+      "compte": "justinehuang_",
+      "pays": "US",
+      "abonnes": 79381,
+      "vues": 243335,
+      "x_ordinaire": 4.0,
+      "x_abonnes": 3.07,
+      "likes": 7829,
+      "commentaires": 98,
+      "interactions_pct": 3.3,
+      "date": "2026-12-30",
+      "legende": "norwegiancruiseline helping me break world records 🚢🤪\n\n#strava #running #marathon #cruise",
+      "lien": "https://www.instagram.com/reel/DhjiHecJSwu/",
+      "phrase_ecran": "pov: running a marathon on a cruise",
+      "une_phrase": true,
+      "mecanisme": "Un effort démesuré casé là où tout le monde se repose : l'obsession qui ne prend jamais de vacances.",
+      "declencheur": "À son pote coureur incapable de couper en vacances : « c'est toi »",
+      "phrase": "pov: running a marathon on a cruise"
+    },
+    {
       "compte": "runnerblagueur",
       "pays": "FR",
       "abonnes": 73808,
@@ -1673,6 +1692,25 @@
       "phrase": "If you ever think about leaving me..."
     },
     {
+      "compte": "maddy_runs",
+      "pays": "US",
+      "abonnes": 87122,
+      "vues": 42021,
+      "x_ordinaire": 9.9,
+      "x_abonnes": 0.48,
+      "likes": 1288,
+      "commentaires": 56,
+      "interactions_pct": 3.2,
+      "date": "2026-12-30",
+      "legende": "We can talk about running too, but that’s about it.\n•\n#runnerproblems #trailrunnerproblems #ghostrunner #girlswhorun",
+      "lien": "https://www.instagram.com/reel/DhgWXqtyM_Q/",
+      "phrase_ecran": "POV: Runners when they are injured and running is their only hobby",
+      "une_phrase": true,
+      "mecanisme": "Une petite privation jouée comme un deuil amoureux, qui avoue qu'on n'a rien d'autre dans sa vie.",
+      "declencheur": "À un pote blessé qui déprime, pour le chambrer avec tendresse",
+      "phrase": "POV: Runners when they are injured and running is their only hobby"
+    },
+    {
       "compte": "stephsquaredtv",
       "pays": "US",
       "abonnes": 84805,
@@ -1807,11 +1845,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 06:37",
+    "quand": "30/12 07:10",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
-    "une_phrase": 1,
+    "reels_retenus": 3,
+    "images_lues": 3,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

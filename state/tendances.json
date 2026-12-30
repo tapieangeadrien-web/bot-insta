@@ -839,6 +839,22 @@
       "phrase": "Hello !!\nCan you write a honest paragraph for me before the year ends, wanna just see ur thoughts...",
       "compte": "ankitashaarmaa",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "un-marathon-dans-un-lieu-absurde",
+      "phrase": "pov: running a marathon on a cruise",
+      "compte": "justinehuang_",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "blessé-et-privé-de-son-seul-hobby",
+      "phrase": "POV: Runners when they are injured and running is their only hobby",
+      "compte": "maddy_runs",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1201,6 +1217,14 @@
     "écrismoi-un-paragraphe-honnête": {
       "nom": "Écris-moi un paragraphe honnête",
       "modele": "Tu peux m'écrire [un message honnête sur moi] avant [la fin de l'année] ? Juste pour voir ce que tu penses..."
+    },
+    "un-marathon-dans-un-lieu-absurde": {
+      "nom": "Un marathon dans un lieu absurde",
+      "modele": "POV : tu cours [un marathon ou grosse distance] sur [lieu pas du tout fait pour, ex. un bateau de croisière]"
+    },
+    "blessé-et-privé-de-son-seul-hobby": {
+      "nom": "Blessé et privé de son seul hobby",
+      "modele": "POV : [un sportif] blessé quand [son sport] est son seul hobby"
     }
   },
   "nouvelles": []

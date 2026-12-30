@@ -855,6 +855,14 @@
       "phrase": "POV: Runners when they are injured and running is their only hobby",
       "compte": "maddy_runs",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "toute-cette-colère-fut-de-lamour",
+      "phrase": "All that anger was once love",
+      "compte": "xcusemepls",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1225,6 +1233,10 @@
     "blessé-et-privé-de-son-seul-hobby": {
       "nom": "Blessé et privé de son seul hobby",
       "modele": "POV : [un sportif] blessé quand [son sport] est son seul hobby"
+    },
+    "toute-cette-colère-fut-de-lamour": {
+      "nom": "Toute cette colère fut de l'amour",
+      "modele": "Toute cette [colère ou émotion négative], avant, c'était de [l'amour ou émotion tendre]"
     }
   },
   "nouvelles": []

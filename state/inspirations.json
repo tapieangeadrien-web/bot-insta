@@ -951,6 +951,25 @@
       "declencheur": ""
     },
     {
+      "compte": "xcusemepls",
+      "pays": "US",
+      "abonnes": 16895,
+      "vues": 66887,
+      "x_ordinaire": 1.9,
+      "x_abonnes": 3.96,
+      "likes": 0,
+      "commentaires": 8,
+      "interactions_pct": 0.0,
+      "date": "2026-12-30",
+      "legende": "There was a time..\n\n#gymgirl #heartbreak #breakup",
+      "lien": "https://www.instagram.com/reel/Dhi4CBzR9Xq/",
+      "phrase_ecran": "All that anger was once love",
+      "une_phrase": true,
+      "mecanisme": "Renversement d'une émotion en son contraire : la colère avouée comme de l'amour abîmé, ce qui rend le dur touchant.",
+      "declencheur": "Un blessé le met en story, pour viser quelqu'un sans le nommer.",
+      "phrase": "All that anger was once love"
+    },
+    {
       "compte": "drodgers013",
       "pays": "US",
       "abonnes": 4607,
@@ -1845,11 +1864,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 08:56",
+    "quand": "30/12 09:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

@@ -831,6 +831,14 @@
       "phrase": "Couples who've been together since their very first hangout need to be studied.\n\nYou're telling me you hung out once and just never stopped choosing each other?",
       "compte": "stephsquaredtv",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "écrismoi-un-paragraphe-honnête",
+      "phrase": "Hello !!\nCan you write a honest paragraph for me before the year ends, wanna just see ur thoughts...",
+      "compte": "ankitashaarmaa",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1189,6 +1197,10 @@
     "ces-couples-méritent-une-étude-scientifi": {
       "nom": "Ces couples méritent une étude scientifique",
       "modele": "Les couples qui [particularité rare de leur histoire] devraient être étudiés. / Tu me dis que vous avez [début tout simple] et que vous avez jamais [arrêté] ?"
+    },
+    "écrismoi-un-paragraphe-honnête": {
+      "nom": "Écris-moi un paragraphe honnête",
+      "modele": "Tu peux m'écrire [un message honnête sur moi] avant [la fin de l'année] ? Juste pour voir ce que tu penses..."
     }
   },
   "nouvelles": []

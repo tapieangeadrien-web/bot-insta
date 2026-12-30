@@ -307,6 +307,25 @@
     {
       "compte": "ankitashaarmaa",
       "pays": "US",
+      "abonnes": 2045,
+      "vues": 25562,
+      "x_ordinaire": 4.9,
+      "x_abonnes": 12.5,
+      "likes": 454,
+      "commentaires": 9,
+      "interactions_pct": 1.8,
+      "date": "2026-12-30",
+      "legende": "Excuse the wrong grammar just understand the feeling 🥹🥹🥹\n\n#fypppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp #trending #relatable #viral #thoughts",
+      "lien": "https://www.instagram.com/reel/Dhh7BautbEi/",
+      "phrase_ecran": "Hello !!\nCan you write a honest paragraph for me before the year ends, wanna just see ur thoughts...",
+      "une_phrase": true,
+      "mecanisme": "Demander franchement au public ce qu'il pense de soi, avec la fin d'année comme prétexte et date limite pour oser répondre.",
+      "declencheur": "On le reposte à ses amis pour récolter leur avis sur soi.",
+      "phrase": "Hello !!\nCan you write a honest paragraph for me before the year ends, wanna just see ur thoughts..."
+    },
+    {
+      "compte": "ankitashaarmaa",
+      "pays": "US",
       "abonnes": 1983,
       "vues": 21706,
       "x_ordinaire": 1.0,
@@ -1788,10 +1807,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "30/12 06:26",
+    "quand": "30/12 06:37",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
     "une_phrase": 1,
     "a_relire": 0
   }

@@ -871,6 +871,22 @@
       "phrase": "Asking people to film me then jump scaring them",
       "compte": "dallasc_lifts",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "pov-surprise-à-un-proche",
+      "phrase": "SURPRISING MY SISTER IN AUSTRALIA",
+      "compte": "izzyhillfit",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "viens-ce-sera-bien-ils-disaient",
+      "phrase": "Come to Sydney for Christmas Day they said",
+      "compte": "izzyhillfit",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1245,6 +1261,10 @@
     "toute-cette-colère-fut-de-lamour": {
       "nom": "Toute cette colère fut de l'amour",
       "modele": "Toute cette [colère ou émotion négative], avant, c'était de [l'amour ou émotion tendre]"
+    },
+    "viens-ce-sera-bien-ils-disaient": {
+      "nom": "Viens, ce sera bien, ils disaient",
+      "modele": "« Viens à [lieu de rêve] pour [occasion] », ils disaient [image qui montre la déception]"
     }
   },
   "nouvelles": []

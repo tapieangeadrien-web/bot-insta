@@ -767,6 +767,62 @@
       "phrase": "if there is no shoulder to cry on, there's definitely a floor to kneel and pray",
       "compte": "xcusemepls",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "au-bureau-en-fin-dannée",
+      "phrase": "Why are you working between Christmas and New Year?\nI'm not wasting 3 days annual leave to do this at Home",
+      "compte": "mike.on.work",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "fini-la-sagesse-place-au-chaos",
+      "phrase": "Im done healing. time to be a crazy b*tch in 2027",
+      "compte": "sauntiel",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "activité-en-famille-moral-à-zéro",
+      "phrase": "The type of stuff your family makes you do when you're actively being ghosted",
+      "compte": "victoriagxox",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "tant-defforts-son-cadeau-préféré",
+      "phrase": "Me working my arse off all year to give my daughter the best possible Christmas\nHer favourite present on Christmas morning:",
+      "compte": "mike.on.work",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "au-bureau-en-fin-dannée",
+      "phrase": "Me getting paid triple time on Christmas Day because management insisted someone needed to be in the office 'just in case'",
+      "compte": "mike.on.work",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "ne-pas-maimer-cest-normal",
+      "phrase": "disliking me is valid i probably confronted you on your poor behaviour while everyone just accepted it",
+      "compte": "sauntiel",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-30",
+      "source": "veille",
+      "format": "répondre-quand-ils-sont-en-congés",
+      "phrase": "Me replying to every email I've ignored since November now I know they're all on annual leave until January",
+      "compte": "mike.on.work",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1101,6 +1157,26 @@
     "pas-dépaule-mais-un-sol": {
       "nom": "Pas d'épaule, mais un sol",
       "modele": "S'il n'y a pas [réconfort attendu], il y a toujours [solution de repli] pour [autre façon de tenir le coup]"
+    },
+    "fini-la-sagesse-place-au-chaos": {
+      "nom": "Fini la sagesse, place au chaos",
+      "modele": "J'ai fini de [travail sur moi-même]. En [nouvelle année], je redeviens [version ingérable de moi]"
+    },
+    "activité-en-famille-moral-à-zéro": {
+      "nom": "Activité en famille, moral à zéro",
+      "modele": "Le genre de trucs que ta famille te fait faire pendant que [petit drame personnel en cours]"
+    },
+    "tant-defforts-son-cadeau-préféré": {
+      "nom": "Tant d'efforts, son cadeau préféré",
+      "modele": "Moi qui [gros sacrifice toute l'année] pour offrir [le plus beau Noël] à [proche] / Son cadeau préféré : [truc dérisoire]"
+    },
+    "ne-pas-maimer-cest-normal": {
+      "nom": "Ne pas m'aimer, c'est normal",
+      "modele": "Ne pas m'aimer, c'est normal : j'ai sûrement [vérité que j'ai osé te dire] pendant que tout le monde [laissait passer]"
+    },
+    "répondre-quand-ils-sont-en-congés": {
+      "nom": "Répondre quand ils sont en congés",
+      "modele": "Moi qui réponds enfin à [messages ignorés depuis des semaines] maintenant que je sais qu'ils sont tous [absents jusqu'à telle date]"
     }
   },
   "nouvelles": []

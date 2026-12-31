@@ -351,52 +351,52 @@
     },
     {
       "id": "2026-12-31-8",
-      "version": 1,
+      "version": 2,
       "creneau": "18:30",
       "statut": "propose",
       "essai": true,
       "tentatives": 0,
       "media_id": "",
-      "phrase": "Au bureau, le 31 décembre :\nj'avais juré de pas la faire. Allez, à l'année prochaine !",
-      "structure": "« Au bureau, [date précise] : / [aveu] »",
-      "inspiration": "TENDANCE",
-      "source_idee": "Reel de @3am.kebab (15 021 vues)",
+      "phrase": "Le défi : trouver quelqu'un dont la mère sait expliquer son métier.\nLa mienne dit : il est sur l'ordinateur.",
+      "structure": "« Le défi : trouver quelqu'un [critère précis]. / [mon cas] ",
+      "inspiration": "US",
+      "source_idee": "Reel de @sauntiel (39 425 vues)",
       "modele": {
-        "genre": "Reel de @3am.kebab",
-        "texte": "How life feels\nDec 30th\ndevised to comfort those too",
-        "lien": "https://www.instagram.com/reel/DhijIr3x5lP/",
-        "chiffres": "15 021 vues, 2 379 abonnés"
+        "genre": "Reel de @sauntiel",
+        "texte": "so the challenge is to find a Libra born on the same day as you let's go",
+        "lien": "https://www.instagram.com/reel/Dhe-Kh7hxZx/",
+        "chiffres": "39 425 vues, 4 728 abonnés"
       },
-      "ambiance": "complice, gentiment honteux",
+      "ambiance": "complice, joueur",
       "son": {
-        "audio_id": "1925792488382219",
-        "titre": "Get Ready for 2027",
-        "artiste": "SVBenz",
-        "duree_s": 141
+        "audio_id": "942908531672570",
+        "titre": "rude boy (instrumental)",
+        "artiste": "no/vox, karaokey, Tazzy",
+        "duree_s": 224
       },
-      "legende": "Personne n'a ri, je la refais l'an prochain",
-      "source_id": "reel-how-life-feels-dec-30th-devised-to-comfort-those-t",
-      "note": 68,
-      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
+      "legende": "Et la vôtre, elle raconte quoi à ses copines ?",
+      "source_id": "reel-so-the-challenge-is-to-find-a-libra-born-on-the-sa",
+      "note": 84,
+      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
       "recette": {
         "debut": 0.0,
-        "duree": 5.08,
-        "vitesse": 0.902,
+        "duree": 7.37,
+        "vitesse": 1.055,
         "miroir": false,
-        "zoom": 1.078,
-        "cadre_x": 0.4,
-        "cadre_y": 0.81,
-        "lum": -0.019,
-        "sat": 0.975,
-        "texte_y": 0.393,
+        "zoom": 1.083,
+        "cadre_x": 0.51,
+        "cadre_y": 0.06,
+        "lum": -0.002,
+        "sat": 1.03,
+        "texte_y": 0.287,
         "visage": [
-          0.221,
-          0.621
+          0.371,
+          0.586
         ]
       },
-      "signature": "23a76a8e49",
-      "tg_message_id": 513,
-      "tg_file_id": "BAACAgQAAxkDAAICAWs174D2taYJFrYSBZr83AhdstPsAAJyIQACwuewUeW2WLrw2C-LPQQ"
+      "signature": "dea68ebcf3",
+      "tg_message_id": 520,
+      "tg_file_id": "BAACAgQAAxkDAAICCGs2d0OpR2T2Kh4_-TfwP7rz1eiZAAKwIgACwuewUQUarTccSfrfPQQ"
     },
     {
       "id": "2026-12-31-9",

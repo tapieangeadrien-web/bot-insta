@@ -1828,5 +1828,11 @@
     "phrase": "Être au bureau le 31 décembre :\nun mail à 9 h 02, comme preuve de vie.",
     "structure": "être au bureau [tel jour] : / le strict minimum",
     "source": ""
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Le défi : trouver quelqu'un dont la mère sait expliquer son métier.\nLa mienne dit : il est sur l'ordinateur.",
+    "structure": "« Le défi : trouver quelqu'un [critère précis]. / [mon cas] ",
+    "source": "reel-so-the-challenge-is-to-find-a-libra-born-on-the-sa"
   }
 ]

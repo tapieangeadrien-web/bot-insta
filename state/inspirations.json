@@ -590,6 +590,25 @@
       "phrase": "Me getting paid triple time on Christmas Day because management insisted someone needed to be in the office 'just in case'"
     },
     {
+      "compte": "xcusemepls",
+      "pays": "US",
+      "abonnes": 17120,
+      "vues": 111706,
+      "x_ordinaire": 1.4,
+      "x_abonnes": 6.52,
+      "likes": 5825,
+      "commentaires": 9,
+      "interactions_pct": 5.2,
+      "date": "2026-12-31",
+      "legende": "How life sounds on Dec 31, 11:59pm✨\n\n#newyear #2027 #goodbye2026 #explorepage",
+      "lien": "https://www.instagram.com/reel/DhlQdRoxbzc/",
+      "phrase_ecran": "How life sounds on Dec 31, 11:59pm",
+      "une_phrase": true,
+      "mecanisme": "Une minute ultra précise que tout le monde a vécue, dont la musique fait ressentir l'émotion à la place des mots.",
+      "declencheur": "À sa meilleure amie, le 31 décembre, pour partager la même nostalgie.",
+      "phrase": "How life sounds on Dec 31, 11:59pm"
+    },
+    {
       "compte": "vladaberrin",
       "pays": "US",
       "abonnes": 16242,
@@ -2187,7 +2206,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 15:56",
+    "quand": "31/12 16:37",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

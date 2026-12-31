@@ -983,6 +983,14 @@
       "phrase": "When you turn heads everywhere you go...",
       "compte": "iwanrunner",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "pas-préparé-à-ce-signe",
+      "phrase": "I was NOT prepared for a Sagittarius ♐️",
+      "compte": "lizlaughlovenyc",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1401,6 +1409,10 @@
     "tout-le-monde-se-retourne-sur-moi": {
       "nom": "Tout le monde se retourne sur moi",
       "modele": "Quand tout le monde se retourne sur ton passage [image qui montre la vraie raison, pas flatteuse]"
+    },
+    "pas-préparé-à-ce-signe": {
+      "nom": "Pas préparé à ce signe",
+      "modele": "J'étais PAS prêt pour une [signe astro ou type de personne au caractère bien trempé]"
     }
   },
   "nouvelles": []

@@ -301,6 +301,61 @@
       "tg_file_id": "BAACAgQAAxkDAAIB_2s172vNAe1Pf1K3E_wVkegbh44fAAJwIQACwuewUcONHrhJhutIPQQ"
     },
     {
+      "id": "2026-12-31-9",
+      "version": 1,
+      "creneau": "16:41",
+      "statut": "en_cours",
+      "essai": true,
+      "tentatives": 1,
+      "media_id": "",
+      "phrase": "Fini de travailler sur moi.\nÀ partir de demain, je redeviens susceptible.",
+      "structure": "« Fini de [progrès]. / Je redeviens [défaut] »",
+      "inspiration": "US",
+      "source_idee": "Reel de @sauntiel (86 320 vues)",
+      "modele": {
+        "genre": "Reel de @sauntiel",
+        "texte": "Im done healing. time to be a crazy b*tch in 2027",
+        "lien": "https://www.instagram.com/reel/DhiN9C8hUzl/",
+        "chiffres": "86 320 vues, 4 836 abonnés"
+      },
+      "ambiance": "faussement menaçant",
+      "son": {
+        "audio_id": "834026479668975",
+        "titre": "Unstoppable",
+        "artiste": "Sia",
+        "duree_s": 218
+      },
+      "legende": "Et si ça vous fait rire, je le prends mal",
+      "source_id": "reel-im-done-healing-time-to-be-a-crazy-b-tch-in-2027",
+      "note": 68,
+      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
+      "recette": {
+        "debut": 0.32,
+        "duree": 5.62,
+        "vitesse": 1.058,
+        "miroir": false,
+        "zoom": 1.006,
+        "cadre_x": 0.55,
+        "cadre_y": 0.13,
+        "lum": -0.01,
+        "sat": 1.031,
+        "texte_y": 0.34,
+        "visage": [
+          0.274,
+          0.501
+        ]
+      },
+      "signature": "d01e6846ee",
+      "tg_message_id": 514,
+      "tg_file_id": "BAACAgQAAxkDAAICAms175GZnx_GWweHcPt6cKQoM66jAAJzIQACwuewUfi3Bbrz7s95PQQ",
+      "choix": "lui",
+      "conteneur": {
+        "id": "18669636781043218",
+        "essai": true,
+        "son": true
+      }
+    },
+    {
       "id": "2026-12-31-7",
       "version": 1,
       "creneau": "17:00",
@@ -397,55 +452,6 @@
       "signature": "dea68ebcf3",
       "tg_message_id": 520,
       "tg_file_id": "BAACAgQAAxkDAAICCGs2d0OpR2T2Kh4_-TfwP7rz1eiZAAKwIgACwuewUQUarTccSfrfPQQ"
-    },
-    {
-      "id": "2026-12-31-9",
-      "version": 1,
-      "creneau": "20:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Fini de travailler sur moi.\nÀ partir de demain, je redeviens susceptible.",
-      "structure": "« Fini de [progrès]. / Je redeviens [défaut] »",
-      "inspiration": "US",
-      "source_idee": "Reel de @sauntiel (86 320 vues)",
-      "modele": {
-        "genre": "Reel de @sauntiel",
-        "texte": "Im done healing. time to be a crazy b*tch in 2027",
-        "lien": "https://www.instagram.com/reel/DhiN9C8hUzl/",
-        "chiffres": "86 320 vues, 4 836 abonnés"
-      },
-      "ambiance": "faussement menaçant",
-      "son": {
-        "audio_id": "834026479668975",
-        "titre": "Unstoppable",
-        "artiste": "Sia",
-        "duree_s": 218
-      },
-      "legende": "Et si ça vous fait rire, je le prends mal",
-      "source_id": "reel-im-done-healing-time-to-be-a-crazy-b-tch-in-2027",
-      "note": 68,
-      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
-      "recette": {
-        "debut": 0.32,
-        "duree": 5.62,
-        "vitesse": 1.058,
-        "miroir": false,
-        "zoom": 1.006,
-        "cadre_x": 0.55,
-        "cadre_y": 0.13,
-        "lum": -0.01,
-        "sat": 1.031,
-        "texte_y": 0.34,
-        "visage": [
-          0.274,
-          0.501
-        ]
-      },
-      "signature": "d01e6846ee",
-      "tg_message_id": 514,
-      "tg_file_id": "BAACAgQAAxkDAAICAms175GZnx_GWweHcPt6cKQoM66jAAJzIQACwuewUfi3Bbrz7s95PQQ"
     },
     {
       "id": "2026-12-31-10",

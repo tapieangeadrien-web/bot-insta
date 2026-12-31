@@ -1023,6 +1023,14 @@
       "phrase": "2026 WAS HARD BUT AT LEAST WE HAD REDBULL",
       "compte": "sauntiel",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "dormir-en-gîte-entre-potes",
+      "phrase": "POV Tu dors dans un gîte avec tous tes potes pour la nouvelle année 🤣",
+      "compte": "lesnomadeslovers",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -1457,6 +1465,10 @@
     "année-dure-mais-au-moins": {
       "nom": "Année dure, mais au moins",
       "modele": "[Année] a été dure, mais au moins on avait [petit réconfort dérisoire]"
+    },
+    "dormir-en-gîte-entre-potes": {
+      "nom": "Dormir en gîte entre potes",
+      "modele": "POV : tu dors dans [logement partagé] avec tous tes potes pour [occasion] [image qui montre le chaos de la nuit]"
     }
   },
   "nouvelles": []

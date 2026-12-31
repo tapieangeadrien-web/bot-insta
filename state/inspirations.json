@@ -39,6 +39,25 @@
       "phrase": "When you’re reading the letter “Santa” left Christmas morning"
     },
     {
+      "compte": "lesnomadeslovers",
+      "pays": "FR",
+      "abonnes": 4174,
+      "vues": 383546,
+      "x_ordinaire": 317.0,
+      "x_abonnes": 91.89,
+      "likes": 2520,
+      "commentaires": 120,
+      "interactions_pct": 0.7,
+      "date": "2026-12-31",
+      "legende": "Dans la joie et la bonne humeur 🤣🤣\n\nAllez bon réveillon à tous 🥳🥳 profitez bien de vos proches \n\n#humour #humourdujour #coupledrole #ugccreateur #drole",
+      "lien": "https://www.instagram.com/reel/DhmvjD3IfAO/",
+      "phrase_ecran": "POV Tu dors dans un gîte avec tous tes potes pour la nouvelle année 🤣",
+      "une_phrase": true,
+      "mecanisme": "La phrase promet un bon moment entre potes, le visage éveillé dans le noir avoue la nuit blanche subie.",
+      "declencheur": "À la bande du gîte, pour accuser celui qui empêche de dormir",
+      "phrase": "POV Tu dors dans un gîte avec tous tes potes pour la nouvelle année 🤣"
+    },
+    {
       "compte": "callmebyyourcarl",
       "pays": "US",
       "abonnes": 50697,
@@ -2225,10 +2244,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 17:26",
+    "quand": "31/12 17:56",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
     "une_phrase": 1,
     "a_relire": 0
   }

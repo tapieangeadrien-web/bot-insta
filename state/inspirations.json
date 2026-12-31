@@ -2034,6 +2034,25 @@
       "phrase": "If you ever think about leaving me..."
     },
     {
+      "compte": "michael_on_the_run",
+      "pays": "US",
+      "abonnes": 48987,
+      "vues": 25913,
+      "x_ordinaire": 6.7,
+      "x_abonnes": 0.53,
+      "likes": 1319,
+      "commentaires": 29,
+      "interactions_pct": 5.2,
+      "date": "2026-12-31",
+      "legende": "just means we have an excuse for more shoes lol 😂🤣😂",
+      "lien": "https://www.instagram.com/reel/DhmsVhoAY2o/",
+      "phrase_ecran": "Runners at midnight on New Year’s Eve realizing an entire year of running just reset to zero",
+      "une_phrase": true,
+      "mecanisme": "Pendant que tout le monde fête, lui seul vit un deuil ridicule : son compteur d'efforts vient de retomber à zéro.",
+      "declencheur": "Un coureur à son pote de running, obsédé par ses kilomètres annuels",
+      "phrase": "Runners at midnight on New Year’s Eve realizing an entire year of running just reset to zero"
+    },
+    {
       "compte": "tomiversal",
       "pays": "US",
       "abonnes": 63181,
@@ -2244,10 +2263,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 17:56",
+    "quand": "31/12 18:56",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
     "une_phrase": 1,
     "a_relire": 0
   }

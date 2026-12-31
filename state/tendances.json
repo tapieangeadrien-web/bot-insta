@@ -1031,6 +1031,14 @@
       "phrase": "POV Tu dors dans un gîte avec tous tes potes pour la nouvelle année 🤣",
       "compte": "lesnomadeslovers",
       "pays": "fr"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "compteur-remis-à-zéro-à-minuit",
+      "phrase": "Runners at midnight on New Year’s Eve realizing an entire year of running just reset to zero",
+      "compte": "michael_on_the_run",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1469,6 +1477,10 @@
     "dormir-en-gîte-entre-potes": {
       "nom": "Dormir en gîte entre potes",
       "modele": "POV : tu dors dans [logement partagé] avec tous tes potes pour [occasion] [image qui montre le chaos de la nuit]"
+    },
+    "compteur-remis-à-zéro-à-minuit": {
+      "nom": "Compteur remis à zéro à minuit",
+      "modele": "[Les sportifs] le 31 à minuit quand ils réalisent que [toute une année d'efforts comptabilisés] vient de repasser à zéro"
     }
   },
   "nouvelles": []

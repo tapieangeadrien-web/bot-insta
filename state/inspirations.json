@@ -2111,11 +2111,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 07:26",
+    "quand": "31/12 07:56",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
-    "une_phrase": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 0,
     "a_relire": 0
   }
 }

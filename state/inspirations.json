@@ -191,6 +191,25 @@
       "phrase": "Im done healing. time to be a crazy b*tch in 2027"
     },
     {
+      "compte": "xcusemepls",
+      "pays": "US",
+      "abonnes": 17077,
+      "vues": 318237,
+      "x_ordinaire": 4.3,
+      "x_abonnes": 18.64,
+      "likes": 19914,
+      "commentaires": 219,
+      "interactions_pct": 6.3,
+      "date": "2026-12-31",
+      "legende": "Pinky promise🤞🏽",
+      "lien": "https://www.instagram.com/reel/Dhlr3vfxi3K/",
+      "phrase_ecran": "Girl to girl\nif he hasn't reached out again before the clock strikes midnight on Dec 31, promise you'll leave him in 2026",
+      "une_phrase": true,
+      "mecanisme": "L'ultimatum à date fixe : un silence banal devient un verdict, scellé par une promesse entre copines.",
+      "declencheur": "Une fille à sa copine qui attend encore un message de lui",
+      "phrase": "Girl to girl\nif he hasn't reached out again before the clock strikes midnight on Dec 31, promise you'll leave him in 2026"
+    },
+    {
       "compte": "victoriagxox",
       "pays": "US",
       "abonnes": 11874,
@@ -2149,7 +2168,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 08:56",
+    "quand": "31/12 10:26",
     "comptes": 20,
     "reels_retenus": 2,
     "images_lues": 2,

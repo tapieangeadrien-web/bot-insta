@@ -304,10 +304,10 @@
       "id": "2026-12-31-9",
       "version": 1,
       "creneau": "16:41",
-      "statut": "en_cours",
+      "statut": "publie",
       "essai": true,
       "tentatives": 1,
-      "media_id": "",
+      "media_id": "18670038955041365",
       "phrase": "Fini de travailler sur moi.\nÀ partir de demain, je redeviens susceptible.",
       "structure": "« Fini de [progrès]. / Je redeviens [défaut] »",
       "inspiration": "US",
@@ -353,7 +353,9 @@
         "id": "18669636781043218",
         "essai": true,
         "son": true
-      }
+      },
+      "essai_effectif": true,
+      "lien": "https://www.instagram.com/reel/DhnkvkLuF3l/"
     },
     {
       "id": "2026-12-31-7",

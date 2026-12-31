@@ -999,6 +999,14 @@
       "phrase": "Girl to girl\nif he hasn't reached out again before the clock strikes midnight on Dec 31, promise you'll leave him in 2026",
       "compte": "xcusemepls",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "question-bête-cest-vous-qui-aidez",
+      "phrase": "Nos parents qui nous demandent qui va nous aider pour les travaux de notre nouvelle maison... c’est une question extrêmement bête ça Patrice, Céline, Laetitia e",
+      "compte": "pichetmel",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -1425,6 +1433,10 @@
     "pas-de-nouvelles-avant-minuit-oubliele": {
       "nom": "Pas de nouvelles avant minuit, oublie-le",
       "modele": "Entre [nous, ex. mecs] : si [personne ou chose qui se fait attendre] n'a pas donné signe de vie avant minuit le 31, promets-moi de le laisser en [année qui se termine]"
+    },
+    "question-bête-cest-vous-qui-aidez": {
+      "nom": "Question bête, c'est vous qui aidez",
+      "modele": "[Proches] qui nous demandent qui va nous aider pour [grosse corvée]... c'est une question extrêmement bête ça [prénoms des proches, désignés d'office]"
     }
   },
   "nouvelles": []

@@ -1540,6 +1540,25 @@
       "phrase": "Go ghost Jan 1\nCome back Apr 1 unrecognizable"
     },
     {
+      "compte": "pichetmel",
+      "pays": "FR",
+      "abonnes": 28489,
+      "vues": 51024,
+      "x_ordinaire": 4.1,
+      "x_abonnes": 1.79,
+      "likes": 761,
+      "commentaires": 1,
+      "interactions_pct": 1.5,
+      "date": "2026-12-31",
+      "legende": "quelle question ? merciii les parents 😂❤️",
+      "lien": "https://www.instagram.com/reel/DhluZzHh8O4/",
+      "phrase_ecran": "Nos parents qui nous demandent qui va nous aider pour les travaux de notre nouvelle maison... c’est une question extrêmement bête ça Patrice, Céline, Laetitia et Patrick",
+      "une_phrase": true,
+      "mecanisme": "Répondre à la question en appelant par leurs prénoms ceux qui la posent : ils découvrent qu'ils sont déjà désignés volontaires.",
+      "declencheur": "Un jeune propriétaire à ses parents, pour leur annoncer qu'ils sont réquisitionnés",
+      "phrase": "Nos parents qui nous demandent qui va nous aider pour les travaux de notre nouvelle maison... c’est une question extrêmement bête ça Patrice, Céline, Laetitia et Patrick"
+    },
+    {
       "compte": "thebrilliantdad",
       "pays": "US",
       "abonnes": 98780,
@@ -2168,11 +2187,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 12:56",
+    "quand": "31/12 15:56",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

@@ -799,6 +799,25 @@
       "phrase": "disliking me is valid i probably confronted you on your poor behaviour while everyone just accepted it"
     },
     {
+      "compte": "bridgetmarrr",
+      "pays": "US",
+      "abonnes": 51283,
+      "vues": 249983,
+      "x_ordinaire": 1.3,
+      "x_abonnes": 4.87,
+      "likes": 11399,
+      "commentaires": 29,
+      "interactions_pct": 4.6,
+      "date": "2026-12-31",
+      "legende": "All to still stand in the back",
+      "lien": "https://www.instagram.com/reel/DhWAlQQt6Tb/",
+      "phrase_ecran": "Your family calculating what time to leave for mass at Christmas",
+      "une_phrase": true,
+      "mecanisme": "Un banal horaire de départ traité comme un calcul de haute stratégie, visage perdu dans ses équations.",
+      "declencheur": "À ses frères et sœurs, parce que c'est exactement leur mère.",
+      "phrase": "Your family calculating what time to leave for mass at Christmas"
+    },
+    {
       "compte": "sauntiel",
       "pays": "US",
       "abonnes": 4710,
@@ -2263,7 +2282,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 18:56",
+    "quand": "31/12 21:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

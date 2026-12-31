@@ -1039,6 +1039,14 @@
       "phrase": "Runners at midnight on New Year’s Eve realizing an entire year of running just reset to zero",
       "compte": "michael_on_the_run",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "la-famille-calcule-lheure-de-départ",
+      "phrase": "Your family calculating what time to leave for mass at Christmas",
+      "compte": "bridgetmarrr",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1481,6 +1489,10 @@
     "compteur-remis-à-zéro-à-minuit": {
       "nom": "Compteur remis à zéro à minuit",
       "modele": "[Les sportifs] le 31 à minuit quand ils réalisent que [toute une année d'efforts comptabilisés] vient de repasser à zéro"
+    },
+    "la-famille-calcule-lheure-de-départ": {
+      "nom": "La famille calcule l'heure de départ",
+      "modele": "Ta famille qui calcule à quelle heure il faut partir pour [événement ou trajet de fête]"
     }
   },
   "nouvelles": []

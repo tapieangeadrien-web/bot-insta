@@ -1958,6 +1958,25 @@
       "phrase": "POV: Runners when they are injured and running is their only hobby"
     },
     {
+      "compte": "iwanrunner",
+      "pays": "US",
+      "abonnes": 85110,
+      "vues": 45694,
+      "x_ordinaire": 4.7,
+      "x_abonnes": 0.54,
+      "likes": 323,
+      "commentaires": 21,
+      "interactions_pct": 0.8,
+      "date": "2026-12-31",
+      "legende": "We’re not here for a long time so make your mark, smile and make others smile…\n\nMake 2027 count ❤️",
+      "lien": "https://www.instagram.com/reel/DhlOmkWB7ty/",
+      "phrase_ecran": "When you turn heads everywhere you go...",
+      "une_phrase": true,
+      "mecanisme": "Vantardise de beau gosse contredite par l'image : ceux qui devraient se retourner sur lui sont des policiers, de dos.",
+      "declencheur": "À un pote sûr de son charme, pour le charrier gentiment",
+      "phrase": "When you turn heads everywhere you go..."
+    },
+    {
       "compte": "stephsquaredtv",
       "pays": "US",
       "abonnes": 84805,
@@ -2111,11 +2130,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 07:56",
+    "quand": "31/12 08:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

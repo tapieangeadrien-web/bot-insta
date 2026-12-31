@@ -360,10 +360,10 @@
     {
       "id": "2026-12-31-7",
       "version": 1,
-      "creneau": "17:00",
-      "statut": "propose",
+      "creneau": "16:42",
+      "statut": "en_cours",
       "essai": true,
-      "tentatives": 0,
+      "tentatives": 1,
       "media_id": "",
       "phrase": "Gardez-moi dans vos pensées ces prochains jours.\nRien de grave. J'aime juste beaucoup qu'on pense à moi.",
       "structure": "fausse annonce grave / rien de grave, ego pur",
@@ -382,7 +382,7 @@
         "artiste": "Mazzy Star",
         "duree_s": 289
       },
-      "legende": "Dix minutes par jour, ça me suffit",
+      "legende": "",
       "source_id": "web-ayez-une-pens-e-pour-moi",
       "note": 73,
       "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
@@ -404,7 +404,16 @@
       },
       "signature": "6a9fe5b520",
       "tg_message_id": 512,
-      "tg_file_id": "BAACAgQAAxkDAAICAAFrNe9-dFcVIpMHv9EcskckTm-JIwACcSEAAsLnsFH0ME04Vzg6sT0E"
+      "tg_file_id": "BAACAgQAAxkDAAICAAFrNe9-dFcVIpMHv9EcskckTm-JIwACcSEAAsLnsFH0ME04Vzg6sT0E",
+      "legende_bot": "Dix minutes par jour, ça me suffit",
+      "sans_legende": true,
+      "legende_perso": false,
+      "choix": "lui",
+      "conteneur": {
+        "id": "18669637372043218",
+        "essai": true,
+        "son": true
+      }
     },
     {
       "id": "2026-12-31-8",

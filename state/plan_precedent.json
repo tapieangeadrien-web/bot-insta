@@ -1,6 +1,499 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "reels": [
+    {
+      "id": "2026-12-30-1",
+      "version": 1,
+      "creneau": "08:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Si je t'ai vexé en 2026, je te demande sincèrement\nde faire un effort en 2027.",
+      "structure": "« Si je t'ai [tort], je te demande sincèrement / de [faire t",
+      "inspiration": "US",
+      "source_idee": "Reel de @ankitashaarmaa (22 787 vues)",
+      "modele": {
+        "genre": "Reel de @ankitashaarmaa",
+        "texte": "KOI BAAT BURI LAGI HO TOH DIL PE LEKE BLOCK KAR DENA (2027 main firse apko bura nahi lagna cahiye)",
+        "lien": "https://www.instagram.com/reel/Dhg3ypmNpyj/",
+        "chiffres": "22 787 vues, 2 039 abonnés"
+      },
+      "ambiance": "faussement sincère",
+      "son": {
+        "audio_id": "1092162813761668",
+        "titre": "Grateful for It All",
+        "artiste": "Gary Rivers Music",
+        "duree_s": 220
+      },
+      "legende": "Je vous pardonne déjà 😋",
+      "source_id": "reel-koi-baat-buri-lagi-ho-toh-dil-pe-leke-block-kar-de",
+      "note": 94,
+      "clip": "CA23FD77-49D1-44AD-A1F8-3582C99A043F.mp4",
+      "recette": {
+        "debut": 1.62,
+        "duree": 6.19,
+        "vitesse": 1.05,
+        "miroir": true,
+        "zoom": 1.089,
+        "cadre_x": 0.46,
+        "cadre_y": 0.02,
+        "lum": -0.008,
+        "sat": 1.011,
+        "texte_y": 0.298,
+        "visage": [
+          0.239,
+          0.524
+        ]
+      },
+      "signature": "ab7f3bcebb",
+      "etoile": true,
+      "tg_message_id": 492,
+      "tg_file_id": "BAACAgQAAxkDAAIB7Gs0ne79_WvXXheav5m-NFqLM4KKAAKBIQACvXepUU_INWefnLJxPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-2",
+      "version": 1,
+      "creneau": "09:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Pourquoi t'as pas posé de congés ?\nJe vais pas rien faire gratuitement.",
+      "structure": "« [Question d'un proche] ? / [réponse de mauvaise foi] »",
+      "inspiration": "TENDANCE",
+      "source_idee": "Tendance confirmée du bureau en fin d'année, version question et réponse sur les congés",
+      "modele": null,
+      "ambiance": "pince-sans-rire, sûr de lui",
+      "son": {
+        "audio_id": "942908531672570",
+        "titre": "rude boy (instrumental)",
+        "artiste": "no/vox, karaokey, Tazzy",
+        "duree_s": 224
+      },
+      "legende": "J'ai expliqué ça à mon chef, il réfléchit encore",
+      "source_id": "",
+      "note": 87,
+      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
+      "recette": {
+        "debut": 2.53,
+        "duree": 5.53,
+        "vitesse": 0.915,
+        "miroir": true,
+        "zoom": 1.08,
+        "cadre_x": 0.66,
+        "cadre_y": 0.83,
+        "lum": -0.018,
+        "sat": 0.988,
+        "texte_y": 0.41,
+        "visage": [
+          0.078,
+          0.575
+        ]
+      },
+      "signature": "b9d3794522",
+      "etoile": true,
+      "tg_message_id": 493,
+      "tg_file_id": "BAACAgQAAxkDAAIB7Ws0nfAwwe6yhNm0wMChND5786dQAAKCIQACvXepUVlbyU8ap1AlPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-3",
+      "version": 1,
+      "creneau": "11:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "2027 arrive, mon grand.\nBosse dur, reste loyal, et regarde plus les épisodes sans elle.",
+      "structure": "« 2027 arrive, mon grand. / [faux conseil de grand frère] »",
+      "inspiration": "US",
+      "source_idee": "tendance US « 2027 is coming, buddy »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "2027 is coming, buddy. Stay single and get rich, 'cause loyalty doesn't work in this generation at all.",
+        "chiffres": "relevé du 27/12",
+        "lien": "https://on4t.com/blog/what-is-the-2027-is-coming-buddy-trend-on-tiktok-how-to-make-the-walk-video"
+      },
+      "ambiance": "solennel et absurde",
+      "son": {
+        "audio_id": "1925792488382219",
+        "titre": "Get Ready for 2027",
+        "artiste": "SVBenz",
+        "duree_s": 141
+      },
+      "legende": "J'ai fait semblant d'être surpris, elle l'a vu tout de suite",
+      "source_id": "web-2027-is-coming-buddy",
+      "note": 82,
+      "clip": "88BDA36D-F789-497E-AACF-5D264A1F9262.mp4",
+      "recette": {
+        "debut": 1.87,
+        "duree": 6.04,
+        "vitesse": 1.082,
+        "miroir": false,
+        "zoom": 1.096,
+        "cadre_x": 0.42,
+        "cadre_y": 0.83,
+        "lum": 0.011,
+        "sat": 1.049,
+        "texte_y": 0.32,
+        "visage": [
+          0.098,
+          0.563
+        ]
+      },
+      "signature": "79bcb571ea",
+      "etoile": true,
+      "tg_message_id": 494,
+      "tg_file_id": "BAACAgQAAxkDAAIB7ms0ngrXfmSDIdn6mWagQPkuGtOZAAKDIQACvXepUXqcluhh0W8JPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-4",
+      "version": 1,
+      "creneau": "12:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "J'étais à fond pour cette boîte.\nPuis j'ai vu la prime : un mug.",
+      "structure": "« J'étais à fond pour [cause]. / Puis [rappel minable] »",
+      "inspiration": "FR",
+      "source_idee": "Reel de @unapprentietsonpatron (17 165 vues)",
+      "modele": {
+        "genre": "Reel de @unapprentietsonpatron",
+        "texte": "Pov :\nT’es à fond dans ton travail puis tu te rappelles de ton salaire.",
+        "lien": "https://www.instagram.com/reel/DhgHkwGTYFu/",
+        "chiffres": "17 165 vues, 6 213 abonnés"
+      },
+      "ambiance": "gratitude ironique",
+      "son": {
+        "audio_id": "1614992889565675",
+        "titre": "Que la vie est belle",
+        "artiste": "Bleu nuage",
+        "duree_s": 200
+      },
+      "legende": "Et il passe même pas au lave-vaisselle",
+      "source_id": "reel-pov-t-es-fond-dans-ton-travail-puis-tu-te-rappelle",
+      "note": 74,
+      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.48,
+        "vitesse": 1.078,
+        "miroir": false,
+        "zoom": 1.059,
+        "cadre_x": 0.33,
+        "cadre_y": 0.28,
+        "lum": 0.007,
+        "sat": 1.04,
+        "texte_y": 0.417,
+        "visage": [
+          0.047,
+          0.473
+        ]
+      },
+      "signature": "a4700d661d",
+      "tg_message_id": 495,
+      "tg_file_id": "BAACAgQAAxkDAAIB72s0ngw0opdG7WXHmHEjtUwkn6enAAKEIQACvXepURQ62CSPgdWmPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-5",
+      "version": 1,
+      "creneau": "14:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Prière de ne pas emmerder l'emmerdeur\nquand l'emmerdeur n'emmerde personne.",
+      "structure": "« Prière de ne pas [verbe] le [même mot] / quand le [même mo",
+      "inspiration": "US",
+      "source_idee": "tendance US « Ne dérangez pas le dérangeur »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "Do not bother the botherer if the botherer is not bothering.",
+        "chiffres": "5,9K Reels sur le son",
+        "lien": "https://www.scottsocialmarketing.com/blog/trending-reels-audio-this-week-on-instagram"
+      },
+      "ambiance": "blasé, officiel",
+      "son": {
+        "audio_id": "2681872642184306",
+        "titre": "Papaoutai (Slowed Reverb Instrumental)",
+        "artiste": "dopuu",
+        "duree_s": 138
+      },
+      "legende": "Elle a demandé de qui je parlais 😋",
+      "source_id": "web-ne-d-rangez-pas-le-d-rangeur",
+      "note": 73,
+      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 4.45,
+        "vitesse": 0.903,
+        "miroir": false,
+        "zoom": 1.041,
+        "cadre_x": 0.62,
+        "cadre_y": 0.9,
+        "lum": -0.011,
+        "sat": 1.014,
+        "texte_y": 0.394,
+        "visage": [
+          0.242,
+          0.502
+        ]
+      },
+      "signature": "f7a8d06773",
+      "tg_message_id": 496,
+      "tg_file_id": "BAACAgQAAxkDAAIB8Gs0nhv_L8vIY4OEdD2W8MfN2_fKAAKFIQACvXepURD_3S-Vwr7iPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-6",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Je suis le contraire de l'IA.\nJ'ai mis une heure à écrire un mail et j'ai oublié la pièce jointe.",
+      "structure": "« Je suis le contraire de l'IA. / [aveu de lenteur] »",
+      "inspiration": "US",
+      "source_idee": "tendance US « Le contraire de l'IA »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "I'm the opposite of AI. It took me an hour to make a graphic and I haven't had any water today.",
+        "chiffres": "31 000 Reels sur l'audio",
+        "lien": "https://www.scottsocialmarketing.com/blog/trending-reels-audio-this-week-on-instagram"
+      },
+      "ambiance": "mélancolie ironique",
+      "son": {
+        "audio_id": "832229768738606",
+        "titre": "End of Beginning",
+        "artiste": "Djo",
+        "duree_s": 159
+      },
+      "legende": "J'ai renvoyé un mail pour m'excuser, toujours sans la pièce jointe",
+      "source_id": "web-le-contraire-de-l-ia",
+      "note": 70,
+      "clip": "176572A1-E587-412D-866E-8B9428398FCD.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.26,
+        "vitesse": 0.93,
+        "miroir": false,
+        "zoom": 1.03,
+        "cadre_x": 0.31,
+        "cadre_y": 0.97,
+        "lum": -0.006,
+        "sat": 0.992,
+        "texte_y": 0.359,
+        "visage": [
+          0.177,
+          0.563
+        ]
+      },
+      "signature": "10956503b5",
+      "tg_message_id": 497,
+      "tg_file_id": "BAACAgQAAxkDAAIB8Ws0niJ-1NPB0hNqZpiSvE3L7UwoAAKGIQACvXepUYob5daml7uIPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-7",
+      "version": 1,
+      "creneau": "17:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Un homme simple, qui vit sa vie loin des réseaux.\nMa copine en est à la onzième prise.",
+      "structure": "« Un homme qui vit sa vie loin des réseaux. / [preuve du con",
+      "inspiration": "US",
+      "source_idee": "tendance US « Il vit sa vie, il ne poste rien »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "My husband just living his life, posting nothing, keeping it all private.",
+        "chiffres": "6 000 Reels sur l'audio",
+        "lien": "https://www.scottsocialmarketing.com/blog/trending-reels-audio-this-week-on-instagram"
+      },
+      "ambiance": "faussement contemplatif",
+      "son": {
+        "audio_id": "343096706220936",
+        "titre": "Le paradis blanc",
+        "artiste": "Michel Berger",
+        "duree_s": 395
+      },
+      "legende": "La quatrième était bien, mais j'avais cligné des yeux",
+      "source_id": "web-il-vit-sa-vie-il-ne-poste-rien",
+      "note": 64,
+      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
+      "recette": {
+        "debut": 0.01,
+        "duree": 7.3,
+        "vitesse": 1.098,
+        "miroir": false,
+        "zoom": 1.005,
+        "cadre_x": 0.44,
+        "cadre_y": 0.33,
+        "lum": -0.001,
+        "sat": 0.993,
+        "texte_y": 0.329,
+        "visage": [
+          0.163,
+          0.407
+        ]
+      },
+      "signature": "f5f02edee0",
+      "tg_message_id": 498,
+      "tg_file_id": "BAACAgQAAxkDAAIB8ms0nj9hBVof_kYnjJaUtmA4pV7gAAKHIQACvXepUae4Jns_cS9mPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-8",
+      "version": 1,
+      "creneau": "18:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "À quoi je crois ressembler\nquand je trottine sur un passage piéton.",
+      "structure": "« À quoi je crois ressembler / quand [geste minuscule] »",
+      "inspiration": "US",
+      "source_idee": "tendance US « À quoi je crois ressembler quand je cours »",
+      "modele": {
+        "genre": "A cartonné",
+        "texte": "How I think I look when I'm running",
+        "chiffres": "12 millions de vues",
+        "lien": "https://aubrium.com/blog/best-hooks-for-running-reels"
+      },
+      "ambiance": "épique, ridicule",
+      "son": {
+        "audio_id": "249252355629160",
+        "titre": "Thunderstruck",
+        "artiste": "AC/DC",
+        "duree_s": 293
+      },
+      "legende": "Le petit signe de la main au conducteur, vous le faites aussi ?",
+      "source_id": "web-quoi-je-crois-ressembler-quand-je-cours",
+      "note": 61,
+      "clip": "DB81494B-71A1-4298-9FB5-0B78F5DDD172.mp4",
+      "recette": {
+        "debut": 1.13,
+        "duree": 5.16,
+        "vitesse": 0.924,
+        "miroir": false,
+        "zoom": 1.059,
+        "cadre_x": 0.61,
+        "cadre_y": 0.7,
+        "lum": -0.005,
+        "sat": 1.038,
+        "texte_y": 0.38,
+        "visage": [
+          0.201,
+          0.412
+        ]
+      },
+      "signature": "6c2be7b9e5",
+      "tg_message_id": 499,
+      "tg_file_id": "BAACAgQAAxkDAAIB82s0nkI6eInthxBzFsOxqr8pf0sZAAKIIQACvXepUS12NuaFXo7nPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-9",
+      "version": 1,
+      "creneau": "20:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Je bosse de 9 h à 18 h\nen attendant que ce sourire paie le loyer.",
+      "structure": "« Je bosse de 9 h à 18 h / en attendant que [talent ridicule",
+      "inspiration": "US",
+      "source_idee": "tendance US « Je bosse de 9 à 5 en attendant mieux »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "Working 9 - 5 until this replaces it",
+        "chiffres": "77 000 Reels sur l'audio",
+        "lien": "https://www.scottsocialmarketing.com/blog/trending-reels-audio-this-week-on-instagram"
+      },
+      "ambiance": "ego ironique",
+      "son": {
+        "audio_id": "1183886391162658",
+        "titre": "Geeked",
+        "artiste": "West Coast 4 Life",
+        "duree_s": 194
+      },
+      "legende": "Mon propriétaire préfère les virements",
+      "source_id": "web-je-bosse-de-9-5-en-attendant-mieux",
+      "note": 52,
+      "clip": "10F078A0-813E-49F5-B984-6BC73B2EF261.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.08,
+        "vitesse": 0.902,
+        "miroir": false,
+        "zoom": 1.078,
+        "cadre_x": 0.51,
+        "cadre_y": 0.98,
+        "lum": 0.016,
+        "sat": 1.028,
+        "texte_y": 0.366,
+        "visage": [
+          0.221,
+          0.621
+        ]
+      },
+      "signature": "0677ee89c6",
+      "tg_message_id": 500,
+      "tg_file_id": "BAACAgQAAxkDAAIB9Gs0nlRvKRlojv7Xytx-VyXwhVGqAAKJIQACvXepUT-ufgfHSQskPQQ",
+      "jour": "2026-12-30"
+    },
+    {
+      "id": "2026-12-30-10",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Seul au bureau toute la journée.\nTa première bêtise ?",
+      "structure": "« [Situation rêvée]. / Ta première [bêtise] ? »",
+      "inspiration": "TENDANCE",
+      "source_idee": "Tendance confirmée du bureau en fin d'année, transformée en question directe au public",
+      "modele": null,
+      "ambiance": "espiègle, complice",
+      "son": {
+        "audio_id": "800344256434955",
+        "titre": "Ain't In LA",
+        "artiste": "ADÉLA",
+        "duree_s": 185
+      },
+      "legende": "Moi, le fauteuil du chef, avec de l'élan",
+      "source_id": "",
+      "note": 52,
+      "clip": "IMG_5205.mp4",
+      "recette": {
+        "debut": 6.28,
+        "duree": 5.77,
+        "vitesse": 1.088,
+        "miroir": false,
+        "zoom": 1.019,
+        "cadre_x": 0.49,
+        "cadre_y": 0.81,
+        "lum": -0.004,
+        "sat": 1.049,
+        "texte_y": 0.385,
+        "visage": [
+          0.0,
+          0.493
+        ]
+      },
+      "signature": "84b16d7457",
+      "tg_message_id": 501,
+      "tg_file_id": "BAACAgQAAxkDAAIB9Ws0nlgyLr9RP73YqBe2HrPpmZm2AAKKIQACvXepUQ7Ws40HxU96PQQ",
+      "jour": "2026-12-30"
+    },
     {
       "id": "2026-12-29-1",
       "version": 1,
@@ -1479,521 +1972,6 @@
       "tg_message_id": 425,
       "tg_file_id": "BAACAgQAAxkDAAIBqWsvV83n1uvbcCJpXX3IIjGlCqiOAALbKQACcbl5UfvseDy3CzsLPQQ",
       "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "C'est pour quand, le bébé ?\nTata, on a perdu un basilic en quatre jours.",
-      "structure": "question de famille / réponse banale qui en dit long",
-      "inspiration": "US",
-      "source_idee": "Reel de @imjustinrandall (252 435 vues)",
-      "modele": {
-        "genre": "Reel de @imjustinrandall",
-        "texte": "Gay guys home for Christmas answering the question “are you seeing anyone new?” like “no but my boyfriend’s husband is”",
-        "lien": "https://www.instagram.com/reel/DhTh-cZuQKZ/",
-        "chiffres": "252 435 vues, 25 217 abonnés"
-      },
-      "ambiance": "tendre, gêné",
-      "son": {
-        "audio_id": "1379697718874927",
-        "titre": "I Will Follow You",
-        "artiste": "Georgia Gibbs",
-        "duree_s": 145
-      },
-      "legende": "Il avait pourtant sa propre fenêtre.",
-      "source_id": "reel-gay-guys-home-for-christmas-answering-the-question",
-      "note": 82,
-      "clip": "2720FF0F-4686-476A-B6B7-06E174703F75.mp4",
-      "recette": {
-        "debut": 0.11,
-        "duree": 5.88,
-        "vitesse": 0.91,
-        "miroir": true,
-        "zoom": 1.002,
-        "cadre_x": 0.35,
-        "cadre_y": 0.85,
-        "lum": -0.012,
-        "sat": 1.036,
-        "texte_y": 0.394,
-        "visage": [
-          0.241,
-          0.606
-        ]
-      },
-      "signature": "121f8d2cb4",
-      "etoile": true,
-      "tg_message_id": 426,
-      "tg_file_id": "BAACAgQAAxkDAAIBqmsvV8-OtJLvu2_hNKhSN17S16utAALcKQACcbl5UWIk1oRlEAqJPQQ",
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-3",
-      "version": 1,
-      "creneau": "11:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Quand tes potes trouvent que c'est une super idée,\nmais que ta copine a posé son téléphone.",
-      "structure": "« Quand tes potes [enthousiasme], / mais que [le seul avis q",
-      "inspiration": "US",
-      "source_idee": "Reel de @coach__gt (185 475 vues)",
-      "modele": {
-        "genre": "Reel de @coach__gt",
-        "texte": "When your friends don't care if your PB is pretty but your coach does",
-        "lien": "https://www.instagram.com/reel/DhOEmZfhKr6/",
-        "chiffres": "185 475 vues, 67 581 abonnés"
-      },
-      "ambiance": "tension comique",
-      "son": {
-        "audio_id": "963038759730365",
-        "titre": "Eyes Without a Face (Instrumental)",
-        "artiste": "Comme Un Coeur",
-        "duree_s": 232
-      },
-      "legende": "Finalement, on n'a pas acheté le van.",
-      "source_id": "reel-when-your-friends-don-t-care-if-your-pb-is-pretty-",
-      "note": 82,
-      "clip": "176572A1-E587-412D-866E-8B9428398FCD.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 6.3,
-        "vitesse": 0.924,
-        "miroir": false,
-        "zoom": 1.045,
-        "cadre_x": 0.33,
-        "cadre_y": 0.86,
-        "lum": 0.019,
-        "sat": 1.043,
-        "texte_y": 0.292,
-        "visage": [
-          0.177,
-          0.563
-        ]
-      },
-      "signature": "861a5bcc25",
-      "etoile": true,
-      "tg_message_id": 427,
-      "tg_file_id": "BAACAgQAAxkDAAIBq2svV94ZyB9CP-oteQG3UzbdTnVfAALdKQACcbl5UVoJZfUDfkm2PQQ",
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-4",
-      "version": 1,
-      "creneau": "12:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Tu parles quelles langues ?\nAnglais, B1. J'arrive dans cinq minutes, C2.",
-      "structure": "« Tu parles quelles langues ? / [défaut], C2 »",
-      "inspiration": "US",
-      "source_idee": "tendance US « What languages do you speak? »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "What languages do you speak? Always right, C2",
-        "chiffres": "720 000 vues",
-        "lien": "https://chatfuel.com/blog/instagram-reels-trends-2026-12-08"
-      },
-      "ambiance": "ironique, nonchalant",
-      "son": {
-        "audio_id": "419419575498186",
-        "titre": "Clint Eastwood",
-        "artiste": "Gorillaz, Del The Funky Homosapien",
-        "duree_s": 341
-      },
-      "legende": "Et vous, vous êtes bilingues en quoi ?",
-      "source_id": "web-what-languages-do-you-speak",
-      "note": 78,
-      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
-      "recette": {
-        "debut": 0.71,
-        "duree": 5.44,
-        "vitesse": 0.904,
-        "miroir": false,
-        "zoom": 1.077,
-        "cadre_x": 0.37,
-        "cadre_y": 0.76,
-        "lum": 0.001,
-        "sat": 0.99,
-        "texte_y": 0.317,
-        "visage": [
-          0.371,
-          0.58
-        ]
-      },
-      "signature": "ded9b75ecb",
-      "tg_message_id": 428,
-      "tg_file_id": "BAACAgQAAxkDAAIBrGsvV-FDt6oMG4cPeRCX1xVkH5oHAALeKQACcbl5USwTNviPogozPQQ",
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-6",
-      "version": 1,
-      "creneau": "15:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Tu dis UNE fois au bureau que tu connais Excel\net ça devient ton métier.",
-      "structure": "« Tu [petite bourde] UNE fois au bureau / et [conséquence dé",
-      "inspiration": "US",
-      "source_idee": "tendance US « UNE erreur au boulot »",
-      "modele": {
-        "genre": "A cartonné",
-        "texte": "POV: You make ONE mistake at work and suddenly a \"friendly reminder\" email goes out to the whole damn team",
-        "chiffres": "968 000 vues, compte de 10 700 abonnés",
-        "lien": "https://signal.virlo.ai/p/hook-ideas-tiktok-reels-november-2026"
-      },
-      "ambiance": "blasé, résigné",
-      "son": {
-        "audio_id": "9232213250155726",
-        "titre": "Turn The Lights Off (Album Version)",
-        "artiste": "KATO, Jon",
-        "duree_s": 177
-      },
-      "legende": "",
-      "source_id": "web-une-erreur-au-boulot",
-      "note": 76,
-      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.3,
-        "vitesse": 0.935,
-        "miroir": false,
-        "zoom": 1.041,
-        "cadre_x": 0.64,
-        "cadre_y": 0.35,
-        "lum": -0.0,
-        "sat": 0.997,
-        "texte_y": 0.436,
-        "visage": [
-          0.242,
-          0.502
-        ]
-      },
-      "signature": "20fa8d812a",
-      "tg_message_id": 430,
-      "tg_file_id": "BAACAgQAAxkDAAIBrmsvV_GKY-0D0e3YtQlokP-WN0rKAALgKQACcbl5UdxcYiz1qwMfPQQ",
-      "legende_bot": "Je sais faire une somme, et encore, je recompte derrière.",
-      "sans_legende": true,
-      "legende_perso": false,
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-7",
-      "version": 1,
-      "creneau": "17:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Oublie Spotify Wrapped.\nJe veux voir combien de fois t'as écrit j'arrive depuis ton canapé.",
-      "structure": "« Oublie Spotify Wrapped. / Je veux voir [bilan gênant] »",
-      "inspiration": "US",
-      "source_idee": "tendance US « Forget Spotify Wrapped »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "forget Spotify Wrapped, I wanna see everyone's [activity] Wrapped",
-        "chiffres": "relevé du 15/12",
-        "lien": "https://www.ramd.am/blog/trends-instagram"
-      },
-      "ambiance": "accusateur, pince-sans-rire",
-      "son": {
-        "audio_id": "1805687264046001",
-        "titre": "Ain't in LA",
-        "artiste": "ilyforreal",
-        "duree_s": 184
-      },
-      "legende": "Le mien ne sera pas rendu public.",
-      "source_id": "web-forget-spotify-wrapped",
-      "note": 72,
-      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.42,
-        "vitesse": 0.939,
-        "miroir": true,
-        "zoom": 1.068,
-        "cadre_x": 0.45,
-        "cadre_y": 0.13,
-        "lum": -0.001,
-        "sat": 1.02,
-        "texte_y": 0.436,
-        "visage": [
-          0.134,
-          0.465
-        ]
-      },
-      "signature": "60d2f7ce7d",
-      "tg_message_id": 431,
-      "tg_file_id": "BAACAgQAAxkDAAIBr2svV_xsLW7rRoGatbiq7j6hfFFIAALhKQACcbl5UeqoEKHmLhPjPQQ",
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-9",
-      "version": 1,
-      "creneau": "20:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Cette polaire ? Chérie, je l'ai depuis des années.\nLivrée mardi.",
-      "structure": "« Ce [vêtement] ? Je l'ai depuis des années. / [vérité] »",
-      "inspiration": "FR",
-      "source_idee": "Reel de @runnerblagueur (234 288 vues)",
-      "modele": {
-        "genre": "Reel de @runnerblagueur",
-        "texte": "Quand tu passes au rayon running avec ta femme",
-        "lien": "https://www.instagram.com/reel/Dg7v2fpoJUL/",
-        "chiffres": "234 288 vues, 73 808 abonnés"
-      },
-      "ambiance": "mauvaise foi, assurance",
-      "son": {
-        "audio_id": "942908531672570",
-        "titre": "rude boy (instrumental)",
-        "artiste": "no/vox, karaokey, Tazzy",
-        "duree_s": 224
-      },
-      "legende": "L'étiquette dans le dos ne prouve absolument rien.",
-      "source_id": "reel-quand-tu-passes-au-rayon-running-avec-ta-femme",
-      "note": 63,
-      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
-      "recette": {
-        "debut": 1.58,
-        "duree": 5.21,
-        "vitesse": 0.938,
-        "miroir": true,
-        "zoom": 1.02,
-        "cadre_x": 0.47,
-        "cadre_y": 0.23,
-        "lum": 0.013,
-        "sat": 0.999,
-        "texte_y": 0.418,
-        "visage": [
-          0.297,
-          0.501
-        ]
-      },
-      "signature": "5e3c714b3f",
-      "tg_message_id": 433,
-      "tg_file_id": "BAACAgQAAxkDAAIBsWsvWA9XHqXFC7_fwCSNpA93MXbSAALjKQACcbl5URQgUyr233HsPQQ",
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-26-10",
-      "version": 1,
-      "creneau": "21:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Moi qui savoure le dernier\naprès avoir dit à tout le monde que c'était pas bon.",
-      "structure": "« Moi qui [petit bonheur] / après avoir [sabotage mesquin] »",
-      "inspiration": "US",
-      "source_idee": "Reel de @xcusemepls (74 229 vues)",
-      "modele": {
-        "genre": "Reel de @xcusemepls",
-        "texte": "Me enjoying my empty gym after I wrote fake bad reviews on google",
-        "lien": "https://www.instagram.com/reel/DhBUXKnxSzL/",
-        "chiffres": "74 229 vues, 16 532 abonnés"
-      },
-      "ambiance": "mesquin, satisfait",
-      "son": {
-        "audio_id": "380082935887878",
-        "titre": "Doe Eyes (Love Theme from the Bridges of Madison County)",
-        "artiste": "Lennie Niehaus, Clint Eastwood",
-        "duree_s": 65
-      },
-      "legende": "Je me suis sacrifié pour le groupe 😋",
-      "source_id": "reel-me-enjoying-my-empty-gym-after-i-wrote-fake-bad-re",
-      "note": 56,
-      "clip": "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 6.38,
-        "vitesse": 0.937,
-        "miroir": false,
-        "zoom": 1.016,
-        "cadre_x": 0.38,
-        "cadre_y": 0.15,
-        "lum": -0.007,
-        "sat": 0.975,
-        "texte_y": 0.399,
-        "visage": [
-          0.204,
-          0.461
-        ]
-      },
-      "signature": "bb9e2f1e12",
-      "tg_message_id": 434,
-      "tg_file_id": "BAACAgQAAxkDAAIBsmsvWBJD4tIbYWfMuorSHW_PuxwEAALkKQACcbl5UZaTQ8zXK7UePQQ",
-      "jour": "2026-12-26"
-    },
-    {
-      "id": "2026-12-25-2",
-      "version": 1,
-      "creneau": "09:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "POV : tu fais 500 km pour faire la surprise à ta mère.\nElle t'emmène direct voir l'imprimante.",
-      "structure": "POV : grande surprise / accueil très terre à terre",
-      "inspiration": "US",
-      "source_idee": "Reel de @izzyhillfit (4 233 291 vues)",
-      "modele": {
-        "genre": "Reel de @izzyhillfit",
-        "texte": "POV: you fly to Australia to surprise your sister for Christmas",
-        "lien": "https://www.instagram.com/reel/DhKjmvTBZls/",
-        "chiffres": "4 233 291 vues, 84 986 abonnés"
-      },
-      "ambiance": "famille, faux émouvant",
-      "son": {
-        "audio_id": "1857112424919601",
-        "titre": "THE POLAR EXPRESS",
-        "artiste": "NoCleverName",
-        "duree_s": 193
-      },
-      "legende": "",
-      "source_id": "reel-pov-you-fly-to-australia-to-surprise-your-sister-f",
-      "note": 83,
-      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 7.65,
-        "vitesse": 1.088,
-        "miroir": false,
-        "zoom": 1.083,
-        "cadre_x": 0.38,
-        "cadre_y": 0.92,
-        "lum": 0.012,
-        "sat": 1.005,
-        "texte_y": 0.272,
-        "visage": [
-          0.163,
-          0.407
-        ]
-      },
-      "signature": "f579d97f68",
-      "etoile": true,
-      "tg_message_id": 402,
-      "tg_file_id": "BAACAgQAAxkDAAIBkmsuBlko3ZzCdhoXQc2W3fbvM9WwAAIXIwACQrZxUY97JJvHMEE9PQQ",
-      "legende_bot": "Elle marche depuis 2014, mais seulement quand je suis là.",
-      "sans_legende": true,
-      "legende_perso": false,
-      "jour": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-6",
-      "version": 1,
-      "creneau": "15:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Quand les gens me trouvent calme et mystérieux,\nalors que j'ai juste pas entendu la question.",
-      "structure": "quand les gens me trouvent…, alors que…",
-      "inspiration": "US",
-      "source_idee": "Reel de @vladaberrin (26 168 vues)",
-      "modele": {
-        "genre": "Reel de @vladaberrin",
-        "texte": "when ppl think my whimsy and lighthearted nature is because i'm inexperienced or naive but it's actually a byproduct of me going through an ego death and traumatic experiences",
-        "lien": "https://www.instagram.com/reel/DhOGBGlBkcu/",
-        "chiffres": "26 168 vues, 16 242 abonnés"
-      },
-      "ambiance": "faux mystérieux",
-      "son": {
-        "audio_id": "963038759730365",
-        "titre": "Eyes Without a Face (Instrumental)",
-        "artiste": "Comme Un Coeur",
-        "duree_s": 232
-      },
-      "legende": "",
-      "source_id": "reel-when-ppl-think-my-whimsy-and-lighthearted-nature-i",
-      "note": 70,
-      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.41,
-        "vitesse": 0.941,
-        "miroir": false,
-        "zoom": 1.089,
-        "cadre_x": 0.43,
-        "cadre_y": 0.22,
-        "lum": 0.018,
-        "sat": 0.977,
-        "texte_y": 0.43,
-        "visage": [
-          0.134,
-          0.465
-        ]
-      },
-      "signature": "27f6d40f83",
-      "tg_message_id": 406,
-      "tg_file_id": "BAACAgQAAxkDAAIBlmsuBo6ua5dhqGGFg38rgkPVm0psAAIbIwACQrZxUbJ0PojvaziuPQQ",
-      "legende_bot": "Au bout de trois fois, je souris et je dis oui.",
-      "sans_legende": true,
-      "legende_perso": false,
-      "jour": "2026-12-25"
-    },
-    {
-      "id": "2026-12-25-7",
-      "version": 1,
-      "creneau": "17:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "C'est le signe que tu attendais\npour sortir des toilettes.",
-      "structure": "« C'est le signe que tu attendais / pour… »",
-      "inspiration": "US",
-      "source_idee": "Reel de @ankitashaarmaa (95 787 vues)",
-      "modele": {
-        "genre": "Reel de @ankitashaarmaa",
-        "texte": "Your sign to go drunk bowling😭",
-        "lien": "https://www.instagram.com/reel/DhGtm6zNAcM/",
-        "chiffres": "95 787 vues, 1 970 abonnés"
-      },
-      "ambiance": "solennel absurde",
-      "son": {
-        "audio_id": "584165385907250",
-        "titre": "Richter: On The Nature Of Daylight (Orchestra Version)",
-        "artiste": "Baltic Sea Philharmonic, Kristjan Järvi",
-        "duree_s": 440
-      },
-      "legende": "",
-      "source_id": "reel-your-sign-to-go-drunk-bowling",
-      "note": 69,
-      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
-      "recette": {
-        "debut": 0.45,
-        "duree": 5.47,
-        "vitesse": 0.946,
-        "miroir": false,
-        "zoom": 1.0,
-        "cadre_x": 0.34,
-        "cadre_y": 0.12,
-        "lum": -0.01,
-        "sat": 1.046,
-        "texte_y": 0.42,
-        "visage": [
-          0.04,
-          0.458
-        ]
-      },
-      "signature": "13b9c39fd2",
-      "tg_message_id": 407,
-      "tg_file_id": "BAACAgQAAxkDAAIBl2suBqDoOga1RuWuulQ6deXTZSVKAAIcIwACQrZxUWThVVEAAdXl2j0E",
-      "legende_bot": "Tu sens plus tes jambes, je le sais.",
-      "sans_legende": true,
-      "legende_perso": false,
-      "jour": "2026-12-25"
     }
   ]
 }

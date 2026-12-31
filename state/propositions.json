@@ -1768,5 +1768,65 @@
     "phrase": "Seul au bureau toute la journée.\nTa première bêtise ?",
     "structure": "« [Situation rêvée]. / Ta première [bêtise] ? »",
     "source": ""
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Reprendre le boulot en janvier :\nj'ai oublié mon mot de passe. Et mon métier.",
+    "structure": "« Reprendre [période] : / j'ai oublié [normal]. Et [énorme].",
+    "source": "reel-when-the-work-week-before-christmas-absolutely-coo"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "J'ai enfin trouvé la paix intérieure\n(mon chef a posé deux semaines)",
+    "structure": "« [grande phrase de sagesse] / ([vraie raison minuscule]) »",
+    "source": "web-la-vie-est-belle-je-viens-d-acheter-un-t"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Première fois que ma copine me laisse choisir le film tout seul.\nParmi les deux qu'elle a présélectionnés.",
+    "structure": "première fois qu'on me confie… / la fausse liberté",
+    "source": "reel-first-time-being-trusted-to-hold-the-drumstick-on-"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Oh mon cœur, il fallait pas !\nJe lui ai envoyé le lien trois fois. Avec ma taille.",
+    "structure": "« [fausse surprise] ! / [preuve que tout était prévu] »",
+    "source": "reel-when-you-re-reading-the-letter-santa-left-christma"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Jusqu'au combien on doit se souhaiter la bonne année au bureau ?\nD'ici là, je prends l'escalier.",
+    "structure": "« Jusqu'au combien on doit [politesse] ? / [petite lâcheté] ",
+    "source": "reel-why-are-you-working-between-christmas-and-new-year"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Télétravailler chez ma mère :\nelle a demandé à mon chef s'il mangeait assez.",
+    "structure": "[travailler dans tel contexte] : / détail absurde",
+    "source": "reel-the-type-of-stuff-your-family-makes-you-do-when-yo"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Gardez-moi dans vos pensées ces prochains jours.\nRien de grave. J'aime juste beaucoup qu'on pense à moi.",
+    "structure": "fausse annonce grave / rien de grave, ego pur",
+    "source": "web-ayez-une-pens-e-pour-moi"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Au bureau, le 31 décembre :\nj'avais juré de pas la faire. Allez, à l'année prochaine !",
+    "structure": "« Au bureau, [date précise] : / [aveu] »",
+    "source": "reel-how-life-feels-dec-30th-devised-to-comfort-those-t"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Fini de travailler sur moi.\nÀ partir de demain, je redeviens susceptible.",
+    "structure": "« Fini de [progrès]. / Je redeviens [défaut] »",
+    "source": "reel-im-done-healing-time-to-be-a-crazy-b-tch-in-2027"
+  },
+  {
+    "date": "2026-12-31",
+    "phrase": "Être au bureau le 31 décembre :\nun mail à 9 h 02, comme preuve de vie.",
+    "structure": "être au bureau [tel jour] : / le strict minimum",
+    "source": ""
   }
 ]

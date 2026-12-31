@@ -286,6 +286,25 @@
       "phrase": "i shouldve been bitchier"
     },
     {
+      "compte": "ankitashaarmaa",
+      "pays": "US",
+      "abonnes": 2049,
+      "vues": 19300,
+      "x_ordinaire": 3.9,
+      "x_abonnes": 9.42,
+      "likes": 1254,
+      "commentaires": 10,
+      "interactions_pct": 6.5,
+      "date": "2026-12-31",
+      "legende": "Sometimes, it is what it is, and that’s okay ❤️\n\n#fyp \n#trending \n#instagood \n#reelsinstagram \n#viral \n\n[ New year, relatable, thoughts, for, you, page, explore, instagram, reels, 2027, foryoupage ]",
+      "lien": "https://www.instagram.com/reel/DhlSKhgNfi-/",
+      "phrase_ecran": "How life sounds at Dec 31st, 11:59 pm",
+      "une_phrase": true,
+      "mecanisme": "La phrase annonce un son : c'est la musique qui sert de chute et résume l'émotion de la dernière minute.",
+      "declencheur": "À ses proches, le 31 au soir, pour partager la nostalgie",
+      "phrase": "How life sounds at Dec 31st, 11:59 pm"
+    },
+    {
       "compte": "vladaberrin",
       "pays": "US",
       "abonnes": 16242,
@@ -2054,11 +2073,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 05:56",
-    "comptes": 40,
-    "reels_retenus": 15,
-    "images_lues": 15,
-    "une_phrase": 6,
+    "quand": "31/12 07:08",
+    "comptes": 20,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

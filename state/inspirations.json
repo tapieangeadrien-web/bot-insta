@@ -647,6 +647,25 @@
       "phrase": "POV : c'est Noël mais tu préfères faire écouter l'album de Freeze et Gazo à ta daronne (elle veut que je quitte le repas..)"
     },
     {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4904,
+      "vues": 22176,
+      "x_ordinaire": 18.2,
+      "x_abonnes": 4.52,
+      "likes": 2059,
+      "commentaires": 6,
+      "interactions_pct": 9.3,
+      "date": "2026-12-31",
+      "legende": "2026 was hard but at least we had Red Bull 😮‍💨⚡️\n\n#2026recap #redbull #nycstreets #yearinreview #survived",
+      "lien": "https://www.instagram.com/reel/DhnECl4CvYa/",
+      "phrase_ecran": "2026 WAS HARD BUT AT LEAST WE HAD REDBULL",
+      "une_phrase": true,
+      "mecanisme": "Bilan d'année grave, consolé par une chose dérisoire : la disproportion entre l'épreuve et la maigre consolation, dite sérieusement.",
+      "declencheur": "À son pote de galère, accro à la même canette, fin décembre",
+      "phrase": "2026 WAS HARD BUT AT LEAST WE HAD REDBULL"
+    },
+    {
       "compte": "cloudride.us",
       "pays": "US",
       "abonnes": 15823,
@@ -2206,7 +2225,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 16:37",
+    "quand": "31/12 17:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,

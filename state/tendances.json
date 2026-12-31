@@ -1015,6 +1015,14 @@
       "phrase": "How life sounds on Dec 31, 11:59pm",
       "compte": "xcusemepls",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "année-dure-mais-au-moins",
+      "phrase": "2026 WAS HARD BUT AT LEAST WE HAD REDBULL",
+      "compte": "sauntiel",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1445,6 +1453,10 @@
     "question-bête-cest-vous-qui-aidez": {
       "nom": "Question bête, c'est vous qui aidez",
       "modele": "[Proches] qui nous demandent qui va nous aider pour [grosse corvée]... c'est une question extrêmement bête ça [prénoms des proches, désignés d'office]"
+    },
+    "année-dure-mais-au-moins": {
+      "nom": "Année dure, mais au moins",
+      "modele": "[Année] a été dure, mais au moins on avait [petit réconfort dérisoire]"
     }
   },
   "nouvelles": []

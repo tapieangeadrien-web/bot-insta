@@ -903,6 +903,54 @@
       "phrase": "How life feels\nDec 30th\ndevised to comfort those too",
       "compte": "3am.kebab",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "imposer-sa-musique-au-repas-familial",
+      "phrase": "POV : c'est Noël mais tu préfères faire écouter l'album de Freeze et Gazo à ta daronne (elle veut que je quitte le repas..)",
+      "compte": "_fulmino",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "premier-rendezvous-détail-absurde",
+      "phrase": "Pov: first date le mec à un pigeon",
+      "compte": "lestroismoustiquaire",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "regretter-sa-mutation-improbable",
+      "phrase": "POV : Quand tu regrettes d'avoir accepté ta mutation dans un phare",
+      "compte": "lucas.ds_santos",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "découvrir-la-nourriture-locale",
+      "phrase": "POV : tu découvres la nourriture locale 😍🇷🇪",
+      "compte": "_fulmino",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "découvrir-la-nourriture-locale",
+      "phrase": "POV : Burger King produit local en Réunion 😂🇷🇪",
+      "compte": "_fulmino",
+      "pays": "fr"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "mon-rêve-niche-cest",
+      "phrase": "Mon rêve niche c'est quand je vais au ciné solo je vois une meuf solo aussi, on aime le film, on en parle et ensuite on s'aime pour l'éternité",
+      "compte": "amza_g",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -1289,6 +1337,26 @@
     "la-vie-un-30-décembre": {
       "nom": "La vie un 30 décembre",
       "modele": "L'effet que fait la vie le [date de flottement, ex. 30 décembre] [image qui montre l'état dans lequel on est]"
+    },
+    "imposer-sa-musique-au-repas-familial": {
+      "nom": "Imposer sa musique au repas familial",
+      "modele": "POV : c'est [fête de famille] mais tu préfères faire écouter [album pas du tout adapté] à [ta mère ou un proche]"
+    },
+    "premier-rendezvous-détail-absurde": {
+      "nom": "Premier rendez-vous, détail absurde",
+      "modele": "POV : premier rendez-vous et [l'autre] a [animal ou particularité absurde]"
+    },
+    "regretter-sa-mutation-improbable": {
+      "nom": "Regretter sa mutation improbable",
+      "modele": "POV : quand tu regrettes d'avoir accepté [ta mutation ou un poste] dans [lieu isolé ou improbable]"
+    },
+    "découvrir-la-nourriture-locale": {
+      "nom": "Découvrir la nourriture locale",
+      "modele": "POV : tu découvres [la nourriture locale] à [destination] [image qui montre le plat ou le contredit]"
+    },
+    "mon-rêve-niche-cest": {
+      "nom": "Mon rêve niche, c'est",
+      "modele": "Mon rêve niche, c'est [scénario très précis du quotidien] et ensuite [fin démesurée]"
     }
   },
   "nouvelles": []

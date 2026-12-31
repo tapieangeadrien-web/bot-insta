@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "formats": [
     {
       "nom": "La vie ne m'a jamais donné de citrons",
@@ -976,24 +976,36 @@
     "smittyspeaks_": "suivi sans rien trouver",
     "katepallardy": "suivi sans rien trouver",
     "funny.gym": "suivi sans rien trouver",
-    "mid.30s": "suivi sans rien trouver"
+    "mid.30s": "suivi sans rien trouver",
+    "marinoret": "presque pas de Reels",
+    "romainnolag": "100710 abonnés",
+    "shakirelle": "introuvable ou pas en compte pro",
+    "instalessgeorge": "introuvable ou pas en compte pro",
+    "_nickandcarrie_": "4014233 abonnés",
+    "shelbanddyl": "introuvable ou pas en compte pro",
+    "nilabkar": "501522 abonnés",
+    "elgomez__": "introuvable ou pas en compte pro",
+    "dmicheleeee": "suivi sans rien trouver",
+    "dailydoseoftheperezes": "suivi sans rien trouver",
+    "comedyfitness": "suivi sans rien trouver",
+    "siggyruns_": "suivi sans rien trouver",
+    "basementreels": "suivi sans rien trouver"
   },
   "bilan": {
     "formats_trouves": 28,
-    "formats_gardes": 10,
+    "formats_gardes": 0,
     "ecartes": {
-      "sans phrase exacte": 8,
-      "demande un playback ou un montage": 4,
-      "dépassée": 5,
-      "déjà connue": 1
+      "demande un playback ou un montage": 10,
+      "dépassée": 6,
+      "sans phrase exacte": 12
     },
-    "comptes_proposes": 48,
-    "comptes_verifies": 12,
-    "comptes_ajoutes": 6,
+    "comptes_proposes": 63,
+    "comptes_verifies": 37,
+    "comptes_ajoutes": 29,
     "comptes_a_verifier": 0,
-    "comptes_suivis": 236
+    "comptes_suivis": 260
   },
-  "quand": "2026-12-30T05:56+01:00",
-  "tour": 11,
+  "quand": "2026-12-31T05:56+01:00",
+  "tour": 12,
   "version": 2
 }

@@ -1920,6 +1920,25 @@
       "phrase": "If you ever think about leaving me..."
     },
     {
+      "compte": "tomiversal",
+      "pays": "US",
+      "abonnes": 63181,
+      "vues": 29091,
+      "x_ordinaire": 5.5,
+      "x_abonnes": 0.46,
+      "likes": 1215,
+      "commentaires": 4,
+      "interactions_pct": 4.2,
+      "date": "2026-12-31",
+      "legende": "Life is good when you find the balance 🥴",
+      "lien": "https://www.instagram.com/reel/Dhl70vxh4s-/",
+      "phrase_ecran": "My type of balance",
+      "une_phrase": true,
+      "mecanisme": "Un mot de vie saine, dit très sérieusement, justifie deux habitudes qui s'annulent : l'image contredit la phrase.",
+      "declencheur": "Un sportif à son pote de footing qui fume : c'est toi",
+      "phrase": "My type of balance"
+    },
+    {
       "compte": "maddy_runs",
       "pays": "US",
       "abonnes": 87122,
@@ -2053,6 +2072,25 @@
       "phrase": "Reminder, if you skip one run You will lose all your fitness and no one will ever love you"
     },
     {
+      "compte": "maddy_runs",
+      "pays": "US",
+      "abonnes": 87152,
+      "vues": 17329,
+      "x_ordinaire": 5.2,
+      "x_abonnes": 0.2,
+      "likes": 584,
+      "commentaires": 3,
+      "interactions_pct": 3.4,
+      "date": "2026-12-31",
+      "legende": "I’m just a girl 👁️👄👁️ #runnerproblems #girlswhorun #spotifywrapped",
+      "lien": "https://www.instagram.com/reel/DhjtoYWBS2v/",
+      "phrase_ecran": "My life vs. my Spotify Wrapped",
+      "une_phrase": true,
+      "mecanisme": "L'aveu d'un décalage : la vie sage qu'on montre, trahie par ce qu'on écoute en secret.",
+      "declencheur": "Une coureuse à sa copine dont la playlist ne lui ressemble pas",
+      "phrase": "My life vs. my Spotify Wrapped"
+    },
+    {
       "compte": "janellemarieandrews",
       "pays": "US",
       "abonnes": 81551,
@@ -2073,11 +2111,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "31/12 07:08",
+    "quand": "31/12 07:26",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

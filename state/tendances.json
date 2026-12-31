@@ -959,6 +959,22 @@
       "phrase": "How life sounds at Dec 31st, 11:59 pm",
       "compte": "ankitashaarmaa",
       "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "ma-conception-de-léquilibre",
+      "phrase": "My type of balance",
+      "compte": "tomiversal",
+      "pays": "us"
+    },
+    {
+      "date": "2026-12-31",
+      "source": "veille",
+      "format": "ma-vie-vs-mon-spotify-wrapped",
+      "phrase": "My life vs. my Spotify Wrapped",
+      "compte": "maddy_runs",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1365,6 +1381,14 @@
     "mon-rêve-niche-cest": {
       "nom": "Mon rêve niche, c'est",
       "modele": "Mon rêve niche, c'est [scénario très précis du quotidien] et ensuite [fin démesurée]"
+    },
+    "ma-conception-de-léquilibre": {
+      "nom": "Ma conception de l'équilibre",
+      "modele": "Ma vision de l'équilibre : [image de deux habitudes ou excès qui se contredisent]"
+    },
+    "ma-vie-vs-mon-spotify-wrapped": {
+      "nom": "Ma vie vs mon Spotify Wrapped",
+      "modele": "Ma vie vs [mon Spotify Wrapped ou autre bilan de l'année qui raconte tout l'inverse]"
     }
   },
   "nouvelles": []

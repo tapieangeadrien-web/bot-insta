@@ -2300,6 +2300,25 @@
       "phrase": "POV: Runners when they are injured and running is their only hobby"
     },
     {
+      "compte": "maddy_runs",
+      "pays": "US",
+      "abonnes": 87260,
+      "vues": 36300,
+      "x_ordinaire": 7.2,
+      "x_abonnes": 0.42,
+      "likes": 1502,
+      "commentaires": 4,
+      "interactions_pct": 4.1,
+      "date": "2027-01-01",
+      "legende": "2026 you were so special and healing \n•\n#ghostrunner #soberrunner #soberjourney #girlswhorun",
+      "lien": "https://www.instagram.com/reel/DhoPjieh_P7/",
+      "phrase_ecran": "Proud, because for the first time, I'm not starting over this new year. I'm just continuing.",
+      "une_phrase": true,
+      "mecanisme": "Le rituel du nouveau départ retourné : ne rien changer au Nouvel An devient la vraie victoire, dite sans se vanter.",
+      "declencheur": "À son pote d'entraînement, pour dire : cette année, on a tenu.",
+      "phrase": "Proud, because for the first time, I'm not starting over this new year. I'm just continuing."
+    },
+    {
       "compte": "iwanrunner",
       "pays": "US",
       "abonnes": 85110,
@@ -2433,6 +2452,25 @@
       "phrase": "Reminder, if you skip one run You will lose all your fitness and no one will ever love you"
     },
     {
+      "compte": "maddy_runs",
+      "pays": "US",
+      "abonnes": 87260,
+      "vues": 26377,
+      "x_ordinaire": 5.2,
+      "x_abonnes": 0.3,
+      "likes": 731,
+      "commentaires": 25,
+      "interactions_pct": 2.9,
+      "date": "2027-01-01",
+      "legende": "Midnight? Never heard of her? But actually I have a 3 hour run tomorrow…..\n•\n•\n#trailrunnerproblems #runnerproblems #runningmemes #newyearnewme",
+      "lien": "https://www.instagram.com/reel/DhoYVn4ytSW/",
+      "phrase_ecran": "POV:\nRunners on New Year's Eve at 8pm because they have to run in the morning",
+      "une_phrase": true,
+      "mecanisme": "Le soir où tout le monde veille, lui se couche à 20h, avec le sérieux absurde d'une obligation que personne n'impose.",
+      "declencheur": "À l'ami coureur qui quitte le réveillon tôt : c'est toi.",
+      "phrase": "POV:\nRunners on New Year's Eve at 8pm because they have to run in the morning"
+    },
+    {
       "compte": "koatysum",
       "pays": "US",
       "abonnes": 84588,
@@ -2491,10 +2529,10 @@
     }
   ],
   "dernier_lot": {
-    "quand": "01/01 08:26",
+    "quand": "01/01 08:56",
     "comptes": 20,
-    "reels_retenus": 5,
-    "images_lues": 5,
+    "reels_retenus": 2,
+    "images_lues": 2,
     "une_phrase": 2,
     "a_relire": 0
   }

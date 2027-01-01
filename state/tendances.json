@@ -1087,6 +1087,14 @@
       "phrase": "POV: Your husband plans a romantic ice skating date but forgets he can't skate",
       "compte": "koatysum",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "bravo-à-ceux-qui-ont-quitté",
+      "phrase": "congrats to every baddie who said goodbye to a loser this year",
+      "compte": "sauntiel",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1553,6 +1561,10 @@
     "sortie-romantique-mais-il-sait-pas-faire": {
       "nom": "Sortie romantique, mais il sait pas faire",
       "modele": "POV : ton mec organise [une sortie romantique] mais oublie qu'il sait pas [faire l'activité en question]"
+    },
+    "bravo-à-ceux-qui-ont-quitté": {
+      "nom": "Bravo à ceux qui ont quitté",
+      "modele": "Félicitations à tous [ceux qui se reconnaîtront] qui ont dit adieu à [boulet ou mauvaise habitude] cette année"
     }
   },
   "nouvelles": []

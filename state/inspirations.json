@@ -989,6 +989,25 @@
       "phrase": "When you’re 8 drinks in and you hear a voice behind you say “So you’re not gonna say Hi?”"
     },
     {
+      "compte": "sauntiel",
+      "pays": "US",
+      "abonnes": 4943,
+      "vues": 17295,
+      "x_ordinaire": 7.3,
+      "x_abonnes": 3.5,
+      "likes": 1140,
+      "commentaires": 2,
+      "interactions_pct": 6.6,
+      "date": "2027-01-01",
+      "legende": "congrats to every baddie who said goodbye to a loser this year 💋✨\n\n#nycnights #baddieenergy #goodbye #glowup #newyearnewme",
+      "lien": "https://www.instagram.com/reel/DhnnNXJCjiC/",
+      "phrase_ecran": "congrats to every baddie who said goodbye to a loser this year",
+      "une_phrase": true,
+      "mecanisme": "Féliciter solennellement une rupture comme un exploit de l'année : la largueuse devient gagnante, l'autre est réduit à « loser ».",
+      "declencheur": "Une fille à sa copine fraîchement séparée, pour la féliciter d'être partie",
+      "phrase": "congrats to every baddie who said goodbye to a loser this year"
+    },
+    {
       "compte": "jadley_b",
       "pays": "FR",
       "abonnes": 20870,
@@ -2377,11 +2396,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "01/01 05:56",
-    "comptes": 40,
-    "reels_retenus": 6,
-    "images_lues": 6,
-    "une_phrase": 5,
+    "quand": "01/01 06:26",
+    "comptes": 20,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

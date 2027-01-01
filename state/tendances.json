@@ -1111,6 +1111,14 @@
       "phrase": "« c’est une rando tranquille »",
       "compte": "_fulmino",
       "pays": "fr"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "retour-à-la-salle-après-les-excès",
+      "phrase": "Heading to the CrossFit gym after eating 20,000 calories of Christmas turkey & treats",
+      "compte": "mikesfitnessfun",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1585,6 +1593,10 @@
     "payé-pareil-sans-poser-de-congé": {
       "nom": "Payé pareil sans poser de congé",
       "modele": "Moi qui [fausse occupation minuscule au bureau] en sachant que je suis payé pareil que ceux qui ont gâché [un jour de congé] aujourd'hui"
+    },
+    "retour-à-la-salle-après-les-excès": {
+      "nom": "Retour à la salle après les excès",
+      "modele": "Moi qui retourne à [la salle ou mon sport] après avoir mangé [quantité absurde] de [plats de fête]"
     }
   },
   "nouvelles": []

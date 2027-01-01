@@ -1654,6 +1654,25 @@
       "phrase": "POV : Burger King produit local en Réunion 😂🇷🇪"
     },
     {
+      "compte": "_fulmino",
+      "pays": "FR",
+      "abonnes": 33663,
+      "vues": 61986,
+      "x_ordinaire": 4.1,
+      "x_abonnes": 1.84,
+      "likes": 828,
+      "commentaires": 11,
+      "interactions_pct": 1.4,
+      "date": "2027-01-01",
+      "legende": "Bienvenu à la Réunion 😂🇷🇪\n\n#reunion #randonnée #trail #vacances #iledelaréunion",
+      "lien": "https://www.instagram.com/reel/Dhmv5DEB5lW/",
+      "phrase_ecran": "« c’est une rando tranquille »",
+      "une_phrase": true,
+      "mecanisme": "La promesse rassurante, citée mot pour mot, est démentie par l'image : ils descendent une paroi rocheuse en tongs.",
+      "declencheur": "À l'ami qui minimise toujours la difficulté, pour lui rappeler son mensonge.",
+      "phrase": "« c’est une rando tranquille »"
+    },
+    {
       "compte": "pichetmel",
       "pays": "FR",
       "abonnes": 28454,
@@ -2415,7 +2434,7 @@
     }
   ],
   "dernier_lot": {
-    "quand": "01/01 07:08",
+    "quand": "01/01 07:26",
     "comptes": 20,
     "reels_retenus": 2,
     "images_lues": 2,

@@ -1119,6 +1119,22 @@
       "phrase": "Heading to the CrossFit gym after eating 20,000 calories of Christmas turkey & treats",
       "compte": "mikesfitnessfun",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "le-meilleur-jeu-sur-ma-montre",
+      "phrase": "Catching a legendary fish on my Garmin watch?!",
+      "compte": "tino.fun.run",
+      "pays": "fr"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "opinion-impopulaire-sur-mon-sport",
+      "phrase": "Unpopular running opinion: With the right gear, running in 10° is comfortable. I could run butt naked in 90° and still be miserable",
+      "compte": "tesschupinsky",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1597,6 +1613,10 @@
     "retour-à-la-salle-après-les-excès": {
       "nom": "Retour à la salle après les excès",
       "modele": "Moi qui retourne à [la salle ou mon sport] après avoir mangé [quantité absurde] de [plats de fête]"
+    },
+    "opinion-impopulaire-sur-mon-sport": {
+      "nom": "Opinion impopulaire sur mon sport",
+      "modele": "Opinion impopulaire : [condition réputée horrible], ça passe. [Condition que tout le monde préfère], même [solution extrême], je souffre"
     }
   },
   "nouvelles": []

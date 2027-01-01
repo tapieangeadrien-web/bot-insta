@@ -1151,6 +1151,14 @@
       "phrase": "POV:\nRunners on New Year's Eve at 8pm because they have to run in the morning",
       "compte": "maddy_runs",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "le-1er-janvier-ne-compte-pas",
+      "phrase": "Le 1er janvier n’est PAS le début de la nouvelle année",
+      "compte": "madeinchloe",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -1641,6 +1649,10 @@
     "couché-tôt-le-soir-du-réveillon": {
       "nom": "Couché tôt le soir du réveillon",
       "modele": "POV : [les sportifs] le 31 à [heure ridiculement tôt] parce qu'ils ont [leur séance] le lendemain matin"
+    },
+    "le-1er-janvier-ne-compte-pas": {
+      "nom": "Le 1er janvier ne compte pas",
+      "modele": "[Date officielle du nouveau départ] n'est PAS le début de [la nouvelle année ou la bonne résolution]"
     }
   },
   "nouvelles": []

@@ -1445,6 +1445,25 @@
       "phrase": "Pov :\nT’es à fond dans ton travail puis tu te rappelles de ton salaire."
     },
     {
+      "compte": "madeinchloe",
+      "pays": "FR",
+      "abonnes": 8447,
+      "vues": 25877,
+      "x_ordinaire": 13.2,
+      "x_abonnes": 3.06,
+      "likes": 0,
+      "commentaires": 48,
+      "interactions_pct": 0.2,
+      "date": "2027-01-01",
+      "legende": "Ca m’empêche pas de me mettre 40 objectifs le 1er janvier 😇\n\n#ayurveda #vedic #nouvelleannée",
+      "lien": "https://www.instagram.com/reel/Dhncfqtvvfc/",
+      "phrase_ecran": "Le 1er janvier n’est PAS le début de la nouvelle année",
+      "une_phrase": true,
+      "mecanisme": "Nier une évidence avec un aplomb total, ce qui donne à tous la permission de repousser leurs bonnes résolutions.",
+      "declencheur": "À un pote qui n'a encore rien commencé, pour se déculpabiliser ensemble",
+      "phrase": "Le 1er janvier n’est PAS le début de la nouvelle année"
+    },
+    {
       "compte": "gisss.ellle",
       "pays": "US",
       "abonnes": 55002,
@@ -2529,11 +2548,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "01/01 08:56",
+    "quand": "01/01 13:26",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
-    "une_phrase": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

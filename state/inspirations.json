@@ -305,6 +305,25 @@
       "phrase": "🗣️ What mistake will you Not repeat in 2027 !😌"
     },
     {
+      "compte": "cyresy_10",
+      "pays": "US",
+      "abonnes": 10297,
+      "vues": 175227,
+      "x_ordinaire": 11.6,
+      "x_abonnes": 17.02,
+      "likes": 1720,
+      "commentaires": 252,
+      "interactions_pct": 1.1,
+      "date": "2027-01-01",
+      "legende": "Full version, and again, we wouldn’t have it any other way 🇨🇦❤️\n.\nBig shouts to jannarden and arsenaultadrienne for shepherding us into the new year. \n.\n#happynewyear❤️ #NYE #2027 #CBC  #NBC",
+      "lien": "https://www.instagram.com/reel/Dhp5UZ2xC14/",
+      "phrase_ecran": "NYE In America vs Canada ❤️",
+      "une_phrase": true,
+      "mecanisme": "Contraste entre le grand show attendu et un direct télé ringard, modeste, revendiqué avec fierté comme supérieur.",
+      "declencheur": "Un Canadien à ses proches, parce que c'est tellement nous.",
+      "phrase": "NYE In America vs Canada ❤️"
+    },
+    {
       "compte": "messmargaux",
       "pays": "FR",
       "abonnes": 41350,
@@ -2548,11 +2567,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "01/01 17:56",
+    "quand": "01/01 20:26",
     "comptes": 20,
     "reels_retenus": 1,
     "images_lues": 1,
-    "une_phrase": 0,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

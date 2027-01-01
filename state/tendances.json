@@ -1159,6 +1159,14 @@
       "phrase": "Le 1er janvier n’est PAS le début de la nouvelle année",
       "compte": "madeinchloe",
       "pays": "fr"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "le-nouvel-an-ici-vs-ailleurs",
+      "phrase": "NYE In America vs Canada ❤️",
+      "compte": "cyresy_10",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1653,6 +1661,10 @@
     "le-1er-janvier-ne-compte-pas": {
       "nom": "Le 1er janvier ne compte pas",
       "modele": "[Date officielle du nouveau départ] n'est PAS le début de [la nouvelle année ou la bonne résolution]"
+    },
+    "le-nouvel-an-ici-vs-ailleurs": {
+      "nom": "Le Nouvel An ici vs ailleurs",
+      "modele": "[Le Nouvel An ou autre fête] en [pays ou ville A] vs en [pays ou ville B]"
     }
   },
   "nouvelles": []

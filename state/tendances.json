@@ -1095,6 +1095,14 @@
       "phrase": "congrats to every baddie who said goodbye to a loser this year",
       "compte": "sauntiel",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-01",
+      "source": "veille",
+      "format": "payé-pareil-sans-poser-de-congé",
+      "phrase": "Me moving the same 3 icons around my desktop knowing I'm getting paid the same as everyone who's wasted a day's annual leave today.",
+      "compte": "mike.on.work",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1565,6 +1573,10 @@
     "bravo-à-ceux-qui-ont-quitté": {
       "nom": "Bravo à ceux qui ont quitté",
       "modele": "Félicitations à tous [ceux qui se reconnaîtront] qui ont dit adieu à [boulet ou mauvaise habitude] cette année"
+    },
+    "payé-pareil-sans-poser-de-congé": {
+      "nom": "Payé pareil sans poser de congé",
+      "modele": "Moi qui [fausse occupation minuscule au bureau] en sachant que je suis payé pareil que ceux qui ont gâché [un jour de congé] aujourd'hui"
     }
   },
   "nouvelles": []

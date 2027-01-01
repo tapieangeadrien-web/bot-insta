@@ -1,6 +1,404 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "reels": [
+    {
+      "id": "2026-12-31-1",
+      "version": 1,
+      "creneau": "08:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Reprendre le boulot en janvier :\nj'ai oublié mon mot de passe. Et mon métier.",
+      "structure": "« Reprendre [période] : / j'ai oublié [normal]. Et [énorme].",
+      "inspiration": "TENDANCE",
+      "source_idee": "Reel de @callmebyyourcarl (444 029 vues)",
+      "modele": {
+        "genre": "Reel de @callmebyyourcarl",
+        "texte": "When the work week before Christmas absolutely cooked you, you’ve eaten what feels like 40K calories in 4 days, and now you’re going back to work before NYE like all is normal",
+        "lien": "https://www.instagram.com/reel/Dhdw-1WuJBL/",
+        "chiffres": "444 029 vues, 50 781 abonnés"
+      },
+      "ambiance": "perdu, mélancolique",
+      "son": {
+        "audio_id": "2681872642184306",
+        "titre": "Papaoutai (Slowed Reverb Instrumental)",
+        "artiste": "dopuu",
+        "duree_s": 138
+      },
+      "legende": "Je hoche la tête en réunion en attendant que ça revienne",
+      "source_id": "reel-when-the-work-week-before-christmas-absolutely-coo",
+      "note": 87,
+      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
+      "recette": {
+        "debut": 0.67,
+        "duree": 6.07,
+        "vitesse": 0.939,
+        "miroir": false,
+        "zoom": 1.044,
+        "cadre_x": 0.38,
+        "cadre_y": 0.03,
+        "lum": -0.019,
+        "sat": 1.032,
+        "texte_y": 0.285,
+        "visage": [
+          0.166,
+          0.394
+        ]
+      },
+      "signature": "f2e76b99e3",
+      "etoile": true,
+      "tg_message_id": 506,
+      "tg_file_id": "BAACAgQAAxkDAAIB-ms170SWBq26VMqM0T3JPuzWHge1AAJrIQACwuewUcr7fRzeNzoTPQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-2",
+      "version": 1,
+      "creneau": "09:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "J'ai enfin trouvé la paix intérieure\n(mon chef a posé deux semaines)",
+      "structure": "« [grande phrase de sagesse] / ([vraie raison minuscule]) »",
+      "inspiration": "US",
+      "source_idee": "tendance US « La vie est belle (je viens d'acheter un truc) »",
+      "modele": {
+        "genre": "Tendance du moment",
+        "texte": "life is so good (I just bought something)",
+        "chiffres": "29 000 Reels sur l'audio",
+        "lien": "https://www.scottsocialmarketing.com/blog/trending-reels-audio-this-week-on-instagram"
+      },
+      "ambiance": "zen, ironique",
+      "son": {
+        "audio_id": "1614992889565675",
+        "titre": "Que la vie est belle",
+        "artiste": "Bleu nuage",
+        "duree_s": 200
+      },
+      "legende": "Je lui souhaite vraiment de bien se reposer, et longtemps",
+      "source_id": "web-la-vie-est-belle-je-viens-d-acheter-un-t",
+      "note": 86,
+      "clip": "BDFB7A3E-22A4-4A66-A747-C3FC649D2273.mp4",
+      "recette": {
+        "debut": 0.01,
+        "duree": 5.17,
+        "vitesse": 1.053,
+        "miroir": false,
+        "zoom": 1.078,
+        "cadre_x": 0.66,
+        "cadre_y": 0.6,
+        "lum": 0.007,
+        "sat": 1.046,
+        "texte_y": 0.333,
+        "visage": [
+          0.04,
+          0.458
+        ]
+      },
+      "signature": "ba618bcade",
+      "etoile": true,
+      "tg_message_id": 507,
+      "tg_file_id": "BAACAgQAAxkDAAIB-2s170dTmZ1t0WASV7VB2rCzV7wbAAJsIQACwuewUfbL3gsqKRiZPQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-3",
+      "version": 1,
+      "creneau": "11:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Première fois que ma copine me laisse choisir le film tout seul.\nParmi les deux qu'elle a présélectionnés.",
+      "structure": "première fois qu'on me confie… / la fausse liberté",
+      "inspiration": "US",
+      "source_idee": "Reel de @lizlaughlovenyc (332 851 vues)",
+      "modele": {
+        "genre": "Reel de @lizlaughlovenyc",
+        "texte": "first time being trusted to hold the drumstick on his own",
+        "lien": "https://www.instagram.com/reel/Dhgg6f0NDqy/",
+        "chiffres": "332 851 vues, 15 136 abonnés"
+      },
+      "ambiance": "solennel, fier",
+      "son": {
+        "audio_id": "370698360073920",
+        "titre": "Viva La Vida",
+        "artiste": "Coldplay",
+        "duree_s": 241
+      },
+      "legende": "J'ai quand même pris le mauvais",
+      "source_id": "reel-first-time-being-trusted-to-hold-the-drumstick-on-",
+      "note": 80,
+      "clip": "IMG_5205.mp4",
+      "recette": {
+        "debut": 4.89,
+        "duree": 6.57,
+        "vitesse": 0.923,
+        "miroir": false,
+        "zoom": 1.063,
+        "cadre_x": 0.61,
+        "cadre_y": 0.86,
+        "lum": -0.008,
+        "sat": 0.99,
+        "texte_y": 0.381,
+        "visage": [
+          0.0,
+          0.491
+        ]
+      },
+      "signature": "8a47dc9d82",
+      "etoile": true,
+      "tg_message_id": 508,
+      "tg_file_id": "BAACAgQAAxkDAAIB_Gs171nWez2T-hGytcpppG4-jrvOAAJtIQACwuewUaX6c3bNFzw_PQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-4",
+      "version": 1,
+      "creneau": "12:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Oh mon cœur, il fallait pas !\nJe lui ai envoyé le lien trois fois. Avec ma taille.",
+      "structure": "« [fausse surprise] ! / [preuve que tout était prévu] »",
+      "inspiration": "US",
+      "source_idee": "Reel de @phoebeglemcke (6 035 127 vues)",
+      "modele": {
+        "genre": "Reel de @phoebeglemcke",
+        "texte": "When you’re reading the letter “Santa” left Christmas morning",
+        "lien": "https://www.instagram.com/reel/DhY0AfFq_qP/",
+        "chiffres": "6 035 127 vues, 42 773 abonnés"
+      },
+      "ambiance": "tendre, mauvaise foi",
+      "son": {
+        "audio_id": "280431976513748",
+        "titre": "Lovesong",
+        "artiste": "Adele",
+        "duree_s": 316
+      },
+      "legende": "Elle me connaît par cœur, c'est fou",
+      "source_id": "reel-when-you-re-reading-the-letter-santa-left-christma",
+      "note": 78,
+      "clip": "F8F12F57-B9E6-4CDD-A0C9-B2F089DAED13.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 6.54,
+        "vitesse": 0.91,
+        "miroir": false,
+        "zoom": 1.051,
+        "cadre_x": 0.6,
+        "cadre_y": 0.93,
+        "lum": 0.018,
+        "sat": 1.03,
+        "texte_y": 0.343,
+        "visage": [
+          0.047,
+          0.473
+        ]
+      },
+      "signature": "e28c7feb26",
+      "tg_message_id": 509,
+      "tg_file_id": "BAACAgQAAxkDAAIB_Ws171toF4o2yzsq24vz0nxW9-HLAAJuIQACwuewUe5ZBg6tXsLIPQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-5",
+      "version": 1,
+      "creneau": "14:00",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Jusqu'au combien on doit se souhaiter la bonne année au bureau ?\nD'ici là, je prends l'escalier.",
+      "structure": "« Jusqu'au combien on doit [politesse] ? / [petite lâcheté] ",
+      "inspiration": "TENDANCE",
+      "source_idee": "Reel de @mike.on.work (3 721 907 vues)",
+      "modele": {
+        "genre": "Reel de @mike.on.work",
+        "texte": "Why are you working between Christmas and New Year?\nI'm not wasting 3 days annual leave to do this at Home",
+        "lien": "https://www.instagram.com/reel/Dhfkq3cRcht/",
+        "chiffres": "3 721 907 vues, 79 599 abonnés"
+      },
+      "ambiance": "fuyant, malicieux",
+      "son": {
+        "audio_id": "183075332408749",
+        "titre": "Hedwig's Theme",
+        "artiste": "John Williams",
+        "duree_s": 311
+      },
+      "legende": "Vous arrêtez quand, vous ?",
+      "source_id": "reel-why-are-you-working-between-christmas-and-new-year",
+      "note": 74,
+      "clip": "6F9AB3F2-E4CE-49A9-A992-A61647B1F4FE.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 4.59,
+        "vitesse": 0.904,
+        "miroir": false,
+        "zoom": 1.035,
+        "cadre_x": 0.52,
+        "cadre_y": 0.56,
+        "lum": -0.0,
+        "sat": 1.033,
+        "texte_y": 0.345,
+        "visage": [
+          0.134,
+          0.465
+        ]
+      },
+      "signature": "67538ec5e1",
+      "tg_message_id": 510,
+      "tg_file_id": "BAACAgQAAxkDAAIB_ms172hLPOdffVqV9Fa0ZdhYpqptAAJvIQACwuewUSamZz05pGCMPQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-6",
+      "version": 1,
+      "creneau": "15:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Télétravailler chez ma mère :\nelle a demandé à mon chef s'il mangeait assez.",
+      "structure": "[travailler dans tel contexte] : / détail absurde",
+      "inspiration": "US",
+      "source_idee": "Reel de @victoriagxox (348 214 vues)",
+      "modele": {
+        "genre": "Reel de @victoriagxox",
+        "texte": "The type of stuff your family makes you do when you're actively being ghosted",
+        "lien": "https://www.instagram.com/reel/DhOa4jxxB3F/",
+        "chiffres": "348 214 vues, 11 874 abonnés"
+      },
+      "ambiance": "tendre, gêné",
+      "son": {
+        "audio_id": "1141479673620597",
+        "titre": "Magic Moments",
+        "artiste": "Daniel O'Donnell",
+        "duree_s": 166
+      },
+      "legende": "Il a dit non, elle prépare un tupperware",
+      "source_id": "reel-the-type-of-stuff-your-family-makes-you-do-when-yo",
+      "note": 74,
+      "clip": "2720FF0F-4686-476A-B6B7-06E174703F75.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 5.46,
+        "vitesse": 0.939,
+        "miroir": true,
+        "zoom": 1.031,
+        "cadre_x": 0.55,
+        "cadre_y": 0.63,
+        "lum": 0.017,
+        "sat": 1.037,
+        "texte_y": 0.436,
+        "visage": [
+          0.244,
+          0.598
+        ]
+      },
+      "signature": "36e47c00bb",
+      "tg_message_id": 511,
+      "tg_file_id": "BAACAgQAAxkDAAIB_2s172vNAe1Pf1K3E_wVkegbh44fAAJwIQACwuewUcONHrhJhutIPQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-8",
+      "version": 2,
+      "creneau": "18:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Le défi : trouver quelqu'un dont la mère sait expliquer son métier.\nLa mienne dit : il est sur l'ordinateur.",
+      "structure": "« Le défi : trouver quelqu'un [critère précis]. / [mon cas] ",
+      "inspiration": "US",
+      "source_idee": "Reel de @sauntiel (39 425 vues)",
+      "modele": {
+        "genre": "Reel de @sauntiel",
+        "texte": "so the challenge is to find a Libra born on the same day as you let's go",
+        "lien": "https://www.instagram.com/reel/Dhe-Kh7hxZx/",
+        "chiffres": "39 425 vues, 4 728 abonnés"
+      },
+      "ambiance": "complice, joueur",
+      "son": {
+        "audio_id": "942908531672570",
+        "titre": "rude boy (instrumental)",
+        "artiste": "no/vox, karaokey, Tazzy",
+        "duree_s": 224
+      },
+      "legende": "Et la vôtre, elle raconte quoi à ses copines ?",
+      "source_id": "reel-so-the-challenge-is-to-find-a-libra-born-on-the-sa",
+      "note": 84,
+      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
+      "recette": {
+        "debut": 0.0,
+        "duree": 7.37,
+        "vitesse": 1.055,
+        "miroir": false,
+        "zoom": 1.083,
+        "cadre_x": 0.51,
+        "cadre_y": 0.06,
+        "lum": -0.002,
+        "sat": 1.03,
+        "texte_y": 0.287,
+        "visage": [
+          0.371,
+          0.586
+        ]
+      },
+      "signature": "dea68ebcf3",
+      "tg_message_id": 520,
+      "tg_file_id": "BAACAgQAAxkDAAICCGs2d0OpR2T2Kh4_-TfwP7rz1eiZAAKwIgACwuewUQUarTccSfrfPQQ",
+      "jour": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-10",
+      "version": 1,
+      "creneau": "21:30",
+      "statut": "propose",
+      "essai": true,
+      "tentatives": 0,
+      "media_id": "",
+      "phrase": "Être au bureau le 31 décembre :\nun mail à 9 h 02, comme preuve de vie.",
+      "structure": "être au bureau [tel jour] : / le strict minimum",
+      "inspiration": "TENDANCE",
+      "source_idee": "Tendance confirmée « Au bureau en fin d'année », « Every corporate employee from now until the end of the year »",
+      "modele": null,
+      "ambiance": "pince-sans-rire, fin d'année",
+      "son": {
+        "audio_id": "832229768738606",
+        "titre": "End of Beginning",
+        "artiste": "Djo",
+        "duree_s": 159
+      },
+      "legende": "J'ai mis toute l'équipe en copie, pour les témoins",
+      "source_id": "",
+      "note": 51,
+      "clip": "04CC67CA-BA27-480A-A735-14D45C3FA352.mp4",
+      "recette": {
+        "debut": 0.67,
+        "duree": 6.43,
+        "vitesse": 1.058,
+        "miroir": false,
+        "zoom": 1.069,
+        "cadre_x": 0.42,
+        "cadre_y": 0.56,
+        "lum": 0.014,
+        "sat": 0.986,
+        "texte_y": 0.302,
+        "visage": [
+          0.078,
+          0.601
+        ]
+      },
+      "signature": "ecab68270c",
+      "tg_message_id": 515,
+      "tg_file_id": "BAACAgQAAxkDAAICA2s175QzW49G5iUSZD6Z58QXfZn1AAJ0IQACwuewUV5p0zRTtlGqPQQ",
+      "jour": "2026-12-31"
+    },
     {
       "id": "2026-12-30-1",
       "version": 1,
@@ -1576,402 +1974,6 @@
       "tg_message_id": 447,
       "tg_file_id": "BAACAgQAAxkDAAIBv2swqWyRduvQroQtRLhZ2mb69-u3AAIUIgACcbmJUZJlpyJ1LwmDPQQ",
       "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-4",
-      "version": 1,
-      "creneau": "12:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "POV : elle vient de dire t'avais raison.\nAu téléphone, à sa mère.",
-      "structure": "POV : victoire de couple / la victoire est pour une autre",
-      "inspiration": "US",
-      "source_idee": "tendance US « Gagner une dispute avec sa femme »",
-      "modele": {
-        "genre": "Tendance du moment",
-        "texte": "POV: You finally win an argument with your wife",
-        "chiffres": "relevé du 19/12",
-        "lien": "https://lightreel.ai/blogs/whats-trending-on-instagram"
-      },
-      "ambiance": "fausse victoire épique",
-      "son": {
-        "audio_id": "218186538911105",
-        "titre": "The Ecstasy of Gold - L'Estasi dell'Oro",
-        "artiste": "Ennio Morricone",
-        "duree_s": 203
-      },
-      "legende": "J'ai quand même savouré pendant deux secondes.",
-      "source_id": "web-gagner-une-dispute-avec-sa-femme",
-      "note": 72,
-      "clip": "263BDF70-9134-4D2C-B3F7-ACCB75C1694B.mp4",
-      "recette": {
-        "debut": 0.04,
-        "duree": 5.17,
-        "vitesse": 1.066,
-        "miroir": false,
-        "zoom": 1.088,
-        "cadre_x": 0.35,
-        "cadre_y": 0.19,
-        "lum": 0.013,
-        "sat": 0.989,
-        "texte_y": 0.296,
-        "visage": [
-          0.204,
-          0.461
-        ]
-      },
-      "signature": "201c796e5a",
-      "tg_message_id": 448,
-      "tg_file_id": "BAACAgQAAxkDAAIBwGswqW-sNMJUjceb1pHXyqx3GTToAAIVIgACcbmJUY0az1WqojhoPQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-5",
-      "version": 1,
-      "creneau": "14:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Je viens d'emménager au-dessus de chez toi.\nTu te plains de quoi en premier ?",
-      "structure": "mise en situation avec lui / question directe au public",
-      "inspiration": "STATS",
-      "source_idee": "son Reel « première impression » (444 commentaires) : le public le juge, transposé en voisin du dessus",
-      "modele": null,
-      "ambiance": "faussement innocent, joueur",
-      "son": {
-        "audio_id": "963038759730365",
-        "titre": "Eyes Without a Face (Instrumental)",
-        "artiste": "Comme Un Coeur",
-        "duree_s": 232
-      },
-      "legende": "J'ai des haltères et je me lève tôt, si ça peut aider 😋",
-      "source_id": "",
-      "note": 70,
-      "clip": "IMG_5205.mp4",
-      "recette": {
-        "debut": 7.29,
-        "duree": 5.93,
-        "vitesse": 1.054,
-        "miroir": false,
-        "zoom": 1.042,
-        "cadre_x": 0.6,
-        "cadre_y": 0.35,
-        "lum": 0.013,
-        "sat": 1.041,
-        "texte_y": 0.365,
-        "visage": [
-          0.0,
-          0.509
-        ]
-      },
-      "signature": "468ad93c02",
-      "tg_message_id": 449,
-      "tg_file_id": "BAACAgQAAxkDAAIBwWswqXwmM1wRMcwwkYxaS5r2E-DGAAIWIgACcbmJUeHsuu2fN2_BPQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-6",
-      "version": 1,
-      "creneau": "15:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Apprendre qu'on peut pas prendre rendez-vous en ligne.\nIl va falloir téléphoner.",
-      "structure": "apprendre que… / la corvée minuscule vécue comme une tragédi",
-      "inspiration": "US",
-      "source_idee": "Reel de @coach__gt (188 362 vues)",
-      "modele": {
-        "genre": "Reel de @coach__gt",
-        "texte": "Finding out you are coaching the 12 days of Christmas WOD",
-        "lien": "https://www.instagram.com/reel/DhGWOQVh6ry/",
-        "chiffres": "188 362 vues, 67 581 abonnés"
-      },
-      "ambiance": "tragédie minuscule",
-      "son": {
-        "audio_id": "584165385907250",
-        "titre": "Richter: On The Nature Of Daylight (Orchestra Version)",
-        "artiste": "Baltic Sea Philharmonic, Kristjan Järvi",
-        "duree_s": 440
-      },
-      "legende": "J'ai répété bonjour trois fois avant de composer le numéro.",
-      "source_id": "reel-finding-out-you-are-coaching-the-12-days-of-christ",
-      "note": 69,
-      "clip": "51A06469-E79F-4451-889B-219CD1094A72.mp4",
-      "recette": {
-        "debut": 0.91,
-        "duree": 5.27,
-        "vitesse": 1.073,
-        "miroir": false,
-        "zoom": 1.034,
-        "cadre_x": 0.3,
-        "cadre_y": 0.99,
-        "lum": -0.014,
-        "sat": 0.986,
-        "texte_y": 0.427,
-        "visage": [
-          0.167,
-          0.399
-        ]
-      },
-      "signature": "aaae34202d",
-      "tg_message_id": 450,
-      "tg_file_id": "BAACAgQAAxkDAAIBwmswqX7gO101p1x7XUpuHToxqp04AAIXIgACcbmJUVB5dYaxgZEfPQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-7",
-      "version": 1,
-      "creneau": "17:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Les gars, je cherche du boulot.\nPlutôt dans l'héritage.",
-      "structure": "« Les gars, je cherche du boulot. / [poste absurde] »",
-      "inspiration": "US",
-      "source_idee": "tendance US « Guys, I'm looking for a job »",
-      "modele": {
-        "genre": "A cartonné",
-        "texte": "guys i'm looking for a job",
-        "chiffres": "relevé du 19/11",
-        "lien": "https://socialbee.com/blog/instagram-trends/"
-      },
-      "ambiance": "nonchalant, pince-sans-rire",
-      "son": {
-        "audio_id": "419419575498186",
-        "titre": "Clint Eastwood",
-        "artiste": "Gorillaz, Del The Funky Homosapien",
-        "duree_s": 341
-      },
-      "legende": "Aucune expérience, mais j'apprends très vite 😋",
-      "source_id": "web-guys-i-m-looking-for-a-job",
-      "note": 66,
-      "clip": "83DFF468-D88F-40F3-9BEB-8E10DEBF6F34.mp4",
-      "recette": {
-        "debut": 0.62,
-        "duree": 5.39,
-        "vitesse": 1.082,
-        "miroir": false,
-        "zoom": 1.08,
-        "cadre_x": 0.48,
-        "cadre_y": 0.79,
-        "lum": 0.009,
-        "sat": 1.003,
-        "texte_y": 0.427,
-        "visage": [
-          0.371,
-          0.584
-        ]
-      },
-      "signature": "460d58f239",
-      "tg_message_id": 451,
-      "tg_file_id": "BAACAgQAAxkDAAIBw2swqYnF38g4-Jp0KV8OK7OKOduuAAIYIgACcbmJUTnC4cWlh8YoPQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-8",
-      "version": 1,
-      "creneau": "18:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Ma tête exactement 0,5 seconde après avoir dit :\nbien sûr que tes parents peuvent rester.",
-      "structure": "« Ma tête exactement 0,5 seconde après avoir dit : / [polite",
-      "inspiration": "US",
-      "source_idee": "Reel de @3am.kebab (27 583 vues)",
-      "modele": {
-        "genre": "Reel de @3am.kebab",
-        "texte": "How I feel exactly 0.5 seconds after finishing my Christmas dinner",
-        "lien": "https://www.instagram.com/reel/DhYKodzRDfv/",
-        "chiffres": "27 583 vues, 2 356 abonnés"
-      },
-      "ambiance": "regret poli, familial",
-      "son": {
-        "audio_id": "775990388248999",
-        "titre": "Somewhere in My Memory",
-        "artiste": "The City of Prague Philharmonic Orchestra, Crouch End Festival Chorus",
-        "duree_s": 202
-      },
-      "legende": "Son père a déjà trouvé la télécommande.",
-      "source_id": "reel-how-i-feel-exactly-0-5-seconds-after-finishing-my-",
-      "note": 63,
-      "clip": "18E287DA-8FDB-4263-9724-3776B1CED98D.mp4",
-      "recette": {
-        "debut": 0.0,
-        "duree": 4.37,
-        "vitesse": 0.92,
-        "miroir": false,
-        "zoom": 1.04,
-        "cadre_x": 0.3,
-        "cadre_y": 0.5,
-        "lum": -0.017,
-        "sat": 1.02,
-        "texte_y": 0.361,
-        "visage": [
-          0.242,
-          0.502
-        ]
-      },
-      "signature": "af6720fafa",
-      "tg_message_id": 452,
-      "tg_file_id": "BAACAgQAAxkDAAIBxGswqYsuWSHjmCWWHckm1v7jT6k4AAIZIgACcbmJUW37hjTFasc1PQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-9",
-      "version": 1,
-      "creneau": "20:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Quand le boulot t'a achevé\net que la courgette ne passera pas la nuit.",
-      "structure": "« Quand le boulot t'a achevé / et que [urgence ridicule] »",
-      "inspiration": "US",
-      "source_idee": "Reel de @callmebyyourcarl (2 170 373 vues)",
-      "modele": {
-        "genre": "Reel de @callmebyyourcarl",
-        "texte": "When work absolutely cooked you and now you have to cook that ground beef that expires tonight",
-        "lien": "https://www.instagram.com/reel/DhRDcldu4wd/",
-        "chiffres": "2 170 373 vues, 50 697 abonnés"
-      },
-      "ambiance": "drame ridicule",
-      "son": {
-        "audio_id": "146343409770944",
-        "titre": "Happy Xmas (War Is Over) (Ultimate Mix)",
-        "artiste": "John Lennon, Yoko Ono",
-        "duree_s": 216
-      },
-      "legende": "Elle aura tenu plus longtemps que moi.",
-      "source_id": "reel-when-work-absolutely-cooked-you-and-now-you-have-t",
-      "note": 58,
-      "clip": "176572A1-E587-412D-866E-8B9428398FCD.mp4",
-      "recette": {
-        "debut": 0.07,
-        "duree": 5.99,
-        "vitesse": 0.921,
-        "miroir": false,
-        "zoom": 1.035,
-        "cadre_x": 0.43,
-        "cadre_y": 0.05,
-        "lum": 0.004,
-        "sat": 1.045,
-        "texte_y": 0.345,
-        "visage": [
-          0.177,
-          0.563
-        ]
-      },
-      "signature": "3110e4f8a0",
-      "tg_message_id": 453,
-      "tg_file_id": "BAACAgQAAxkDAAIBxWswqZV_8m7MzIDtgd2TV-Al_FzBAAIaIgACcbmJUb4-h9gnt0Z_PQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-27-10",
-      "version": 1,
-      "creneau": "21:30",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Quelle erreur tu vas refaire en 2027,\nmais avec plus d'expérience ?",
-      "structure": "question directe retournée : l'erreur qu'on compte refaire",
-      "inspiration": "US",
-      "source_idee": "Reel de @ankitashaarmaa (32 640 vues)",
-      "modele": {
-        "genre": "Reel de @ankitashaarmaa",
-        "texte": "🗣️ What mistake will you Not repeat in 2027 !😌",
-        "lien": "https://www.instagram.com/reel/DhVt8dEN9Rs/",
-        "chiffres": "32 640 vues, 1 976 abonnés"
-      },
-      "ambiance": "bilan ironique",
-      "son": {
-        "audio_id": "2216589442049555",
-        "titre": "Last Christmas (Instrumental)",
-        "artiste": "Wham!",
-        "duree_s": 266
-      },
-      "legende": "Moi, l'essai gratuit que j'oublie toujours d'annuler.",
-      "source_id": "reel-what-mistake-will-you-not-repeat-in-2027",
-      "note": 58,
-      "clip": "2B387F98-608B-4565-BE0A-AF010BAFE198.mp4",
-      "recette": {
-        "debut": 5.41,
-        "duree": 5.49,
-        "vitesse": 1.097,
-        "miroir": false,
-        "zoom": 1.069,
-        "cadre_x": 0.45,
-        "cadre_y": 0.85,
-        "lum": -0.014,
-        "sat": 0.987,
-        "texte_y": 0.333,
-        "visage": [
-          0.091,
-          0.516
-        ]
-      },
-      "signature": "dddbb96a62",
-      "tg_message_id": 454,
-      "tg_file_id": "BAACAgQAAxkDAAIBxmswqZgPw7WarFZVQ4w4sD68iKc5AAIbIgACcbmJUYqZMCP7zmfePQQ",
-      "jour": "2026-12-27"
-    },
-    {
-      "id": "2026-12-26-1",
-      "version": 1,
-      "creneau": "08:00",
-      "statut": "propose",
-      "essai": true,
-      "tentatives": 0,
-      "media_id": "",
-      "phrase": "Au cas où personne te l'aurait demandé aujourd'hui :\nt'as sorti la viande du congélateur ?",
-      "structure": "« Au cas où personne te l'aurait demandé : / [question très ",
-      "inspiration": "US",
-      "source_idee": "tendance US « Au cas où personne ne te l'aurait demandé »",
-      "modele": {
-        "genre": "A cartonné",
-        "texte": "Hey, in case nobody's asked you this today, are you okay? Are you really fine?",
-        "chiffres": "3,5 millions de vues, compte de 46 913 abonnés",
-        "lien": "https://aubrium.com/blog/gym-motivation-reel-ideas"
-      },
-      "ambiance": "faussement tendre",
-      "son": {
-        "audio_id": "1583297841767233",
-        "titre": "Overboard (feat. Jessica Jarrell)",
-        "artiste": "Justin Bieber",
-        "duree_s": 251
-      },
-      "legende": "Sinon, ce soir, c'est pâtes au beurre.",
-      "source_id": "web-au-cas-o-personne-ne-te-l-aurait-demand",
-      "note": 88,
-      "clip": "IMG_5205.mp4",
-      "recette": {
-        "debut": 4.07,
-        "duree": 7.09,
-        "vitesse": 0.903,
-        "miroir": false,
-        "zoom": 1.027,
-        "cadre_x": 0.31,
-        "cadre_y": 0.33,
-        "lum": -0.002,
-        "sat": 1.008,
-        "texte_y": 0.398,
-        "visage": [
-          0.0,
-          0.487
-        ]
-      },
-      "signature": "7cc517ed8d",
-      "etoile": true,
-      "tg_message_id": 425,
-      "tg_file_id": "BAACAgQAAxkDAAIBqWsvV83n1uvbcCJpXX3IIjGlCqiOAALbKQACcbl5UfvseDy3CzsLPQQ",
-      "jour": "2026-12-26"
     }
   ]
 }

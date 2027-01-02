@@ -1215,6 +1215,22 @@
       "phrase": "Men are the worst. They're all bad.",
       "compte": "elsieinthesoop",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "cette-fois-cest-la-bonne-année",
+      "phrase": "POV: C’est la BONNE année",
+      "compte": "lestroismoustiquaire",
+      "pays": "fr"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "tu-lassistes-mais-tes-jalouse",
+      "phrase": "POV : Tu l'assistes mais tu l'as entendu dire bonjour à une fille en entrant dans la salle tout à l'heure",
+      "compte": "guillaume_koma",
+      "pays": "fr"
     }
   ],
   "formats": {
@@ -1741,6 +1757,14 @@
     "les-hommes-tous-les-mêmes": {
       "nom": "Les hommes, tous les mêmes",
       "modele": "[Catégorie de personnes, ex. les mecs], c'est les pires. Y en a pas un pour rattraper l'autre. [image qui l'illustre ou le contredit]"
+    },
+    "cette-fois-cest-la-bonne-année": {
+      "nom": "Cette fois c'est la bonne année",
+      "modele": "POV : c'est la BONNE [année ou nouvelle tentative] [image qui le confirme ou le contredit]"
+    },
+    "tu-lassistes-mais-tes-jalouse": {
+      "nom": "Tu l'assistes, mais t'es jalouse",
+      "modele": "POV : tu [aides ou assistes ta moitié à la salle] mais tu l'as [vu ou entendu faire un truc anodin qui rend jaloux] tout à l'heure"
     }
   },
   "nouvelles": []

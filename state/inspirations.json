@@ -1198,6 +1198,25 @@
       "phrase": "Finding poop on the floor / In a weightlifting gym"
     },
     {
+      "compte": "lestroismoustiquaire",
+      "pays": "FR",
+      "abonnes": 37063,
+      "vues": 103354,
+      "x_ordinaire": 1.3,
+      "x_abonnes": 2.79,
+      "likes": 5626,
+      "commentaires": 71,
+      "interactions_pct": 5.5,
+      "date": "2027-01-02",
+      "legende": "#humour",
+      "lien": "https://www.instagram.com/reel/DhqZ01igtkr/",
+      "phrase_ecran": "POV: C’est la BONNE année",
+      "une_phrase": true,
+      "mecanisme": "Le vœu banal « bonne année » pris au pied de la lettre : BONNE en majuscules devient « enfin la bonne ».",
+      "declencheur": "Un pote à son pote, au Nouvel An, pour dire : cette fois c'est nous",
+      "phrase": "POV: C’est la BONNE année"
+    },
+    {
       "compte": "runnerblagueur",
       "pays": "FR",
       "abonnes": 73814,
@@ -1804,6 +1823,25 @@
       "mecanisme": "Le décalage absurde : une chaîne mondiale de fast-food présentée fièrement comme une spécialité du terroir.",
       "declencheur": "Un Réunionnais à un pote de l'île, pour se moquer d'eux-mêmes",
       "phrase": "POV : Burger King produit local en Réunion 😂🇷🇪"
+    },
+    {
+      "compte": "guillaume_koma",
+      "pays": "FR",
+      "abonnes": 28285,
+      "vues": 57212,
+      "x_ordinaire": 2.2,
+      "x_abonnes": 2.02,
+      "likes": 520,
+      "commentaires": 3,
+      "interactions_pct": 0.9,
+      "date": "2027-01-02",
+      "legende": "La vengeance est un plat qui se mange froid 😈\n~\n#gym #fitness #muscu #humour #fitcouple",
+      "lien": "https://www.instagram.com/reel/DhdRFd4gD1c/",
+      "phrase_ecran": "POV : Tu l'assistes mais tu l'as entendu dire bonjour à une fille en entrant dans la salle tout à l'heure",
+      "une_phrase": true,
+      "mecanisme": "Vengeance démesurée pour une faute ridicule : celle qui doit l'aider appuie sur la barre, pour un simple bonjour.",
+      "declencheur": "Une fille jalouse à son mec, pour le prévenir en riant.",
+      "phrase": "POV : Tu l'assistes mais tu l'as entendu dire bonjour à une fille en entrant dans la salle tout à l'heure"
     },
     {
       "compte": "_fulmino",
@@ -2738,11 +2776,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "02/01 07:09",
+    "quand": "02/01 08:17",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 0,
+    "reels_retenus": 2,
+    "images_lues": 2,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

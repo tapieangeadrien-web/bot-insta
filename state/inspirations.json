@@ -1122,6 +1122,25 @@
       "phrase": "kill the old you\nmake sure that mf doesn’t walk into 2027 with you"
     },
     {
+      "compte": "elsieinthesoop",
+      "pays": "US",
+      "abonnes": 15703,
+      "vues": 37329,
+      "x_ordinaire": 2.4,
+      "x_abonnes": 2.38,
+      "likes": 3742,
+      "commentaires": 35,
+      "interactions_pct": 10.1,
+      "date": "2027-01-02",
+      "legende": "IYKYK #kpop #ateez #choisan #relationships #viral",
+      "lien": "https://www.instagram.com/reel/DhoHfoGvIId/",
+      "phrase_ecran": "Men are the worst. They're all bad.",
+      "une_phrase": true,
+      "mecanisme": "La généralisation totale et sans nuance, lâchée comme une évidence, que chacune complète avec son propre cas.",
+      "declencheur": "Une fille à sa meilleure copine, juste après une déception avec un mec.",
+      "phrase": "Men are the worst. They're all bad."
+    },
+    {
       "compte": "xcusemepls",
       "pays": "US",
       "abonnes": 16532,
@@ -2719,11 +2738,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "02/01 05:56",
-    "comptes": 40,
-    "reels_retenus": 13,
-    "images_lues": 13,
-    "une_phrase": 8,
+    "quand": "02/01 06:26",
+    "comptes": 20,
+    "reels_retenus": 2,
+    "images_lues": 2,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

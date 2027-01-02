@@ -1207,6 +1207,14 @@
       "phrase": "How I look in the Christmas gifts my fam bought me, after getting kicked out for asking if Joseph had a cuck chair.",
       "compte": "drewmorgcomedy",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "les-hommes-tous-les-mêmes",
+      "phrase": "Men are the worst. They're all bad.",
+      "compte": "elsieinthesoop",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1729,6 +1737,10 @@
     "viré-de-noël-avec-mes-cadeaux": {
       "nom": "Viré de Noël avec mes cadeaux",
       "modele": "Moi avec [les cadeaux de Noël offerts par ma famille] après m'être fait virer du repas pour avoir [question ou remarque déplacée]"
+    },
+    "les-hommes-tous-les-mêmes": {
+      "nom": "Les hommes, tous les mêmes",
+      "modele": "[Catégorie de personnes, ex. les mecs], c'est les pires. Y en a pas un pour rattraper l'autre. [image qui l'illustre ou le contredit]"
     }
   },
   "nouvelles": []

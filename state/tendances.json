@@ -1,30 +1,6 @@
 {
   "signaux": [
     {
-      "date": "2026-12-22",
-      "source": "veille",
-      "format": "the-masculine-urge-to",
-      "phrase": "The masculine urge to be better when life is kicking you in the balls",
-      "compte": "dallasc_lifts",
-      "pays": "us"
-    },
-    {
-      "date": "2026-12-22",
-      "source": "veille",
-      "format": "au-rayon-sport-avec-ta-femme",
-      "phrase": "Quand tu passes au rayon running avec ta femme",
-      "compte": "runnerblagueur",
-      "pays": "fr"
-    },
-    {
-      "date": "2026-12-22",
-      "source": "veille",
-      "format": "pov-séance-dans-un-jeu-vidéo",
-      "phrase": "POV: You decided to workout at Gmod gym",
-      "compte": "dallasc_lifts",
-      "pays": "us"
-    },
-    {
       "date": "2026-12-23",
       "source": "veille",
       "format": "pov-séance-dans-un-jeu-vidéo",
@@ -1167,17 +1143,73 @@
       "phrase": "NYE In America vs Canada ❤️",
       "compte": "cyresy_10",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "dans-cette-ville-tout-le-monde",
+      "phrase": "in this town everyone skips skincare...",
+      "compte": "nayhaqueiroz",
+      "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "toujours-le-plus-chanceux-cette-année",
+      "phrase": "continuing to be the luckiest girl alive in 2027",
+      "compte": "nayhaqueiroz",
+      "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "trop-beau-pour-supporter-ça",
+      "phrase": "soul too pretty to deal with ugly energy",
+      "compte": "bunnyy.beee",
+      "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "demandemoi-comment-je-le-sais",
+      "phrase": "ask me how I know she's 🇩🇴",
+      "compte": "lizlaughlovenyc",
+      "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "une-personnalité-qui-inspire-ou-énerve",
+      "phrase": "Make your personality so goated that either it makes people inspired or jealous.",
+      "compte": "bunnyy.beee",
+      "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "je-men-tape-emmènemoi-plutôt",
+      "phrase": "« T'as vu je soulève 100kg au développé couché »\nJ'men tape emmène-moi faire des cols en vélo 🚴‍♀️⛰️🌲",
+      "compte": "movewithclo",
+      "pays": "fr"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "confiance-aux-chiens-pas-aux-gens",
+      "phrase": "Je ne fais pas confiance aux gens qui détestent les chiens, mais je fais confiance aux chiens qui détestent les humains",
+      "compte": "movewithclo",
+      "pays": "fr"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "viré-de-noël-avec-mes-cadeaux",
+      "phrase": "How I look in the Christmas gifts my fam bought me, after getting kicked out for asking if Joseph had a cuck chair.",
+      "compte": "drewmorgcomedy",
+      "pays": "us"
     }
   ],
   "formats": {
-    "the-masculine-urge-to": {
-      "nom": "The masculine urge to",
-      "modele": "The masculine urge to [réaction] when [situation difficile]"
-    },
-    "au-rayon-sport-avec-ta-femme": {
-      "nom": "Au rayon sport avec ta femme",
-      "modele": "Quand tu passes au rayon [sport ou passion] avec ta femme"
-    },
     "pov-séance-dans-un-jeu-vidéo": {
       "nom": "POV séance dans un jeu vidéo",
       "modele": "POV : t'as décidé de faire ta séance à la salle de [jeu vidéo ou univers fictif]"
@@ -1665,6 +1697,38 @@
     "le-nouvel-an-ici-vs-ailleurs": {
       "nom": "Le Nouvel An ici vs ailleurs",
       "modele": "[Le Nouvel An ou autre fête] en [pays ou ville A] vs en [pays ou ville B]"
+    },
+    "dans-cette-ville-tout-le-monde": {
+      "nom": "Dans cette ville, tout le monde",
+      "modele": "Dans cette ville, tout le monde zappe [habitude de base que je respecte religieusement]..."
+    },
+    "toujours-le-plus-chanceux-cette-année": {
+      "nom": "Toujours le plus chanceux cette année",
+      "modele": "Je continue d'être [le mec le plus chanceux du monde] en [nouvelle année]"
+    },
+    "trop-beau-pour-supporter-ça": {
+      "nom": "Trop beau pour supporter ça",
+      "modele": "[Partie de moi, ex. mon âme] trop belle pour supporter [truc moche ou pénible]"
+    },
+    "demandemoi-comment-je-le-sais": {
+      "nom": "Demande-moi comment je le sais",
+      "modele": "Demande-moi comment je sais qu'elle est [origine ou région] [image du comportement qui la trahit]"
+    },
+    "une-personnalité-qui-inspire-ou-énerve": {
+      "nom": "Une personnalité qui inspire ou énerve",
+      "modele": "Aie [une personnalité ou qualité] tellement folle que les gens sont soit [inspirés], soit [jaloux]"
+    },
+    "je-men-tape-emmènemoi-plutôt": {
+      "nom": "Je m'en tape, emmène-moi plutôt",
+      "modele": "« T'as vu, [exploit censé impressionner] » / Je m'en tape, emmène-moi [activité que je préfère]"
+    },
+    "confiance-aux-chiens-pas-aux-gens": {
+      "nom": "Confiance aux chiens, pas aux gens",
+      "modele": "Je ne fais pas confiance aux [gens] qui détestent [les chiens], mais je fais confiance aux [chiens] qui détestent [les gens]"
+    },
+    "viré-de-noël-avec-mes-cadeaux": {
+      "nom": "Viré de Noël avec mes cadeaux",
+      "modele": "Moi avec [les cadeaux de Noël offerts par ma famille] après m'être fait virer du repas pour avoir [question ou remarque déplacée]"
     }
   },
   "nouvelles": []

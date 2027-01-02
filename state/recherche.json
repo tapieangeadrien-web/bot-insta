@@ -1,6 +1,56 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "formats": [
+    {
+      "nom": "Mon âge en 2007, 2017, 2027",
+      "modele_us": "___ in 2007, ___ in 2017, ___ in 2027",
+      "exemple_us": "8 in 2007, 18 in 2017, 28 in 2027",
+      "exacte": true,
+      "autres_exemples": [
+        "2 in 2007, 12 in 2017, 22 in 2027"
+      ],
+      "preuve": "34 000 Reels sur le son",
+      "mecanisme": "Trois chiffres et on prend un coup de vieux. Chacun fait aussitôt le calcul pour lui et répond avec son âge en commentaire, ou l'envoie à un ami du même âge. Se détourne facilement avec une chute sur le dernier chiffre. L'autre exemple vient de la page TikTok du même site (newengen.com/insights/tiktok-trends).",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2027-01-01",
+      "source": "https://newengen.com/insights/instagram-trends/",
+      "date_source": "Page mise à jour le 1er janvier 2027 ; tendance repérée depuis Noël",
+      "id": "web-mon-ge-en-2007-2017-2027",
+      "vu_le": "2027-01-02"
+    },
+    {
+      "nom": "Pas les bébés de n'importe qui",
+      "modele_us": "They're not just anyone's babies",
+      "exemple_us": "They're not just anyone's babies",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "27 créateurs cette semaine, 14 la précédente",
+      "mecanisme": "Phrase solennelle et fière posée sur des images de son conjoint ou de ses enfants. Le sérieux exagéré fait sourire et on l'envoie à la personne concernée. Détournable en couple, sur un objet ou une habitude dérisoire traités avec la même fierté.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2027-01-01",
+      "source": "https://virlo.ai/trends/not-just-anyones-babies",
+      "date_source": "Mise à jour du 1er janvier 2027",
+      "id": "web-pas-les-b-b-s-de-n-importe-qui",
+      "vu_le": "2027-01-02"
+    },
+    {
+      "nom": "2027, je suis prêt",
+      "modele_us": "2027, I'm ready",
+      "exemple_us": "2027, I'm ready",
+      "exacte": true,
+      "autres_exemples": [],
+      "preuve": "",
+      "mecanisme": "Au premier degré, c'est un tableau d'objectifs : la personne à l'écran et ses envies qui s'ajoutent en images autour d'elle. Le ressort comique est à créer : annoncer qu'on est prêt alors que l'image montre l'inverse. On l'envoie à celui qui a pris les mêmes résolutions.",
+      "une_phrase_suffit": true,
+      "phase": "monte",
+      "vue_le": "2027-01-01",
+      "source": "https://newengen.com/insights/instagram-trends/",
+      "date_source": "Mise à jour du 1er janvier 2027",
+      "id": "web-2027-je-suis-pr-t",
+      "vu_le": "2027-01-02"
+    },
     {
       "nom": "Soft launch sur My Moon My Man",
       "modele_us": "oh how I yearn to ___ to this song",
@@ -887,39 +937,6 @@
       "date_source": "Semaine du 1er au 7 décembre 2026",
       "id": "web-what-do-you-want-for-christmas-me",
       "vu_le": "2026-12-23"
-    },
-    {
-      "nom": "While they're out partying btw",
-      "modele_us": "while they're out partying btw (l'image montre ___)",
-      "exemple_us": "while they're out partying btw",
-      "mecanisme": "On se filme très sérieux en train de faire une tâche banale ou répétitive, comme si c'était un sacrifice héroïque pendant que les autres s'amusent. Le décalage entre le ton grind et l'activité dérisoire fait rire, et on l'envoie au pote qui se prend trop au sérieux. À transposer sans soirée arrosée. Attention : format en fin de vie. Une page Virlo le classe archivé au 14 décembre, une autre encore au pic.",
-      "une_phrase_suffit": true,
-      "source": "https://virlo.ai/trends/while-theyre-out-partying-btw",
-      "date_source": "Page mise à jour le 14 décembre 2026 (tendance repérée dès le 11 octobre 2026)",
-      "id": "web-while-they-re-out-partying-btw",
-      "vu_le": "2026-12-23"
-    },
-    {
-      "nom": "How dudes act after…",
-      "modele_us": "How dudes act after ___",
-      "exemple_us": "How dudes act after putting on a skull cap",
-      "mecanisme": "Un détail minuscule suffit à changer la personnalité d'un mec : il se prend soudain pour quelqu'un d'autre. C'est de l'ego masculin moqué de l'intérieur, qu'une copine envoie à son mec ou qu'on envoie à un pote. L'attitude muette à l'écran fait la chute. Réserve : seul le titre de la page a été vu, le mécanisme et le fait qu'une phrase suffise sont déduits de ce titre.",
-      "une_phrase_suffit": true,
-      "source": "https://virlo.ai/trends/how-dudes-act-after-putting-on-a-skull",
-      "date_source": "Page Virlo datée de décembre 2026 (jour exact non vérifié)",
-      "id": "web-how-dudes-act-after",
-      "vu_le": "2026-12-23"
-    },
-    {
-      "nom": "Please Stop Asking Santa",
-      "modele_us": "Please stop asking Santa for an awesome ___. The elves have tried to kidnap me 3x this week.",
-      "exemple_us": "Please stop asking Santa for an awesome [your job]. The elves have tried to kidnap me 3x this week",
-      "mecanisme": "Vantardise absurde : on se plaint d'être le cadeau que tout le monde réclame. La plainte cache le compliment, le détail des lutins le rend ridicule. Vidéo banale au travail ou en voiture, texte seul, musique de Noël (Kelly Clarkson, Underneath the Tree). Une blague plus ancienne sur l'homme parfait repose sur le même ressort. À publier avant le 25 décembre.",
-      "une_phrase_suffit": true,
-      "source": "https://newengen.com/insights/instagram-trends/",
-      "date_source": "Décembre 2026 (page mise à jour chaque semaine) ; tendance aussi citée par Buffer, page de décembre 2026",
-      "id": "web-please-stop-asking-santa",
-      "vu_le": "2026-12-22"
     }
   ],
   "a_verifier": [],
@@ -1118,23 +1135,46 @@
     "andy.and.michelle": "3480786 abonnés",
     "lightlyseasonedmike": "suivi sans rien trouver",
     "kylecherico": "suivi sans rien trouver",
-    "comediantrainer": "suivi sans rien trouver"
+    "comediantrainer": "suivi sans rien trouver",
+    "mynamebeval": "212007 abonnés",
+    "michael.x.alexis": "introuvable ou pas en compte pro",
+    "mackfaint": "presque pas de Reels",
+    "hermruns": "introuvable ou pas en compte pro",
+    "lalalalalala6856": "introuvable ou pas en compte pro",
+    "spamm67651": "introuvable ou pas en compte pro",
+    "ppholee": "introuvable ou pas en compte pro",
+    "lupitanyongo": "11199386 abonnés",
+    "shellasaukia": "introuvable ou pas en compte pro",
+    "rnli": "313573 abonnés",
+    "patrickshelleyfitness": "suivi sans rien trouver",
+    "zuri.mania": "suivi sans rien trouver",
+    "alex.sterner": "suivi sans rien trouver",
+    "austin.kuffner": "suivi sans rien trouver",
+    "sylv.putz": "suivi sans rien trouver",
+    "acoupleofopposites": "suivi sans rien trouver",
+    "jazznotis": "suivi sans rien trouver",
+    "haslyandjp": "suivi sans rien trouver",
+    "angieandshane": "suivi sans rien trouver",
+    "nickandamber22": "suivi sans rien trouver",
+    "thepaulmerrell": "suivi sans rien trouver",
+    "frankie_pieters": "suivi sans rien trouver"
   },
   "bilan": {
     "formats_trouves": 28,
-    "formats_gardes": 8,
+    "formats_gardes": 3,
     "ecartes": {
-      "sans phrase exacte": 8,
-      "demande un playback ou un montage": 8,
-      "dépassée": 4
+      "demande un playback ou un montage": 10,
+      "dépassée": 9,
+      "sans phrase exacte": 4,
+      "déjà connue": 2
     },
-    "comptes_proposes": 40,
-    "comptes_verifies": 12,
-    "comptes_ajoutes": 3,
+    "comptes_proposes": 76,
+    "comptes_verifies": 24,
+    "comptes_ajoutes": 14,
     "comptes_a_verifier": 0,
-    "comptes_suivis": 260
+    "comptes_suivis": 262
   },
-  "quand": "2027-01-01T05:56+01:00",
-  "tour": 13,
+  "quand": "2027-01-02T05:56+01:00",
+  "tour": 14,
   "version": 2
 }

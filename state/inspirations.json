@@ -438,6 +438,25 @@
       "phrase": "behind every beautiful woman is either lactose intolerance, poor eyesight, low iron or stomach issues"
     },
     {
+      "compte": "justinehuang_",
+      "pays": "US",
+      "abonnes": 79604,
+      "vues": 891194,
+      "x_ordinaire": 14.0,
+      "x_abonnes": 11.2,
+      "likes": 30299,
+      "commentaires": 176,
+      "interactions_pct": 3.4,
+      "date": "2027-01-02",
+      "legende": "norwegiancruiseline helping me ring in the new year and break another world record 💅🚢🤪 happy 2027!!!\n\n#thisisajokelolchill #newyear #cruise #running #marathon",
+      "lien": "https://www.instagram.com/reel/DhqWj6gpT2x/",
+      "phrase_ecran": "FIRST PERSON IN 2027 TO RUN A MARATHON ON A CRUISE SHIP 🛳️🎉",
+      "une_phrase": true,
+      "mecanisme": "S'attribuer un titre de « premier de l'année » ultra-précis, que personne ne dispute, juste parce que l'année vient de commencer.",
+      "declencheur": "Un coureur à son pote de running, pour lancer un défi absurde",
+      "phrase": "FIRST PERSON IN 2027 TO RUN A MARATHON ON A CRUISE SHIP 🛳️🎉"
+    },
+    {
       "compte": "ankitashaarmaa",
       "pays": "US",
       "abonnes": 2045,
@@ -1120,6 +1139,25 @@
       "mecanisme": "L'ancien soi traité comme un type infréquentable, une autre personne à qui on interdit physiquement l'entrée dans la nouvelle année.",
       "declencheur": "À un pote qui veut changer, pour se motiver avant le Nouvel An",
       "phrase": "kill the old you\nmake sure that mf doesn’t walk into 2027 with you"
+    },
+    {
+      "compte": "coach__gt",
+      "pays": "US",
+      "abonnes": 67804,
+      "vues": 242831,
+      "x_ordinaire": 1.5,
+      "x_abonnes": 3.58,
+      "likes": 8111,
+      "commentaires": 57,
+      "interactions_pct": 3.4,
+      "date": "2027-01-02",
+      "legende": "Well I’m starting to think I’m a sleeper agent or something because as soon as that countdown started, the urge to remove my T-shirt, locate the nearest chalk bucket and drop to the floor all became t",
+      "lien": "https://www.instagram.com/reel/DhqZZ_ZBRKj/",
+      "phrase_ecran": "Crossfitters can't even enjoy their New Years countdown",
+      "une_phrase": true,
+      "mecanisme": "Un réflexe d'entraînement déclenché au mauvais moment : le décompte de fête devient, pour lui, un départ de séance.",
+      "declencheur": "Un crossfitteur à sa box, ou sa copine à lui : c'est toi",
+      "phrase": "Crossfitters can't even enjoy their New Years countdown"
     },
     {
       "compte": "elsieinthesoop",
@@ -2795,11 +2833,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "02/01 08:26",
+    "quand": "02/01 09:26",
     "comptes": 20,
-    "reels_retenus": 1,
-    "images_lues": 1,
-    "une_phrase": 1,
+    "reels_retenus": 2,
+    "images_lues": 2,
+    "une_phrase": 2,
     "a_relire": 0
   }
 }

@@ -1239,6 +1239,22 @@
       "phrase": "Gay guys be like “my New Year’s resolution is to take more vacations” meanwhile last year they went on twelve",
       "compte": "imjustinrandall",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "un-marathon-dans-un-lieu-absurde",
+      "phrase": "FIRST PERSON IN 2027 TO RUN A MARATHON ON A CRUISE SHIP 🛳️🎉",
+      "compte": "justinehuang_",
+      "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "même-le-décompte-rappelle-la-séance",
+      "phrase": "Crossfitters can't even enjoy their New Years countdown",
+      "compte": "coach__gt",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1777,6 +1793,10 @@
     "la-résolution-déjà-largement-tenue": {
       "nom": "La résolution déjà largement tenue",
       "modele": "[Catégorie de personnes] : « ma résolution, c'est de [faire plus de truc agréable] » / L'année dernière : [quantité déjà absurde de ce truc]"
+    },
+    "même-le-décompte-rappelle-la-séance": {
+      "nom": "Même le décompte rappelle la séance",
+      "modele": "[Les sportifs] peuvent même pas profiter [du décompte du Nouvel An ou autre moment de fête] [image du réflexe de séance qui prend le dessus]"
     }
   },
   "nouvelles": []

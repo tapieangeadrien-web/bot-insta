@@ -1255,6 +1255,14 @@
       "phrase": "Crossfitters can't even enjoy their New Years countdown",
       "compte": "coach__gt",
       "pays": "us"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "veille",
+      "format": "élever-mon-père-quelle-épreuve",
+      "phrase": "Raising my father has been a challenging experience",
+      "compte": "ridealongwtiff",
+      "pays": "us"
     }
   ],
   "formats": {
@@ -1797,6 +1805,10 @@
     "même-le-décompte-rappelle-la-séance": {
       "nom": "Même le décompte rappelle la séance",
       "modele": "[Les sportifs] peuvent même pas profiter [du décompte du Nouvel An ou autre moment de fête] [image du réflexe de séance qui prend le dessus]"
+    },
+    "élever-mon-père-quelle-épreuve": {
+      "nom": "Élever mon père, quelle épreuve",
+      "modele": "Élever [mon père ou un adulte censé être plus mûr que moi] aura été une expérience éprouvante"
     }
   },
   "nouvelles": []

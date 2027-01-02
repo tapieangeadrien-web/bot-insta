@@ -2015,6 +2015,25 @@
       "phrase": "Having a chef partner is wild. My husband never knows if I'm not going near the stove for a week, bringing home cold old pizza from work, or if he's getting beef wellington on a random tuesday 🤣"
     },
     {
+      "compte": "ridealongwtiff",
+      "pays": "US",
+      "abonnes": 35470,
+      "vues": 37425,
+      "x_ordinaire": 13.1,
+      "x_abonnes": 1.06,
+      "likes": 2873,
+      "commentaires": 18,
+      "interactions_pct": 7.7,
+      "date": "2027-01-02",
+      "legende": "A compilation of my father being the youngest child in our family. Between making confetti angels, throwing empty confetti cannons at us, and popping balloons with his ass, I’m genuinely starting to u",
+      "lien": "https://www.instagram.com/reel/Dhq75m2JDH8/",
+      "phrase_ecran": "Raising my father has been a challenging experience",
+      "une_phrase": true,
+      "mecanisme": "Rôles inversés : l'enfant parle de son père comme un parent épuisé, sur un ton sérieux, devant sa bêtise.",
+      "declencheur": "Une fille à ses frères et sœurs, parce que leur père est pareil",
+      "phrase": "Raising my father has been a challenging experience"
+    },
+    {
       "compte": "sheilaajjie",
       "pays": "US",
       "abonnes": 37927,
@@ -2833,11 +2852,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "02/01 09:26",
+    "quand": "02/01 10:26",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
-    "une_phrase": 2,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 1,
     "a_relire": 0
   }
 }

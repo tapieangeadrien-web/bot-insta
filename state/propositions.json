@@ -1894,5 +1894,65 @@
     "phrase": "Je suis devenu un méchant de film.\nJe baisse le chauffage et j'accuse la chaudière.",
     "structure": "« Je suis devenu un méchant de film. / [crime domestique min",
     "source": "reel-fully-have-become-a-villain-with-how-much-i-m-abus"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Comment regarder un film entier avec ma copine.\nÉtape 1 : la réveiller.",
+    "structure": "« Comment [activité à deux]. / Étape 1 : [le vrai obstacle] ",
+    "source": "web-tape-1-avoir-une-copine"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Ton excuse pour quitter un repas de famille ?\nMoi : on a de la route. Onze minutes.",
+    "structure": "« Ton [petit mensonge] ? / Moi : [excuse]. [détail qui la dé",
+    "source": ""
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Ce n'est pas le tee-shirt de n'importe qui.\nC'est le futur pyjama de ma copine.",
+    "structure": "« Ce n'est pas le [objet] de n'importe qui. / C'est… »",
+    "source": "web-pas-les-b-b-s-de-n-importe-qui"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Motivation américaine : debout à 5 h, bain glacé.\nMotivation française : on dit 10 h, 10 h 30 ?",
+    "structure": "« [Chose] américaine : [grand show]. / [Chose] française : [",
+    "source": "reel-nye-in-america-vs-canada"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "11 ans en 2007, 21 ans en 2017.\n31 ans en 2027, toujours à la table des enfants.",
+    "structure": "« [âge] en 2007, [âge] en 2017 / [âge] en 2027, toujours [pe",
+    "source": "web-mon-ge-en-2007-2017-2027"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Retour de congés au boulot : 412 mails non lus.\nTout sélectionner. Voilà, je suis à jour.",
+    "structure": "« [Période de travail] : [montagne]. / [fausse victoire] »",
+    "source": "reel-me-moving-the-same-3-icons-around-my-desktop-knowi"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Jour de présentiel obligatoire, pour le lien humain :\nvisio avec Julien, assis derrière moi.",
+    "structure": "« [Journée de travail imposée], pour [noble raison] : / [réa",
+    "source": ""
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "En 2027, je continue d'être le plus bel homme de mon couple.",
+    "structure": "« En 2027, je continue d'être… »",
+    "source": "reel-continuing-to-be-the-luckiest-girl-alive-in-2027"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Ce qu'on entend derrière notre porte quand les invités sont partis :\nj'ai cru qu'ils dormaient là.",
+    "structure": "« Ce qu'on entend quand [moment] : / [la phrase qu'on avoue ",
+    "source": "reel-how-that-one-last-plot-twist-the-universe-saved-fo"
+  },
+  {
+    "date": "2027-01-02",
+    "phrase": "Laissez-moi un avis honnête, comme pour un resto.\nMa mère lit les commentaires.",
+    "structure": "« Laissez-moi un avis honnête, comme pour [lieu]. / [menace ",
+    "source": "reel-hello-can-you-write-a-honest-paragraph-for-me-befo"
   }
 ]

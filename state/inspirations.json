@@ -2738,11 +2738,11 @@
     }
   ],
   "dernier_lot": {
-    "quand": "02/01 06:26",
+    "quand": "02/01 07:09",
     "comptes": 20,
-    "reels_retenus": 2,
-    "images_lues": 2,
-    "une_phrase": 1,
+    "reels_retenus": 1,
+    "images_lues": 1,
+    "une_phrase": 0,
     "a_relire": 0
   }
 }
